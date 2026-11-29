@@ -12,7 +12,8 @@
     "lesson:sync:divisibilite": "node --import tsx scripts/sync-divisibilite-lesson.ts",
     "lesson:sync:quantitative": "node --import tsx scripts/sync-quantitative-lessons.ts",
     "lesson:sync:verbal": "node --import tsx scripts/sync-verbal-lessons.ts",
-    "lesson:sync:amirnet": "node --import tsx scripts/sync-amirnet-lessons.ts"
+    "lesson:sync:amirnet": "node --import tsx scripts/sync-amirnet-lessons.ts",
+    "lesson:sync:yaelnet": "node --import tsx scripts/sync-yaelnet-lessons.ts"
   },
   "dependencies": {
     "@better-auth/i18n": "^1.7.26",

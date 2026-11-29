@@ -18,6 +18,7 @@ import {
   quantitativeLessons,
 } from "@/lib/content/quantitative-lessons";
 import { getVerbalLesson, verbalLessons } from "@/lib/content/verbal-lessons";
+import { getYaelnetLesson, yaelnetLessons } from "@/lib/content/yaelnet-lessons";
 
 export default async function LessonPage({
   params,
@@ -30,14 +31,15 @@ export default async function LessonPage({
   );
   const verbalSource = verbalLessons.find((item) => item.slug === slug);
   const amirnetSource = amirnetLessons.find((item) => item.slug === slug);
-  const source = quantitativeSource ?? verbalSource ?? amirnetSource;
+  const yaelnetSource = yaelnetLessons.find((item) => item.slug === slug);
+  const source = quantitativeSource ?? verbalSource ?? amirnetSource ?? yaelnetSource;
   if (!source) notFound();
 
   const session = await getCurrentSession();
   if (!session) redirect("/sign-in");
   const authorization = await getProgramAuthorization(
     session.user.id,
-    amirnetSource ? "amirnet" : "psychometriques",
+    yaelnetSource ? "yaelnet" : amirnetSource ? "amirnet" : "psychometriques",
   );
   if (!authorization.allowed) notFound();
 
@@ -45,7 +47,9 @@ export default async function LessonPage({
     ? await getQuantitativeLesson(source.sourceId, authorization.isAdmin)
     : verbalSource
       ? await getVerbalLesson(source.sourceId, authorization.isAdmin)
-      : await getAmirnetLesson(source.sourceId, authorization.isAdmin);
+      : amirnetSource
+        ? await getAmirnetLesson(source.sourceId, authorization.isAdmin)
+        : await getYaelnetLesson(source.sourceId, authorization.isAdmin);
   if (!lesson?.content) notFound();
   const { introduction, sections } = parseLessonMarkdown(lesson.content);
   const assetBasePath =
@@ -56,6 +60,8 @@ export default async function LessonPage({
     ? "/account/lecons/verbal"
     : amirnetSource
       ? "/account/lecons/amirnet"
+      : yaelnetSource
+        ? "/account/lecons/yaelnet"
       : "/account/lecons/quantitatif";
 
   return (
@@ -70,8 +76,10 @@ export default async function LessonPage({
         <div className="flex items-center gap-3 text-[#d6b476]">
           <BookOpen className="size-5" aria-hidden="true" />
           <p className="text-xs font-semibold uppercase tracking-[0.2em]">
-            {amirnetSource ? "AMIRNET" : "Psychométriques"} ·{" "}
-            {amirnetSource
+            {yaelnetSource ? "YAELNET" : amirnetSource ? "AMIRNET" : "Psychométriques"} ·{" "}
+            {yaelnetSource
+              ? "Hébreu"
+              : amirnetSource
               ? "Anglais"
               : verbalSource
                 ? "Réflexion verbale"

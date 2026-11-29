@@ -112,6 +112,41 @@ export const amirnetLessons = [
     description:
       "Construire la carte d'un texte et retrouver les preuves utiles.",
   },
+  {
+    sourceId: "amir-textes-idee-intention",
+    slug: "amirnet-textes-idee-principale-intention",
+    number: "16",
+    file: "16-textes-idee-principale-intention.md",
+    description: "Distinguer le sujet, le message, l'intention et le ton d'un texte.",
+  },
+  {
+    sourceId: "amir-textes-informations",
+    slug: "amirnet-textes-informations-explicites",
+    number: "17",
+    file: "17-textes-informations-explicites.md",
+    description: "Retrouver une preuve et préserver ses chiffres et conditions.",
+  },
+  {
+    sourceId: "amir-textes-deductions",
+    slug: "amirnet-textes-deductions-prudentes",
+    number: "18",
+    file: "18-textes-deductions-prudentes.md",
+    description: "Déduire sans inventer de cause ni généraliser au-delà du texte.",
+  },
+  {
+    sourceId: "amir-textes-vocabulaire-referents",
+    slug: "amirnet-textes-vocabulaire-referents",
+    number: "19",
+    file: "19-textes-vocabulaire-referents.md",
+    description: "Comprendre les mots en contexte et retrouver leurs référents.",
+  },
+  {
+    sourceId: "amir-strategie-entrainement",
+    slug: "amirnet-strategie-entrainement-mixte",
+    number: "20",
+    file: "20-strategie-entrainement-mixte.md",
+    description: "Choisir une méthode et apprendre d'une série mixte de 18 questions.",
+  },
 ] as const;
 
 export async function getAmirnetLesson(

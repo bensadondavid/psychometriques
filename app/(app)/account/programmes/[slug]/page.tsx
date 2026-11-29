@@ -17,11 +17,13 @@ import { prisma } from "@/lib/database/prisma";
 import { amirnetLessons } from "@/lib/content/amirnet-lessons";
 import { quantitativeLessons } from "@/lib/content/quantitative-lessons";
 import { verbalLessons } from "@/lib/content/verbal-lessons";
+import { yaelnetLessons } from "@/lib/content/yaelnet-lessons";
 
 const lessonSourceIds = [
   ...quantitativeLessons,
   ...verbalLessons,
   ...amirnetLessons,
+  ...yaelnetLessons,
 ].map((lesson) => lesson.sourceId);
 
 export default async function AccountProgramPage({
@@ -83,6 +85,12 @@ export default async function AccountProgramPage({
       name: "Anglais AMIRNET",
       href: "/account/lecons/amirnet",
       description: "Structure des phrases, temps, modaux et compréhension.",
+    },
+    {
+      slug: "hebreu",
+      name: "Hébreu YAELNET",
+      href: "/account/lecons/yaelnet",
+      description: "Structure des phrases, grammaire et vocabulaire en contexte.",
     },
   ]
     .map((module) => ({

@@ -5,6 +5,16 @@ import remarkMath from "remark-math";
 
 const detailsPattern =
   /<details><summary>([^<]+)<\/summary>\s*([\s\S]*?)\s*<\/details>/g;
+const hebrewBlockPattern =
+  /<p dir="rtl" lang="he">([\s\S]*?)<\/p>|<div dir="rtl" lang="he">([\s\S]*?)<\/div>/g;
+
+function prepareHebrewBlock(markdown: string) {
+  return markdown
+    .trim()
+    .replace(/^<p>|<\/p>$/g, "")
+    .replace(/<\/p>\s*<p>/g, "\n\n")
+    .replace(/<strong>([\s\S]*?)<\/strong>/g, "**$1**");
+}
 
 function prepareMarkdown(markdown: string, assetBasePath?: string) {
   return markdown
@@ -24,7 +34,7 @@ function prepareMarkdown(markdown: string, assetBasePath?: string) {
     );
 }
 
-function MarkdownBlock({
+function MarkdownContent({
   markdown,
   assetBasePath,
 }: {
@@ -39,6 +49,51 @@ function MarkdownBlock({
       {prepareMarkdown(markdown, assetBasePath)}
     </ReactMarkdown>
   );
+}
+
+function MarkdownBlock({
+  markdown,
+  assetBasePath,
+}: {
+  markdown: string;
+  assetBasePath?: string;
+}) {
+  const blocks: React.ReactNode[] = [];
+  let position = 0;
+
+  for (const match of markdown.matchAll(hebrewBlockPattern)) {
+    const index = match.index ?? 0;
+    if (index > position) {
+      blocks.push(
+        <MarkdownContent
+          key={`text-${index}`}
+          markdown={markdown.slice(position, index)}
+          assetBasePath={assetBasePath}
+        />,
+      );
+    }
+    blocks.push(
+      <div dir="rtl" lang="he" key={`hebrew-${index}`}>
+        <MarkdownContent
+          markdown={prepareHebrewBlock(match[1] ?? match[2])}
+          assetBasePath={assetBasePath}
+        />
+      </div>,
+    );
+    position = index + match[0].length;
+  }
+
+  if (position < markdown.length) {
+    blocks.push(
+      <MarkdownContent
+        key="text-end"
+        markdown={markdown.slice(position)}
+        assetBasePath={assetBasePath}
+      />,
+    );
+  }
+
+  return <>{blocks}</>;
 }
 
 export function LessonMarkdown({

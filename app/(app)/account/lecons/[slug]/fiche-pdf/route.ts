@@ -12,6 +12,7 @@ import {
   quantitativeLessons,
 } from "@/lib/content/quantitative-lessons";
 import { getVerbalLesson, verbalLessons } from "@/lib/content/verbal-lessons";
+import { getYaelnetLesson, yaelnetLessons } from "@/lib/content/yaelnet-lessons";
 
 export async function GET(
   request: Request,
@@ -23,7 +24,8 @@ export async function GET(
   );
   const verbalSource = verbalLessons.find((item) => item.slug === slug);
   const amirnetSource = amirnetLessons.find((item) => item.slug === slug);
-  const source = quantitativeSource ?? verbalSource ?? amirnetSource;
+  const yaelnetSource = yaelnetLessons.find((item) => item.slug === slug);
+  const source = quantitativeSource ?? verbalSource ?? amirnetSource ?? yaelnetSource;
   if (!source) return new Response("Fiche indisponible.", { status: 404 });
 
   const session = await auth.api.getSession({ headers: request.headers });
@@ -31,7 +33,7 @@ export async function GET(
 
   const authorization = await getProgramAuthorization(
     session.user.id,
-    amirnetSource ? "amirnet" : "psychometriques",
+    yaelnetSource ? "yaelnet" : amirnetSource ? "amirnet" : "psychometriques",
   );
   if (!authorization.allowed) {
     return new Response("Accès au programme requis.", { status: 403 });
@@ -41,7 +43,9 @@ export async function GET(
     ? await getQuantitativeLesson(source.sourceId, authorization.isAdmin)
     : verbalSource
       ? await getVerbalLesson(source.sourceId, authorization.isAdmin)
-      : await getAmirnetLesson(source.sourceId, authorization.isAdmin);
+      : amirnetSource
+        ? await getAmirnetLesson(source.sourceId, authorization.isAdmin)
+        : await getYaelnetLesson(source.sourceId, authorization.isAdmin);
   if (!lesson?.content)
     return new Response("Fiche indisponible.", { status: 404 });
 

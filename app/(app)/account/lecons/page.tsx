@@ -7,6 +7,7 @@ import { getProgramAuthorization } from "@/lib/auth/has-program-access";
 import { getAmirnetLessons } from "@/lib/content/amirnet-lessons";
 import { getQuantitativeLessons } from "@/lib/content/quantitative-lessons";
 import { getVerbalLessons } from "@/lib/content/verbal-lessons";
+import { getYaelnetLessons } from "@/lib/content/yaelnet-lessons";
 
 export const metadata = { title: "Modules de leçons | Psychométriques" };
 
@@ -20,6 +21,10 @@ export default async function LessonsPage() {
   const amirnetAuthorization = await getProgramAuthorization(
     session.user.id,
     "amirnet",
+  );
+  const yaelnetAuthorization = await getProgramAuthorization(
+    session.user.id,
+    "yaelnet",
   );
   const [quantitative, verbal] = authorization.allowed
     ? await Promise.all([
@@ -51,6 +56,17 @@ export default async function LessonsPage() {
           ).length
         : 0,
       exam: "AMIRNET",
+    },
+    {
+      title: "Hébreu YAELNET",
+      description: "Structure des phrases, grammaire et vocabulaire en contexte.",
+      href: "/account/lecons/yaelnet",
+      count: yaelnetAuthorization.allowed
+        ? (await getYaelnetLessons(yaelnetAuthorization.isAdmin)).filter(
+            (lesson) => lesson.content,
+          ).length
+        : 0,
+      exam: "YAELNET",
     },
   ];
 
