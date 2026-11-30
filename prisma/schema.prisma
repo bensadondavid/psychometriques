@@ -55,6 +55,58 @@ enum AttemptStatus {
   ABANDONED
 }
 
+enum TrainingKind {
+  EXERCISE
+  TEST
+}
+
+enum TrainingSource {
+  PREPARED
+  PERSONALIZED
+}
+
+enum RevisionPreferenceMode {
+  ORGANIZE_FOR_ME
+  WITH_CONSTRAINTS
+}
+
+enum RevisionPlanStatus {
+  PROPOSED
+  ACTIVE
+  REJECTED
+  SUPERSEDED
+}
+
+enum RevisionPlanSource {
+  RULES
+  AI
+}
+
+enum RevisionSessionStatus {
+  PLANNED
+  COMPLETED
+  SKIPPED
+}
+
+enum AiTask {
+  ANSWER_REFORMULATION
+  LESSON_REEXPLANATION
+  REVISION_PLANNING
+}
+
+enum AiRunStatus {
+  PENDING
+  SUCCEEDED
+  FAILED
+  DENIED
+}
+
+enum TrainingHelpKind {
+  HINT
+  CORRECTION
+  LESSON
+}
+
 model User {
   id            String    @id
   name          String
@@ -71,7 +123,12 @@ model User {
   accounts      Account[]
   passkeys      Passkey[]
   programAccesses ProgramAccess[]
-  attempts      Attempt[]
+  discoveryAttempts DiscoveryAttempt[]
+  trainingAttempts TrainingAttempt[]
+  revisionPreferences RevisionPreference[]
+  revisionPlans RevisionPlan[]
+  aiRuns AiRun[]
+  aiPolicyChanges AiPolicyChange[]
   studyGoal     StudyGoal?
 
   @@unique([email])
@@ -194,6 +251,9 @@ model Program {
   figures     QuestionFigure[]
   accesses    ProgramAccess[]
   exercises   Exercise[]
+  trainingAttempts TrainingAttempt[]
+  revisionPreferences RevisionPreference[]
+  revisionPlans RevisionPlan[]
 
   @@index([status, sortOrder])
   @@map("program")
@@ -281,7 +341,8 @@ model Exercise {
   createdAt    DateTime           @default(now())
   updatedAt    DateTime           @updatedAt
   questions    ExerciseQuestion[]
-  attempts     Attempt[]
+  discoveryAttempts DiscoveryAttempt[]
+  trainingAttempts TrainingAttempt[]
 
   @@unique([programId, slug])
   @@unique([id, programId])
@@ -319,6 +380,7 @@ model QuestionChapter {
   questions  Question[]
   lessons    LessonChapter[]
   exercises  Exercise[]
+  revisionSessions RevisionPlanSession[]
 
   @@unique([programId, domain, externalId])
   @@unique([programId, domain, slug])
@@ -387,7 +449,9 @@ model Question {
   updatedAt       DateTime           @updatedAt
   options         QuestionOption[]
   exercises       ExerciseQuestion[]
-  attemptQuestions AttemptQuestion[]
+  discoveryQuestions DiscoveryAttemptQuestion[]
+  trainingQuestions TrainingAttemptQuestion[]
+  hints QuestionHint[]
 
   @@unique([programId, externalId])
   @@unique([id, programId])
@@ -449,7 +513,7 @@ model ExerciseQuestion {
   @@map("exercise_question")
 }
 
-model Attempt {
+model DiscoveryAttempt {
   id               String        @id @default(cuid())
   userId           String?
   user             User?         @relation(fields: [userId], references: [id], onDelete: Cascade)
@@ -463,7 +527,7 @@ model Attempt {
   deadlineAt       DateTime?
   completedAt      DateTime?
   updatedAt        DateTime      @updatedAt
-  questions        AttemptQuestion[]
+  questions        DiscoveryAttemptQuestion[]
 
   @@index([userId, startedAt])
   @@index([exerciseId, status])
@@ -471,16 +535,16 @@ model Attempt {
   @@map("attempt")
 }
 
-model AttemptQuestion {
+model DiscoveryAttemptQuestion {
   id              String   @id @default(cuid())
   attemptId       String
-  attempt         Attempt  @relation(fields: [attemptId], references: [id], onDelete: Cascade)
+  attempt         DiscoveryAttempt  @relation(fields: [attemptId], references: [id], onDelete: Cascade)
   questionId      String
   question        Question @relation(fields: [questionId], references: [id], onDelete: Restrict)
   position        Int
   questionVersion Int
   snapshot        Json
-  answer          AttemptAnswer?
+  answer          DiscoveryAttemptAnswer?
 
   @@unique([attemptId, position])
   @@unique([attemptId, questionId])
@@ -488,14 +552,221 @@ model AttemptQuestion {
   @@map("attempt_question")
 }
 
-model AttemptAnswer {
+model DiscoveryAttemptAnswer {
   id                String          @id @default(cuid())
   attemptQuestionId String          @unique
-  attemptQuestion   AttemptQuestion @relation(fields: [attemptQuestionId], references: [id], onDelete: Cascade)
+  attemptQuestion   DiscoveryAttemptQuestion @relation(fields: [attemptQuestionId], references: [id], onDelete: Cascade)
   value             Json
   isCorrect         Boolean?
   answeredAt        DateTime        @default(now())
   updatedAt         DateTime        @updatedAt
 
   @@map("attempt_answer")
+}
+
+model QuestionHint {
+  id         String        @id @default(cuid())
+  questionId String
+  question   Question      @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  position   Int
+  content    String
+  status     ContentStatus @default(DRAFT)
+  createdAt  DateTime      @default(now())
+  updatedAt  DateTime      @updatedAt
+
+  @@unique([questionId, position])
+  @@map("question_hint")
+}
+
+model TrainingAttempt {
+  id          String        @id @default(cuid())
+  userId      String
+  user        User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  programId   String
+  program     Program       @relation(fields: [programId], references: [id], onDelete: Restrict)
+  exerciseId  String?
+  exercise    Exercise?     @relation(fields: [exerciseId, programId], references: [id, programId], onDelete: Restrict, onUpdate: NoAction)
+  planSessionId String?
+  planSession RevisionPlanSession? @relation(fields: [planSessionId, programId], references: [id, programId], onDelete: Restrict, onUpdate: NoAction)
+  kind        TrainingKind
+  source      TrainingSource
+  mode        AttemptMode
+  status      AttemptStatus @default(IN_PROGRESS)
+  startedAt   DateTime      @default(now())
+  deadlineAt  DateTime?
+  completedAt DateTime?
+  updatedAt   DateTime      @updatedAt
+  questions   TrainingAttemptQuestion[]
+
+  @@index([userId, programId, startedAt])
+  @@unique([id, programId])
+  @@index([programId, status])
+  @@index([exerciseId, programId])
+  @@map("training_attempt")
+}
+
+model TrainingAttemptQuestion {
+  id              String          @id @default(cuid())
+  attemptId       String
+  attempt         TrainingAttempt @relation(fields: [attemptId, programId], references: [id, programId], onDelete: Cascade, onUpdate: NoAction)
+  questionId      String
+  programId       String
+  question        Question        @relation(fields: [questionId, programId], references: [id, programId], onDelete: Restrict, onUpdate: NoAction)
+  chapterId       String
+  domain          QuestionDomain
+  difficulty      Int
+  position        Int
+  questionVersion Int
+  snapshot        Json
+  answers         TrainingAnswer[]
+  helps           TrainingHelp[]
+
+  @@unique([attemptId, position])
+  @@unique([attemptId, questionId])
+  @@index([questionId, programId])
+  @@index([chapterId, difficulty])
+  @@map("training_attempt_question")
+}
+
+model TrainingAnswer {
+  id                String                  @id @default(cuid())
+  attemptQuestionId String
+  attemptQuestion   TrainingAttemptQuestion @relation(fields: [attemptQuestionId], references: [id], onDelete: Cascade)
+  number            Int
+  value             Json
+  isCorrect         Boolean?
+  answeredAt        DateTime                @default(now())
+
+  @@unique([attemptQuestionId, number])
+  @@index([answeredAt])
+  @@map("training_answer")
+}
+
+model TrainingHelp {
+  id                String                  @id @default(cuid())
+  attemptQuestionId String
+  attemptQuestion   TrainingAttemptQuestion @relation(fields: [attemptQuestionId], references: [id], onDelete: Cascade)
+  kind              TrainingHelpKind
+  referenceId       String?
+  shownAt           DateTime                @default(now())
+
+  @@index([attemptQuestionId, shownAt])
+  @@map("training_help")
+}
+
+model RevisionPreference {
+  id                 String                 @id @default(cuid())
+  userId             String
+  user               User                   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  programId          String
+  program            Program                @relation(fields: [programId], references: [id], onDelete: Restrict)
+  mode               RevisionPreferenceMode @default(ORGANIZE_FOR_ME)
+  examDate           DateTime?              @db.Date
+  sessionsPerWeek    Int?
+  sessionMinutes     Int?
+  createdAt          DateTime               @default(now())
+  updatedAt          DateTime               @updatedAt
+
+  @@unique([userId, programId])
+  @@map("revision_preference")
+}
+
+model RevisionPlan {
+  id             String             @id @default(cuid())
+  userId         String
+  user           User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  programId      String
+  program        Program            @relation(fields: [programId], references: [id], onDelete: Restrict)
+  version        Int
+  status         RevisionPlanStatus @default(PROPOSED)
+  source         RevisionPlanSource
+  rulesVersion   String
+  inputSnapshot  Json
+  summary        String?
+  proposedAt     DateTime           @default(now())
+  decidedAt      DateTime?
+  supersededAt   DateTime?
+  sessions       RevisionPlanSession[]
+  aiRuns         AiRun[]
+
+  @@unique([userId, programId, version])
+  @@unique([id, programId])
+  @@index([userId, programId, status])
+  @@map("revision_plan")
+}
+
+model RevisionPlanSession {
+  id           String                @id @default(cuid())
+  planId       String
+  programId    String
+  plan         RevisionPlan          @relation(fields: [planId, programId], references: [id, programId], onDelete: Cascade, onUpdate: NoAction)
+  position     Int
+  scheduledOn  DateTime?             @db.Date
+  chapterId    String?
+  chapter      QuestionChapter?      @relation(fields: [chapterId, programId], references: [id, programId], onDelete: Restrict, onUpdate: NoAction)
+  kind         TrainingKind
+  durationMinutes Int?
+  reason       String
+  status       RevisionSessionStatus @default(PLANNED)
+  completedAt  DateTime?
+  attempts     TrainingAttempt[]
+
+  @@unique([planId, position])
+  @@unique([id, programId])
+  @@index([planId, scheduledOn])
+  @@map("revision_plan_session")
+}
+
+model AiPolicy {
+  task              AiTask   @id
+  enabled           Boolean  @default(false)
+  provider          String?
+  model             String?
+  maxCallsPerUserDay Int?
+  maxCallsPerUserMonth Int?
+  maxMonthlyCostMicros BigInt?
+  updatedAt         DateTime @updatedAt
+  runs              AiRun[]
+  changes           AiPolicyChange[]
+
+  @@map("ai_policy")
+}
+
+model AiPolicyChange {
+  id          String   @id @default(cuid())
+  task        AiTask
+  policy      AiPolicy @relation(fields: [task], references: [task], onDelete: Restrict)
+  actorId     String
+  actor       User     @relation(fields: [actorId], references: [id], onDelete: Restrict)
+  before      Json
+  after       Json
+  changedAt   DateTime @default(now())
+
+  @@index([task, changedAt])
+  @@map("ai_policy_change")
+}
+
+model AiRun {
+  id               String      @id @default(cuid())
+  userId           String
+  user             User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  task             AiTask
+  policy           AiPolicy    @relation(fields: [task], references: [task], onDelete: Restrict)
+  planId           String?
+  plan             RevisionPlan? @relation(fields: [planId], references: [id], onDelete: SetNull)
+  status           AiRunStatus @default(PENDING)
+  provider         String?
+  model            String?
+  idempotencyKey   String?     @unique
+  inputTokens      Int?
+  outputTokens     Int?
+  estimatedCostMicros BigInt?
+  latencyMs        Int?
+  errorCode        String?
+  startedAt        DateTime    @default(now())
+  completedAt      DateTime?
+
+  @@index([userId, task, startedAt])
+  @@index([task, startedAt])
+  @@map("ai_run")
 }

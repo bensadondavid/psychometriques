@@ -8,6 +8,7 @@ import {
   House,
   Settings,
   Timer,
+  UsersRound,
 } from "lucide-react";
 import {
   Sidebar,
@@ -34,6 +35,7 @@ type AppSidebarProps = {
 };
 
 const adminPages = [
+  { href: "/account/admin/eleves", label: "Suivi des élèves", icon: UsersRound },
   { href: "/account/admin/catalogue", label: "Catalogue pédagogique", icon: BookOpenCheck },
   { href: "/account/admin/decouvertes", label: "Séries découvertes", icon: ClipboardCheck },
   { href: "/account/admin/questions/import", label: "Import CSV et figures", icon: FileUp },

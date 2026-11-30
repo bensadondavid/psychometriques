@@ -17,7 +17,7 @@ export default async function SaveDiscoveryPage({ searchParams }: {
   if (!program) redirect("/account/home");
   const attempt = await getOwnedDiscovery(program.slug);
   const valid = attempt?.status === "COMPLETED" && (!attempt.userId || attempt.userId === session.user.id);
-  const saved = !valid ? await prisma.attempt.findFirst({
+  const saved = !valid ? await prisma.discoveryAttempt.findFirst({
     where: { userId: session.user.id, status: "COMPLETED", exercise: { kind: "DISCOVERY", program: { slug: program.slug } } },
     orderBy: { completedAt: "desc" },
     select: { id: true, questions: { orderBy: { position: "asc" },

@@ -63,7 +63,7 @@ export default async function AccountProgramPage({
         { createdAt: "asc" },
       ],
     }),
-    prisma.attempt.count({
+    prisma.discoveryAttempt.count({
       where: { userId: session.user.id, exercise: { programId: program.id } },
     }),
   ]);

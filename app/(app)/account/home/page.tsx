@@ -46,7 +46,7 @@ export default async function HomePage({
   const weekEnd = dayOffset(weekStart, 6);
   const [goal, savedDiscoveries] = await Promise.all([
     prisma.studyGoal.findUnique({ where: { userId: session.user.id } }),
-    prisma.attempt.findMany({
+    prisma.discoveryAttempt.findMany({
       where: { userId: session.user.id, status: "COMPLETED", exercise: { kind: "DISCOVERY" } },
       orderBy: { completedAt: "desc" }, take: 20,
       select: { exercise: { select: { program: { select: { slug: true, name: true } } } } },

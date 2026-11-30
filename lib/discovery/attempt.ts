@@ -43,7 +43,7 @@ export async function startDiscovery(slug: string) {
   if (!series || !isReadyDiscoverySeries(series)) return false;
   const token = randomBytes(32).toString("base64url");
   const expiresAt = new Date(Date.now() + maxAge * 1000);
-  await prisma.attempt.create({
+  await prisma.discoveryAttempt.create({
     data: {
       exerciseId: series.id, mode: "EXAM", claimTokenHash: hash(token), claimExpiresAt: expiresAt,
       questions: { create: series.questions.map(({ question }, index) => ({
@@ -70,7 +70,7 @@ export async function getOwnedDiscovery(slug: string) {
   if (!getPublicProgram(slug)) return null;
   const token = (await cookies()).get(cookieName(slug))?.value;
   if (!token || token.length > 100) return null;
-  const attempt = await prisma.attempt.findUnique({
+  const attempt = await prisma.discoveryAttempt.findUnique({
     where: { claimTokenHash: hash(token) },
     select: { id: true, status: true, claimExpiresAt: true, userId: true,
       exercise: { select: { title: true, kind: true, program: { select: { slug: true } } } },
@@ -98,11 +98,11 @@ export async function answerDiscovery(slug: string, questionId: string, optionId
   const correct = next.snapshot.options.find((option) => option.id === optionId)!.isCorrect;
   try {
     await prisma.$transaction(async (tx) => {
-      await tx.attemptAnswer.create({
+      await tx.discoveryAttemptAnswer.create({
         data: { attemptQuestionId: next.id, value: { optionId }, isCorrect: correct },
       });
       if (next.position === attempt.questions.length) {
-        await tx.attempt.updateMany({
+        await tx.discoveryAttempt.updateMany({
           where: { id: attempt.id, status: "IN_PROGRESS" },
           data: { status: "COMPLETED", completedAt: new Date() },
         });

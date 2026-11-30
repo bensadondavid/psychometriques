@@ -15,13 +15,13 @@ export async function saveDiscovery(slug: string) {
   if (!attempt || attempt.status !== "COMPLETED") redirect("/account/decouverte?examen=" + slug);
   if (attempt.userId && attempt.userId !== session.user.id) redirect("/account/home");
   if (!attempt.userId) {
-    const claimed = await prisma.attempt.updateMany({
+    const claimed = await prisma.discoveryAttempt.updateMany({
       where: { id: attempt.id, userId: null, status: "COMPLETED",
         claimExpiresAt: { gt: new Date() } },
       data: { userId: session.user.id, claimTokenHash: null, claimExpiresAt: null },
     });
     if (claimed.count !== 1) {
-      const current = await prisma.attempt.findUnique({
+      const current = await prisma.discoveryAttempt.findUnique({
         where: { id: attempt.id }, select: { userId: true },
       });
       if (current?.userId !== session.user.id) redirect("/account/home");
