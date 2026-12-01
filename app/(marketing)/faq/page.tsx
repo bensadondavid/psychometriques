@@ -70,7 +70,7 @@ const groups: Group[] = [
     items: [
       {
         q: "Les prix et le paiement sont-ils déjà fixés ?",
-        a: "L'accès aux leçons Psychométriques nécessitera un abonnement Psychométriques actif. Le fournisseur de paiement, les prix et le regroupement éventuel des offres restent à décider. Aucun paiement n'est disponible actuellement.",
+        a: "L'accès aux leçons Psychométriques nécessitera un abonnement Psychométriques actif. Stripe Checkout est retenu, mais les prix et les offres restent à définir. Aucun paiement n'est disponible actuellement.",
       },
       {
         q: "Faut-il un compte pour consulter une leçon ?",

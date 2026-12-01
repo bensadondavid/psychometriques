@@ -36,16 +36,26 @@ export function isReadyDiscoverySeries(series: NonNullable<Awaited<ReturnType<ty
     question.options.length === 4 && question.options.filter((option) => option.isCorrect).length === 1);
 }
 
-export async function startDiscovery(slug: string) {
+// Un compte conserve une seule découverte par examen ; le reste du parcours
+// reste accessible anonymement avant la création du compte.
+export async function startDiscovery(slug: string): Promise<"started" | "existing" | "unavailable"> {
+  const session = await getCurrentSession();
+  if (session) {
+    const saved = await prisma.discoveryAttempt.findFirst({
+      where: { userId: session.user.id, program: { slug } },
+      select: { id: true },
+    });
+    if (saved) return "existing";
+  }
   const current = await getOwnedDiscovery(slug);
-  if (current?.status === "IN_PROGRESS") return true;
+  if (current?.status === "IN_PROGRESS") return "started";
   const series = await getDiscoverySeries(slug);
-  if (!series || !isReadyDiscoverySeries(series)) return false;
+  if (!series || !isReadyDiscoverySeries(series)) return "unavailable";
   const token = randomBytes(32).toString("base64url");
   const expiresAt = new Date(Date.now() + maxAge * 1000);
   await prisma.discoveryAttempt.create({
     data: {
-      exerciseId: series.id, mode: "EXAM", claimTokenHash: hash(token), claimExpiresAt: expiresAt,
+      exerciseId: series.id, programId: series.programId, mode: "EXAM", claimTokenHash: hash(token), claimExpiresAt: expiresAt,
       questions: { create: series.questions.map(({ question }, index) => ({
         questionId: question.id, position: index + 1, questionVersion: question.version,
         snapshot: {
@@ -63,7 +73,7 @@ export async function startDiscovery(slug: string) {
     httpOnly: true, secure: process.env.NODE_ENV === "production", sameSite: "lax",
     path: "/", maxAge,
   });
-  return true;
+  return "started";
 }
 
 export async function getOwnedDiscovery(slug: string) {
@@ -72,7 +82,7 @@ export async function getOwnedDiscovery(slug: string) {
   if (!token || token.length > 100) return null;
   const attempt = await prisma.discoveryAttempt.findUnique({
     where: { claimTokenHash: hash(token) },
-    select: { id: true, status: true, claimExpiresAt: true, userId: true,
+    select: { id: true, status: true, claimExpiresAt: true, userId: true, programId: true,
       exercise: { select: { title: true, kind: true, program: { select: { slug: true } } } },
       questions: { orderBy: { position: "asc" }, select: {
         id: true, position: true, snapshot: true, answer: { select: { value: true, isCorrect: true } },

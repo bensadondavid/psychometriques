@@ -6,7 +6,8 @@ import { getPublicProgram } from "@/lib/content/catalog";
 
 export async function beginDiscovery(slug: string) {
   if (!getPublicProgram(slug)) return;
-  await startDiscovery(slug);
+  const result = await startDiscovery(slug);
+  if (result === "existing") redirect(`/account/decouverte?examen=${slug}`);
   redirect(`/examens/${slug}/decouverte`);
 }
 

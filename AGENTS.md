@@ -16,6 +16,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 - Keep README.md synchronized with decisions. Mark proposals and unknowns clearly; do not present them as approved features.
 - The project owner acts as architect. Implement decisions already made, give a reasoned technical opinion, and surface product choices that genuinely remain open.
 - Inspect the working tree before editing and preserve unrelated or unfinished changes.
+- Comment each new handwritten source file and explain the purpose of non-obvious tables, relations and business rules in French. Keep comments accurate when behavior changes. For generated Prisma files, document the source schema instead of editing generated output.
 - Use pnpm and the existing project scripts. Do not add another package manager lockfile.
 
 ## Product
@@ -28,7 +29,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 - Provide learning mode with immediate explanations and exam mode with a timer and explanations at the end. Preserve interrupted attempts and make errors reviewable.
 - Psychométriques lessons require an active Psychométriques subscription, except for a current, unbanned admin, who may access all lessons including drafts. They can be suggested after difficulties and are not required before exercises. Access rules for lessons in the other exams remain undecided. The owner is creating lesson content in parallel; do not invent it.
 - The question banks currently live in another ChatGPT project and have not yet been audited in this repository. Do not infer their counts, quality, completeness or publication state.
-- The Psychométriques lesson access condition is decided; payment provider, free limits, prices and packaging remain undecided. Do not revive old prices or imply checkout is active.
+- The Psychométriques lesson access condition is decided. Stripe Checkout is the selected payment provider; free limits, prices and packaging remain undecided. Do not revive old prices or imply checkout is active.
 
 ## Content and data
 

@@ -234,13 +234,14 @@ export type ProgramAccessOrderByWithRelationInput = {
 
 export type ProgramAccessWhereUniqueInput = Prisma.AtLeast<{
   id?: string
-  verifiedSubscriptionKey?: string
   userId_programId?: Prisma.ProgramAccessUserIdProgramIdCompoundUniqueInput
+  verifiedSubscriptionKey_programId?: Prisma.ProgramAccessVerifiedSubscriptionKeyProgramIdCompoundUniqueInput
   AND?: Prisma.ProgramAccessWhereInput | Prisma.ProgramAccessWhereInput[]
   OR?: Prisma.ProgramAccessWhereInput[]
   NOT?: Prisma.ProgramAccessWhereInput | Prisma.ProgramAccessWhereInput[]
   userId?: Prisma.StringFilter<"ProgramAccess"> | string
   programId?: Prisma.StringFilter<"ProgramAccess"> | string
+  verifiedSubscriptionKey?: Prisma.StringFilter<"ProgramAccess"> | string
   startsAt?: Prisma.DateTimeFilter<"ProgramAccess"> | Date | string
   endsAt?: Prisma.DateTimeFilter<"ProgramAccess"> | Date | string
   revokedAt?: Prisma.DateTimeNullableFilter<"ProgramAccess"> | Date | string | null
@@ -248,7 +249,7 @@ export type ProgramAccessWhereUniqueInput = Prisma.AtLeast<{
   updatedAt?: Prisma.DateTimeFilter<"ProgramAccess"> | Date | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   program?: Prisma.XOR<Prisma.ProgramScalarRelationFilter, Prisma.ProgramWhereInput>
-}, "id" | "verifiedSubscriptionKey" | "userId_programId">
+}, "id" | "userId_programId" | "verifiedSubscriptionKey_programId">
 
 export type ProgramAccessOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -374,6 +375,11 @@ export type ProgramAccessOrderByRelationAggregateInput = {
 
 export type ProgramAccessUserIdProgramIdCompoundUniqueInput = {
   userId: string
+  programId: string
+}
+
+export type ProgramAccessVerifiedSubscriptionKeyProgramIdCompoundUniqueInput = {
+  verifiedSubscriptionKey: string
   programId: string
 }
 

@@ -40,6 +40,7 @@ export type RevisionPlanSessionMinAggregateOutputType = {
   id: string | null
   planId: string | null
   programId: string | null
+  userId: string | null
   position: number | null
   scheduledOn: Date | null
   chapterId: string | null
@@ -54,6 +55,7 @@ export type RevisionPlanSessionMaxAggregateOutputType = {
   id: string | null
   planId: string | null
   programId: string | null
+  userId: string | null
   position: number | null
   scheduledOn: Date | null
   chapterId: string | null
@@ -68,6 +70,7 @@ export type RevisionPlanSessionCountAggregateOutputType = {
   id: number
   planId: number
   programId: number
+  userId: number
   position: number
   scheduledOn: number
   chapterId: number
@@ -94,6 +97,7 @@ export type RevisionPlanSessionMinAggregateInputType = {
   id?: true
   planId?: true
   programId?: true
+  userId?: true
   position?: true
   scheduledOn?: true
   chapterId?: true
@@ -108,6 +112,7 @@ export type RevisionPlanSessionMaxAggregateInputType = {
   id?: true
   planId?: true
   programId?: true
+  userId?: true
   position?: true
   scheduledOn?: true
   chapterId?: true
@@ -122,6 +127,7 @@ export type RevisionPlanSessionCountAggregateInputType = {
   id?: true
   planId?: true
   programId?: true
+  userId?: true
   position?: true
   scheduledOn?: true
   chapterId?: true
@@ -223,6 +229,7 @@ export type RevisionPlanSessionGroupByOutputType = {
   id: string
   planId: string
   programId: string
+  userId: string
   position: number
   scheduledOn: Date | null
   chapterId: string | null
@@ -260,6 +267,7 @@ export type RevisionPlanSessionWhereInput = {
   id?: Prisma.StringFilter<"RevisionPlanSession"> | string
   planId?: Prisma.StringFilter<"RevisionPlanSession"> | string
   programId?: Prisma.StringFilter<"RevisionPlanSession"> | string
+  userId?: Prisma.StringFilter<"RevisionPlanSession"> | string
   position?: Prisma.IntFilter<"RevisionPlanSession"> | number
   scheduledOn?: Prisma.DateTimeNullableFilter<"RevisionPlanSession"> | Date | string | null
   chapterId?: Prisma.StringNullableFilter<"RevisionPlanSession"> | string | null
@@ -277,6 +285,7 @@ export type RevisionPlanSessionOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   planId?: Prisma.SortOrder
   programId?: Prisma.SortOrder
+  userId?: Prisma.SortOrder
   position?: Prisma.SortOrder
   scheduledOn?: Prisma.SortOrderInput | Prisma.SortOrder
   chapterId?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -294,11 +303,13 @@ export type RevisionPlanSessionWhereUniqueInput = Prisma.AtLeast<{
   id?: string
   planId_position?: Prisma.RevisionPlanSessionPlanIdPositionCompoundUniqueInput
   id_programId?: Prisma.RevisionPlanSessionIdProgramIdCompoundUniqueInput
+  id_programId_userId?: Prisma.RevisionPlanSessionIdProgramIdUserIdCompoundUniqueInput
   AND?: Prisma.RevisionPlanSessionWhereInput | Prisma.RevisionPlanSessionWhereInput[]
   OR?: Prisma.RevisionPlanSessionWhereInput[]
   NOT?: Prisma.RevisionPlanSessionWhereInput | Prisma.RevisionPlanSessionWhereInput[]
   planId?: Prisma.StringFilter<"RevisionPlanSession"> | string
   programId?: Prisma.StringFilter<"RevisionPlanSession"> | string
+  userId?: Prisma.StringFilter<"RevisionPlanSession"> | string
   position?: Prisma.IntFilter<"RevisionPlanSession"> | number
   scheduledOn?: Prisma.DateTimeNullableFilter<"RevisionPlanSession"> | Date | string | null
   chapterId?: Prisma.StringNullableFilter<"RevisionPlanSession"> | string | null
@@ -310,12 +321,13 @@ export type RevisionPlanSessionWhereUniqueInput = Prisma.AtLeast<{
   plan?: Prisma.XOR<Prisma.RevisionPlanScalarRelationFilter, Prisma.RevisionPlanWhereInput>
   chapter?: Prisma.XOR<Prisma.QuestionChapterNullableScalarRelationFilter, Prisma.QuestionChapterWhereInput> | null
   attempts?: Prisma.TrainingAttemptListRelationFilter
-}, "id" | "planId_position" | "id_programId">
+}, "id" | "planId_position" | "id_programId" | "id_programId_userId">
 
 export type RevisionPlanSessionOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   planId?: Prisma.SortOrder
   programId?: Prisma.SortOrder
+  userId?: Prisma.SortOrder
   position?: Prisma.SortOrder
   scheduledOn?: Prisma.SortOrderInput | Prisma.SortOrder
   chapterId?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -338,6 +350,7 @@ export type RevisionPlanSessionScalarWhereWithAggregatesInput = {
   id?: Prisma.StringWithAggregatesFilter<"RevisionPlanSession"> | string
   planId?: Prisma.StringWithAggregatesFilter<"RevisionPlanSession"> | string
   programId?: Prisma.StringWithAggregatesFilter<"RevisionPlanSession"> | string
+  userId?: Prisma.StringWithAggregatesFilter<"RevisionPlanSession"> | string
   position?: Prisma.IntWithAggregatesFilter<"RevisionPlanSession"> | number
   scheduledOn?: Prisma.DateTimeNullableWithAggregatesFilter<"RevisionPlanSession"> | Date | string | null
   chapterId?: Prisma.StringNullableWithAggregatesFilter<"RevisionPlanSession"> | string | null
@@ -366,6 +379,7 @@ export type RevisionPlanSessionUncheckedCreateInput = {
   id?: string
   planId: string
   programId: string
+  userId: string
   position: number
   scheduledOn?: Date | string | null
   chapterId?: string | null
@@ -395,6 +409,7 @@ export type RevisionPlanSessionUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   planId?: Prisma.StringFieldUpdateOperationsInput | string
   programId?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
   position?: Prisma.IntFieldUpdateOperationsInput | number
   scheduledOn?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   chapterId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -410,6 +425,7 @@ export type RevisionPlanSessionCreateManyInput = {
   id?: string
   planId: string
   programId: string
+  userId: string
   position: number
   scheduledOn?: Date | string | null
   chapterId?: string | null
@@ -435,6 +451,7 @@ export type RevisionPlanSessionUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   planId?: Prisma.StringFieldUpdateOperationsInput | string
   programId?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
   position?: Prisma.IntFieldUpdateOperationsInput | number
   scheduledOn?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   chapterId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -470,10 +487,17 @@ export type RevisionPlanSessionIdProgramIdCompoundUniqueInput = {
   programId: string
 }
 
+export type RevisionPlanSessionIdProgramIdUserIdCompoundUniqueInput = {
+  id: string
+  programId: string
+  userId: string
+}
+
 export type RevisionPlanSessionCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   planId?: Prisma.SortOrder
   programId?: Prisma.SortOrder
+  userId?: Prisma.SortOrder
   position?: Prisma.SortOrder
   scheduledOn?: Prisma.SortOrder
   chapterId?: Prisma.SortOrder
@@ -493,6 +517,7 @@ export type RevisionPlanSessionMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   planId?: Prisma.SortOrder
   programId?: Prisma.SortOrder
+  userId?: Prisma.SortOrder
   position?: Prisma.SortOrder
   scheduledOn?: Prisma.SortOrder
   chapterId?: Prisma.SortOrder
@@ -507,6 +532,7 @@ export type RevisionPlanSessionMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   planId?: Prisma.SortOrder
   programId?: Prisma.SortOrder
+  userId?: Prisma.SortOrder
   position?: Prisma.SortOrder
   scheduledOn?: Prisma.SortOrder
   chapterId?: Prisma.SortOrder
@@ -642,6 +668,7 @@ export type RevisionPlanSessionCreateWithoutChapterInput = {
 export type RevisionPlanSessionUncheckedCreateWithoutChapterInput = {
   id?: string
   planId: string
+  userId: string
   position: number
   scheduledOn?: Date | string | null
   kind: $Enums.TrainingKind
@@ -685,6 +712,7 @@ export type RevisionPlanSessionScalarWhereInput = {
   id?: Prisma.StringFilter<"RevisionPlanSession"> | string
   planId?: Prisma.StringFilter<"RevisionPlanSession"> | string
   programId?: Prisma.StringFilter<"RevisionPlanSession"> | string
+  userId?: Prisma.StringFilter<"RevisionPlanSession"> | string
   position?: Prisma.IntFilter<"RevisionPlanSession"> | number
   scheduledOn?: Prisma.DateTimeNullableFilter<"RevisionPlanSession"> | Date | string | null
   chapterId?: Prisma.StringNullableFilter<"RevisionPlanSession"> | string | null
@@ -712,6 +740,7 @@ export type RevisionPlanSessionUncheckedCreateWithoutAttemptsInput = {
   id?: string
   planId: string
   programId: string
+  userId: string
   position: number
   scheduledOn?: Date | string | null
   chapterId?: string | null
@@ -755,6 +784,7 @@ export type RevisionPlanSessionUncheckedUpdateWithoutAttemptsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   planId?: Prisma.StringFieldUpdateOperationsInput | string
   programId?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
   position?: Prisma.IntFieldUpdateOperationsInput | number
   scheduledOn?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   chapterId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -820,6 +850,7 @@ export type RevisionPlanSessionUpdateManyWithWhereWithoutPlanInput = {
 export type RevisionPlanSessionCreateManyChapterInput = {
   id?: string
   planId: string
+  userId: string
   position: number
   scheduledOn?: Date | string | null
   kind: $Enums.TrainingKind
@@ -845,6 +876,7 @@ export type RevisionPlanSessionUpdateWithoutChapterInput = {
 export type RevisionPlanSessionUncheckedUpdateWithoutChapterInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   planId?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
   position?: Prisma.IntFieldUpdateOperationsInput | number
   scheduledOn?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   kind?: Prisma.EnumTrainingKindFieldUpdateOperationsInput | $Enums.TrainingKind
@@ -858,6 +890,7 @@ export type RevisionPlanSessionUncheckedUpdateWithoutChapterInput = {
 export type RevisionPlanSessionUncheckedUpdateManyWithoutChapterInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   planId?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
   position?: Prisma.IntFieldUpdateOperationsInput | number
   scheduledOn?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   kind?: Prisma.EnumTrainingKindFieldUpdateOperationsInput | $Enums.TrainingKind
@@ -952,6 +985,7 @@ export type RevisionPlanSessionSelect<ExtArgs extends runtime.Types.Extensions.I
   id?: boolean
   planId?: boolean
   programId?: boolean
+  userId?: boolean
   position?: boolean
   scheduledOn?: boolean
   chapterId?: boolean
@@ -970,6 +1004,7 @@ export type RevisionPlanSessionSelectCreateManyAndReturn<ExtArgs extends runtime
   id?: boolean
   planId?: boolean
   programId?: boolean
+  userId?: boolean
   position?: boolean
   scheduledOn?: boolean
   chapterId?: boolean
@@ -986,6 +1021,7 @@ export type RevisionPlanSessionSelectUpdateManyAndReturn<ExtArgs extends runtime
   id?: boolean
   planId?: boolean
   programId?: boolean
+  userId?: boolean
   position?: boolean
   scheduledOn?: boolean
   chapterId?: boolean
@@ -1002,6 +1038,7 @@ export type RevisionPlanSessionSelectScalar = {
   id?: boolean
   planId?: boolean
   programId?: boolean
+  userId?: boolean
   position?: boolean
   scheduledOn?: boolean
   chapterId?: boolean
@@ -1012,7 +1049,7 @@ export type RevisionPlanSessionSelectScalar = {
   completedAt?: boolean
 }
 
-export type RevisionPlanSessionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "planId" | "programId" | "position" | "scheduledOn" | "chapterId" | "kind" | "durationMinutes" | "reason" | "status" | "completedAt", ExtArgs["result"]["revisionPlanSession"]>
+export type RevisionPlanSessionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "planId" | "programId" | "userId" | "position" | "scheduledOn" | "chapterId" | "kind" | "durationMinutes" | "reason" | "status" | "completedAt", ExtArgs["result"]["revisionPlanSession"]>
 export type RevisionPlanSessionInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   plan?: boolean | Prisma.RevisionPlanDefaultArgs<ExtArgs>
   chapter?: boolean | Prisma.RevisionPlanSession$chapterArgs<ExtArgs>
@@ -1039,6 +1076,7 @@ export type $RevisionPlanSessionPayload<ExtArgs extends runtime.Types.Extensions
     id: string
     planId: string
     programId: string
+    userId: string
     position: number
     scheduledOn: Date | null
     chapterId: string | null
@@ -1476,6 +1514,7 @@ export interface RevisionPlanSessionFieldRefs {
   readonly id: Prisma.FieldRef<"RevisionPlanSession", 'String'>
   readonly planId: Prisma.FieldRef<"RevisionPlanSession", 'String'>
   readonly programId: Prisma.FieldRef<"RevisionPlanSession", 'String'>
+  readonly userId: Prisma.FieldRef<"RevisionPlanSession", 'String'>
   readonly position: Prisma.FieldRef<"RevisionPlanSession", 'Int'>
   readonly scheduledOn: Prisma.FieldRef<"RevisionPlanSession", 'DateTime'>
   readonly chapterId: Prisma.FieldRef<"RevisionPlanSession", 'String'>

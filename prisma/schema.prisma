@@ -1,17 +1,21 @@
+// Client Prisma généré dans le dépôt ; ne pas modifier les fichiers générés à la main.
 generator client {
   provider = "prisma-client"
   output   = "../lib/database/prisma"
 }
 
+// PostgreSQL est la source de vérité ; l'URL directe est définie dans prisma.config.ts.
 datasource db {
   provider = "postgresql"
 }
 
+// Rôle technique, distinct du droit d'accès à un programme payant.
 enum Role {
   user
   admin
 }
 
+// Cycle de publication des programmes, cours, leçons, séries et indices.
 enum ContentStatus {
   DRAFT
   PUBLISHED
@@ -19,6 +23,7 @@ enum ContentStatus {
   COMING_SOON
 }
 
+// Une question validée n'est pas encore nécessairement publiée.
 enum QuestionStatus {
   DRAFT
   VALIDATED
@@ -26,11 +31,13 @@ enum QuestionStatus {
   ARCHIVED
 }
 
+// Domaine pédagogique ; le programme distingue les trois examens.
 enum QuestionDomain {
   VERBAL
   QUANTITATIVE
 }
 
+// Format de question, indépendant de son chapitre et de sa difficulté.
 enum QuestionType {
   ANALOGY
   VERBAL_REASONING
@@ -38,38 +45,45 @@ enum QuestionType {
   QUANTITATIVE
 }
 
+// Fonction éditoriale d'une série préparée.
 enum ExerciseKind {
   DISCOVERY
   PREPARED
   LESSON_PRACTICE
 }
 
+// En apprentissage, la correction est immédiate ; en examen, elle attend la fin.
 enum AttemptMode {
   LEARNING
   EXAM
 }
 
+// Une tentative interrompue reste reprenable tant qu'elle est IN_PROGRESS.
 enum AttemptStatus {
   IN_PROGRESS
   COMPLETED
   ABANDONED
 }
 
+// Les résultats d'exercices et de tests restent deux catégories distinctes.
 enum TrainingKind {
   EXERCISE
   TEST
 }
 
+// Une série préparée référence Exercise ; une série personnalisée peut s'en passer.
 enum TrainingSource {
   PREPARED
   PERSONALIZED
 }
 
+// L'élève peut déléguer l'organisation ou fournir quelques contraintes.
 enum RevisionPreferenceMode {
   ORGANIZE_FOR_ME
   WITH_CONSTRAINTS
 }
 
+// Un plan proposé ne remplace l'actif qu'après acceptation.
 enum RevisionPlanStatus {
   PROPOSED
   ACTIVE
@@ -77,23 +91,27 @@ enum RevisionPlanStatus {
   SUPERSEDED
 }
 
+// La source garde la provenance d'une proposition de planning.
 enum RevisionPlanSource {
   RULES
   AI
 }
 
+// Suivi de la réalisation de chaque séance du planning.
 enum RevisionSessionStatus {
   PLANNED
   COMPLETED
   SKIPPED
 }
 
+// Tâches IA envisagées ; aucune n'est activée par le schéma seul.
 enum AiTask {
   ANSWER_REFORMULATION
   LESSON_REEXPLANATION
   REVISION_PLANNING
 }
 
+// État d'un appel IA, y compris les refus liés aux quotas.
 enum AiRunStatus {
   PENDING
   SUCCEEDED
@@ -101,12 +119,36 @@ enum AiRunStatus {
   DENIED
 }
 
+// Aide réellement montrée pendant l'entraînement.
 enum TrainingHelpKind {
   HINT
   CORRECTION
   LESSON
 }
 
+// Devise réellement facturée au client ; le versement EUR est suivi séparément.
+enum PaymentCurrency {
+  EUR
+  ILS
+}
+
+// État local d'un paiement confirmé ou non par les événements Stripe.
+enum StripePaymentStatus {
+  PENDING
+  PAID
+  PARTIALLY_REFUNDED
+  REFUNDED
+  FAILED
+}
+
+// Journal idempotent des événements reçus de Stripe.
+enum StripeEventStatus {
+  RECEIVED
+  PROCESSED
+  FAILED
+}
+
+// Identité Better Auth et point d'ancrage de toutes les données d'un élève.
 model User {
   id            String    @id
   name          String
@@ -129,12 +171,16 @@ model User {
   revisionPlans RevisionPlan[]
   aiRuns AiRun[]
   aiPolicyChanges AiPolicyChange[]
+  stripeCustomer StripeCustomer?
+  stripeSubscriptions StripeSubscription[]
+  stripePayments StripePayment[]
   studyGoal     StudyGoal?
 
   @@unique([email])
   @@map("user")
 }
 
+// Ancien objectif unique par utilisateur ; conservé jusqu'au nouvel accueil.
 model StudyGoal {
   id                 String         @id @default(cuid())
   userId             String         @unique
@@ -151,6 +197,7 @@ model StudyGoal {
   @@map("study_goal")
 }
 
+// Anciennes séances manuelles liées à StudyGoal.
 model StudySession {
   id          String     @id @default(cuid())
   goalId      String
@@ -165,6 +212,7 @@ model StudySession {
   @@map("study_session")
 }
 
+// Sessions de connexion gérées par Better Auth.
 model Session {
   id             String   @id
   expiresAt      DateTime
@@ -182,6 +230,7 @@ model Session {
   @@map("session")
 }
 
+// Comptes de connexion et jetons éventuels des fournisseurs d'authentification.
 model Account {
   id                    String    @id
   accountId             String
@@ -205,6 +254,7 @@ model Account {
   @@map("account")
 }
 
+// Codes temporaires de vérification et de récupération du compte.
 model Verification {
   id         String   @id
   identifier String
@@ -217,6 +267,7 @@ model Verification {
   @@map("verification")
 }
 
+// Clé d'accès liée à un utilisateur, avec son compteur de sécurité.
 model Passkey {
   id           String    @id
   name         String?
@@ -236,6 +287,7 @@ model Passkey {
   @@map("passkey")
 }
 
+// Un examen préparé par le site : Psychométriques, AMIRNET ou YAELNET.
 model Program {
   id          String            @id @default(cuid())
   slug        String            @unique
@@ -251,6 +303,7 @@ model Program {
   figures     QuestionFigure[]
   accesses    ProgramAccess[]
   exercises   Exercise[]
+  discoveryAttempts DiscoveryAttempt[]
   trainingAttempts TrainingAttempt[]
   revisionPreferences RevisionPreference[]
   revisionPlans RevisionPlan[]
@@ -259,6 +312,7 @@ model Program {
   @@map("program")
 }
 
+// Module ou matière d'un examen ; regroupe leçons et chapitres.
 model Course {
   id          String        @id @default(cuid())
   programId   String
@@ -272,6 +326,7 @@ model Course {
   updatedAt   DateTime      @updatedAt
   lessons     Lesson[]
   chapters    QuestionChapter[]
+  exercises   Exercise[]
 
   @@unique([programId, slug])
   @@unique([id, programId])
@@ -279,6 +334,7 @@ model Course {
   @@map("course")
 }
 
+// Leçon publiée ou en brouillon, avec source stable et version de contenu.
 model Lesson {
   id        String        @id @default(cuid())
   programId String
@@ -303,15 +359,16 @@ model Lesson {
   @@map("lesson")
 }
 
-// Effective access, created only after a subscription has been verified server-side.
-// Billing records and provider events remain separate from this authorization state.
+// Droit effectif à un programme, accordé seulement après confirmation côté serveur.
+// Ce n'est ni une facture ni une preuve de paiement ; Stripe sera journalisé à part.
 model ProgramAccess {
   id                      String   @id @default(cuid())
   userId                  String
   user                    User     @relation(fields: [userId], references: [id], onDelete: Cascade)
   programId               String
   program                 Program  @relation(fields: [programId], references: [id], onDelete: Restrict)
-  verifiedSubscriptionKey String   @unique
+  // Une même souscription peut ouvrir plusieurs programmes d'un pack.
+  verifiedSubscriptionKey String
   startsAt                DateTime
   endsAt                  DateTime
   revokedAt               DateTime?
@@ -319,14 +376,20 @@ model ProgramAccess {
   updatedAt               DateTime @updatedAt
 
   @@unique([userId, programId])
+  @@unique([verifiedSubscriptionKey, programId])
   @@index([programId, endsAt])
   @@map("program_access")
 }
 
+// Série éditoriale : découverte, entraînement préparé ou pratique liée à une leçon.
+// Les questions sont ordonnées par ExerciseQuestion, sans copie de Question.
 model Exercise {
   id           String             @id @default(cuid())
   programId    String
   program      Program            @relation(fields: [programId], references: [id], onDelete: Restrict)
+  // Une série globale peut couvrir plusieurs chapitres du même module.
+  courseId     String?
+  course       Course?            @relation(fields: [courseId, programId], references: [id, programId], onDelete: Restrict, onUpdate: NoAction)
   lessonId     String?
   lesson       Lesson?            @relation(fields: [lessonId, programId], references: [id, programId], onDelete: Restrict, onUpdate: NoAction)
   chapterId    String?
@@ -347,11 +410,13 @@ model Exercise {
   @@unique([programId, slug])
   @@unique([id, programId])
   @@index([programId, kind, status, sortOrder])
+  @@index([courseId, programId])
   @@index([chapterId, programId])
   @@index([lessonId])
   @@map("exercise")
 }
 
+// Association plusieurs-à-plusieurs entre les leçons et les chapitres.
 model LessonChapter {
   lessonId String
   chapterId String
@@ -364,6 +429,7 @@ model LessonChapter {
   @@map("lesson_chapter")
 }
 
+// Thème d'un examen ; courseId reste facultatif tant que son module n'est pas établi.
 model QuestionChapter {
   id         String         @id @default(cuid())
   programId  String
@@ -392,6 +458,7 @@ model QuestionChapter {
   @@map("question_chapter")
 }
 
+// Texte source partagé par plusieurs questions, avec publication distincte.
 model Passage {
   id              String        @id @default(cuid())
   programId       String
@@ -420,6 +487,7 @@ model Passage {
   @@map("passage")
 }
 
+// Question importée : identité de source stable, provenance, relecture et version.
 model Question {
   id              String             @id @default(cuid())
   programId       String
@@ -462,6 +530,7 @@ model Question {
   @@map("question")
 }
 
+// Choix ordonnés d'une question ; la publication valide l'unicité de la bonne réponse.
 model QuestionOption {
   id         String   @id @default(cuid())
   questionId String
@@ -477,6 +546,7 @@ model QuestionOption {
   @@map("question_option")
 }
 
+// SVG stocké avec chemin stable et empreinte pour repérer les doublons.
 model QuestionFigure {
   id        String   @id @default(cuid())
   programId String
@@ -495,6 +565,7 @@ model QuestionFigure {
   @@map("question_figure")
 }
 
+// Place une question réutilisable dans une série du même programme.
 model ExerciseQuestion {
   id         String   @id @default(cuid())
   exerciseId String
@@ -513,12 +584,17 @@ model ExerciseQuestion {
   @@map("exercise_question")
 }
 
+// Première découverte publique ; anonyme au départ, puis rattachable à un compte.
+// Les anciennes tables SQL attempt* sont conservées par les @@map ci-dessous.
 model DiscoveryAttempt {
   id               String        @id @default(cuid())
   userId           String?
   user             User?         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  // Stocké directement pour imposer une seule découverte rattachée par élève et examen.
+  programId        String
+  program          Program       @relation(fields: [programId], references: [id], onDelete: Restrict)
   exerciseId       String
-  exercise         Exercise      @relation(fields: [exerciseId], references: [id], onDelete: Restrict)
+  exercise         Exercise      @relation(fields: [exerciseId, programId], references: [id, programId], onDelete: Restrict, onUpdate: NoAction)
   mode             AttemptMode
   status           AttemptStatus @default(IN_PROGRESS)
   claimTokenHash   String?       @unique
@@ -530,11 +606,13 @@ model DiscoveryAttempt {
   questions        DiscoveryAttemptQuestion[]
 
   @@index([userId, startedAt])
+  @@unique([userId, programId])
   @@index([exerciseId, status])
   @@index([claimExpiresAt])
   @@map("attempt")
 }
 
+// Instantané de la question réellement montrée pendant la découverte.
 model DiscoveryAttemptQuestion {
   id              String   @id @default(cuid())
   attemptId       String
@@ -552,6 +630,7 @@ model DiscoveryAttemptQuestion {
   @@map("attempt_question")
 }
 
+// Une seule réponse par question de découverte.
 model DiscoveryAttemptAnswer {
   id                String          @id @default(cuid())
   attemptQuestionId String          @unique
@@ -564,6 +643,7 @@ model DiscoveryAttemptAnswer {
   @@map("attempt_answer")
 }
 
+// Indice éditorial facultatif, en brouillon avant validation.
 model QuestionHint {
   id         String        @id @default(cuid())
   questionId String
@@ -578,6 +658,7 @@ model QuestionHint {
   @@map("question_hint")
 }
 
+// Série commencée par un élève : EXERCISE ou TEST, reprenable selon son statut.
 model TrainingAttempt {
   id          String        @id @default(cuid())
   userId      String
@@ -587,7 +668,8 @@ model TrainingAttempt {
   exerciseId  String?
   exercise    Exercise?     @relation(fields: [exerciseId, programId], references: [id, programId], onDelete: Restrict, onUpdate: NoAction)
   planSessionId String?
-  planSession RevisionPlanSession? @relation(fields: [planSessionId, programId], references: [id, programId], onDelete: Restrict, onUpdate: NoAction)
+  // La clé composée vérifie aussi que la séance appartient bien au même élève.
+  planSession RevisionPlanSession? @relation(fields: [planSessionId, programId, userId], references: [id, programId, userId], onDelete: Restrict, onUpdate: NoAction)
   kind        TrainingKind
   source      TrainingSource
   mode        AttemptMode
@@ -597,14 +679,17 @@ model TrainingAttempt {
   completedAt DateTime?
   updatedAt   DateTime      @updatedAt
   questions   TrainingAttemptQuestion[]
+  result      TrainingAttemptResult?
 
   @@index([userId, programId, startedAt])
   @@unique([id, programId])
+  @@unique([id, userId, programId])
   @@index([programId, status])
   @@index([exerciseId, programId])
   @@map("training_attempt")
 }
 
+// Question présentée dans une tentative ; le snapshot préserve son état historique.
 model TrainingAttemptQuestion {
   id              String          @id @default(cuid())
   attemptId       String
@@ -628,6 +713,7 @@ model TrainingAttemptQuestion {
   @@map("training_attempt_question")
 }
 
+// Réponses successives à une question ; number=1 est le premier essai.
 model TrainingAnswer {
   id                String                  @id @default(cuid())
   attemptQuestionId String
@@ -642,6 +728,7 @@ model TrainingAnswer {
   @@map("training_answer")
 }
 
+// Trace datée des indices, corrections ou leçons montrés à l'élève.
 model TrainingHelp {
   id                String                  @id @default(cuid())
   attemptQuestionId String
@@ -654,6 +741,26 @@ model TrainingHelp {
   @@map("training_help")
 }
 
+// Résultat figé d'une série terminée ; kind sur TrainingAttempt sépare exercice et test.
+// Le pourcentage brut est calculable sans barème ; scaledScore attend une règle validée.
+model TrainingAttemptResult {
+  attemptId      String @id
+  userId         String
+  programId      String
+  attempt        TrainingAttempt @relation(fields: [attemptId, userId, programId], references: [id, userId, programId], onDelete: Cascade, onUpdate: NoAction)
+  firstCorrect   Int
+  firstAnswered  Int
+  rawPercent     Decimal @db.Decimal(5, 2)
+  scoringVersion String
+  scaledScore    Decimal? @db.Decimal(7, 2)
+  computedAt     DateTime @default(now())
+
+  @@unique([attemptId, userId, programId])
+  @@index([userId, programId, computedAt])
+  @@map("training_attempt_result")
+}
+
+// Contraintes facultatives d'un élève pour un examen donné.
 model RevisionPreference {
   id                 String                 @id @default(cuid())
   userId             String
@@ -671,6 +778,7 @@ model RevisionPreference {
   @@map("revision_preference")
 }
 
+// Version proposée, acceptée ou remplacée d'un planning par élève et examen.
 model RevisionPlan {
   id             String             @id @default(cuid())
   userId         String
@@ -691,15 +799,20 @@ model RevisionPlan {
 
   @@unique([userId, programId, version])
   @@unique([id, programId])
+  @@unique([id, programId, userId])
+  @@unique([id, userId])
   @@index([userId, programId, status])
   @@map("revision_plan")
 }
 
+// Séance et justification rattachées à une version du planning.
 model RevisionPlanSession {
   id           String                @id @default(cuid())
   planId       String
   programId    String
-  plan         RevisionPlan          @relation(fields: [planId, programId], references: [id, programId], onDelete: Cascade, onUpdate: NoAction)
+  // Copie contrôlée de l'élève du plan, utilisée par la clé composée de TrainingAttempt.
+  userId       String
+  plan         RevisionPlan          @relation(fields: [planId, programId, userId], references: [id, programId, userId], onDelete: Cascade, onUpdate: NoAction)
   position     Int
   scheduledOn  DateTime?             @db.Date
   chapterId    String?
@@ -713,10 +826,12 @@ model RevisionPlanSession {
 
   @@unique([planId, position])
   @@unique([id, programId])
+  @@unique([id, programId, userId])
   @@index([planId, scheduledOn])
   @@map("revision_plan_session")
 }
 
+// Quotas et modèle autorisé par tâche ; disabled par défaut.
 model AiPolicy {
   task              AiTask   @id
   enabled           Boolean  @default(false)
@@ -732,6 +847,7 @@ model AiPolicy {
   @@map("ai_policy")
 }
 
+// Historique des modifications administratives d'une politique IA.
 model AiPolicyChange {
   id          String   @id @default(cuid())
   task        AiTask
@@ -746,6 +862,7 @@ model AiPolicyChange {
   @@map("ai_policy_change")
 }
 
+// Journal d'un appel IA : statut, volume, coût estimé et erreur éventuelle.
 model AiRun {
   id               String      @id @default(cuid())
   userId           String
@@ -753,7 +870,8 @@ model AiRun {
   task             AiTask
   policy           AiPolicy    @relation(fields: [task], references: [task], onDelete: Restrict)
   planId           String?
-  plan             RevisionPlan? @relation(fields: [planId], references: [id], onDelete: SetNull)
+  // Un appel IA ne peut référencer le planning d'un autre utilisateur.
+  plan             RevisionPlan? @relation(fields: [planId, userId], references: [id, userId], onDelete: Restrict, onUpdate: NoAction)
   status           AiRunStatus @default(PENDING)
   provider         String?
   model            String?
@@ -769,4 +887,79 @@ model AiRun {
   @@index([userId, task, startedAt])
   @@index([task, startedAt])
   @@map("ai_run")
+}
+
+// Un seul client Stripe par compte local. Aucun accès n'est accordé par cette table.
+model StripeCustomer {
+  userId           String @id
+  user             User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  stripeCustomerId String @unique
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+  subscriptions    StripeSubscription[]
+
+  @@unique([userId, stripeCustomerId])
+  @@map("stripe_customer")
+}
+
+// Miroir minimal d'un abonnement Stripe ; ses offres et prix restent à valider.
+// Les droits ProgramAccess seront mis à jour seulement après confirmation serveur.
+model StripeSubscription {
+  id                   String @id
+  userId               String
+  user                 User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  stripeCustomerId     String
+  customer             StripeCustomer @relation(fields: [userId, stripeCustomerId], references: [userId, stripeCustomerId], onDelete: Restrict, onUpdate: NoAction)
+  stripePriceId        String
+  offerKey             String
+  currency             PaymentCurrency
+  status               String
+  currentPeriodStart   DateTime?
+  currentPeriodEnd     DateTime?
+  cancelAtPeriodEnd    Boolean @default(false)
+  createdAt            DateTime @default(now())
+  updatedAt            DateTime @updatedAt
+  payments             StripePayment[]
+
+  @@unique([id, userId])
+  @@index([userId, status])
+  @@map("stripe_subscription")
+}
+
+// Montants en unités mineures dans la devise facturée ; le montant EUR provient
+// de la transaction de solde Stripe, jamais d'un taux de change inventé par l'app.
+model StripePayment {
+  id                       String @id
+  userId                   String
+  user                     User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  subscriptionId           String?
+  subscription             StripeSubscription? @relation(fields: [subscriptionId, userId], references: [id, userId], onDelete: Restrict, onUpdate: NoAction)
+  stripeInvoiceId          String?
+  stripeBalanceTransactionId String? @unique
+  chargedAmountMinor       Int
+  chargedCurrency          PaymentCurrency
+  settledAmountEurMinor    Int?
+  refundedAmountMinor      Int @default(0)
+  refundedSettledEurMinor  Int?
+  status                   StripePaymentStatus @default(PENDING)
+  confirmedAt              DateTime?
+  createdAt                DateTime @default(now())
+  updatedAt                DateTime @updatedAt
+
+  @@index([userId, confirmedAt])
+  @@index([stripeInvoiceId])
+  @@map("stripe_payment")
+}
+
+// Déduplication des webhooks ; une erreur reste visible et doit pouvoir être rejouée.
+model StripeWebhookEvent {
+  id          String @id
+  type        String
+  status      StripeEventStatus @default(RECEIVED)
+  receivedAt  DateTime @default(now())
+  processedAt DateTime?
+  errorCode   String?
+
+  @@index([status, receivedAt])
+  @@map("stripe_webhook_event")
 }

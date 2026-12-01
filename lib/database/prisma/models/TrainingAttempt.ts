@@ -251,6 +251,7 @@ export type TrainingAttemptWhereInput = {
   exercise?: Prisma.XOR<Prisma.ExerciseNullableScalarRelationFilter, Prisma.ExerciseWhereInput> | null
   planSession?: Prisma.XOR<Prisma.RevisionPlanSessionNullableScalarRelationFilter, Prisma.RevisionPlanSessionWhereInput> | null
   questions?: Prisma.TrainingAttemptQuestionListRelationFilter
+  result?: Prisma.XOR<Prisma.TrainingAttemptResultNullableScalarRelationFilter, Prisma.TrainingAttemptResultWhereInput> | null
 }
 
 export type TrainingAttemptOrderByWithRelationInput = {
@@ -272,11 +273,13 @@ export type TrainingAttemptOrderByWithRelationInput = {
   exercise?: Prisma.ExerciseOrderByWithRelationInput
   planSession?: Prisma.RevisionPlanSessionOrderByWithRelationInput
   questions?: Prisma.TrainingAttemptQuestionOrderByRelationAggregateInput
+  result?: Prisma.TrainingAttemptResultOrderByWithRelationInput
 }
 
 export type TrainingAttemptWhereUniqueInput = Prisma.AtLeast<{
   id?: string
   id_programId?: Prisma.TrainingAttemptIdProgramIdCompoundUniqueInput
+  id_userId_programId?: Prisma.TrainingAttemptIdUserIdProgramIdCompoundUniqueInput
   AND?: Prisma.TrainingAttemptWhereInput | Prisma.TrainingAttemptWhereInput[]
   OR?: Prisma.TrainingAttemptWhereInput[]
   NOT?: Prisma.TrainingAttemptWhereInput | Prisma.TrainingAttemptWhereInput[]
@@ -297,7 +300,8 @@ export type TrainingAttemptWhereUniqueInput = Prisma.AtLeast<{
   exercise?: Prisma.XOR<Prisma.ExerciseNullableScalarRelationFilter, Prisma.ExerciseWhereInput> | null
   planSession?: Prisma.XOR<Prisma.RevisionPlanSessionNullableScalarRelationFilter, Prisma.RevisionPlanSessionWhereInput> | null
   questions?: Prisma.TrainingAttemptQuestionListRelationFilter
-}, "id" | "id_programId">
+  result?: Prisma.XOR<Prisma.TrainingAttemptResultNullableScalarRelationFilter, Prisma.TrainingAttemptResultWhereInput> | null
+}, "id" | "id_programId" | "id_userId_programId">
 
 export type TrainingAttemptOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -352,6 +356,7 @@ export type TrainingAttemptCreateInput = {
   exercise?: Prisma.ExerciseCreateNestedOneWithoutTrainingAttemptsInput
   planSession?: Prisma.RevisionPlanSessionCreateNestedOneWithoutAttemptsInput
   questions?: Prisma.TrainingAttemptQuestionCreateNestedManyWithoutAttemptInput
+  result?: Prisma.TrainingAttemptResultCreateNestedOneWithoutAttemptInput
 }
 
 export type TrainingAttemptUncheckedCreateInput = {
@@ -369,6 +374,7 @@ export type TrainingAttemptUncheckedCreateInput = {
   completedAt?: Date | string | null
   updatedAt?: Date | string
   questions?: Prisma.TrainingAttemptQuestionUncheckedCreateNestedManyWithoutAttemptInput
+  result?: Prisma.TrainingAttemptResultUncheckedCreateNestedOneWithoutAttemptInput
 }
 
 export type TrainingAttemptUpdateInput = {
@@ -386,6 +392,7 @@ export type TrainingAttemptUpdateInput = {
   exercise?: Prisma.ExerciseUpdateOneWithoutTrainingAttemptsNestedInput
   planSession?: Prisma.RevisionPlanSessionUpdateOneWithoutAttemptsNestedInput
   questions?: Prisma.TrainingAttemptQuestionUpdateManyWithoutAttemptNestedInput
+  result?: Prisma.TrainingAttemptResultUpdateOneWithoutAttemptNestedInput
 }
 
 export type TrainingAttemptUncheckedUpdateInput = {
@@ -403,6 +410,7 @@ export type TrainingAttemptUncheckedUpdateInput = {
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   questions?: Prisma.TrainingAttemptQuestionUncheckedUpdateManyWithoutAttemptNestedInput
+  result?: Prisma.TrainingAttemptResultUncheckedUpdateOneWithoutAttemptNestedInput
 }
 
 export type TrainingAttemptCreateManyInput = {
@@ -461,6 +469,12 @@ export type TrainingAttemptOrderByRelationAggregateInput = {
 
 export type TrainingAttemptIdProgramIdCompoundUniqueInput = {
   id: string
+  programId: string
+}
+
+export type TrainingAttemptIdUserIdProgramIdCompoundUniqueInput = {
+  id: string
+  userId: string
   programId: string
 }
 
@@ -665,6 +679,20 @@ export type TrainingAttemptUpdateOneRequiredWithoutQuestionsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.TrainingAttemptUpdateToOneWithWhereWithoutQuestionsInput, Prisma.TrainingAttemptUpdateWithoutQuestionsInput>, Prisma.TrainingAttemptUncheckedUpdateWithoutQuestionsInput>
 }
 
+export type TrainingAttemptCreateNestedOneWithoutResultInput = {
+  create?: Prisma.XOR<Prisma.TrainingAttemptCreateWithoutResultInput, Prisma.TrainingAttemptUncheckedCreateWithoutResultInput>
+  connectOrCreate?: Prisma.TrainingAttemptCreateOrConnectWithoutResultInput
+  connect?: Prisma.TrainingAttemptWhereUniqueInput
+}
+
+export type TrainingAttemptUpdateOneRequiredWithoutResultNestedInput = {
+  create?: Prisma.XOR<Prisma.TrainingAttemptCreateWithoutResultInput, Prisma.TrainingAttemptUncheckedCreateWithoutResultInput>
+  connectOrCreate?: Prisma.TrainingAttemptCreateOrConnectWithoutResultInput
+  upsert?: Prisma.TrainingAttemptUpsertWithoutResultInput
+  connect?: Prisma.TrainingAttemptWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.TrainingAttemptUpdateToOneWithWhereWithoutResultInput, Prisma.TrainingAttemptUpdateWithoutResultInput>, Prisma.TrainingAttemptUncheckedUpdateWithoutResultInput>
+}
+
 export type TrainingAttemptCreateNestedManyWithoutPlanSessionInput = {
   create?: Prisma.XOR<Prisma.TrainingAttemptCreateWithoutPlanSessionInput, Prisma.TrainingAttemptUncheckedCreateWithoutPlanSessionInput> | Prisma.TrainingAttemptCreateWithoutPlanSessionInput[] | Prisma.TrainingAttemptUncheckedCreateWithoutPlanSessionInput[]
   connectOrCreate?: Prisma.TrainingAttemptCreateOrConnectWithoutPlanSessionInput | Prisma.TrainingAttemptCreateOrConnectWithoutPlanSessionInput[]
@@ -721,6 +749,7 @@ export type TrainingAttemptCreateWithoutUserInput = {
   exercise?: Prisma.ExerciseCreateNestedOneWithoutTrainingAttemptsInput
   planSession?: Prisma.RevisionPlanSessionCreateNestedOneWithoutAttemptsInput
   questions?: Prisma.TrainingAttemptQuestionCreateNestedManyWithoutAttemptInput
+  result?: Prisma.TrainingAttemptResultCreateNestedOneWithoutAttemptInput
 }
 
 export type TrainingAttemptUncheckedCreateWithoutUserInput = {
@@ -737,6 +766,7 @@ export type TrainingAttemptUncheckedCreateWithoutUserInput = {
   completedAt?: Date | string | null
   updatedAt?: Date | string
   questions?: Prisma.TrainingAttemptQuestionUncheckedCreateNestedManyWithoutAttemptInput
+  result?: Prisma.TrainingAttemptResultUncheckedCreateNestedOneWithoutAttemptInput
 }
 
 export type TrainingAttemptCreateOrConnectWithoutUserInput = {
@@ -798,6 +828,7 @@ export type TrainingAttemptCreateWithoutProgramInput = {
   exercise?: Prisma.ExerciseCreateNestedOneWithoutTrainingAttemptsInput
   planSession?: Prisma.RevisionPlanSessionCreateNestedOneWithoutAttemptsInput
   questions?: Prisma.TrainingAttemptQuestionCreateNestedManyWithoutAttemptInput
+  result?: Prisma.TrainingAttemptResultCreateNestedOneWithoutAttemptInput
 }
 
 export type TrainingAttemptUncheckedCreateWithoutProgramInput = {
@@ -814,6 +845,7 @@ export type TrainingAttemptUncheckedCreateWithoutProgramInput = {
   completedAt?: Date | string | null
   updatedAt?: Date | string
   questions?: Prisma.TrainingAttemptQuestionUncheckedCreateNestedManyWithoutAttemptInput
+  result?: Prisma.TrainingAttemptResultUncheckedCreateNestedOneWithoutAttemptInput
 }
 
 export type TrainingAttemptCreateOrConnectWithoutProgramInput = {
@@ -856,6 +888,7 @@ export type TrainingAttemptCreateWithoutExerciseInput = {
   program: Prisma.ProgramCreateNestedOneWithoutTrainingAttemptsInput
   planSession?: Prisma.RevisionPlanSessionCreateNestedOneWithoutAttemptsInput
   questions?: Prisma.TrainingAttemptQuestionCreateNestedManyWithoutAttemptInput
+  result?: Prisma.TrainingAttemptResultCreateNestedOneWithoutAttemptInput
 }
 
 export type TrainingAttemptUncheckedCreateWithoutExerciseInput = {
@@ -871,6 +904,7 @@ export type TrainingAttemptUncheckedCreateWithoutExerciseInput = {
   completedAt?: Date | string | null
   updatedAt?: Date | string
   questions?: Prisma.TrainingAttemptQuestionUncheckedCreateNestedManyWithoutAttemptInput
+  result?: Prisma.TrainingAttemptResultUncheckedCreateNestedOneWithoutAttemptInput
 }
 
 export type TrainingAttemptCreateOrConnectWithoutExerciseInput = {
@@ -913,6 +947,7 @@ export type TrainingAttemptCreateWithoutQuestionsInput = {
   program: Prisma.ProgramCreateNestedOneWithoutTrainingAttemptsInput
   exercise?: Prisma.ExerciseCreateNestedOneWithoutTrainingAttemptsInput
   planSession?: Prisma.RevisionPlanSessionCreateNestedOneWithoutAttemptsInput
+  result?: Prisma.TrainingAttemptResultCreateNestedOneWithoutAttemptInput
 }
 
 export type TrainingAttemptUncheckedCreateWithoutQuestionsInput = {
@@ -929,6 +964,7 @@ export type TrainingAttemptUncheckedCreateWithoutQuestionsInput = {
   deadlineAt?: Date | string | null
   completedAt?: Date | string | null
   updatedAt?: Date | string
+  result?: Prisma.TrainingAttemptResultUncheckedCreateNestedOneWithoutAttemptInput
 }
 
 export type TrainingAttemptCreateOrConnectWithoutQuestionsInput = {
@@ -961,6 +997,7 @@ export type TrainingAttemptUpdateWithoutQuestionsInput = {
   program?: Prisma.ProgramUpdateOneRequiredWithoutTrainingAttemptsNestedInput
   exercise?: Prisma.ExerciseUpdateOneWithoutTrainingAttemptsNestedInput
   planSession?: Prisma.RevisionPlanSessionUpdateOneWithoutAttemptsNestedInput
+  result?: Prisma.TrainingAttemptResultUpdateOneWithoutAttemptNestedInput
 }
 
 export type TrainingAttemptUncheckedUpdateWithoutQuestionsInput = {
@@ -977,6 +1014,91 @@ export type TrainingAttemptUncheckedUpdateWithoutQuestionsInput = {
   deadlineAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  result?: Prisma.TrainingAttemptResultUncheckedUpdateOneWithoutAttemptNestedInput
+}
+
+export type TrainingAttemptCreateWithoutResultInput = {
+  id?: string
+  kind: $Enums.TrainingKind
+  source: $Enums.TrainingSource
+  mode: $Enums.AttemptMode
+  status?: $Enums.AttemptStatus
+  startedAt?: Date | string
+  deadlineAt?: Date | string | null
+  completedAt?: Date | string | null
+  updatedAt?: Date | string
+  user: Prisma.UserCreateNestedOneWithoutTrainingAttemptsInput
+  program: Prisma.ProgramCreateNestedOneWithoutTrainingAttemptsInput
+  exercise?: Prisma.ExerciseCreateNestedOneWithoutTrainingAttemptsInput
+  planSession?: Prisma.RevisionPlanSessionCreateNestedOneWithoutAttemptsInput
+  questions?: Prisma.TrainingAttemptQuestionCreateNestedManyWithoutAttemptInput
+}
+
+export type TrainingAttemptUncheckedCreateWithoutResultInput = {
+  id?: string
+  userId: string
+  programId: string
+  exerciseId?: string | null
+  planSessionId?: string | null
+  kind: $Enums.TrainingKind
+  source: $Enums.TrainingSource
+  mode: $Enums.AttemptMode
+  status?: $Enums.AttemptStatus
+  startedAt?: Date | string
+  deadlineAt?: Date | string | null
+  completedAt?: Date | string | null
+  updatedAt?: Date | string
+  questions?: Prisma.TrainingAttemptQuestionUncheckedCreateNestedManyWithoutAttemptInput
+}
+
+export type TrainingAttemptCreateOrConnectWithoutResultInput = {
+  where: Prisma.TrainingAttemptWhereUniqueInput
+  create: Prisma.XOR<Prisma.TrainingAttemptCreateWithoutResultInput, Prisma.TrainingAttemptUncheckedCreateWithoutResultInput>
+}
+
+export type TrainingAttemptUpsertWithoutResultInput = {
+  update: Prisma.XOR<Prisma.TrainingAttemptUpdateWithoutResultInput, Prisma.TrainingAttemptUncheckedUpdateWithoutResultInput>
+  create: Prisma.XOR<Prisma.TrainingAttemptCreateWithoutResultInput, Prisma.TrainingAttemptUncheckedCreateWithoutResultInput>
+  where?: Prisma.TrainingAttemptWhereInput
+}
+
+export type TrainingAttemptUpdateToOneWithWhereWithoutResultInput = {
+  where?: Prisma.TrainingAttemptWhereInput
+  data: Prisma.XOR<Prisma.TrainingAttemptUpdateWithoutResultInput, Prisma.TrainingAttemptUncheckedUpdateWithoutResultInput>
+}
+
+export type TrainingAttemptUpdateWithoutResultInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  kind?: Prisma.EnumTrainingKindFieldUpdateOperationsInput | $Enums.TrainingKind
+  source?: Prisma.EnumTrainingSourceFieldUpdateOperationsInput | $Enums.TrainingSource
+  mode?: Prisma.EnumAttemptModeFieldUpdateOperationsInput | $Enums.AttemptMode
+  status?: Prisma.EnumAttemptStatusFieldUpdateOperationsInput | $Enums.AttemptStatus
+  startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deadlineAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  user?: Prisma.UserUpdateOneRequiredWithoutTrainingAttemptsNestedInput
+  program?: Prisma.ProgramUpdateOneRequiredWithoutTrainingAttemptsNestedInput
+  exercise?: Prisma.ExerciseUpdateOneWithoutTrainingAttemptsNestedInput
+  planSession?: Prisma.RevisionPlanSessionUpdateOneWithoutAttemptsNestedInput
+  questions?: Prisma.TrainingAttemptQuestionUpdateManyWithoutAttemptNestedInput
+}
+
+export type TrainingAttemptUncheckedUpdateWithoutResultInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  programId?: Prisma.StringFieldUpdateOperationsInput | string
+  exerciseId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  planSessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  kind?: Prisma.EnumTrainingKindFieldUpdateOperationsInput | $Enums.TrainingKind
+  source?: Prisma.EnumTrainingSourceFieldUpdateOperationsInput | $Enums.TrainingSource
+  mode?: Prisma.EnumAttemptModeFieldUpdateOperationsInput | $Enums.AttemptMode
+  status?: Prisma.EnumAttemptStatusFieldUpdateOperationsInput | $Enums.AttemptStatus
+  startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deadlineAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  questions?: Prisma.TrainingAttemptQuestionUncheckedUpdateManyWithoutAttemptNestedInput
 }
 
 export type TrainingAttemptCreateWithoutPlanSessionInput = {
@@ -993,11 +1115,11 @@ export type TrainingAttemptCreateWithoutPlanSessionInput = {
   program: Prisma.ProgramCreateNestedOneWithoutTrainingAttemptsInput
   exercise?: Prisma.ExerciseCreateNestedOneWithoutTrainingAttemptsInput
   questions?: Prisma.TrainingAttemptQuestionCreateNestedManyWithoutAttemptInput
+  result?: Prisma.TrainingAttemptResultCreateNestedOneWithoutAttemptInput
 }
 
 export type TrainingAttemptUncheckedCreateWithoutPlanSessionInput = {
   id?: string
-  userId: string
   exerciseId?: string | null
   kind: $Enums.TrainingKind
   source: $Enums.TrainingSource
@@ -1008,6 +1130,7 @@ export type TrainingAttemptUncheckedCreateWithoutPlanSessionInput = {
   completedAt?: Date | string | null
   updatedAt?: Date | string
   questions?: Prisma.TrainingAttemptQuestionUncheckedCreateNestedManyWithoutAttemptInput
+  result?: Prisma.TrainingAttemptResultUncheckedCreateNestedOneWithoutAttemptInput
 }
 
 export type TrainingAttemptCreateOrConnectWithoutPlanSessionInput = {
@@ -1065,6 +1188,7 @@ export type TrainingAttemptUpdateWithoutUserInput = {
   exercise?: Prisma.ExerciseUpdateOneWithoutTrainingAttemptsNestedInput
   planSession?: Prisma.RevisionPlanSessionUpdateOneWithoutAttemptsNestedInput
   questions?: Prisma.TrainingAttemptQuestionUpdateManyWithoutAttemptNestedInput
+  result?: Prisma.TrainingAttemptResultUpdateOneWithoutAttemptNestedInput
 }
 
 export type TrainingAttemptUncheckedUpdateWithoutUserInput = {
@@ -1081,6 +1205,7 @@ export type TrainingAttemptUncheckedUpdateWithoutUserInput = {
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   questions?: Prisma.TrainingAttemptQuestionUncheckedUpdateManyWithoutAttemptNestedInput
+  result?: Prisma.TrainingAttemptResultUncheckedUpdateOneWithoutAttemptNestedInput
 }
 
 export type TrainingAttemptUncheckedUpdateManyWithoutUserInput = {
@@ -1127,6 +1252,7 @@ export type TrainingAttemptUpdateWithoutProgramInput = {
   exercise?: Prisma.ExerciseUpdateOneWithoutTrainingAttemptsNestedInput
   planSession?: Prisma.RevisionPlanSessionUpdateOneWithoutAttemptsNestedInput
   questions?: Prisma.TrainingAttemptQuestionUpdateManyWithoutAttemptNestedInput
+  result?: Prisma.TrainingAttemptResultUpdateOneWithoutAttemptNestedInput
 }
 
 export type TrainingAttemptUncheckedUpdateWithoutProgramInput = {
@@ -1143,6 +1269,7 @@ export type TrainingAttemptUncheckedUpdateWithoutProgramInput = {
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   questions?: Prisma.TrainingAttemptQuestionUncheckedUpdateManyWithoutAttemptNestedInput
+  result?: Prisma.TrainingAttemptResultUncheckedUpdateOneWithoutAttemptNestedInput
 }
 
 export type TrainingAttemptUncheckedUpdateManyWithoutProgramInput = {
@@ -1188,6 +1315,7 @@ export type TrainingAttemptUpdateWithoutExerciseInput = {
   program?: Prisma.ProgramUpdateOneRequiredWithoutTrainingAttemptsNestedInput
   planSession?: Prisma.RevisionPlanSessionUpdateOneWithoutAttemptsNestedInput
   questions?: Prisma.TrainingAttemptQuestionUpdateManyWithoutAttemptNestedInput
+  result?: Prisma.TrainingAttemptResultUpdateOneWithoutAttemptNestedInput
 }
 
 export type TrainingAttemptUncheckedUpdateWithoutExerciseInput = {
@@ -1203,6 +1331,7 @@ export type TrainingAttemptUncheckedUpdateWithoutExerciseInput = {
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   questions?: Prisma.TrainingAttemptQuestionUncheckedUpdateManyWithoutAttemptNestedInput
+  result?: Prisma.TrainingAttemptResultUncheckedUpdateOneWithoutAttemptNestedInput
 }
 
 export type TrainingAttemptUncheckedUpdateManyWithoutExerciseInput = {
@@ -1221,7 +1350,6 @@ export type TrainingAttemptUncheckedUpdateManyWithoutExerciseInput = {
 
 export type TrainingAttemptCreateManyPlanSessionInput = {
   id?: string
-  userId: string
   exerciseId?: string | null
   kind: $Enums.TrainingKind
   source: $Enums.TrainingSource
@@ -1247,11 +1375,11 @@ export type TrainingAttemptUpdateWithoutPlanSessionInput = {
   program?: Prisma.ProgramUpdateOneRequiredWithoutTrainingAttemptsNestedInput
   exercise?: Prisma.ExerciseUpdateOneWithoutTrainingAttemptsNestedInput
   questions?: Prisma.TrainingAttemptQuestionUpdateManyWithoutAttemptNestedInput
+  result?: Prisma.TrainingAttemptResultUpdateOneWithoutAttemptNestedInput
 }
 
 export type TrainingAttemptUncheckedUpdateWithoutPlanSessionInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  userId?: Prisma.StringFieldUpdateOperationsInput | string
   exerciseId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   kind?: Prisma.EnumTrainingKindFieldUpdateOperationsInput | $Enums.TrainingKind
   source?: Prisma.EnumTrainingSourceFieldUpdateOperationsInput | $Enums.TrainingSource
@@ -1262,11 +1390,11 @@ export type TrainingAttemptUncheckedUpdateWithoutPlanSessionInput = {
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   questions?: Prisma.TrainingAttemptQuestionUncheckedUpdateManyWithoutAttemptNestedInput
+  result?: Prisma.TrainingAttemptResultUncheckedUpdateOneWithoutAttemptNestedInput
 }
 
 export type TrainingAttemptUncheckedUpdateManyWithoutPlanSessionInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  userId?: Prisma.StringFieldUpdateOperationsInput | string
   exerciseId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   kind?: Prisma.EnumTrainingKindFieldUpdateOperationsInput | $Enums.TrainingKind
   source?: Prisma.EnumTrainingSourceFieldUpdateOperationsInput | $Enums.TrainingSource
@@ -1328,6 +1456,7 @@ export type TrainingAttemptSelect<ExtArgs extends runtime.Types.Extensions.Inter
   exercise?: boolean | Prisma.TrainingAttempt$exerciseArgs<ExtArgs>
   planSession?: boolean | Prisma.TrainingAttempt$planSessionArgs<ExtArgs>
   questions?: boolean | Prisma.TrainingAttempt$questionsArgs<ExtArgs>
+  result?: boolean | Prisma.TrainingAttempt$resultArgs<ExtArgs>
   _count?: boolean | Prisma.TrainingAttemptCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["trainingAttempt"]>
 
@@ -1394,6 +1523,7 @@ export type TrainingAttemptInclude<ExtArgs extends runtime.Types.Extensions.Inte
   exercise?: boolean | Prisma.TrainingAttempt$exerciseArgs<ExtArgs>
   planSession?: boolean | Prisma.TrainingAttempt$planSessionArgs<ExtArgs>
   questions?: boolean | Prisma.TrainingAttempt$questionsArgs<ExtArgs>
+  result?: boolean | Prisma.TrainingAttempt$resultArgs<ExtArgs>
   _count?: boolean | Prisma.TrainingAttemptCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type TrainingAttemptIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1417,6 +1547,7 @@ export type $TrainingAttemptPayload<ExtArgs extends runtime.Types.Extensions.Int
     exercise: Prisma.$ExercisePayload<ExtArgs> | null
     planSession: Prisma.$RevisionPlanSessionPayload<ExtArgs> | null
     questions: Prisma.$TrainingAttemptQuestionPayload<ExtArgs>[]
+    result: Prisma.$TrainingAttemptResultPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1831,6 +1962,7 @@ export interface Prisma__TrainingAttemptClient<T, Null = never, ExtArgs extends 
   exercise<T extends Prisma.TrainingAttempt$exerciseArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TrainingAttempt$exerciseArgs<ExtArgs>>): Prisma.Prisma__ExerciseClient<runtime.Types.Result.GetResult<Prisma.$ExercisePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   planSession<T extends Prisma.TrainingAttempt$planSessionArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TrainingAttempt$planSessionArgs<ExtArgs>>): Prisma.Prisma__RevisionPlanSessionClient<runtime.Types.Result.GetResult<Prisma.$RevisionPlanSessionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   questions<T extends Prisma.TrainingAttempt$questionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TrainingAttempt$questionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TrainingAttemptQuestionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  result<T extends Prisma.TrainingAttempt$resultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TrainingAttempt$resultArgs<ExtArgs>>): Prisma.Prisma__TrainingAttemptResultClient<runtime.Types.Result.GetResult<Prisma.$TrainingAttemptResultPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2333,6 +2465,25 @@ export type TrainingAttempt$questionsArgs<ExtArgs extends runtime.Types.Extensio
   take?: number
   skip?: number
   distinct?: Prisma.TrainingAttemptQuestionScalarFieldEnum | Prisma.TrainingAttemptQuestionScalarFieldEnum[]
+}
+
+/**
+ * TrainingAttempt.result
+ */
+export type TrainingAttempt$resultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the TrainingAttemptResult
+   */
+  select?: Prisma.TrainingAttemptResultSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the TrainingAttemptResult
+   */
+  omit?: Prisma.TrainingAttemptResultOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TrainingAttemptResultInclude<ExtArgs> | null
+  where?: Prisma.TrainingAttemptResultWhereInput
 }
 
 /**

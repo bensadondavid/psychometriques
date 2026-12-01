@@ -297,6 +297,8 @@ export type RevisionPlanWhereUniqueInput = Prisma.AtLeast<{
   id?: string
   userId_programId_version?: Prisma.RevisionPlanUserIdProgramIdVersionCompoundUniqueInput
   id_programId?: Prisma.RevisionPlanIdProgramIdCompoundUniqueInput
+  id_programId_userId?: Prisma.RevisionPlanIdProgramIdUserIdCompoundUniqueInput
+  id_userId?: Prisma.RevisionPlanIdUserIdCompoundUniqueInput
   AND?: Prisma.RevisionPlanWhereInput | Prisma.RevisionPlanWhereInput[]
   OR?: Prisma.RevisionPlanWhereInput[]
   NOT?: Prisma.RevisionPlanWhereInput | Prisma.RevisionPlanWhereInput[]
@@ -315,7 +317,7 @@ export type RevisionPlanWhereUniqueInput = Prisma.AtLeast<{
   program?: Prisma.XOR<Prisma.ProgramScalarRelationFilter, Prisma.ProgramWhereInput>
   sessions?: Prisma.RevisionPlanSessionListRelationFilter
   aiRuns?: Prisma.AiRunListRelationFilter
-}, "id" | "userId_programId_version" | "id_programId">
+}, "id" | "userId_programId_version" | "id_programId" | "id_programId_userId" | "id_userId">
 
 export type RevisionPlanOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -485,6 +487,17 @@ export type RevisionPlanUserIdProgramIdVersionCompoundUniqueInput = {
 export type RevisionPlanIdProgramIdCompoundUniqueInput = {
   id: string
   programId: string
+}
+
+export type RevisionPlanIdProgramIdUserIdCompoundUniqueInput = {
+  id: string
+  programId: string
+  userId: string
+}
+
+export type RevisionPlanIdUserIdCompoundUniqueInput = {
+  id: string
+  userId: string
 }
 
 export type RevisionPlanCountOrderByAggregateInput = {

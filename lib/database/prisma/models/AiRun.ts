@@ -833,7 +833,6 @@ export type AiRunCreateWithoutPlanInput = {
 
 export type AiRunUncheckedCreateWithoutPlanInput = {
   id?: string
-  userId: string
   task: $Enums.AiTask
   status?: $Enums.AiRunStatus
   provider?: string | null
@@ -1004,7 +1003,6 @@ export type AiRunUncheckedUpdateManyWithoutUserInput = {
 
 export type AiRunCreateManyPlanInput = {
   id?: string
-  userId: string
   task: $Enums.AiTask
   status?: $Enums.AiRunStatus
   provider?: string | null
@@ -1038,7 +1036,6 @@ export type AiRunUpdateWithoutPlanInput = {
 
 export type AiRunUncheckedUpdateWithoutPlanInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  userId?: Prisma.StringFieldUpdateOperationsInput | string
   task?: Prisma.EnumAiTaskFieldUpdateOperationsInput | $Enums.AiTask
   status?: Prisma.EnumAiRunStatusFieldUpdateOperationsInput | $Enums.AiRunStatus
   provider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1055,7 +1052,6 @@ export type AiRunUncheckedUpdateWithoutPlanInput = {
 
 export type AiRunUncheckedUpdateManyWithoutPlanInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  userId?: Prisma.StringFieldUpdateOperationsInput | string
   task?: Prisma.EnumAiTaskFieldUpdateOperationsInput | $Enums.AiTask
   status?: Prisma.EnumAiRunStatusFieldUpdateOperationsInput | $Enums.AiRunStatus
   provider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null

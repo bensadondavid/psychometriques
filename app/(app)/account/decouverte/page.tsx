@@ -17,13 +17,13 @@ export default async function SaveDiscoveryPage({ searchParams }: {
   if (!program) redirect("/account/home");
   const attempt = await getOwnedDiscovery(program.slug);
   const valid = attempt?.status === "COMPLETED" && (!attempt.userId || attempt.userId === session.user.id);
-  const saved = !valid ? await prisma.discoveryAttempt.findFirst({
-    where: { userId: session.user.id, status: "COMPLETED", exercise: { kind: "DISCOVERY", program: { slug: program.slug } } },
-    orderBy: { completedAt: "desc" },
+  // Le résultat déjà rattaché au compte prime sur un nouvel essai anonyme.
+  const saved = await prisma.discoveryAttempt.findFirst({
+    where: { userId: session.user.id, program: { slug: program.slug } },
     select: { id: true, questions: { orderBy: { position: "asc" },
       select: { position: true, snapshot: true, answer: { select: { value: true, isCorrect: true } } } } },
-  }) : null;
-  const result = valid ? attempt : saved;
+  });
+  const result = saved ?? (valid ? attempt : null);
   const corrections = result?.questions.map((question) => ({
     position: question.position, snapshot: parseDiscoverySnapshot(question.snapshot), answer: question.answer,
   })) ?? [];

@@ -66,12 +66,7 @@ export default async function SubscriptionPage({
               Sans engagement, résiliable à tout moment
             </p>
           </div>
-          <p className="font-serif text-4xl text-primary">
-            {offer.monthlyPrice} ₪
-            <span className="ml-2 font-sans text-sm text-muted-foreground">
-              / mois
-            </span>
-          </p>
+          <p className="text-sm text-muted-foreground">Prix EUR et ILS à définir</p>
         </div>
         <div className="mt-8 flex items-center gap-3 border-t border-border pt-6 text-sm text-muted-foreground">
           <CreditCard className="size-5 text-primary" aria-hidden="true" />

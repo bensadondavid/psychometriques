@@ -1,9 +1,11 @@
+// Ces clés préservent le choix pendant l'authentification. Les prix historiques
+// ne sont plus une offre validée et ne doivent pas alimenter Stripe Checkout.
 export const selectableOffers = {
-  amirnet: { title: "AMIRNET", monthlyPrice: 79 },
-  psychometriques: { title: "Psychométriques", monthlyPrice: 119 },
-  yaelnet: { title: "YAELNET", monthlyPrice: 79 },
-  langues: { title: "Pack langues", monthlyPrice: 119 },
-  complet: { title: "Pack complet", monthlyPrice: 179 },
+  amirnet: { title: "AMIRNET" },
+  psychometriques: { title: "Psychométriques" },
+  yaelnet: { title: "YAELNET" },
+  langues: { title: "Pack langues" },
+  complet: { title: "Pack complet" },
 } as const;
 
 export type SelectableOfferKey = keyof typeof selectableOffers;

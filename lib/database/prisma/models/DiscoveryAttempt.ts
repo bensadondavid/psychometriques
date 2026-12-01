@@ -27,6 +27,7 @@ export type AggregateDiscoveryAttempt = {
 export type DiscoveryAttemptMinAggregateOutputType = {
   id: string | null
   userId: string | null
+  programId: string | null
   exerciseId: string | null
   mode: $Enums.AttemptMode | null
   status: $Enums.AttemptStatus | null
@@ -41,6 +42,7 @@ export type DiscoveryAttemptMinAggregateOutputType = {
 export type DiscoveryAttemptMaxAggregateOutputType = {
   id: string | null
   userId: string | null
+  programId: string | null
   exerciseId: string | null
   mode: $Enums.AttemptMode | null
   status: $Enums.AttemptStatus | null
@@ -55,6 +57,7 @@ export type DiscoveryAttemptMaxAggregateOutputType = {
 export type DiscoveryAttemptCountAggregateOutputType = {
   id: number
   userId: number
+  programId: number
   exerciseId: number
   mode: number
   status: number
@@ -71,6 +74,7 @@ export type DiscoveryAttemptCountAggregateOutputType = {
 export type DiscoveryAttemptMinAggregateInputType = {
   id?: true
   userId?: true
+  programId?: true
   exerciseId?: true
   mode?: true
   status?: true
@@ -85,6 +89,7 @@ export type DiscoveryAttemptMinAggregateInputType = {
 export type DiscoveryAttemptMaxAggregateInputType = {
   id?: true
   userId?: true
+  programId?: true
   exerciseId?: true
   mode?: true
   status?: true
@@ -99,6 +104,7 @@ export type DiscoveryAttemptMaxAggregateInputType = {
 export type DiscoveryAttemptCountAggregateInputType = {
   id?: true
   userId?: true
+  programId?: true
   exerciseId?: true
   mode?: true
   status?: true
@@ -186,6 +192,7 @@ export type DiscoveryAttemptGroupByArgs<ExtArgs extends runtime.Types.Extensions
 export type DiscoveryAttemptGroupByOutputType = {
   id: string
   userId: string | null
+  programId: string
   exerciseId: string
   mode: $Enums.AttemptMode
   status: $Enums.AttemptStatus
@@ -221,6 +228,7 @@ export type DiscoveryAttemptWhereInput = {
   NOT?: Prisma.DiscoveryAttemptWhereInput | Prisma.DiscoveryAttemptWhereInput[]
   id?: Prisma.StringFilter<"DiscoveryAttempt"> | string
   userId?: Prisma.StringNullableFilter<"DiscoveryAttempt"> | string | null
+  programId?: Prisma.StringFilter<"DiscoveryAttempt"> | string
   exerciseId?: Prisma.StringFilter<"DiscoveryAttempt"> | string
   mode?: Prisma.EnumAttemptModeFilter<"DiscoveryAttempt"> | $Enums.AttemptMode
   status?: Prisma.EnumAttemptStatusFilter<"DiscoveryAttempt"> | $Enums.AttemptStatus
@@ -231,6 +239,7 @@ export type DiscoveryAttemptWhereInput = {
   completedAt?: Prisma.DateTimeNullableFilter<"DiscoveryAttempt"> | Date | string | null
   updatedAt?: Prisma.DateTimeFilter<"DiscoveryAttempt"> | Date | string
   user?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
+  program?: Prisma.XOR<Prisma.ProgramScalarRelationFilter, Prisma.ProgramWhereInput>
   exercise?: Prisma.XOR<Prisma.ExerciseScalarRelationFilter, Prisma.ExerciseWhereInput>
   questions?: Prisma.DiscoveryAttemptQuestionListRelationFilter
 }
@@ -238,6 +247,7 @@ export type DiscoveryAttemptWhereInput = {
 export type DiscoveryAttemptOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrderInput | Prisma.SortOrder
+  programId?: Prisma.SortOrder
   exerciseId?: Prisma.SortOrder
   mode?: Prisma.SortOrder
   status?: Prisma.SortOrder
@@ -248,6 +258,7 @@ export type DiscoveryAttemptOrderByWithRelationInput = {
   completedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   user?: Prisma.UserOrderByWithRelationInput
+  program?: Prisma.ProgramOrderByWithRelationInput
   exercise?: Prisma.ExerciseOrderByWithRelationInput
   questions?: Prisma.DiscoveryAttemptQuestionOrderByRelationAggregateInput
 }
@@ -255,10 +266,12 @@ export type DiscoveryAttemptOrderByWithRelationInput = {
 export type DiscoveryAttemptWhereUniqueInput = Prisma.AtLeast<{
   id?: string
   claimTokenHash?: string
+  userId_programId?: Prisma.DiscoveryAttemptUserIdProgramIdCompoundUniqueInput
   AND?: Prisma.DiscoveryAttemptWhereInput | Prisma.DiscoveryAttemptWhereInput[]
   OR?: Prisma.DiscoveryAttemptWhereInput[]
   NOT?: Prisma.DiscoveryAttemptWhereInput | Prisma.DiscoveryAttemptWhereInput[]
   userId?: Prisma.StringNullableFilter<"DiscoveryAttempt"> | string | null
+  programId?: Prisma.StringFilter<"DiscoveryAttempt"> | string
   exerciseId?: Prisma.StringFilter<"DiscoveryAttempt"> | string
   mode?: Prisma.EnumAttemptModeFilter<"DiscoveryAttempt"> | $Enums.AttemptMode
   status?: Prisma.EnumAttemptStatusFilter<"DiscoveryAttempt"> | $Enums.AttemptStatus
@@ -268,13 +281,15 @@ export type DiscoveryAttemptWhereUniqueInput = Prisma.AtLeast<{
   completedAt?: Prisma.DateTimeNullableFilter<"DiscoveryAttempt"> | Date | string | null
   updatedAt?: Prisma.DateTimeFilter<"DiscoveryAttempt"> | Date | string
   user?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
+  program?: Prisma.XOR<Prisma.ProgramScalarRelationFilter, Prisma.ProgramWhereInput>
   exercise?: Prisma.XOR<Prisma.ExerciseScalarRelationFilter, Prisma.ExerciseWhereInput>
   questions?: Prisma.DiscoveryAttemptQuestionListRelationFilter
-}, "id" | "claimTokenHash">
+}, "id" | "claimTokenHash" | "userId_programId">
 
 export type DiscoveryAttemptOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrderInput | Prisma.SortOrder
+  programId?: Prisma.SortOrder
   exerciseId?: Prisma.SortOrder
   mode?: Prisma.SortOrder
   status?: Prisma.SortOrder
@@ -295,6 +310,7 @@ export type DiscoveryAttemptScalarWhereWithAggregatesInput = {
   NOT?: Prisma.DiscoveryAttemptScalarWhereWithAggregatesInput | Prisma.DiscoveryAttemptScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"DiscoveryAttempt"> | string
   userId?: Prisma.StringNullableWithAggregatesFilter<"DiscoveryAttempt"> | string | null
+  programId?: Prisma.StringWithAggregatesFilter<"DiscoveryAttempt"> | string
   exerciseId?: Prisma.StringWithAggregatesFilter<"DiscoveryAttempt"> | string
   mode?: Prisma.EnumAttemptModeWithAggregatesFilter<"DiscoveryAttempt"> | $Enums.AttemptMode
   status?: Prisma.EnumAttemptStatusWithAggregatesFilter<"DiscoveryAttempt"> | $Enums.AttemptStatus
@@ -317,6 +333,7 @@ export type DiscoveryAttemptCreateInput = {
   completedAt?: Date | string | null
   updatedAt?: Date | string
   user?: Prisma.UserCreateNestedOneWithoutDiscoveryAttemptsInput
+  program: Prisma.ProgramCreateNestedOneWithoutDiscoveryAttemptsInput
   exercise: Prisma.ExerciseCreateNestedOneWithoutDiscoveryAttemptsInput
   questions?: Prisma.DiscoveryAttemptQuestionCreateNestedManyWithoutAttemptInput
 }
@@ -324,6 +341,7 @@ export type DiscoveryAttemptCreateInput = {
 export type DiscoveryAttemptUncheckedCreateInput = {
   id?: string
   userId?: string | null
+  programId: string
   exerciseId: string
   mode: $Enums.AttemptMode
   status?: $Enums.AttemptStatus
@@ -347,6 +365,7 @@ export type DiscoveryAttemptUpdateInput = {
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneWithoutDiscoveryAttemptsNestedInput
+  program?: Prisma.ProgramUpdateOneRequiredWithoutDiscoveryAttemptsNestedInput
   exercise?: Prisma.ExerciseUpdateOneRequiredWithoutDiscoveryAttemptsNestedInput
   questions?: Prisma.DiscoveryAttemptQuestionUpdateManyWithoutAttemptNestedInput
 }
@@ -354,6 +373,7 @@ export type DiscoveryAttemptUpdateInput = {
 export type DiscoveryAttemptUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  programId?: Prisma.StringFieldUpdateOperationsInput | string
   exerciseId?: Prisma.StringFieldUpdateOperationsInput | string
   mode?: Prisma.EnumAttemptModeFieldUpdateOperationsInput | $Enums.AttemptMode
   status?: Prisma.EnumAttemptStatusFieldUpdateOperationsInput | $Enums.AttemptStatus
@@ -369,6 +389,7 @@ export type DiscoveryAttemptUncheckedUpdateInput = {
 export type DiscoveryAttemptCreateManyInput = {
   id?: string
   userId?: string | null
+  programId: string
   exerciseId: string
   mode: $Enums.AttemptMode
   status?: $Enums.AttemptStatus
@@ -395,6 +416,7 @@ export type DiscoveryAttemptUpdateManyMutationInput = {
 export type DiscoveryAttemptUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  programId?: Prisma.StringFieldUpdateOperationsInput | string
   exerciseId?: Prisma.StringFieldUpdateOperationsInput | string
   mode?: Prisma.EnumAttemptModeFieldUpdateOperationsInput | $Enums.AttemptMode
   status?: Prisma.EnumAttemptStatusFieldUpdateOperationsInput | $Enums.AttemptStatus
@@ -416,9 +438,15 @@ export type DiscoveryAttemptOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
 }
 
+export type DiscoveryAttemptUserIdProgramIdCompoundUniqueInput = {
+  userId: string
+  programId: string
+}
+
 export type DiscoveryAttemptCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
+  programId?: Prisma.SortOrder
   exerciseId?: Prisma.SortOrder
   mode?: Prisma.SortOrder
   status?: Prisma.SortOrder
@@ -433,6 +461,7 @@ export type DiscoveryAttemptCountOrderByAggregateInput = {
 export type DiscoveryAttemptMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
+  programId?: Prisma.SortOrder
   exerciseId?: Prisma.SortOrder
   mode?: Prisma.SortOrder
   status?: Prisma.SortOrder
@@ -447,6 +476,7 @@ export type DiscoveryAttemptMaxOrderByAggregateInput = {
 export type DiscoveryAttemptMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
+  programId?: Prisma.SortOrder
   exerciseId?: Prisma.SortOrder
   mode?: Prisma.SortOrder
   status?: Prisma.SortOrder
@@ -502,6 +532,48 @@ export type DiscoveryAttemptUncheckedUpdateManyWithoutUserNestedInput = {
   connect?: Prisma.DiscoveryAttemptWhereUniqueInput | Prisma.DiscoveryAttemptWhereUniqueInput[]
   update?: Prisma.DiscoveryAttemptUpdateWithWhereUniqueWithoutUserInput | Prisma.DiscoveryAttemptUpdateWithWhereUniqueWithoutUserInput[]
   updateMany?: Prisma.DiscoveryAttemptUpdateManyWithWhereWithoutUserInput | Prisma.DiscoveryAttemptUpdateManyWithWhereWithoutUserInput[]
+  deleteMany?: Prisma.DiscoveryAttemptScalarWhereInput | Prisma.DiscoveryAttemptScalarWhereInput[]
+}
+
+export type DiscoveryAttemptCreateNestedManyWithoutProgramInput = {
+  create?: Prisma.XOR<Prisma.DiscoveryAttemptCreateWithoutProgramInput, Prisma.DiscoveryAttemptUncheckedCreateWithoutProgramInput> | Prisma.DiscoveryAttemptCreateWithoutProgramInput[] | Prisma.DiscoveryAttemptUncheckedCreateWithoutProgramInput[]
+  connectOrCreate?: Prisma.DiscoveryAttemptCreateOrConnectWithoutProgramInput | Prisma.DiscoveryAttemptCreateOrConnectWithoutProgramInput[]
+  createMany?: Prisma.DiscoveryAttemptCreateManyProgramInputEnvelope
+  connect?: Prisma.DiscoveryAttemptWhereUniqueInput | Prisma.DiscoveryAttemptWhereUniqueInput[]
+}
+
+export type DiscoveryAttemptUncheckedCreateNestedManyWithoutProgramInput = {
+  create?: Prisma.XOR<Prisma.DiscoveryAttemptCreateWithoutProgramInput, Prisma.DiscoveryAttemptUncheckedCreateWithoutProgramInput> | Prisma.DiscoveryAttemptCreateWithoutProgramInput[] | Prisma.DiscoveryAttemptUncheckedCreateWithoutProgramInput[]
+  connectOrCreate?: Prisma.DiscoveryAttemptCreateOrConnectWithoutProgramInput | Prisma.DiscoveryAttemptCreateOrConnectWithoutProgramInput[]
+  createMany?: Prisma.DiscoveryAttemptCreateManyProgramInputEnvelope
+  connect?: Prisma.DiscoveryAttemptWhereUniqueInput | Prisma.DiscoveryAttemptWhereUniqueInput[]
+}
+
+export type DiscoveryAttemptUpdateManyWithoutProgramNestedInput = {
+  create?: Prisma.XOR<Prisma.DiscoveryAttemptCreateWithoutProgramInput, Prisma.DiscoveryAttemptUncheckedCreateWithoutProgramInput> | Prisma.DiscoveryAttemptCreateWithoutProgramInput[] | Prisma.DiscoveryAttemptUncheckedCreateWithoutProgramInput[]
+  connectOrCreate?: Prisma.DiscoveryAttemptCreateOrConnectWithoutProgramInput | Prisma.DiscoveryAttemptCreateOrConnectWithoutProgramInput[]
+  upsert?: Prisma.DiscoveryAttemptUpsertWithWhereUniqueWithoutProgramInput | Prisma.DiscoveryAttemptUpsertWithWhereUniqueWithoutProgramInput[]
+  createMany?: Prisma.DiscoveryAttemptCreateManyProgramInputEnvelope
+  set?: Prisma.DiscoveryAttemptWhereUniqueInput | Prisma.DiscoveryAttemptWhereUniqueInput[]
+  disconnect?: Prisma.DiscoveryAttemptWhereUniqueInput | Prisma.DiscoveryAttemptWhereUniqueInput[]
+  delete?: Prisma.DiscoveryAttemptWhereUniqueInput | Prisma.DiscoveryAttemptWhereUniqueInput[]
+  connect?: Prisma.DiscoveryAttemptWhereUniqueInput | Prisma.DiscoveryAttemptWhereUniqueInput[]
+  update?: Prisma.DiscoveryAttemptUpdateWithWhereUniqueWithoutProgramInput | Prisma.DiscoveryAttemptUpdateWithWhereUniqueWithoutProgramInput[]
+  updateMany?: Prisma.DiscoveryAttemptUpdateManyWithWhereWithoutProgramInput | Prisma.DiscoveryAttemptUpdateManyWithWhereWithoutProgramInput[]
+  deleteMany?: Prisma.DiscoveryAttemptScalarWhereInput | Prisma.DiscoveryAttemptScalarWhereInput[]
+}
+
+export type DiscoveryAttemptUncheckedUpdateManyWithoutProgramNestedInput = {
+  create?: Prisma.XOR<Prisma.DiscoveryAttemptCreateWithoutProgramInput, Prisma.DiscoveryAttemptUncheckedCreateWithoutProgramInput> | Prisma.DiscoveryAttemptCreateWithoutProgramInput[] | Prisma.DiscoveryAttemptUncheckedCreateWithoutProgramInput[]
+  connectOrCreate?: Prisma.DiscoveryAttemptCreateOrConnectWithoutProgramInput | Prisma.DiscoveryAttemptCreateOrConnectWithoutProgramInput[]
+  upsert?: Prisma.DiscoveryAttemptUpsertWithWhereUniqueWithoutProgramInput | Prisma.DiscoveryAttemptUpsertWithWhereUniqueWithoutProgramInput[]
+  createMany?: Prisma.DiscoveryAttemptCreateManyProgramInputEnvelope
+  set?: Prisma.DiscoveryAttemptWhereUniqueInput | Prisma.DiscoveryAttemptWhereUniqueInput[]
+  disconnect?: Prisma.DiscoveryAttemptWhereUniqueInput | Prisma.DiscoveryAttemptWhereUniqueInput[]
+  delete?: Prisma.DiscoveryAttemptWhereUniqueInput | Prisma.DiscoveryAttemptWhereUniqueInput[]
+  connect?: Prisma.DiscoveryAttemptWhereUniqueInput | Prisma.DiscoveryAttemptWhereUniqueInput[]
+  update?: Prisma.DiscoveryAttemptUpdateWithWhereUniqueWithoutProgramInput | Prisma.DiscoveryAttemptUpdateWithWhereUniqueWithoutProgramInput[]
+  updateMany?: Prisma.DiscoveryAttemptUpdateManyWithWhereWithoutProgramInput | Prisma.DiscoveryAttemptUpdateManyWithWhereWithoutProgramInput[]
   deleteMany?: Prisma.DiscoveryAttemptScalarWhereInput | Prisma.DiscoveryAttemptScalarWhereInput[]
 }
 
@@ -579,12 +651,14 @@ export type DiscoveryAttemptCreateWithoutUserInput = {
   deadlineAt?: Date | string | null
   completedAt?: Date | string | null
   updatedAt?: Date | string
+  program: Prisma.ProgramCreateNestedOneWithoutDiscoveryAttemptsInput
   exercise: Prisma.ExerciseCreateNestedOneWithoutDiscoveryAttemptsInput
   questions?: Prisma.DiscoveryAttemptQuestionCreateNestedManyWithoutAttemptInput
 }
 
 export type DiscoveryAttemptUncheckedCreateWithoutUserInput = {
   id?: string
+  programId: string
   exerciseId: string
   mode: $Enums.AttemptMode
   status?: $Enums.AttemptStatus
@@ -629,6 +703,7 @@ export type DiscoveryAttemptScalarWhereInput = {
   NOT?: Prisma.DiscoveryAttemptScalarWhereInput | Prisma.DiscoveryAttemptScalarWhereInput[]
   id?: Prisma.StringFilter<"DiscoveryAttempt"> | string
   userId?: Prisma.StringNullableFilter<"DiscoveryAttempt"> | string | null
+  programId?: Prisma.StringFilter<"DiscoveryAttempt"> | string
   exerciseId?: Prisma.StringFilter<"DiscoveryAttempt"> | string
   mode?: Prisma.EnumAttemptModeFilter<"DiscoveryAttempt"> | $Enums.AttemptMode
   status?: Prisma.EnumAttemptStatusFilter<"DiscoveryAttempt"> | $Enums.AttemptStatus
@@ -638,6 +713,62 @@ export type DiscoveryAttemptScalarWhereInput = {
   deadlineAt?: Prisma.DateTimeNullableFilter<"DiscoveryAttempt"> | Date | string | null
   completedAt?: Prisma.DateTimeNullableFilter<"DiscoveryAttempt"> | Date | string | null
   updatedAt?: Prisma.DateTimeFilter<"DiscoveryAttempt"> | Date | string
+}
+
+export type DiscoveryAttemptCreateWithoutProgramInput = {
+  id?: string
+  mode: $Enums.AttemptMode
+  status?: $Enums.AttemptStatus
+  claimTokenHash?: string | null
+  claimExpiresAt?: Date | string | null
+  startedAt?: Date | string
+  deadlineAt?: Date | string | null
+  completedAt?: Date | string | null
+  updatedAt?: Date | string
+  user?: Prisma.UserCreateNestedOneWithoutDiscoveryAttemptsInput
+  exercise: Prisma.ExerciseCreateNestedOneWithoutDiscoveryAttemptsInput
+  questions?: Prisma.DiscoveryAttemptQuestionCreateNestedManyWithoutAttemptInput
+}
+
+export type DiscoveryAttemptUncheckedCreateWithoutProgramInput = {
+  id?: string
+  userId?: string | null
+  exerciseId: string
+  mode: $Enums.AttemptMode
+  status?: $Enums.AttemptStatus
+  claimTokenHash?: string | null
+  claimExpiresAt?: Date | string | null
+  startedAt?: Date | string
+  deadlineAt?: Date | string | null
+  completedAt?: Date | string | null
+  updatedAt?: Date | string
+  questions?: Prisma.DiscoveryAttemptQuestionUncheckedCreateNestedManyWithoutAttemptInput
+}
+
+export type DiscoveryAttemptCreateOrConnectWithoutProgramInput = {
+  where: Prisma.DiscoveryAttemptWhereUniqueInput
+  create: Prisma.XOR<Prisma.DiscoveryAttemptCreateWithoutProgramInput, Prisma.DiscoveryAttemptUncheckedCreateWithoutProgramInput>
+}
+
+export type DiscoveryAttemptCreateManyProgramInputEnvelope = {
+  data: Prisma.DiscoveryAttemptCreateManyProgramInput | Prisma.DiscoveryAttemptCreateManyProgramInput[]
+  skipDuplicates?: boolean
+}
+
+export type DiscoveryAttemptUpsertWithWhereUniqueWithoutProgramInput = {
+  where: Prisma.DiscoveryAttemptWhereUniqueInput
+  update: Prisma.XOR<Prisma.DiscoveryAttemptUpdateWithoutProgramInput, Prisma.DiscoveryAttemptUncheckedUpdateWithoutProgramInput>
+  create: Prisma.XOR<Prisma.DiscoveryAttemptCreateWithoutProgramInput, Prisma.DiscoveryAttemptUncheckedCreateWithoutProgramInput>
+}
+
+export type DiscoveryAttemptUpdateWithWhereUniqueWithoutProgramInput = {
+  where: Prisma.DiscoveryAttemptWhereUniqueInput
+  data: Prisma.XOR<Prisma.DiscoveryAttemptUpdateWithoutProgramInput, Prisma.DiscoveryAttemptUncheckedUpdateWithoutProgramInput>
+}
+
+export type DiscoveryAttemptUpdateManyWithWhereWithoutProgramInput = {
+  where: Prisma.DiscoveryAttemptScalarWhereInput
+  data: Prisma.XOR<Prisma.DiscoveryAttemptUpdateManyMutationInput, Prisma.DiscoveryAttemptUncheckedUpdateManyWithoutProgramInput>
 }
 
 export type DiscoveryAttemptCreateWithoutExerciseInput = {
@@ -651,6 +782,7 @@ export type DiscoveryAttemptCreateWithoutExerciseInput = {
   completedAt?: Date | string | null
   updatedAt?: Date | string
   user?: Prisma.UserCreateNestedOneWithoutDiscoveryAttemptsInput
+  program: Prisma.ProgramCreateNestedOneWithoutDiscoveryAttemptsInput
   questions?: Prisma.DiscoveryAttemptQuestionCreateNestedManyWithoutAttemptInput
 }
 
@@ -705,12 +837,14 @@ export type DiscoveryAttemptCreateWithoutQuestionsInput = {
   completedAt?: Date | string | null
   updatedAt?: Date | string
   user?: Prisma.UserCreateNestedOneWithoutDiscoveryAttemptsInput
+  program: Prisma.ProgramCreateNestedOneWithoutDiscoveryAttemptsInput
   exercise: Prisma.ExerciseCreateNestedOneWithoutDiscoveryAttemptsInput
 }
 
 export type DiscoveryAttemptUncheckedCreateWithoutQuestionsInput = {
   id?: string
   userId?: string | null
+  programId: string
   exerciseId: string
   mode: $Enums.AttemptMode
   status?: $Enums.AttemptStatus
@@ -749,12 +883,14 @@ export type DiscoveryAttemptUpdateWithoutQuestionsInput = {
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneWithoutDiscoveryAttemptsNestedInput
+  program?: Prisma.ProgramUpdateOneRequiredWithoutDiscoveryAttemptsNestedInput
   exercise?: Prisma.ExerciseUpdateOneRequiredWithoutDiscoveryAttemptsNestedInput
 }
 
 export type DiscoveryAttemptUncheckedUpdateWithoutQuestionsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  programId?: Prisma.StringFieldUpdateOperationsInput | string
   exerciseId?: Prisma.StringFieldUpdateOperationsInput | string
   mode?: Prisma.EnumAttemptModeFieldUpdateOperationsInput | $Enums.AttemptMode
   status?: Prisma.EnumAttemptStatusFieldUpdateOperationsInput | $Enums.AttemptStatus
@@ -768,6 +904,7 @@ export type DiscoveryAttemptUncheckedUpdateWithoutQuestionsInput = {
 
 export type DiscoveryAttemptCreateManyUserInput = {
   id?: string
+  programId: string
   exerciseId: string
   mode: $Enums.AttemptMode
   status?: $Enums.AttemptStatus
@@ -789,12 +926,14 @@ export type DiscoveryAttemptUpdateWithoutUserInput = {
   deadlineAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  program?: Prisma.ProgramUpdateOneRequiredWithoutDiscoveryAttemptsNestedInput
   exercise?: Prisma.ExerciseUpdateOneRequiredWithoutDiscoveryAttemptsNestedInput
   questions?: Prisma.DiscoveryAttemptQuestionUpdateManyWithoutAttemptNestedInput
 }
 
 export type DiscoveryAttemptUncheckedUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  programId?: Prisma.StringFieldUpdateOperationsInput | string
   exerciseId?: Prisma.StringFieldUpdateOperationsInput | string
   mode?: Prisma.EnumAttemptModeFieldUpdateOperationsInput | $Enums.AttemptMode
   status?: Prisma.EnumAttemptStatusFieldUpdateOperationsInput | $Enums.AttemptStatus
@@ -809,6 +948,65 @@ export type DiscoveryAttemptUncheckedUpdateWithoutUserInput = {
 
 export type DiscoveryAttemptUncheckedUpdateManyWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  programId?: Prisma.StringFieldUpdateOperationsInput | string
+  exerciseId?: Prisma.StringFieldUpdateOperationsInput | string
+  mode?: Prisma.EnumAttemptModeFieldUpdateOperationsInput | $Enums.AttemptMode
+  status?: Prisma.EnumAttemptStatusFieldUpdateOperationsInput | $Enums.AttemptStatus
+  claimTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  claimExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deadlineAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type DiscoveryAttemptCreateManyProgramInput = {
+  id?: string
+  userId?: string | null
+  exerciseId: string
+  mode: $Enums.AttemptMode
+  status?: $Enums.AttemptStatus
+  claimTokenHash?: string | null
+  claimExpiresAt?: Date | string | null
+  startedAt?: Date | string
+  deadlineAt?: Date | string | null
+  completedAt?: Date | string | null
+  updatedAt?: Date | string
+}
+
+export type DiscoveryAttemptUpdateWithoutProgramInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  mode?: Prisma.EnumAttemptModeFieldUpdateOperationsInput | $Enums.AttemptMode
+  status?: Prisma.EnumAttemptStatusFieldUpdateOperationsInput | $Enums.AttemptStatus
+  claimTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  claimExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deadlineAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  user?: Prisma.UserUpdateOneWithoutDiscoveryAttemptsNestedInput
+  exercise?: Prisma.ExerciseUpdateOneRequiredWithoutDiscoveryAttemptsNestedInput
+  questions?: Prisma.DiscoveryAttemptQuestionUpdateManyWithoutAttemptNestedInput
+}
+
+export type DiscoveryAttemptUncheckedUpdateWithoutProgramInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  exerciseId?: Prisma.StringFieldUpdateOperationsInput | string
+  mode?: Prisma.EnumAttemptModeFieldUpdateOperationsInput | $Enums.AttemptMode
+  status?: Prisma.EnumAttemptStatusFieldUpdateOperationsInput | $Enums.AttemptStatus
+  claimTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  claimExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deadlineAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  questions?: Prisma.DiscoveryAttemptQuestionUncheckedUpdateManyWithoutAttemptNestedInput
+}
+
+export type DiscoveryAttemptUncheckedUpdateManyWithoutProgramInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   exerciseId?: Prisma.StringFieldUpdateOperationsInput | string
   mode?: Prisma.EnumAttemptModeFieldUpdateOperationsInput | $Enums.AttemptMode
   status?: Prisma.EnumAttemptStatusFieldUpdateOperationsInput | $Enums.AttemptStatus
@@ -844,6 +1042,7 @@ export type DiscoveryAttemptUpdateWithoutExerciseInput = {
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneWithoutDiscoveryAttemptsNestedInput
+  program?: Prisma.ProgramUpdateOneRequiredWithoutDiscoveryAttemptsNestedInput
   questions?: Prisma.DiscoveryAttemptQuestionUpdateManyWithoutAttemptNestedInput
 }
 
@@ -908,6 +1107,7 @@ export type DiscoveryAttemptCountOutputTypeCountQuestionsArgs<ExtArgs extends ru
 export type DiscoveryAttemptSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   userId?: boolean
+  programId?: boolean
   exerciseId?: boolean
   mode?: boolean
   status?: boolean
@@ -918,6 +1118,7 @@ export type DiscoveryAttemptSelect<ExtArgs extends runtime.Types.Extensions.Inte
   completedAt?: boolean
   updatedAt?: boolean
   user?: boolean | Prisma.DiscoveryAttempt$userArgs<ExtArgs>
+  program?: boolean | Prisma.ProgramDefaultArgs<ExtArgs>
   exercise?: boolean | Prisma.ExerciseDefaultArgs<ExtArgs>
   questions?: boolean | Prisma.DiscoveryAttempt$questionsArgs<ExtArgs>
   _count?: boolean | Prisma.DiscoveryAttemptCountOutputTypeDefaultArgs<ExtArgs>
@@ -926,6 +1127,7 @@ export type DiscoveryAttemptSelect<ExtArgs extends runtime.Types.Extensions.Inte
 export type DiscoveryAttemptSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   userId?: boolean
+  programId?: boolean
   exerciseId?: boolean
   mode?: boolean
   status?: boolean
@@ -936,12 +1138,14 @@ export type DiscoveryAttemptSelectCreateManyAndReturn<ExtArgs extends runtime.Ty
   completedAt?: boolean
   updatedAt?: boolean
   user?: boolean | Prisma.DiscoveryAttempt$userArgs<ExtArgs>
+  program?: boolean | Prisma.ProgramDefaultArgs<ExtArgs>
   exercise?: boolean | Prisma.ExerciseDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["discoveryAttempt"]>
 
 export type DiscoveryAttemptSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   userId?: boolean
+  programId?: boolean
   exerciseId?: boolean
   mode?: boolean
   status?: boolean
@@ -952,12 +1156,14 @@ export type DiscoveryAttemptSelectUpdateManyAndReturn<ExtArgs extends runtime.Ty
   completedAt?: boolean
   updatedAt?: boolean
   user?: boolean | Prisma.DiscoveryAttempt$userArgs<ExtArgs>
+  program?: boolean | Prisma.ProgramDefaultArgs<ExtArgs>
   exercise?: boolean | Prisma.ExerciseDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["discoveryAttempt"]>
 
 export type DiscoveryAttemptSelectScalar = {
   id?: boolean
   userId?: boolean
+  programId?: boolean
   exerciseId?: boolean
   mode?: boolean
   status?: boolean
@@ -969,19 +1175,22 @@ export type DiscoveryAttemptSelectScalar = {
   updatedAt?: boolean
 }
 
-export type DiscoveryAttemptOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "exerciseId" | "mode" | "status" | "claimTokenHash" | "claimExpiresAt" | "startedAt" | "deadlineAt" | "completedAt" | "updatedAt", ExtArgs["result"]["discoveryAttempt"]>
+export type DiscoveryAttemptOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "programId" | "exerciseId" | "mode" | "status" | "claimTokenHash" | "claimExpiresAt" | "startedAt" | "deadlineAt" | "completedAt" | "updatedAt", ExtArgs["result"]["discoveryAttempt"]>
 export type DiscoveryAttemptInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.DiscoveryAttempt$userArgs<ExtArgs>
+  program?: boolean | Prisma.ProgramDefaultArgs<ExtArgs>
   exercise?: boolean | Prisma.ExerciseDefaultArgs<ExtArgs>
   questions?: boolean | Prisma.DiscoveryAttempt$questionsArgs<ExtArgs>
   _count?: boolean | Prisma.DiscoveryAttemptCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type DiscoveryAttemptIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.DiscoveryAttempt$userArgs<ExtArgs>
+  program?: boolean | Prisma.ProgramDefaultArgs<ExtArgs>
   exercise?: boolean | Prisma.ExerciseDefaultArgs<ExtArgs>
 }
 export type DiscoveryAttemptIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.DiscoveryAttempt$userArgs<ExtArgs>
+  program?: boolean | Prisma.ProgramDefaultArgs<ExtArgs>
   exercise?: boolean | Prisma.ExerciseDefaultArgs<ExtArgs>
 }
 
@@ -989,12 +1198,14 @@ export type $DiscoveryAttemptPayload<ExtArgs extends runtime.Types.Extensions.In
   name: "DiscoveryAttempt"
   objects: {
     user: Prisma.$UserPayload<ExtArgs> | null
+    program: Prisma.$ProgramPayload<ExtArgs>
     exercise: Prisma.$ExercisePayload<ExtArgs>
     questions: Prisma.$DiscoveryAttemptQuestionPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     userId: string | null
+    programId: string
     exerciseId: string
     mode: $Enums.AttemptMode
     status: $Enums.AttemptStatus
@@ -1399,6 +1610,7 @@ readonly fields: DiscoveryAttemptFieldRefs;
 export interface Prisma__DiscoveryAttemptClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   user<T extends Prisma.DiscoveryAttempt$userArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.DiscoveryAttempt$userArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  program<T extends Prisma.ProgramDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ProgramDefaultArgs<ExtArgs>>): Prisma.Prisma__ProgramClient<runtime.Types.Result.GetResult<Prisma.$ProgramPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   exercise<T extends Prisma.ExerciseDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ExerciseDefaultArgs<ExtArgs>>): Prisma.Prisma__ExerciseClient<runtime.Types.Result.GetResult<Prisma.$ExercisePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   questions<T extends Prisma.DiscoveryAttempt$questionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.DiscoveryAttempt$questionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DiscoveryAttemptQuestionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
@@ -1432,6 +1644,7 @@ export interface Prisma__DiscoveryAttemptClient<T, Null = never, ExtArgs extends
 export interface DiscoveryAttemptFieldRefs {
   readonly id: Prisma.FieldRef<"DiscoveryAttempt", 'String'>
   readonly userId: Prisma.FieldRef<"DiscoveryAttempt", 'String'>
+  readonly programId: Prisma.FieldRef<"DiscoveryAttempt", 'String'>
   readonly exerciseId: Prisma.FieldRef<"DiscoveryAttempt", 'String'>
   readonly mode: Prisma.FieldRef<"DiscoveryAttempt", 'AttemptMode'>
   readonly status: Prisma.FieldRef<"DiscoveryAttempt", 'AttemptStatus'>

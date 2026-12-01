@@ -20,8 +20,8 @@ export default function TarifsPage() {
             Les offres sont en cours de définition.
           </h1>
           <p className="mt-8 max-w-2xl text-lg leading-8 text-[#524344]">
-            Les prix, les limites gratuites et un éventuel abonnement ne sont pas encore fixés.
-            Aucun paiement n&apos;est proposé pour le moment.
+            Les prix et les limites gratuites ne sont pas encore fixés.
+            Stripe Checkout est retenu, mais aucun paiement n&apos;est proposé pour le moment.
           </p>
         </div>
       </section>
