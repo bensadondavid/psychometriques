@@ -1,4 +1,5 @@
 import { SeverityNumber } from "@opentelemetry/api-logs";
+import * as Sentry from "@sentry/nextjs";
 import { after } from "next/server";
 
 import {
@@ -116,6 +117,8 @@ export async function POST(request: Request) {
       adminUserId: authorization.userId,
       error,
     });
+    // La réponse HTTP masque l'exception : on la signale sans joindre les figures SVG.
+    Sentry.captureException(error);
     if (analyticsAllowed) {
       emitImportOutcomeLog("question figure import failed", SeverityNumber.ERROR, {
         figure_count: figures.length,

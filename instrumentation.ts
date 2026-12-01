@@ -2,6 +2,7 @@ import { SeverityNumber } from "@opentelemetry/api-logs";
 import { OTLPLogExporter } from "@opentelemetry/exporter-logs-otlp-http";
 import { resourceFromAttributes } from "@opentelemetry/resources";
 import { BatchLogRecordProcessor, LoggerProvider } from "@opentelemetry/sdk-logs";
+import * as Sentry from "@sentry/nextjs";
 
 const projectToken = process.env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN;
 const posthogHost = process.env.NEXT_PUBLIC_POSTHOG_HOST;
@@ -39,9 +40,13 @@ export const loggerProvider =
 
 const importLogger = loggerProvider?.getLogger("posthog-import-outcomes");
 
-export function register() {
-  // Import outcome logs are emitted explicitly after checking consent.
+export async function register() {
+  // Chaque runtime charge sa configuration Sentry ; les journaux PostHog restent soumis au consentement.
+  if (process.env.NEXT_RUNTIME === "nodejs") await import("./sentry.server.config");
+  if (process.env.NEXT_RUNTIME === "edge") await import("./sentry.edge.config");
 }
+
+export const onRequestError = Sentry.captureRequestError;
 
 export function emitImportOutcomeLog(
   body: string,

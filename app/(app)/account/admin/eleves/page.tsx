@@ -72,6 +72,7 @@ export default async function AdminStudentsPage({ searchParams }: { searchParams
   let weeks: WeekRow[] = [];
   let tests: TestRow[] = [];
   let finished: FinishedRow[] = [];
+  let paymentTotals: { currency: "EUR" | "ILS"; minor: number }[] = [];
   let schemaReady = false;
   let resultsReady = false;
   if (selectedStudent && selectedProgram) {
@@ -192,6 +193,14 @@ export default async function AdminStudentsPage({ searchParams }: { searchParams
           AND t.status = 'COMPLETED'
         GROUP BY t.kind ORDER BY t.kind`;
     }
+    // Agrégation par devise : un paiement ILS ne devient jamais un montant EUR calculé par l'application.
+    const paymentGroups = await prisma.stripePayment.groupBy({
+      by: ["chargedCurrency"], where: { userId: selectedStudent.id,
+        status: { in: ["PAID", "PARTIALLY_REFUNDED", "REFUNDED"] } },
+      _sum: { chargedAmountMinor: true, refundedAmountMinor: true },
+    });
+    paymentTotals = paymentGroups.map((item) => ({ currency: item.chargedCurrency,
+      minor: (item._sum.chargedAmountMinor ?? 0) - (item._sum.refundedAmountMinor ?? 0) }));
   }
 
   return <main className="space-y-7 p-5 md:p-8">
@@ -222,7 +231,10 @@ export default async function AdminStudentsPage({ searchParams }: { searchParams
         <div className="border border-border bg-card p-5"><h2 className="font-serif text-xl text-primary">Accès aux programmes</h2>
           {access.length ? <ul className="mt-3 space-y-2 text-sm">{access.map((item) => <li key={item.program.name}>{item.program.name} · {!item.revokedAt && item.startsAt <= new Date() && item.endsAt > new Date() ? "Actif" : item.revokedAt ? "Révoqué" : item.startsAt > new Date() ? "À venir" : "Expiré"} · jusqu’au {item.endsAt.toLocaleDateString("fr-FR")}</li>)}</ul> : <p className="mt-3 text-sm text-muted-foreground">Aucun accès enregistré.</p>}
           <p className="mt-3 text-xs text-muted-foreground">Un droit d’accès ne prouve pas qu’un paiement a été effectué.</p></div>
-        <div className="border border-border bg-card p-5"><h2 className="font-serif text-xl text-primary">Total des paiements</h2><p className="mt-3 font-serif text-2xl">Indisponible</p><p className="mt-2 text-sm text-muted-foreground">Aucun historique de paiements confirmés n’est encore enregistré.</p></div>
+        <div className="border border-border bg-card p-5"><h2 className="font-serif text-xl text-primary">Total des paiements</h2>
+          {paymentTotals.length ? <ul className="mt-3 space-y-1 font-serif text-2xl">{paymentTotals.map((item) => <li key={item.currency}>{new Intl.NumberFormat("fr-FR", { style: "currency", currency: item.currency }).format(item.minor / 100)}</li>)}</ul>
+            : <p className="mt-3 text-sm text-muted-foreground">Aucun paiement Stripe confirmé.</p>}
+          <p className="mt-2 text-xs text-muted-foreground">Montants facturés, remboursements déduits, regroupés par devise.</p></div>
       </section>
       <section className="grid gap-4 md:grid-cols-2" aria-label="Séries terminées">
         {(["EXERCISE", "TEST"] as const).map((kind) => {

@@ -1,3 +1,4 @@
+import * as Sentry from "@sentry/nextjs";
 import { MAX_HTTP_BYTES, readBoundedJson } from "./unified-request";
 import {
   parseImportInput,
@@ -99,6 +100,8 @@ export function createUnifiedImportHandler(deps: Dependencies) {
       const result = await deps.persist(validation);
       return json({ ok: true, result, summary: validation.summary });
     } catch (error) {
+      // Cet échec est converti en réponse 500 et ne remonte pas au hook Next.js.
+      Sentry.captureException(error);
       console.error("unified_csv_import_failed", {
         error: error instanceof Error ? error.name : "UnknownError",
       });

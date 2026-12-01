@@ -10,7 +10,7 @@
 - `StudyGoal` est unique par utilisateur, et `StudySession` est actuellement créée manuellement. Ce modèle ne représente pas correctement un planning calculé pour plusieurs examens accessibles à un même compte.
 - La sélection peut déjà s'appuyer sur le programme, le thème (`QuestionChapter`), le domaine et la difficulté. `Question.subTheme` est une description plus détaillée, pas une clé de regroupement obligatoire. Les questions publiées couvrent 913 libellés distincts en Psychométriques, 1 322 en AMIRNET et 14 en YAELNET ; cette diversité ne constitue ni un défaut éditorial ni un blocage pour un premier planning par thème.
 - Les chapitres Psychométriques sont rattachés à une matière ; les trois chapitres AMIRNET et les trois YAELNET ne le sont pas. `LessonChapter` a des liens Psychométriques, mais aucun lien AMIRNET ou YAELNET à ce jour.
-- Les tables `AiPolicy`, `AiPolicyChange` et `AiRun` existent, mais aucun modèle ni routage IA n'est activé. Sentry n'est pas encore intégré. `instrumentation.ts` sert déjà aux journaux PostHog et devra être conservé lors de l'intégration Sentry.
+- Les tables `AiPolicy`, `AiPolicyChange` et `AiRun` existent, mais aucun modèle ni routage IA n'est activé. Sentry est intégré au code depuis le 1er décembre 2026, sans DSN de déploiement ni réception réelle encore vérifiés ; l'instrumentation PostHog est conservée.
 
 ## Structure appliquée et fonctions à construire
 
@@ -58,5 +58,5 @@ L'administration doit proposer une recherche paginée d'élève plutôt qu'un me
 1. Vérifier la couverture réelle des questions par thème et difficulté, et compléter les liens cours–chapitres–leçons utiles aux recommandations. Ne créer une taxonomie plus fine que si un besoin concret reste sans réponse.
 2. Le diff Prisma, les usages de la découverte et la conservation des données ont été vérifiés. Les tables existantes restent en place sous de nouveaux noms de modèles Prisma.
 3. La migration additive a été testée sur PostgreSQL isolé, puis appliquée à Neon `production` après vérification de la cible et des migrations. Le client Prisma a été régénéré.
-4. Intégrer Sentry aux différents runtimes en conservant l'instrumentation PostHog ; ne pas envoyer de réponses libres ni de conversations dans la télémétrie.
+4. Configurer le projet Sentry et vérifier un événement réel dans chaque runtime utile ; l'intégration locale conserve PostHog et exclut les réponses libres et conversations de la télémétrie.
 5. Construire Exercices, Tests et le moteur de révision, puis évaluer les modèles IA sur des cas pédagogiques revus avant activation des fonctions IA.

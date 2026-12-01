@@ -1,3 +1,4 @@
+import * as Sentry from "@sentry/nextjs";
 import { prisma } from "@/lib/database/prisma";
 import { publicPrograms } from "@/lib/content/catalog";
 
@@ -33,6 +34,8 @@ export async function getAccessiblePrograms(userId: string) {
       orderBy: [{ sortOrder: "asc" }, { name: "asc" }],
     });
   } catch (error) {
+    // Un échec de lecture ferme l'accès ; il doit néanmoins être visible en surveillance.
+    Sentry.captureException(error);
     console.error("Accessible programs lookup failed", error);
     return [];
   }
@@ -67,6 +70,7 @@ export async function getProgramAuthorization(
     return { allowed: access !== null, isAdmin: false };
   } catch (error) {
     // A missing migration or database outage must never expose paid content.
+    Sentry.captureException(error);
     console.error("Program access lookup failed", error);
     return { allowed: false, isAdmin: false };
   }

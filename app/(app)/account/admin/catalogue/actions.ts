@@ -1,5 +1,6 @@
 "use server";
 
+import * as Sentry from "@sentry/nextjs";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 
@@ -194,6 +195,8 @@ export async function changeQuestionPublication(formData: FormData) {
       return update.count === 1 ? submitted.operation : "stale";
     }, { isolationLevel: "Serializable" });
   } catch (error) {
+    // La redirection masque l'échec de publication ; conserver la pile sans les données éditoriales.
+    Sentry.captureException(error);
     console.error("catalog_question_update_failed", error);
   }
   revalidatePath("/account/admin/catalogue");
@@ -227,6 +230,7 @@ export async function changePassagePublication(formData: FormData) {
       return submitted.operation;
     }, { isolationLevel: "Serializable" });
   } catch (error) {
+    Sentry.captureException(error);
     console.error("catalog_passage_update_failed", error);
   }
   revalidatePath("/account/admin/catalogue");

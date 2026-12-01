@@ -1,4 +1,5 @@
 import { SeverityNumber } from "@opentelemetry/api-logs";
+import * as Sentry from "@sentry/nextjs";
 import { after } from "next/server";
 
 import {
@@ -139,6 +140,8 @@ export async function POST(request: Request) {
       kind: input.kind,
       error,
     });
+    // La réponse HTTP masque l'exception : on la signale une fois, sans joindre le lot CSV.
+    Sentry.captureException(error);
     if (analyticsAllowed) {
       emitImportOutcomeLog("question import failed", SeverityNumber.ERROR, {
         import_kind: input.kind,

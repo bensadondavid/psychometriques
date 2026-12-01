@@ -17,6 +17,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 - The project owner acts as architect. Implement decisions already made, give a reasoned technical opinion, and surface product choices that genuinely remain open.
 - Inspect the working tree before editing and preserve unrelated or unfinished changes.
 - Comment each new handwritten source file and explain the purpose of non-obvious tables, relations and business rules in French. Keep comments accurate when behavior changes. For generated Prisma files, document the source schema instead of editing generated output.
+- Pour chaque nouveau fichier ou modification, vérifier si ses erreurs sont déjà captées par Sentry. Signaler explicitement les erreurs récupérées puis masquées dans les parcours critiques, sans envoyer réponses, courriels, formulaires, jetons ou contenu IA. Garder la configuration Sentry et sa documentation à jour ; ne pas multiplier les captures d'une même erreur.
 - Use pnpm and the existing project scripts. Do not add another package manager lockfile.
 
 ## Product
