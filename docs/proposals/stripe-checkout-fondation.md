@@ -10,6 +10,8 @@
 
 ## Tables appliquées à Neon
 
+La migration additive `20261202120000_admin_billing_catalog` ajoute `BillingOffer` (brouillon et prix courants) et `BillingPrice` (identifiants historiques et programmes vendus). Elle a été validée sur PostgreSQL local puis appliquée à Neon production le 2 décembre 2026 après autorisation. Vérification : 18/18 migrations appliquées, nouvelles tables vides.
+
 - `StripeCustomer` : correspondance unique entre compte élève et client Stripe.
 - `StripeSubscription` : abonnement Stripe, propriétaire, client, prix, devise, état et période. L'offre est conservée comme clé de référence, à valider avant création de Checkout.
 - `StripePayment` : PaymentIntent, facture éventuelle, montant facturé et devise EUR/ILS, remboursement et montant EUR réellement réglé lorsqu'il est disponible. Le total payé devra tenir compte des paiements confirmés et des remboursements ; afficher séparément la devise facturée et le montant EUR réglé.
@@ -17,6 +19,18 @@
 - `ProgramAccess` reste la seule table de droits. Une souscription couvrant plusieurs programmes peut désormais fournir plusieurs droits, un par programme. Le retour navigateur depuis Checkout ne doit jamais ouvrir les droits.
 
 ## Flux codé, à vérifier avec Stripe Test avant activation
+
+### Où lire le code
+
+| Fichier | Rôle |
+| --- | --- |
+| `app/api/webhooks/stripe/route.ts` | Adresse HTTP appelée par Stripe : limite la taille, vérifie la signature, refuse ou accuse réception. |
+| `lib/billing/stripe-webhook.ts` | Règles métier du webhook : relit Stripe, vérifie les paiements, écrit les abonnements, remboursements et droits dans une transaction. |
+| `StripeWebhookEvent` dans `prisma/schema.prisma` | Journal des identifiants d'événements pour traiter une livraison répétée une seule fois. |
+| `app/api/checkout/stripe/route.ts` | Crée une session de paiement pour un élève et un tarif publiés. |
+| `app/(app)/account/admin/tarifs/actions.ts` | Enregistre un brouillon, publie les prix EUR/ILS ou retire une offre de la vente. |
+
+La route HTTP et le service webhook ont donc des noms proches, mais des responsabilités différentes. Le retour de Checkout ne modifie jamais les droits : seul le traitement serveur d'un paiement confirmé le fait.
 
 1. L'élève authentifié choisit une offre configurée et EUR ou ILS. Le serveur vérifie le prix récurrent réel chez Stripe ; aucun montant ni identifiant de prix du navigateur n'est accepté. Une session ouverte pour le même choix est réutilisée, et un droit déjà actif bloque un nouvel achat qui chevauche ce programme.
    Les montants publics affichés sont lus chez Stripe et mis en cache cinq minutes ; la création de Checkout revérifie le prix en direct.
@@ -32,7 +46,7 @@ Le fichier `.env` contient les emplacements vides, avec Checkout désactivé par
 - `STRIPE_SECRET_KEY` : clé secrète Stripe, uniquement côté serveur.
 - `STRIPE_WEBHOOK_SECRET` : secret de signature du point de terminaison `/api/webhooks/stripe`.
 - `STRIPE_CHECKOUT_BASE_URL` : origine publique HTTPS du site, sans chemin.
-- `STRIPE_OFFER_CATALOG_JSON` : liste serveur des seules offres approuvées. Exemple **fictif**, avec identifiants à remplacer : `[{"key":"psychometriques","programSlugs":["psychometriques"],"prices":{"EUR":"price_EUR_EXEMPLE","ILS":"price_ILS_EXEMPLE"}}]`. Les clés possibles sont `psychometriques`, `amirnet`, `yaelnet`, `langues`, `complet` ; aucun regroupement n'est présumé. Ne pas modifier ni supprimer le lien prix → programmes d'un abonnement actif sans procédure de migration.
+- Le catalogue est désormais saisi dans `/account/admin/tarifs` : brouillon avec programmes, périodicité et montants EUR/ILS, puis publication qui crée le produit et les prix Stripe. `STRIPE_OFFER_CATALOG_JSON` est abandonné. Les anciens prix restent en base avec leur correspondance de programmes pour les renouvellements et les webhooks. Une modification de montant ne change pas un abonnement déjà souscrit ; ce cas doit être géré dans Stripe avec l'accord du client si une hausse est envisagée.
 - `STRIPE_CHECKOUT_ENABLED` : `false` jusqu'à validation des offres, des conditions commerciales, du portail et des tests Stripe ; `true` seulement après contrôle.
 
 Configurer des événements **snapshot** `checkout.session.completed`, `customer.subscription.created`, `customer.subscription.updated`, `customer.subscription.deleted`, `customer.subscription.paused`, `customer.subscription.resumed`, `invoice.paid`, `invoice.payment_failed` et `charge.refunded` dans Stripe. Configurer le portail client dans le tableau Stripe, notamment ses règles d'annulation. Le webhook doit être enregistré à l'URL HTTPS publique `/api/webhooks/stripe` avec son secret propre à l'environnement test ou production.

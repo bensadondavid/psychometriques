@@ -963,3 +963,38 @@ model StripeWebhookEvent {
   @@index([status, receivedAt])
   @@map("stripe_webhook_event")
 }
+
+// Offre administrable : les montants restent des brouillons jusqu'à publication sur Stripe.
+// Après la première publication, programmes et périodicité sont figés pour protéger les droits historiques.
+model BillingOffer {
+  key              String         @id
+  title            String
+  programSlugs     String[]
+  interval         String         @default("month")
+  eurAmountMinor   Int?
+  ilsAmountMinor   Int?
+  stripeProductId  String?        @unique
+  currentEurPrice  String?
+  currentIlsPrice  String?
+  published        Boolean        @default(false)
+  createdAt        DateTime       @default(now())
+  updatedAt        DateTime       @updatedAt
+  prices           BillingPrice[]
+
+  @@map("billing_offer")
+}
+
+// Chaque prix Stripe historique garde sa devise et les droits vendus à sa création.
+// Le webhook peut ainsi traiter un renouvellement après une modification du tarif courant.
+model BillingPrice {
+  stripePriceId String          @id
+  offerKey      String
+  offer         BillingOffer    @relation(fields: [offerKey], references: [key], onDelete: Restrict)
+  currency      PaymentCurrency
+  amountMinor   Int
+  programSlugs  String[]
+  createdAt     DateTime        @default(now())
+
+  @@index([offerKey, currency])
+  @@map("billing_price")
+}

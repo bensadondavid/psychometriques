@@ -231,3 +231,13 @@ export type StripePayment = Prisma.StripePaymentModel
  * 
  */
 export type StripeWebhookEvent = Prisma.StripeWebhookEventModel
+/**
+ * Model BillingOffer
+ * 
+ */
+export type BillingOffer = Prisma.BillingOfferModel
+/**
+ * Model BillingPrice
+ * 
+ */
+export type BillingPrice = Prisma.BillingPriceModel

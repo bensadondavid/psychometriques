@@ -1,23 +1,27 @@
-// Le catalogue borne les prix et les programmes accordés par les webhooks Stripe.
+// Les brouillons et les catalogues incomplets ne sont jamais proposés à Checkout.
 import assert from "node:assert/strict";
 import test from "node:test";
-import { findOfferByPrice, readStripeCatalog } from "../lib/billing/stripe-catalog.ts";
+import { parseMoneyAmount, toPublicOffer } from "../lib/billing/catalog-rules.ts";
 
-const configured = JSON.stringify([{ key: "psychometriques", programSlugs: ["psychometriques"],
-  prices: { EUR: "price_EUR123", ILS: "price_ILS123" } }]);
+const valid = { key: "psychometriques", published: true, programSlugs: ["psychometriques"],
+  currentEurPrice: "price_eur", currentIlsPrice: "price_ils" };
 
-test("un prix EUR et un prix ILS identifient la même offre sans créer de conversion", () => {
-  const catalog = readStripeCatalog(configured);
-  assert.equal(catalog.length, 1);
-  assert.deepEqual(findOfferByPrice("price_ILS123", catalog), { offer: catalog[0], currency: "ILS" });
-  assert.equal(findOfferByPrice("price_unknown", catalog), null);
+test("seule une offre publiée avec deux prix distincts apparaît", () => {
+  assert.deepEqual(toPublicOffer(valid)?.prices, { EUR: "price_eur", ILS: "price_ils" });
+  assert.equal(toPublicOffer({ ...valid, published: false }), null);
+  assert.equal(toPublicOffer({ ...valid, currentIlsPrice: null }), null);
+  assert.equal(toPublicOffer({ ...valid, currentIlsPrice: "price_eur" }), null);
 });
 
-test("un catalogue ambigu ou un programme étranger est refusé", () => {
-  assert.throws(() => readStripeCatalog("not-json"));
-  assert.throws(() => readStripeCatalog(JSON.stringify([{ key: "complet", programSlugs: ["oulpan"],
-    prices: { EUR: "price_EUR123", ILS: "price_ILS123" } }])));
-  assert.throws(() => readStripeCatalog(JSON.stringify([JSON.parse(configured)[0], JSON.parse(configured)[0]])));
-  assert.throws(() => readStripeCatalog(JSON.stringify([{ key: "psychometriques", programSlugs: ["psychometriques"],
-    prices: { EUR: "price_same", ILS: "price_same" } }])));
+test("les programmes hors plateforme et les doublons sont exclus", () => {
+  assert.equal(toPublicOffer({ ...valid, programSlugs: ["oulpan"] }), null);
+  assert.equal(toPublicOffer({ ...valid, programSlugs: ["amirnet", "amirnet"] }), null);
+});
+
+test("les montants sont bornés et convertis sans arrondi implicite", () => {
+  assert.equal(parseMoneyAmount("25,50"), 2550);
+  assert.equal(parseMoneyAmount("25.5"), 2550);
+  assert.equal(parseMoneyAmount("0,99"), null);
+  assert.equal(parseMoneyAmount("25,555"), null);
+  assert.equal(parseMoneyAmount("100000,01"), null);
 });

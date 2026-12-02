@@ -7,6 +7,7 @@ import {
   GraduationCap,
   House,
   Settings,
+  Tags,
   Timer,
   UsersRound,
 } from "lucide-react";
@@ -36,6 +37,7 @@ type AppSidebarProps = {
 
 const adminPages = [
   { href: "/account/admin/eleves", label: "Suivi des élèves", icon: UsersRound },
+  { href: "/account/admin/tarifs", label: "Tarifs", icon: Tags },
   { href: "/account/admin/catalogue", label: "Catalogue pédagogique", icon: BookOpenCheck },
   { href: "/account/admin/decouvertes", label: "Séries découvertes", icon: ClipboardCheck },
   { href: "/account/admin/questions/import", label: "Import CSV et figures", icon: FileUp },
