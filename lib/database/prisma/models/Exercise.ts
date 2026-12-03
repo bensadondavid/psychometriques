@@ -27,11 +27,13 @@ export type AggregateExercise = {
 }
 
 export type ExerciseAvgAggregateOutputType = {
+  targetMinutes: number | null
   sortOrder: number | null
   timeLimitSeconds: number | null
 }
 
 export type ExerciseSumAggregateOutputType = {
+  targetMinutes: number | null
   sortOrder: number | null
   timeLimitSeconds: number | null
 }
@@ -46,6 +48,8 @@ export type ExerciseMinAggregateOutputType = {
   slug: string | null
   title: string | null
   instructions: string | null
+  objective: string | null
+  targetMinutes: number | null
   status: $Enums.ContentStatus | null
   sortOrder: number | null
   timeLimitSeconds: number | null
@@ -63,6 +67,8 @@ export type ExerciseMaxAggregateOutputType = {
   slug: string | null
   title: string | null
   instructions: string | null
+  objective: string | null
+  targetMinutes: number | null
   status: $Enums.ContentStatus | null
   sortOrder: number | null
   timeLimitSeconds: number | null
@@ -80,6 +86,8 @@ export type ExerciseCountAggregateOutputType = {
   slug: number
   title: number
   instructions: number
+  objective: number
+  targetMinutes: number
   status: number
   sortOrder: number
   timeLimitSeconds: number
@@ -90,11 +98,13 @@ export type ExerciseCountAggregateOutputType = {
 
 
 export type ExerciseAvgAggregateInputType = {
+  targetMinutes?: true
   sortOrder?: true
   timeLimitSeconds?: true
 }
 
 export type ExerciseSumAggregateInputType = {
+  targetMinutes?: true
   sortOrder?: true
   timeLimitSeconds?: true
 }
@@ -109,6 +119,8 @@ export type ExerciseMinAggregateInputType = {
   slug?: true
   title?: true
   instructions?: true
+  objective?: true
+  targetMinutes?: true
   status?: true
   sortOrder?: true
   timeLimitSeconds?: true
@@ -126,6 +138,8 @@ export type ExerciseMaxAggregateInputType = {
   slug?: true
   title?: true
   instructions?: true
+  objective?: true
+  targetMinutes?: true
   status?: true
   sortOrder?: true
   timeLimitSeconds?: true
@@ -143,6 +157,8 @@ export type ExerciseCountAggregateInputType = {
   slug?: true
   title?: true
   instructions?: true
+  objective?: true
+  targetMinutes?: true
   status?: true
   sortOrder?: true
   timeLimitSeconds?: true
@@ -247,6 +263,8 @@ export type ExerciseGroupByOutputType = {
   slug: string
   title: string
   instructions: string | null
+  objective: string | null
+  targetMinutes: number | null
   status: $Enums.ContentStatus
   sortOrder: number
   timeLimitSeconds: number | null
@@ -287,6 +305,8 @@ export type ExerciseWhereInput = {
   slug?: Prisma.StringFilter<"Exercise"> | string
   title?: Prisma.StringFilter<"Exercise"> | string
   instructions?: Prisma.StringNullableFilter<"Exercise"> | string | null
+  objective?: Prisma.StringNullableFilter<"Exercise"> | string | null
+  targetMinutes?: Prisma.IntNullableFilter<"Exercise"> | number | null
   status?: Prisma.EnumContentStatusFilter<"Exercise"> | $Enums.ContentStatus
   sortOrder?: Prisma.IntFilter<"Exercise"> | number
   timeLimitSeconds?: Prisma.IntNullableFilter<"Exercise"> | number | null
@@ -311,6 +331,8 @@ export type ExerciseOrderByWithRelationInput = {
   slug?: Prisma.SortOrder
   title?: Prisma.SortOrder
   instructions?: Prisma.SortOrderInput | Prisma.SortOrder
+  objective?: Prisma.SortOrderInput | Prisma.SortOrder
+  targetMinutes?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   sortOrder?: Prisma.SortOrder
   timeLimitSeconds?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -340,6 +362,8 @@ export type ExerciseWhereUniqueInput = Prisma.AtLeast<{
   slug?: Prisma.StringFilter<"Exercise"> | string
   title?: Prisma.StringFilter<"Exercise"> | string
   instructions?: Prisma.StringNullableFilter<"Exercise"> | string | null
+  objective?: Prisma.StringNullableFilter<"Exercise"> | string | null
+  targetMinutes?: Prisma.IntNullableFilter<"Exercise"> | number | null
   status?: Prisma.EnumContentStatusFilter<"Exercise"> | $Enums.ContentStatus
   sortOrder?: Prisma.IntFilter<"Exercise"> | number
   timeLimitSeconds?: Prisma.IntNullableFilter<"Exercise"> | number | null
@@ -364,6 +388,8 @@ export type ExerciseOrderByWithAggregationInput = {
   slug?: Prisma.SortOrder
   title?: Prisma.SortOrder
   instructions?: Prisma.SortOrderInput | Prisma.SortOrder
+  objective?: Prisma.SortOrderInput | Prisma.SortOrder
+  targetMinutes?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   sortOrder?: Prisma.SortOrder
   timeLimitSeconds?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -389,6 +415,8 @@ export type ExerciseScalarWhereWithAggregatesInput = {
   slug?: Prisma.StringWithAggregatesFilter<"Exercise"> | string
   title?: Prisma.StringWithAggregatesFilter<"Exercise"> | string
   instructions?: Prisma.StringNullableWithAggregatesFilter<"Exercise"> | string | null
+  objective?: Prisma.StringNullableWithAggregatesFilter<"Exercise"> | string | null
+  targetMinutes?: Prisma.IntNullableWithAggregatesFilter<"Exercise"> | number | null
   status?: Prisma.EnumContentStatusWithAggregatesFilter<"Exercise"> | $Enums.ContentStatus
   sortOrder?: Prisma.IntWithAggregatesFilter<"Exercise"> | number
   timeLimitSeconds?: Prisma.IntNullableWithAggregatesFilter<"Exercise"> | number | null
@@ -402,6 +430,8 @@ export type ExerciseCreateInput = {
   slug: string
   title: string
   instructions?: string | null
+  objective?: string | null
+  targetMinutes?: number | null
   status?: $Enums.ContentStatus
   sortOrder?: number
   timeLimitSeconds?: number | null
@@ -426,6 +456,8 @@ export type ExerciseUncheckedCreateInput = {
   slug: string
   title: string
   instructions?: string | null
+  objective?: string | null
+  targetMinutes?: number | null
   status?: $Enums.ContentStatus
   sortOrder?: number
   timeLimitSeconds?: number | null
@@ -442,6 +474,8 @@ export type ExerciseUpdateInput = {
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   instructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  objective?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  targetMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumContentStatusFieldUpdateOperationsInput | $Enums.ContentStatus
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   timeLimitSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -466,6 +500,8 @@ export type ExerciseUncheckedUpdateInput = {
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   instructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  objective?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  targetMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumContentStatusFieldUpdateOperationsInput | $Enums.ContentStatus
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   timeLimitSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -486,6 +522,8 @@ export type ExerciseCreateManyInput = {
   slug: string
   title: string
   instructions?: string | null
+  objective?: string | null
+  targetMinutes?: number | null
   status?: $Enums.ContentStatus
   sortOrder?: number
   timeLimitSeconds?: number | null
@@ -499,6 +537,8 @@ export type ExerciseUpdateManyMutationInput = {
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   instructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  objective?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  targetMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumContentStatusFieldUpdateOperationsInput | $Enums.ContentStatus
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   timeLimitSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -516,6 +556,8 @@ export type ExerciseUncheckedUpdateManyInput = {
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   instructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  objective?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  targetMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumContentStatusFieldUpdateOperationsInput | $Enums.ContentStatus
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   timeLimitSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -553,6 +595,8 @@ export type ExerciseCountOrderByAggregateInput = {
   slug?: Prisma.SortOrder
   title?: Prisma.SortOrder
   instructions?: Prisma.SortOrder
+  objective?: Prisma.SortOrder
+  targetMinutes?: Prisma.SortOrder
   status?: Prisma.SortOrder
   sortOrder?: Prisma.SortOrder
   timeLimitSeconds?: Prisma.SortOrder
@@ -561,6 +605,7 @@ export type ExerciseCountOrderByAggregateInput = {
 }
 
 export type ExerciseAvgOrderByAggregateInput = {
+  targetMinutes?: Prisma.SortOrder
   sortOrder?: Prisma.SortOrder
   timeLimitSeconds?: Prisma.SortOrder
 }
@@ -575,6 +620,8 @@ export type ExerciseMaxOrderByAggregateInput = {
   slug?: Prisma.SortOrder
   title?: Prisma.SortOrder
   instructions?: Prisma.SortOrder
+  objective?: Prisma.SortOrder
+  targetMinutes?: Prisma.SortOrder
   status?: Prisma.SortOrder
   sortOrder?: Prisma.SortOrder
   timeLimitSeconds?: Prisma.SortOrder
@@ -592,6 +639,8 @@ export type ExerciseMinOrderByAggregateInput = {
   slug?: Prisma.SortOrder
   title?: Prisma.SortOrder
   instructions?: Prisma.SortOrder
+  objective?: Prisma.SortOrder
+  targetMinutes?: Prisma.SortOrder
   status?: Prisma.SortOrder
   sortOrder?: Prisma.SortOrder
   timeLimitSeconds?: Prisma.SortOrder
@@ -600,6 +649,7 @@ export type ExerciseMinOrderByAggregateInput = {
 }
 
 export type ExerciseSumOrderByAggregateInput = {
+  targetMinutes?: Prisma.SortOrder
   sortOrder?: Prisma.SortOrder
   timeLimitSeconds?: Prisma.SortOrder
 }
@@ -844,6 +894,8 @@ export type ExerciseCreateWithoutProgramInput = {
   slug: string
   title: string
   instructions?: string | null
+  objective?: string | null
+  targetMinutes?: number | null
   status?: $Enums.ContentStatus
   sortOrder?: number
   timeLimitSeconds?: number | null
@@ -866,6 +918,8 @@ export type ExerciseUncheckedCreateWithoutProgramInput = {
   slug: string
   title: string
   instructions?: string | null
+  objective?: string | null
+  targetMinutes?: number | null
   status?: $Enums.ContentStatus
   sortOrder?: number
   timeLimitSeconds?: number | null
@@ -915,6 +969,8 @@ export type ExerciseScalarWhereInput = {
   slug?: Prisma.StringFilter<"Exercise"> | string
   title?: Prisma.StringFilter<"Exercise"> | string
   instructions?: Prisma.StringNullableFilter<"Exercise"> | string | null
+  objective?: Prisma.StringNullableFilter<"Exercise"> | string | null
+  targetMinutes?: Prisma.IntNullableFilter<"Exercise"> | number | null
   status?: Prisma.EnumContentStatusFilter<"Exercise"> | $Enums.ContentStatus
   sortOrder?: Prisma.IntFilter<"Exercise"> | number
   timeLimitSeconds?: Prisma.IntNullableFilter<"Exercise"> | number | null
@@ -928,6 +984,8 @@ export type ExerciseCreateWithoutCourseInput = {
   slug: string
   title: string
   instructions?: string | null
+  objective?: string | null
+  targetMinutes?: number | null
   status?: $Enums.ContentStatus
   sortOrder?: number
   timeLimitSeconds?: number | null
@@ -949,6 +1007,8 @@ export type ExerciseUncheckedCreateWithoutCourseInput = {
   slug: string
   title: string
   instructions?: string | null
+  objective?: string | null
+  targetMinutes?: number | null
   status?: $Enums.ContentStatus
   sortOrder?: number
   timeLimitSeconds?: number | null
@@ -991,6 +1051,8 @@ export type ExerciseCreateWithoutLessonInput = {
   slug: string
   title: string
   instructions?: string | null
+  objective?: string | null
+  targetMinutes?: number | null
   status?: $Enums.ContentStatus
   sortOrder?: number
   timeLimitSeconds?: number | null
@@ -1012,6 +1074,8 @@ export type ExerciseUncheckedCreateWithoutLessonInput = {
   slug: string
   title: string
   instructions?: string | null
+  objective?: string | null
+  targetMinutes?: number | null
   status?: $Enums.ContentStatus
   sortOrder?: number
   timeLimitSeconds?: number | null
@@ -1054,6 +1118,8 @@ export type ExerciseCreateWithoutChapterInput = {
   slug: string
   title: string
   instructions?: string | null
+  objective?: string | null
+  targetMinutes?: number | null
   status?: $Enums.ContentStatus
   sortOrder?: number
   timeLimitSeconds?: number | null
@@ -1075,6 +1141,8 @@ export type ExerciseUncheckedCreateWithoutChapterInput = {
   slug: string
   title: string
   instructions?: string | null
+  objective?: string | null
+  targetMinutes?: number | null
   status?: $Enums.ContentStatus
   sortOrder?: number
   timeLimitSeconds?: number | null
@@ -1117,6 +1185,8 @@ export type ExerciseCreateWithoutQuestionsInput = {
   slug: string
   title: string
   instructions?: string | null
+  objective?: string | null
+  targetMinutes?: number | null
   status?: $Enums.ContentStatus
   sortOrder?: number
   timeLimitSeconds?: number | null
@@ -1140,6 +1210,8 @@ export type ExerciseUncheckedCreateWithoutQuestionsInput = {
   slug: string
   title: string
   instructions?: string | null
+  objective?: string | null
+  targetMinutes?: number | null
   status?: $Enums.ContentStatus
   sortOrder?: number
   timeLimitSeconds?: number | null
@@ -1171,6 +1243,8 @@ export type ExerciseUpdateWithoutQuestionsInput = {
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   instructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  objective?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  targetMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumContentStatusFieldUpdateOperationsInput | $Enums.ContentStatus
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   timeLimitSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -1194,6 +1268,8 @@ export type ExerciseUncheckedUpdateWithoutQuestionsInput = {
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   instructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  objective?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  targetMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumContentStatusFieldUpdateOperationsInput | $Enums.ContentStatus
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   timeLimitSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -1209,6 +1285,8 @@ export type ExerciseCreateWithoutDiscoveryAttemptsInput = {
   slug: string
   title: string
   instructions?: string | null
+  objective?: string | null
+  targetMinutes?: number | null
   status?: $Enums.ContentStatus
   sortOrder?: number
   timeLimitSeconds?: number | null
@@ -1232,6 +1310,8 @@ export type ExerciseUncheckedCreateWithoutDiscoveryAttemptsInput = {
   slug: string
   title: string
   instructions?: string | null
+  objective?: string | null
+  targetMinutes?: number | null
   status?: $Enums.ContentStatus
   sortOrder?: number
   timeLimitSeconds?: number | null
@@ -1263,6 +1343,8 @@ export type ExerciseUpdateWithoutDiscoveryAttemptsInput = {
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   instructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  objective?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  targetMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumContentStatusFieldUpdateOperationsInput | $Enums.ContentStatus
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   timeLimitSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -1286,6 +1368,8 @@ export type ExerciseUncheckedUpdateWithoutDiscoveryAttemptsInput = {
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   instructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  objective?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  targetMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumContentStatusFieldUpdateOperationsInput | $Enums.ContentStatus
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   timeLimitSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -1301,6 +1385,8 @@ export type ExerciseCreateWithoutTrainingAttemptsInput = {
   slug: string
   title: string
   instructions?: string | null
+  objective?: string | null
+  targetMinutes?: number | null
   status?: $Enums.ContentStatus
   sortOrder?: number
   timeLimitSeconds?: number | null
@@ -1324,6 +1410,8 @@ export type ExerciseUncheckedCreateWithoutTrainingAttemptsInput = {
   slug: string
   title: string
   instructions?: string | null
+  objective?: string | null
+  targetMinutes?: number | null
   status?: $Enums.ContentStatus
   sortOrder?: number
   timeLimitSeconds?: number | null
@@ -1355,6 +1443,8 @@ export type ExerciseUpdateWithoutTrainingAttemptsInput = {
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   instructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  objective?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  targetMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumContentStatusFieldUpdateOperationsInput | $Enums.ContentStatus
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   timeLimitSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -1378,6 +1468,8 @@ export type ExerciseUncheckedUpdateWithoutTrainingAttemptsInput = {
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   instructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  objective?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  targetMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumContentStatusFieldUpdateOperationsInput | $Enums.ContentStatus
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   timeLimitSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -1396,6 +1488,8 @@ export type ExerciseCreateManyProgramInput = {
   slug: string
   title: string
   instructions?: string | null
+  objective?: string | null
+  targetMinutes?: number | null
   status?: $Enums.ContentStatus
   sortOrder?: number
   timeLimitSeconds?: number | null
@@ -1409,6 +1503,8 @@ export type ExerciseUpdateWithoutProgramInput = {
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   instructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  objective?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  targetMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumContentStatusFieldUpdateOperationsInput | $Enums.ContentStatus
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   timeLimitSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -1431,6 +1527,8 @@ export type ExerciseUncheckedUpdateWithoutProgramInput = {
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   instructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  objective?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  targetMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumContentStatusFieldUpdateOperationsInput | $Enums.ContentStatus
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   timeLimitSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -1450,6 +1548,8 @@ export type ExerciseUncheckedUpdateManyWithoutProgramInput = {
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   instructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  objective?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  targetMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumContentStatusFieldUpdateOperationsInput | $Enums.ContentStatus
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   timeLimitSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -1465,6 +1565,8 @@ export type ExerciseCreateManyCourseInput = {
   slug: string
   title: string
   instructions?: string | null
+  objective?: string | null
+  targetMinutes?: number | null
   status?: $Enums.ContentStatus
   sortOrder?: number
   timeLimitSeconds?: number | null
@@ -1478,6 +1580,8 @@ export type ExerciseUpdateWithoutCourseInput = {
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   instructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  objective?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  targetMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumContentStatusFieldUpdateOperationsInput | $Enums.ContentStatus
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   timeLimitSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -1499,6 +1603,8 @@ export type ExerciseUncheckedUpdateWithoutCourseInput = {
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   instructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  objective?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  targetMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumContentStatusFieldUpdateOperationsInput | $Enums.ContentStatus
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   timeLimitSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -1517,6 +1623,8 @@ export type ExerciseUncheckedUpdateManyWithoutCourseInput = {
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   instructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  objective?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  targetMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumContentStatusFieldUpdateOperationsInput | $Enums.ContentStatus
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   timeLimitSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -1532,6 +1640,8 @@ export type ExerciseCreateManyLessonInput = {
   slug: string
   title: string
   instructions?: string | null
+  objective?: string | null
+  targetMinutes?: number | null
   status?: $Enums.ContentStatus
   sortOrder?: number
   timeLimitSeconds?: number | null
@@ -1545,6 +1655,8 @@ export type ExerciseUpdateWithoutLessonInput = {
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   instructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  objective?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  targetMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumContentStatusFieldUpdateOperationsInput | $Enums.ContentStatus
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   timeLimitSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -1566,6 +1678,8 @@ export type ExerciseUncheckedUpdateWithoutLessonInput = {
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   instructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  objective?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  targetMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumContentStatusFieldUpdateOperationsInput | $Enums.ContentStatus
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   timeLimitSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -1584,6 +1698,8 @@ export type ExerciseUncheckedUpdateManyWithoutLessonInput = {
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   instructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  objective?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  targetMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumContentStatusFieldUpdateOperationsInput | $Enums.ContentStatus
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   timeLimitSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -1599,6 +1715,8 @@ export type ExerciseCreateManyChapterInput = {
   slug: string
   title: string
   instructions?: string | null
+  objective?: string | null
+  targetMinutes?: number | null
   status?: $Enums.ContentStatus
   sortOrder?: number
   timeLimitSeconds?: number | null
@@ -1612,6 +1730,8 @@ export type ExerciseUpdateWithoutChapterInput = {
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   instructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  objective?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  targetMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumContentStatusFieldUpdateOperationsInput | $Enums.ContentStatus
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   timeLimitSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -1633,6 +1753,8 @@ export type ExerciseUncheckedUpdateWithoutChapterInput = {
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   instructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  objective?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  targetMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumContentStatusFieldUpdateOperationsInput | $Enums.ContentStatus
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   timeLimitSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -1651,6 +1773,8 @@ export type ExerciseUncheckedUpdateManyWithoutChapterInput = {
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   instructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  objective?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  targetMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumContentStatusFieldUpdateOperationsInput | $Enums.ContentStatus
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   timeLimitSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -1717,6 +1841,8 @@ export type ExerciseSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   slug?: boolean
   title?: boolean
   instructions?: boolean
+  objective?: boolean
+  targetMinutes?: boolean
   status?: boolean
   sortOrder?: boolean
   timeLimitSeconds?: boolean
@@ -1742,6 +1868,8 @@ export type ExerciseSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exte
   slug?: boolean
   title?: boolean
   instructions?: boolean
+  objective?: boolean
+  targetMinutes?: boolean
   status?: boolean
   sortOrder?: boolean
   timeLimitSeconds?: boolean
@@ -1763,6 +1891,8 @@ export type ExerciseSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exte
   slug?: boolean
   title?: boolean
   instructions?: boolean
+  objective?: boolean
+  targetMinutes?: boolean
   status?: boolean
   sortOrder?: boolean
   timeLimitSeconds?: boolean
@@ -1784,6 +1914,8 @@ export type ExerciseSelectScalar = {
   slug?: boolean
   title?: boolean
   instructions?: boolean
+  objective?: boolean
+  targetMinutes?: boolean
   status?: boolean
   sortOrder?: boolean
   timeLimitSeconds?: boolean
@@ -1791,7 +1923,7 @@ export type ExerciseSelectScalar = {
   updatedAt?: boolean
 }
 
-export type ExerciseOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "programId" | "courseId" | "lessonId" | "chapterId" | "kind" | "slug" | "title" | "instructions" | "status" | "sortOrder" | "timeLimitSeconds" | "createdAt" | "updatedAt", ExtArgs["result"]["exercise"]>
+export type ExerciseOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "programId" | "courseId" | "lessonId" | "chapterId" | "kind" | "slug" | "title" | "instructions" | "objective" | "targetMinutes" | "status" | "sortOrder" | "timeLimitSeconds" | "createdAt" | "updatedAt", ExtArgs["result"]["exercise"]>
 export type ExerciseInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   program?: boolean | Prisma.ProgramDefaultArgs<ExtArgs>
   course?: boolean | Prisma.Exercise$courseArgs<ExtArgs>
@@ -1836,6 +1968,8 @@ export type $ExercisePayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     slug: string
     title: string
     instructions: string | null
+    objective: string | null
+    targetMinutes: number | null
     status: $Enums.ContentStatus
     sortOrder: number
     timeLimitSeconds: number | null
@@ -2280,6 +2414,8 @@ export interface ExerciseFieldRefs {
   readonly slug: Prisma.FieldRef<"Exercise", 'String'>
   readonly title: Prisma.FieldRef<"Exercise", 'String'>
   readonly instructions: Prisma.FieldRef<"Exercise", 'String'>
+  readonly objective: Prisma.FieldRef<"Exercise", 'String'>
+  readonly targetMinutes: Prisma.FieldRef<"Exercise", 'Int'>
   readonly status: Prisma.FieldRef<"Exercise", 'ContentStatus'>
   readonly sortOrder: Prisma.FieldRef<"Exercise", 'Int'>
   readonly timeLimitSeconds: Prisma.FieldRef<"Exercise", 'Int'>

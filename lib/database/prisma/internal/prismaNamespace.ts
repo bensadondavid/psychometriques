@@ -414,6 +414,10 @@ export const ModelName = {
   Passage: 'Passage',
   Question: 'Question',
   QuestionOption: 'QuestionOption',
+  Competency: 'Competency',
+  QuestionCompetency: 'QuestionCompetency',
+  CompetencyLesson: 'CompetencyLesson',
+  CompetencyProgress: 'CompetencyProgress',
   QuestionFigure: 'QuestionFigure',
   ExerciseQuestion: 'ExerciseQuestion',
   DiscoveryAttempt: 'DiscoveryAttempt',
@@ -422,6 +426,7 @@ export const ModelName = {
   QuestionHint: 'QuestionHint',
   TrainingAttempt: 'TrainingAttempt',
   TrainingAttemptQuestion: 'TrainingAttemptQuestion',
+  TrainingQuestionSnapshot: 'TrainingQuestionSnapshot',
   TrainingAnswer: 'TrainingAnswer',
   TrainingHelp: 'TrainingHelp',
   TrainingAttemptResult: 'TrainingAttemptResult',
@@ -452,7 +457,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "studyGoal" | "studySession" | "session" | "account" | "verification" | "passkey" | "program" | "course" | "lesson" | "programAccess" | "exercise" | "lessonChapter" | "questionChapter" | "passage" | "question" | "questionOption" | "questionFigure" | "exerciseQuestion" | "discoveryAttempt" | "discoveryAttemptQuestion" | "discoveryAttemptAnswer" | "questionHint" | "trainingAttempt" | "trainingAttemptQuestion" | "trainingAnswer" | "trainingHelp" | "trainingAttemptResult" | "revisionPreference" | "revisionPlan" | "revisionPlanSession" | "aiPolicy" | "aiPolicyChange" | "aiRun" | "stripeCustomer" | "stripeSubscription" | "stripePayment" | "stripeWebhookEvent" | "billingOffer" | "billingPrice"
+    modelProps: "user" | "studyGoal" | "studySession" | "session" | "account" | "verification" | "passkey" | "program" | "course" | "lesson" | "programAccess" | "exercise" | "lessonChapter" | "questionChapter" | "passage" | "question" | "questionOption" | "competency" | "questionCompetency" | "competencyLesson" | "competencyProgress" | "questionFigure" | "exerciseQuestion" | "discoveryAttempt" | "discoveryAttemptQuestion" | "discoveryAttemptAnswer" | "questionHint" | "trainingAttempt" | "trainingAttemptQuestion" | "trainingQuestionSnapshot" | "trainingAnswer" | "trainingHelp" | "trainingAttemptResult" | "revisionPreference" | "revisionPlan" | "revisionPlanSession" | "aiPolicy" | "aiPolicyChange" | "aiRun" | "stripeCustomer" | "stripeSubscription" | "stripePayment" | "stripeWebhookEvent" | "billingOffer" | "billingPrice"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1714,6 +1719,302 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    Competency: {
+      payload: Prisma.$CompetencyPayload<ExtArgs>
+      fields: Prisma.CompetencyFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.CompetencyFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CompetencyPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.CompetencyFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CompetencyPayload>
+        }
+        findFirst: {
+          args: Prisma.CompetencyFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CompetencyPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.CompetencyFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CompetencyPayload>
+        }
+        findMany: {
+          args: Prisma.CompetencyFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CompetencyPayload>[]
+        }
+        create: {
+          args: Prisma.CompetencyCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CompetencyPayload>
+        }
+        createMany: {
+          args: Prisma.CompetencyCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.CompetencyCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CompetencyPayload>[]
+        }
+        delete: {
+          args: Prisma.CompetencyDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CompetencyPayload>
+        }
+        update: {
+          args: Prisma.CompetencyUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CompetencyPayload>
+        }
+        deleteMany: {
+          args: Prisma.CompetencyDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.CompetencyUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.CompetencyUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CompetencyPayload>[]
+        }
+        upsert: {
+          args: Prisma.CompetencyUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CompetencyPayload>
+        }
+        aggregate: {
+          args: Prisma.CompetencyAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateCompetency>
+        }
+        groupBy: {
+          args: Prisma.CompetencyGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CompetencyGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.CompetencyCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CompetencyCountAggregateOutputType> | number
+        }
+      }
+    }
+    QuestionCompetency: {
+      payload: Prisma.$QuestionCompetencyPayload<ExtArgs>
+      fields: Prisma.QuestionCompetencyFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.QuestionCompetencyFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QuestionCompetencyPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.QuestionCompetencyFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QuestionCompetencyPayload>
+        }
+        findFirst: {
+          args: Prisma.QuestionCompetencyFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QuestionCompetencyPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.QuestionCompetencyFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QuestionCompetencyPayload>
+        }
+        findMany: {
+          args: Prisma.QuestionCompetencyFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QuestionCompetencyPayload>[]
+        }
+        create: {
+          args: Prisma.QuestionCompetencyCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QuestionCompetencyPayload>
+        }
+        createMany: {
+          args: Prisma.QuestionCompetencyCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.QuestionCompetencyCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QuestionCompetencyPayload>[]
+        }
+        delete: {
+          args: Prisma.QuestionCompetencyDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QuestionCompetencyPayload>
+        }
+        update: {
+          args: Prisma.QuestionCompetencyUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QuestionCompetencyPayload>
+        }
+        deleteMany: {
+          args: Prisma.QuestionCompetencyDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.QuestionCompetencyUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.QuestionCompetencyUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QuestionCompetencyPayload>[]
+        }
+        upsert: {
+          args: Prisma.QuestionCompetencyUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QuestionCompetencyPayload>
+        }
+        aggregate: {
+          args: Prisma.QuestionCompetencyAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateQuestionCompetency>
+        }
+        groupBy: {
+          args: Prisma.QuestionCompetencyGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.QuestionCompetencyGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.QuestionCompetencyCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.QuestionCompetencyCountAggregateOutputType> | number
+        }
+      }
+    }
+    CompetencyLesson: {
+      payload: Prisma.$CompetencyLessonPayload<ExtArgs>
+      fields: Prisma.CompetencyLessonFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.CompetencyLessonFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CompetencyLessonPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.CompetencyLessonFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CompetencyLessonPayload>
+        }
+        findFirst: {
+          args: Prisma.CompetencyLessonFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CompetencyLessonPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.CompetencyLessonFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CompetencyLessonPayload>
+        }
+        findMany: {
+          args: Prisma.CompetencyLessonFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CompetencyLessonPayload>[]
+        }
+        create: {
+          args: Prisma.CompetencyLessonCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CompetencyLessonPayload>
+        }
+        createMany: {
+          args: Prisma.CompetencyLessonCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.CompetencyLessonCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CompetencyLessonPayload>[]
+        }
+        delete: {
+          args: Prisma.CompetencyLessonDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CompetencyLessonPayload>
+        }
+        update: {
+          args: Prisma.CompetencyLessonUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CompetencyLessonPayload>
+        }
+        deleteMany: {
+          args: Prisma.CompetencyLessonDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.CompetencyLessonUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.CompetencyLessonUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CompetencyLessonPayload>[]
+        }
+        upsert: {
+          args: Prisma.CompetencyLessonUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CompetencyLessonPayload>
+        }
+        aggregate: {
+          args: Prisma.CompetencyLessonAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateCompetencyLesson>
+        }
+        groupBy: {
+          args: Prisma.CompetencyLessonGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CompetencyLessonGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.CompetencyLessonCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CompetencyLessonCountAggregateOutputType> | number
+        }
+      }
+    }
+    CompetencyProgress: {
+      payload: Prisma.$CompetencyProgressPayload<ExtArgs>
+      fields: Prisma.CompetencyProgressFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.CompetencyProgressFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CompetencyProgressPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.CompetencyProgressFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CompetencyProgressPayload>
+        }
+        findFirst: {
+          args: Prisma.CompetencyProgressFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CompetencyProgressPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.CompetencyProgressFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CompetencyProgressPayload>
+        }
+        findMany: {
+          args: Prisma.CompetencyProgressFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CompetencyProgressPayload>[]
+        }
+        create: {
+          args: Prisma.CompetencyProgressCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CompetencyProgressPayload>
+        }
+        createMany: {
+          args: Prisma.CompetencyProgressCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.CompetencyProgressCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CompetencyProgressPayload>[]
+        }
+        delete: {
+          args: Prisma.CompetencyProgressDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CompetencyProgressPayload>
+        }
+        update: {
+          args: Prisma.CompetencyProgressUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CompetencyProgressPayload>
+        }
+        deleteMany: {
+          args: Prisma.CompetencyProgressDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.CompetencyProgressUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.CompetencyProgressUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CompetencyProgressPayload>[]
+        }
+        upsert: {
+          args: Prisma.CompetencyProgressUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CompetencyProgressPayload>
+        }
+        aggregate: {
+          args: Prisma.CompetencyProgressAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateCompetencyProgress>
+        }
+        groupBy: {
+          args: Prisma.CompetencyProgressGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CompetencyProgressGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.CompetencyProgressCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CompetencyProgressCountAggregateOutputType> | number
+        }
+      }
+    }
     QuestionFigure: {
       payload: Prisma.$QuestionFigurePayload<ExtArgs>
       fields: Prisma.QuestionFigureFieldRefs
@@ -2303,6 +2604,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.TrainingAttemptQuestionCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.TrainingAttemptQuestionCountAggregateOutputType> | number
+        }
+      }
+    }
+    TrainingQuestionSnapshot: {
+      payload: Prisma.$TrainingQuestionSnapshotPayload<ExtArgs>
+      fields: Prisma.TrainingQuestionSnapshotFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.TrainingQuestionSnapshotFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrainingQuestionSnapshotPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.TrainingQuestionSnapshotFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrainingQuestionSnapshotPayload>
+        }
+        findFirst: {
+          args: Prisma.TrainingQuestionSnapshotFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrainingQuestionSnapshotPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.TrainingQuestionSnapshotFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrainingQuestionSnapshotPayload>
+        }
+        findMany: {
+          args: Prisma.TrainingQuestionSnapshotFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrainingQuestionSnapshotPayload>[]
+        }
+        create: {
+          args: Prisma.TrainingQuestionSnapshotCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrainingQuestionSnapshotPayload>
+        }
+        createMany: {
+          args: Prisma.TrainingQuestionSnapshotCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.TrainingQuestionSnapshotCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrainingQuestionSnapshotPayload>[]
+        }
+        delete: {
+          args: Prisma.TrainingQuestionSnapshotDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrainingQuestionSnapshotPayload>
+        }
+        update: {
+          args: Prisma.TrainingQuestionSnapshotUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrainingQuestionSnapshotPayload>
+        }
+        deleteMany: {
+          args: Prisma.TrainingQuestionSnapshotDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.TrainingQuestionSnapshotUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.TrainingQuestionSnapshotUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrainingQuestionSnapshotPayload>[]
+        }
+        upsert: {
+          args: Prisma.TrainingQuestionSnapshotUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrainingQuestionSnapshotPayload>
+        }
+        aggregate: {
+          args: Prisma.TrainingQuestionSnapshotAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateTrainingQuestionSnapshot>
+        }
+        groupBy: {
+          args: Prisma.TrainingQuestionSnapshotGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TrainingQuestionSnapshotGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.TrainingQuestionSnapshotCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TrainingQuestionSnapshotCountAggregateOutputType> | number
         }
       }
     }
@@ -3636,6 +4011,8 @@ export const ExerciseScalarFieldEnum = {
   slug: 'slug',
   title: 'title',
   instructions: 'instructions',
+  objective: 'objective',
+  targetMinutes: 'targetMinutes',
   status: 'status',
   sortOrder: 'sortOrder',
   timeLimitSeconds: 'timeLimitSeconds',
@@ -3730,11 +4107,63 @@ export const QuestionOptionScalarFieldEnum = {
   position: 'position',
   text: 'text',
   isCorrect: 'isCorrect',
+  trapNote: 'trapNote',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
 
 export type QuestionOptionScalarFieldEnum = (typeof QuestionOptionScalarFieldEnum)[keyof typeof QuestionOptionScalarFieldEnum]
+
+
+export const CompetencyScalarFieldEnum = {
+  id: 'id',
+  programId: 'programId',
+  chapterId: 'chapterId',
+  slug: 'slug',
+  title: 'title',
+  status: 'status',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CompetencyScalarFieldEnum = (typeof CompetencyScalarFieldEnum)[keyof typeof CompetencyScalarFieldEnum]
+
+
+export const QuestionCompetencyScalarFieldEnum = {
+  questionId: 'questionId',
+  programId: 'programId',
+  chapterId: 'chapterId',
+  competencyId: 'competencyId',
+  isPrimary: 'isPrimary',
+  createdAt: 'createdAt'
+} as const
+
+export type QuestionCompetencyScalarFieldEnum = (typeof QuestionCompetencyScalarFieldEnum)[keyof typeof QuestionCompetencyScalarFieldEnum]
+
+
+export const CompetencyLessonScalarFieldEnum = {
+  competencyId: 'competencyId',
+  programId: 'programId',
+  lessonId: 'lessonId',
+  anchor: 'anchor'
+} as const
+
+export type CompetencyLessonScalarFieldEnum = (typeof CompetencyLessonScalarFieldEnum)[keyof typeof CompetencyLessonScalarFieldEnum]
+
+
+export const CompetencyProgressScalarFieldEnum = {
+  userId: 'userId',
+  competencyId: 'competencyId',
+  firstAttempts: 'firstAttempts',
+  firstCorrect: 'firstCorrect',
+  helpedQuestions: 'helpedQuestions',
+  recentQuestionIds: 'recentQuestionIds',
+  lastPracticedAt: 'lastPracticedAt',
+  lastMistakeAt: 'lastMistakeAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CompetencyProgressScalarFieldEnum = (typeof CompetencyProgressScalarFieldEnum)[keyof typeof CompetencyProgressScalarFieldEnum]
 
 
 export const QuestionFigureScalarFieldEnum = {
@@ -3822,6 +4251,7 @@ export type QuestionHintScalarFieldEnum = (typeof QuestionHintScalarFieldEnum)[k
 
 export const TrainingAttemptScalarFieldEnum = {
   id: 'id',
+  startKey: 'startKey',
   userId: 'userId',
   programId: 'programId',
   exerciseId: 'exerciseId',
@@ -3833,7 +4263,8 @@ export const TrainingAttemptScalarFieldEnum = {
   startedAt: 'startedAt',
   deadlineAt: 'deadlineAt',
   completedAt: 'completedAt',
-  updatedAt: 'updatedAt'
+  updatedAt: 'updatedAt',
+  selectionReason: 'selectionReason'
 } as const
 
 export type TrainingAttemptScalarFieldEnum = (typeof TrainingAttemptScalarFieldEnum)[keyof typeof TrainingAttemptScalarFieldEnum]
@@ -3849,10 +4280,20 @@ export const TrainingAttemptQuestionScalarFieldEnum = {
   difficulty: 'difficulty',
   position: 'position',
   questionVersion: 'questionVersion',
-  snapshot: 'snapshot'
+  snapshot: 'snapshot',
+  snapshotHash: 'snapshotHash'
 } as const
 
 export type TrainingAttemptQuestionScalarFieldEnum = (typeof TrainingAttemptQuestionScalarFieldEnum)[keyof typeof TrainingAttemptQuestionScalarFieldEnum]
+
+
+export const TrainingQuestionSnapshotScalarFieldEnum = {
+  hash: 'hash',
+  content: 'content',
+  createdAt: 'createdAt'
+} as const
+
+export type TrainingQuestionSnapshotScalarFieldEnum = (typeof TrainingQuestionSnapshotScalarFieldEnum)[keyof typeof TrainingQuestionSnapshotScalarFieldEnum]
 
 
 export const TrainingAnswerScalarFieldEnum = {
@@ -3861,6 +4302,7 @@ export const TrainingAnswerScalarFieldEnum = {
   number: 'number',
   value: 'value',
   isCorrect: 'isCorrect',
+  durationSeconds: 'durationSeconds',
   answeredAt: 'answeredAt'
 } as const
 
@@ -4679,6 +5121,10 @@ export type GlobalOmitConfig = {
   passage?: Prisma.PassageOmit
   question?: Prisma.QuestionOmit
   questionOption?: Prisma.QuestionOptionOmit
+  competency?: Prisma.CompetencyOmit
+  questionCompetency?: Prisma.QuestionCompetencyOmit
+  competencyLesson?: Prisma.CompetencyLessonOmit
+  competencyProgress?: Prisma.CompetencyProgressOmit
   questionFigure?: Prisma.QuestionFigureOmit
   exerciseQuestion?: Prisma.ExerciseQuestionOmit
   discoveryAttempt?: Prisma.DiscoveryAttemptOmit
@@ -4687,6 +5133,7 @@ export type GlobalOmitConfig = {
   questionHint?: Prisma.QuestionHintOmit
   trainingAttempt?: Prisma.TrainingAttemptOmit
   trainingAttemptQuestion?: Prisma.TrainingAttemptQuestionOmit
+  trainingQuestionSnapshot?: Prisma.TrainingQuestionSnapshotOmit
   trainingAnswer?: Prisma.TrainingAnswerOmit
   trainingHelp?: Prisma.TrainingHelpOmit
   trainingAttemptResult?: Prisma.TrainingAttemptResultOmit

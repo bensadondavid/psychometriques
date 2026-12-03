@@ -379,6 +379,7 @@ export type QuestionWhereInput = {
   discoveryQuestions?: Prisma.DiscoveryAttemptQuestionListRelationFilter
   trainingQuestions?: Prisma.TrainingAttemptQuestionListRelationFilter
   hints?: Prisma.QuestionHintListRelationFilter
+  competencies?: Prisma.QuestionCompetencyListRelationFilter
 }
 
 export type QuestionOrderByWithRelationInput = {
@@ -413,12 +414,14 @@ export type QuestionOrderByWithRelationInput = {
   discoveryQuestions?: Prisma.DiscoveryAttemptQuestionOrderByRelationAggregateInput
   trainingQuestions?: Prisma.TrainingAttemptQuestionOrderByRelationAggregateInput
   hints?: Prisma.QuestionHintOrderByRelationAggregateInput
+  competencies?: Prisma.QuestionCompetencyOrderByRelationAggregateInput
 }
 
 export type QuestionWhereUniqueInput = Prisma.AtLeast<{
   id?: string
   programId_externalId?: Prisma.QuestionProgramIdExternalIdCompoundUniqueInput
   id_programId?: Prisma.QuestionIdProgramIdCompoundUniqueInput
+  id_programId_chapterId?: Prisma.QuestionIdProgramIdChapterIdCompoundUniqueInput
   AND?: Prisma.QuestionWhereInput | Prisma.QuestionWhereInput[]
   OR?: Prisma.QuestionWhereInput[]
   NOT?: Prisma.QuestionWhereInput | Prisma.QuestionWhereInput[]
@@ -452,7 +455,8 @@ export type QuestionWhereUniqueInput = Prisma.AtLeast<{
   discoveryQuestions?: Prisma.DiscoveryAttemptQuestionListRelationFilter
   trainingQuestions?: Prisma.TrainingAttemptQuestionListRelationFilter
   hints?: Prisma.QuestionHintListRelationFilter
-}, "id" | "programId_externalId" | "id_programId">
+  competencies?: Prisma.QuestionCompetencyListRelationFilter
+}, "id" | "programId_externalId" | "id_programId" | "id_programId_chapterId">
 
 export type QuestionOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -544,6 +548,7 @@ export type QuestionCreateInput = {
   discoveryQuestions?: Prisma.DiscoveryAttemptQuestionCreateNestedManyWithoutQuestionInput
   trainingQuestions?: Prisma.TrainingAttemptQuestionCreateNestedManyWithoutQuestionInput
   hints?: Prisma.QuestionHintCreateNestedManyWithoutQuestionInput
+  competencies?: Prisma.QuestionCompetencyCreateNestedManyWithoutQuestionInput
 }
 
 export type QuestionUncheckedCreateInput = {
@@ -576,6 +581,7 @@ export type QuestionUncheckedCreateInput = {
   discoveryQuestions?: Prisma.DiscoveryAttemptQuestionUncheckedCreateNestedManyWithoutQuestionInput
   trainingQuestions?: Prisma.TrainingAttemptQuestionUncheckedCreateNestedManyWithoutQuestionInput
   hints?: Prisma.QuestionHintUncheckedCreateNestedManyWithoutQuestionInput
+  competencies?: Prisma.QuestionCompetencyUncheckedCreateNestedManyWithoutQuestionInput
 }
 
 export type QuestionUpdateInput = {
@@ -606,6 +612,7 @@ export type QuestionUpdateInput = {
   discoveryQuestions?: Prisma.DiscoveryAttemptQuestionUpdateManyWithoutQuestionNestedInput
   trainingQuestions?: Prisma.TrainingAttemptQuestionUpdateManyWithoutQuestionNestedInput
   hints?: Prisma.QuestionHintUpdateManyWithoutQuestionNestedInput
+  competencies?: Prisma.QuestionCompetencyUpdateManyWithoutQuestionNestedInput
 }
 
 export type QuestionUncheckedUpdateInput = {
@@ -638,6 +645,7 @@ export type QuestionUncheckedUpdateInput = {
   discoveryQuestions?: Prisma.DiscoveryAttemptQuestionUncheckedUpdateManyWithoutQuestionNestedInput
   trainingQuestions?: Prisma.TrainingAttemptQuestionUncheckedUpdateManyWithoutQuestionNestedInput
   hints?: Prisma.QuestionHintUncheckedUpdateManyWithoutQuestionNestedInput
+  competencies?: Prisma.QuestionCompetencyUncheckedUpdateManyWithoutQuestionNestedInput
 }
 
 export type QuestionCreateManyInput = {
@@ -735,6 +743,12 @@ export type QuestionProgramIdExternalIdCompoundUniqueInput = {
 export type QuestionIdProgramIdCompoundUniqueInput = {
   id: string
   programId: string
+}
+
+export type QuestionIdProgramIdChapterIdCompoundUniqueInput = {
+  id: string
+  programId: string
+  chapterId: string
 }
 
 export type QuestionCountOrderByAggregateInput = {
@@ -939,6 +953,20 @@ export type QuestionUpdateOneRequiredWithoutOptionsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.QuestionUpdateToOneWithWhereWithoutOptionsInput, Prisma.QuestionUpdateWithoutOptionsInput>, Prisma.QuestionUncheckedUpdateWithoutOptionsInput>
 }
 
+export type QuestionCreateNestedOneWithoutCompetenciesInput = {
+  create?: Prisma.XOR<Prisma.QuestionCreateWithoutCompetenciesInput, Prisma.QuestionUncheckedCreateWithoutCompetenciesInput>
+  connectOrCreate?: Prisma.QuestionCreateOrConnectWithoutCompetenciesInput
+  connect?: Prisma.QuestionWhereUniqueInput
+}
+
+export type QuestionUpdateOneRequiredWithoutCompetenciesNestedInput = {
+  create?: Prisma.XOR<Prisma.QuestionCreateWithoutCompetenciesInput, Prisma.QuestionUncheckedCreateWithoutCompetenciesInput>
+  connectOrCreate?: Prisma.QuestionCreateOrConnectWithoutCompetenciesInput
+  upsert?: Prisma.QuestionUpsertWithoutCompetenciesInput
+  connect?: Prisma.QuestionWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.QuestionUpdateToOneWithWhereWithoutCompetenciesInput, Prisma.QuestionUpdateWithoutCompetenciesInput>, Prisma.QuestionUncheckedUpdateWithoutCompetenciesInput>
+}
+
 export type QuestionCreateNestedOneWithoutExercisesInput = {
   create?: Prisma.XOR<Prisma.QuestionCreateWithoutExercisesInput, Prisma.QuestionUncheckedCreateWithoutExercisesInput>
   connectOrCreate?: Prisma.QuestionCreateOrConnectWithoutExercisesInput
@@ -1022,6 +1050,7 @@ export type QuestionCreateWithoutChapterInput = {
   discoveryQuestions?: Prisma.DiscoveryAttemptQuestionCreateNestedManyWithoutQuestionInput
   trainingQuestions?: Prisma.TrainingAttemptQuestionCreateNestedManyWithoutQuestionInput
   hints?: Prisma.QuestionHintCreateNestedManyWithoutQuestionInput
+  competencies?: Prisma.QuestionCompetencyCreateNestedManyWithoutQuestionInput
 }
 
 export type QuestionUncheckedCreateWithoutChapterInput = {
@@ -1051,6 +1080,7 @@ export type QuestionUncheckedCreateWithoutChapterInput = {
   discoveryQuestions?: Prisma.DiscoveryAttemptQuestionUncheckedCreateNestedManyWithoutQuestionInput
   trainingQuestions?: Prisma.TrainingAttemptQuestionUncheckedCreateNestedManyWithoutQuestionInput
   hints?: Prisma.QuestionHintUncheckedCreateNestedManyWithoutQuestionInput
+  competencies?: Prisma.QuestionCompetencyUncheckedCreateNestedManyWithoutQuestionInput
 }
 
 export type QuestionCreateOrConnectWithoutChapterInput = {
@@ -1136,6 +1166,7 @@ export type QuestionCreateWithoutPassageInput = {
   discoveryQuestions?: Prisma.DiscoveryAttemptQuestionCreateNestedManyWithoutQuestionInput
   trainingQuestions?: Prisma.TrainingAttemptQuestionCreateNestedManyWithoutQuestionInput
   hints?: Prisma.QuestionHintCreateNestedManyWithoutQuestionInput
+  competencies?: Prisma.QuestionCompetencyCreateNestedManyWithoutQuestionInput
 }
 
 export type QuestionUncheckedCreateWithoutPassageInput = {
@@ -1166,6 +1197,7 @@ export type QuestionUncheckedCreateWithoutPassageInput = {
   discoveryQuestions?: Prisma.DiscoveryAttemptQuestionUncheckedCreateNestedManyWithoutQuestionInput
   trainingQuestions?: Prisma.TrainingAttemptQuestionUncheckedCreateNestedManyWithoutQuestionInput
   hints?: Prisma.QuestionHintUncheckedCreateNestedManyWithoutQuestionInput
+  competencies?: Prisma.QuestionCompetencyUncheckedCreateNestedManyWithoutQuestionInput
 }
 
 export type QuestionCreateOrConnectWithoutPassageInput = {
@@ -1221,6 +1253,7 @@ export type QuestionCreateWithoutOptionsInput = {
   discoveryQuestions?: Prisma.DiscoveryAttemptQuestionCreateNestedManyWithoutQuestionInput
   trainingQuestions?: Prisma.TrainingAttemptQuestionCreateNestedManyWithoutQuestionInput
   hints?: Prisma.QuestionHintCreateNestedManyWithoutQuestionInput
+  competencies?: Prisma.QuestionCompetencyCreateNestedManyWithoutQuestionInput
 }
 
 export type QuestionUncheckedCreateWithoutOptionsInput = {
@@ -1252,6 +1285,7 @@ export type QuestionUncheckedCreateWithoutOptionsInput = {
   discoveryQuestions?: Prisma.DiscoveryAttemptQuestionUncheckedCreateNestedManyWithoutQuestionInput
   trainingQuestions?: Prisma.TrainingAttemptQuestionUncheckedCreateNestedManyWithoutQuestionInput
   hints?: Prisma.QuestionHintUncheckedCreateNestedManyWithoutQuestionInput
+  competencies?: Prisma.QuestionCompetencyUncheckedCreateNestedManyWithoutQuestionInput
 }
 
 export type QuestionCreateOrConnectWithoutOptionsInput = {
@@ -1297,6 +1331,7 @@ export type QuestionUpdateWithoutOptionsInput = {
   discoveryQuestions?: Prisma.DiscoveryAttemptQuestionUpdateManyWithoutQuestionNestedInput
   trainingQuestions?: Prisma.TrainingAttemptQuestionUpdateManyWithoutQuestionNestedInput
   hints?: Prisma.QuestionHintUpdateManyWithoutQuestionNestedInput
+  competencies?: Prisma.QuestionCompetencyUpdateManyWithoutQuestionNestedInput
 }
 
 export type QuestionUncheckedUpdateWithoutOptionsInput = {
@@ -1324,6 +1359,147 @@ export type QuestionUncheckedUpdateWithoutOptionsInput = {
   version?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  exercises?: Prisma.ExerciseQuestionUncheckedUpdateManyWithoutQuestionNestedInput
+  discoveryQuestions?: Prisma.DiscoveryAttemptQuestionUncheckedUpdateManyWithoutQuestionNestedInput
+  trainingQuestions?: Prisma.TrainingAttemptQuestionUncheckedUpdateManyWithoutQuestionNestedInput
+  hints?: Prisma.QuestionHintUncheckedUpdateManyWithoutQuestionNestedInput
+  competencies?: Prisma.QuestionCompetencyUncheckedUpdateManyWithoutQuestionNestedInput
+}
+
+export type QuestionCreateWithoutCompetenciesInput = {
+  id?: string
+  externalId: string
+  type: $Enums.QuestionType
+  subTheme: string
+  difficulty: number
+  difficultyLabel: string
+  statement: string
+  explanation: string
+  language?: string
+  status?: $Enums.QuestionStatus
+  sourceStatus?: $Enums.QuestionStatus
+  editorialReviewedAt?: Date | string | null
+  imagePath?: string | null
+  imageAlt?: string | null
+  sourceCreatedAt: Date | string
+  sourceUpdatedAt: Date | string
+  sourceFile?: string | null
+  version?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  chapter: Prisma.QuestionChapterCreateNestedOneWithoutQuestionsInput
+  passage?: Prisma.PassageCreateNestedOneWithoutQuestionsInput
+  options?: Prisma.QuestionOptionCreateNestedManyWithoutQuestionInput
+  exercises?: Prisma.ExerciseQuestionCreateNestedManyWithoutQuestionInput
+  discoveryQuestions?: Prisma.DiscoveryAttemptQuestionCreateNestedManyWithoutQuestionInput
+  trainingQuestions?: Prisma.TrainingAttemptQuestionCreateNestedManyWithoutQuestionInput
+  hints?: Prisma.QuestionHintCreateNestedManyWithoutQuestionInput
+}
+
+export type QuestionUncheckedCreateWithoutCompetenciesInput = {
+  id?: string
+  programId: string
+  chapterId: string
+  passageId?: string | null
+  externalId: string
+  domain: $Enums.QuestionDomain
+  type: $Enums.QuestionType
+  subTheme: string
+  difficulty: number
+  difficultyLabel: string
+  statement: string
+  explanation: string
+  language?: string
+  status?: $Enums.QuestionStatus
+  sourceStatus?: $Enums.QuestionStatus
+  editorialReviewedAt?: Date | string | null
+  imagePath?: string | null
+  imageAlt?: string | null
+  sourceCreatedAt: Date | string
+  sourceUpdatedAt: Date | string
+  sourceFile?: string | null
+  version?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  options?: Prisma.QuestionOptionUncheckedCreateNestedManyWithoutQuestionInput
+  exercises?: Prisma.ExerciseQuestionUncheckedCreateNestedManyWithoutQuestionInput
+  discoveryQuestions?: Prisma.DiscoveryAttemptQuestionUncheckedCreateNestedManyWithoutQuestionInput
+  trainingQuestions?: Prisma.TrainingAttemptQuestionUncheckedCreateNestedManyWithoutQuestionInput
+  hints?: Prisma.QuestionHintUncheckedCreateNestedManyWithoutQuestionInput
+}
+
+export type QuestionCreateOrConnectWithoutCompetenciesInput = {
+  where: Prisma.QuestionWhereUniqueInput
+  create: Prisma.XOR<Prisma.QuestionCreateWithoutCompetenciesInput, Prisma.QuestionUncheckedCreateWithoutCompetenciesInput>
+}
+
+export type QuestionUpsertWithoutCompetenciesInput = {
+  update: Prisma.XOR<Prisma.QuestionUpdateWithoutCompetenciesInput, Prisma.QuestionUncheckedUpdateWithoutCompetenciesInput>
+  create: Prisma.XOR<Prisma.QuestionCreateWithoutCompetenciesInput, Prisma.QuestionUncheckedCreateWithoutCompetenciesInput>
+  where?: Prisma.QuestionWhereInput
+}
+
+export type QuestionUpdateToOneWithWhereWithoutCompetenciesInput = {
+  where?: Prisma.QuestionWhereInput
+  data: Prisma.XOR<Prisma.QuestionUpdateWithoutCompetenciesInput, Prisma.QuestionUncheckedUpdateWithoutCompetenciesInput>
+}
+
+export type QuestionUpdateWithoutCompetenciesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  externalId?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumQuestionTypeFieldUpdateOperationsInput | $Enums.QuestionType
+  subTheme?: Prisma.StringFieldUpdateOperationsInput | string
+  difficulty?: Prisma.IntFieldUpdateOperationsInput | number
+  difficultyLabel?: Prisma.StringFieldUpdateOperationsInput | string
+  statement?: Prisma.StringFieldUpdateOperationsInput | string
+  explanation?: Prisma.StringFieldUpdateOperationsInput | string
+  language?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumQuestionStatusFieldUpdateOperationsInput | $Enums.QuestionStatus
+  sourceStatus?: Prisma.EnumQuestionStatusFieldUpdateOperationsInput | $Enums.QuestionStatus
+  editorialReviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  imagePath?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sourceCreatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sourceUpdatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sourceFile?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  version?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  chapter?: Prisma.QuestionChapterUpdateOneRequiredWithoutQuestionsNestedInput
+  passage?: Prisma.PassageUpdateOneWithoutQuestionsNestedInput
+  options?: Prisma.QuestionOptionUpdateManyWithoutQuestionNestedInput
+  exercises?: Prisma.ExerciseQuestionUpdateManyWithoutQuestionNestedInput
+  discoveryQuestions?: Prisma.DiscoveryAttemptQuestionUpdateManyWithoutQuestionNestedInput
+  trainingQuestions?: Prisma.TrainingAttemptQuestionUpdateManyWithoutQuestionNestedInput
+  hints?: Prisma.QuestionHintUpdateManyWithoutQuestionNestedInput
+}
+
+export type QuestionUncheckedUpdateWithoutCompetenciesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  programId?: Prisma.StringFieldUpdateOperationsInput | string
+  chapterId?: Prisma.StringFieldUpdateOperationsInput | string
+  passageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  externalId?: Prisma.StringFieldUpdateOperationsInput | string
+  domain?: Prisma.EnumQuestionDomainFieldUpdateOperationsInput | $Enums.QuestionDomain
+  type?: Prisma.EnumQuestionTypeFieldUpdateOperationsInput | $Enums.QuestionType
+  subTheme?: Prisma.StringFieldUpdateOperationsInput | string
+  difficulty?: Prisma.IntFieldUpdateOperationsInput | number
+  difficultyLabel?: Prisma.StringFieldUpdateOperationsInput | string
+  statement?: Prisma.StringFieldUpdateOperationsInput | string
+  explanation?: Prisma.StringFieldUpdateOperationsInput | string
+  language?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumQuestionStatusFieldUpdateOperationsInput | $Enums.QuestionStatus
+  sourceStatus?: Prisma.EnumQuestionStatusFieldUpdateOperationsInput | $Enums.QuestionStatus
+  editorialReviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  imagePath?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sourceCreatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sourceUpdatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sourceFile?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  version?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  options?: Prisma.QuestionOptionUncheckedUpdateManyWithoutQuestionNestedInput
   exercises?: Prisma.ExerciseQuestionUncheckedUpdateManyWithoutQuestionNestedInput
   discoveryQuestions?: Prisma.DiscoveryAttemptQuestionUncheckedUpdateManyWithoutQuestionNestedInput
   trainingQuestions?: Prisma.TrainingAttemptQuestionUncheckedUpdateManyWithoutQuestionNestedInput
@@ -1357,6 +1533,7 @@ export type QuestionCreateWithoutExercisesInput = {
   discoveryQuestions?: Prisma.DiscoveryAttemptQuestionCreateNestedManyWithoutQuestionInput
   trainingQuestions?: Prisma.TrainingAttemptQuestionCreateNestedManyWithoutQuestionInput
   hints?: Prisma.QuestionHintCreateNestedManyWithoutQuestionInput
+  competencies?: Prisma.QuestionCompetencyCreateNestedManyWithoutQuestionInput
 }
 
 export type QuestionUncheckedCreateWithoutExercisesInput = {
@@ -1388,6 +1565,7 @@ export type QuestionUncheckedCreateWithoutExercisesInput = {
   discoveryQuestions?: Prisma.DiscoveryAttemptQuestionUncheckedCreateNestedManyWithoutQuestionInput
   trainingQuestions?: Prisma.TrainingAttemptQuestionUncheckedCreateNestedManyWithoutQuestionInput
   hints?: Prisma.QuestionHintUncheckedCreateNestedManyWithoutQuestionInput
+  competencies?: Prisma.QuestionCompetencyUncheckedCreateNestedManyWithoutQuestionInput
 }
 
 export type QuestionCreateOrConnectWithoutExercisesInput = {
@@ -1433,6 +1611,7 @@ export type QuestionUpdateWithoutExercisesInput = {
   discoveryQuestions?: Prisma.DiscoveryAttemptQuestionUpdateManyWithoutQuestionNestedInput
   trainingQuestions?: Prisma.TrainingAttemptQuestionUpdateManyWithoutQuestionNestedInput
   hints?: Prisma.QuestionHintUpdateManyWithoutQuestionNestedInput
+  competencies?: Prisma.QuestionCompetencyUpdateManyWithoutQuestionNestedInput
 }
 
 export type QuestionUncheckedUpdateWithoutExercisesInput = {
@@ -1464,6 +1643,7 @@ export type QuestionUncheckedUpdateWithoutExercisesInput = {
   discoveryQuestions?: Prisma.DiscoveryAttemptQuestionUncheckedUpdateManyWithoutQuestionNestedInput
   trainingQuestions?: Prisma.TrainingAttemptQuestionUncheckedUpdateManyWithoutQuestionNestedInput
   hints?: Prisma.QuestionHintUncheckedUpdateManyWithoutQuestionNestedInput
+  competencies?: Prisma.QuestionCompetencyUncheckedUpdateManyWithoutQuestionNestedInput
 }
 
 export type QuestionCreateWithoutDiscoveryQuestionsInput = {
@@ -1493,6 +1673,7 @@ export type QuestionCreateWithoutDiscoveryQuestionsInput = {
   exercises?: Prisma.ExerciseQuestionCreateNestedManyWithoutQuestionInput
   trainingQuestions?: Prisma.TrainingAttemptQuestionCreateNestedManyWithoutQuestionInput
   hints?: Prisma.QuestionHintCreateNestedManyWithoutQuestionInput
+  competencies?: Prisma.QuestionCompetencyCreateNestedManyWithoutQuestionInput
 }
 
 export type QuestionUncheckedCreateWithoutDiscoveryQuestionsInput = {
@@ -1524,6 +1705,7 @@ export type QuestionUncheckedCreateWithoutDiscoveryQuestionsInput = {
   exercises?: Prisma.ExerciseQuestionUncheckedCreateNestedManyWithoutQuestionInput
   trainingQuestions?: Prisma.TrainingAttemptQuestionUncheckedCreateNestedManyWithoutQuestionInput
   hints?: Prisma.QuestionHintUncheckedCreateNestedManyWithoutQuestionInput
+  competencies?: Prisma.QuestionCompetencyUncheckedCreateNestedManyWithoutQuestionInput
 }
 
 export type QuestionCreateOrConnectWithoutDiscoveryQuestionsInput = {
@@ -1569,6 +1751,7 @@ export type QuestionUpdateWithoutDiscoveryQuestionsInput = {
   exercises?: Prisma.ExerciseQuestionUpdateManyWithoutQuestionNestedInput
   trainingQuestions?: Prisma.TrainingAttemptQuestionUpdateManyWithoutQuestionNestedInput
   hints?: Prisma.QuestionHintUpdateManyWithoutQuestionNestedInput
+  competencies?: Prisma.QuestionCompetencyUpdateManyWithoutQuestionNestedInput
 }
 
 export type QuestionUncheckedUpdateWithoutDiscoveryQuestionsInput = {
@@ -1600,6 +1783,7 @@ export type QuestionUncheckedUpdateWithoutDiscoveryQuestionsInput = {
   exercises?: Prisma.ExerciseQuestionUncheckedUpdateManyWithoutQuestionNestedInput
   trainingQuestions?: Prisma.TrainingAttemptQuestionUncheckedUpdateManyWithoutQuestionNestedInput
   hints?: Prisma.QuestionHintUncheckedUpdateManyWithoutQuestionNestedInput
+  competencies?: Prisma.QuestionCompetencyUncheckedUpdateManyWithoutQuestionNestedInput
 }
 
 export type QuestionCreateWithoutHintsInput = {
@@ -1629,6 +1813,7 @@ export type QuestionCreateWithoutHintsInput = {
   exercises?: Prisma.ExerciseQuestionCreateNestedManyWithoutQuestionInput
   discoveryQuestions?: Prisma.DiscoveryAttemptQuestionCreateNestedManyWithoutQuestionInput
   trainingQuestions?: Prisma.TrainingAttemptQuestionCreateNestedManyWithoutQuestionInput
+  competencies?: Prisma.QuestionCompetencyCreateNestedManyWithoutQuestionInput
 }
 
 export type QuestionUncheckedCreateWithoutHintsInput = {
@@ -1660,6 +1845,7 @@ export type QuestionUncheckedCreateWithoutHintsInput = {
   exercises?: Prisma.ExerciseQuestionUncheckedCreateNestedManyWithoutQuestionInput
   discoveryQuestions?: Prisma.DiscoveryAttemptQuestionUncheckedCreateNestedManyWithoutQuestionInput
   trainingQuestions?: Prisma.TrainingAttemptQuestionUncheckedCreateNestedManyWithoutQuestionInput
+  competencies?: Prisma.QuestionCompetencyUncheckedCreateNestedManyWithoutQuestionInput
 }
 
 export type QuestionCreateOrConnectWithoutHintsInput = {
@@ -1705,6 +1891,7 @@ export type QuestionUpdateWithoutHintsInput = {
   exercises?: Prisma.ExerciseQuestionUpdateManyWithoutQuestionNestedInput
   discoveryQuestions?: Prisma.DiscoveryAttemptQuestionUpdateManyWithoutQuestionNestedInput
   trainingQuestions?: Prisma.TrainingAttemptQuestionUpdateManyWithoutQuestionNestedInput
+  competencies?: Prisma.QuestionCompetencyUpdateManyWithoutQuestionNestedInput
 }
 
 export type QuestionUncheckedUpdateWithoutHintsInput = {
@@ -1736,6 +1923,7 @@ export type QuestionUncheckedUpdateWithoutHintsInput = {
   exercises?: Prisma.ExerciseQuestionUncheckedUpdateManyWithoutQuestionNestedInput
   discoveryQuestions?: Prisma.DiscoveryAttemptQuestionUncheckedUpdateManyWithoutQuestionNestedInput
   trainingQuestions?: Prisma.TrainingAttemptQuestionUncheckedUpdateManyWithoutQuestionNestedInput
+  competencies?: Prisma.QuestionCompetencyUncheckedUpdateManyWithoutQuestionNestedInput
 }
 
 export type QuestionCreateWithoutTrainingQuestionsInput = {
@@ -1765,6 +1953,7 @@ export type QuestionCreateWithoutTrainingQuestionsInput = {
   exercises?: Prisma.ExerciseQuestionCreateNestedManyWithoutQuestionInput
   discoveryQuestions?: Prisma.DiscoveryAttemptQuestionCreateNestedManyWithoutQuestionInput
   hints?: Prisma.QuestionHintCreateNestedManyWithoutQuestionInput
+  competencies?: Prisma.QuestionCompetencyCreateNestedManyWithoutQuestionInput
 }
 
 export type QuestionUncheckedCreateWithoutTrainingQuestionsInput = {
@@ -1796,6 +1985,7 @@ export type QuestionUncheckedCreateWithoutTrainingQuestionsInput = {
   exercises?: Prisma.ExerciseQuestionUncheckedCreateNestedManyWithoutQuestionInput
   discoveryQuestions?: Prisma.DiscoveryAttemptQuestionUncheckedCreateNestedManyWithoutQuestionInput
   hints?: Prisma.QuestionHintUncheckedCreateNestedManyWithoutQuestionInput
+  competencies?: Prisma.QuestionCompetencyUncheckedCreateNestedManyWithoutQuestionInput
 }
 
 export type QuestionCreateOrConnectWithoutTrainingQuestionsInput = {
@@ -1841,6 +2031,7 @@ export type QuestionUpdateWithoutTrainingQuestionsInput = {
   exercises?: Prisma.ExerciseQuestionUpdateManyWithoutQuestionNestedInput
   discoveryQuestions?: Prisma.DiscoveryAttemptQuestionUpdateManyWithoutQuestionNestedInput
   hints?: Prisma.QuestionHintUpdateManyWithoutQuestionNestedInput
+  competencies?: Prisma.QuestionCompetencyUpdateManyWithoutQuestionNestedInput
 }
 
 export type QuestionUncheckedUpdateWithoutTrainingQuestionsInput = {
@@ -1872,6 +2063,7 @@ export type QuestionUncheckedUpdateWithoutTrainingQuestionsInput = {
   exercises?: Prisma.ExerciseQuestionUncheckedUpdateManyWithoutQuestionNestedInput
   discoveryQuestions?: Prisma.DiscoveryAttemptQuestionUncheckedUpdateManyWithoutQuestionNestedInput
   hints?: Prisma.QuestionHintUncheckedUpdateManyWithoutQuestionNestedInput
+  competencies?: Prisma.QuestionCompetencyUncheckedUpdateManyWithoutQuestionNestedInput
 }
 
 export type QuestionCreateManyChapterInput = {
@@ -1925,6 +2117,7 @@ export type QuestionUpdateWithoutChapterInput = {
   discoveryQuestions?: Prisma.DiscoveryAttemptQuestionUpdateManyWithoutQuestionNestedInput
   trainingQuestions?: Prisma.TrainingAttemptQuestionUpdateManyWithoutQuestionNestedInput
   hints?: Prisma.QuestionHintUpdateManyWithoutQuestionNestedInput
+  competencies?: Prisma.QuestionCompetencyUpdateManyWithoutQuestionNestedInput
 }
 
 export type QuestionUncheckedUpdateWithoutChapterInput = {
@@ -1954,6 +2147,7 @@ export type QuestionUncheckedUpdateWithoutChapterInput = {
   discoveryQuestions?: Prisma.DiscoveryAttemptQuestionUncheckedUpdateManyWithoutQuestionNestedInput
   trainingQuestions?: Prisma.TrainingAttemptQuestionUncheckedUpdateManyWithoutQuestionNestedInput
   hints?: Prisma.QuestionHintUncheckedUpdateManyWithoutQuestionNestedInput
+  competencies?: Prisma.QuestionCompetencyUncheckedUpdateManyWithoutQuestionNestedInput
 }
 
 export type QuestionUncheckedUpdateManyWithoutChapterInput = {
@@ -2032,6 +2226,7 @@ export type QuestionUpdateWithoutPassageInput = {
   discoveryQuestions?: Prisma.DiscoveryAttemptQuestionUpdateManyWithoutQuestionNestedInput
   trainingQuestions?: Prisma.TrainingAttemptQuestionUpdateManyWithoutQuestionNestedInput
   hints?: Prisma.QuestionHintUpdateManyWithoutQuestionNestedInput
+  competencies?: Prisma.QuestionCompetencyUpdateManyWithoutQuestionNestedInput
 }
 
 export type QuestionUncheckedUpdateWithoutPassageInput = {
@@ -2062,6 +2257,7 @@ export type QuestionUncheckedUpdateWithoutPassageInput = {
   discoveryQuestions?: Prisma.DiscoveryAttemptQuestionUncheckedUpdateManyWithoutQuestionNestedInput
   trainingQuestions?: Prisma.TrainingAttemptQuestionUncheckedUpdateManyWithoutQuestionNestedInput
   hints?: Prisma.QuestionHintUncheckedUpdateManyWithoutQuestionNestedInput
+  competencies?: Prisma.QuestionCompetencyUncheckedUpdateManyWithoutQuestionNestedInput
 }
 
 export type QuestionUncheckedUpdateManyWithoutPassageInput = {
@@ -2100,6 +2296,7 @@ export type QuestionCountOutputType = {
   discoveryQuestions: number
   trainingQuestions: number
   hints: number
+  competencies: number
 }
 
 export type QuestionCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2108,6 +2305,7 @@ export type QuestionCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensio
   discoveryQuestions?: boolean | QuestionCountOutputTypeCountDiscoveryQuestionsArgs
   trainingQuestions?: boolean | QuestionCountOutputTypeCountTrainingQuestionsArgs
   hints?: boolean | QuestionCountOutputTypeCountHintsArgs
+  competencies?: boolean | QuestionCountOutputTypeCountCompetenciesArgs
 }
 
 /**
@@ -2155,6 +2353,13 @@ export type QuestionCountOutputTypeCountHintsArgs<ExtArgs extends runtime.Types.
   where?: Prisma.QuestionHintWhereInput
 }
 
+/**
+ * QuestionCountOutputType without action
+ */
+export type QuestionCountOutputTypeCountCompetenciesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.QuestionCompetencyWhereInput
+}
+
 
 export type QuestionSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -2188,6 +2393,7 @@ export type QuestionSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   discoveryQuestions?: boolean | Prisma.Question$discoveryQuestionsArgs<ExtArgs>
   trainingQuestions?: boolean | Prisma.Question$trainingQuestionsArgs<ExtArgs>
   hints?: boolean | Prisma.Question$hintsArgs<ExtArgs>
+  competencies?: boolean | Prisma.Question$competenciesArgs<ExtArgs>
   _count?: boolean | Prisma.QuestionCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["question"]>
 
@@ -2285,6 +2491,7 @@ export type QuestionInclude<ExtArgs extends runtime.Types.Extensions.InternalArg
   discoveryQuestions?: boolean | Prisma.Question$discoveryQuestionsArgs<ExtArgs>
   trainingQuestions?: boolean | Prisma.Question$trainingQuestionsArgs<ExtArgs>
   hints?: boolean | Prisma.Question$hintsArgs<ExtArgs>
+  competencies?: boolean | Prisma.Question$competenciesArgs<ExtArgs>
   _count?: boolean | Prisma.QuestionCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type QuestionIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2306,6 +2513,7 @@ export type $QuestionPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     discoveryQuestions: Prisma.$DiscoveryAttemptQuestionPayload<ExtArgs>[]
     trainingQuestions: Prisma.$TrainingAttemptQuestionPayload<ExtArgs>[]
     hints: Prisma.$QuestionHintPayload<ExtArgs>[]
+    competencies: Prisma.$QuestionCompetencyPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -2733,6 +2941,7 @@ export interface Prisma__QuestionClient<T, Null = never, ExtArgs extends runtime
   discoveryQuestions<T extends Prisma.Question$discoveryQuestionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Question$discoveryQuestionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DiscoveryAttemptQuestionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   trainingQuestions<T extends Prisma.Question$trainingQuestionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Question$trainingQuestionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TrainingAttemptQuestionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   hints<T extends Prisma.Question$hintsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Question$hintsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$QuestionHintPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  competencies<T extends Prisma.Question$competenciesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Question$competenciesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$QuestionCompetencyPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -3323,6 +3532,30 @@ export type Question$hintsArgs<ExtArgs extends runtime.Types.Extensions.Internal
   take?: number
   skip?: number
   distinct?: Prisma.QuestionHintScalarFieldEnum | Prisma.QuestionHintScalarFieldEnum[]
+}
+
+/**
+ * Question.competencies
+ */
+export type Question$competenciesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the QuestionCompetency
+   */
+  select?: Prisma.QuestionCompetencySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the QuestionCompetency
+   */
+  omit?: Prisma.QuestionCompetencyOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.QuestionCompetencyInclude<ExtArgs> | null
+  where?: Prisma.QuestionCompetencyWhereInput
+  orderBy?: Prisma.QuestionCompetencyOrderByWithRelationInput | Prisma.QuestionCompetencyOrderByWithRelationInput[]
+  cursor?: Prisma.QuestionCompetencyWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.QuestionCompetencyScalarFieldEnum | Prisma.QuestionCompetencyScalarFieldEnum[]
 }
 
 /**

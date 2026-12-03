@@ -28,10 +28,12 @@ export type AggregateTrainingAnswer = {
 
 export type TrainingAnswerAvgAggregateOutputType = {
   number: number | null
+  durationSeconds: number | null
 }
 
 export type TrainingAnswerSumAggregateOutputType = {
   number: number | null
+  durationSeconds: number | null
 }
 
 export type TrainingAnswerMinAggregateOutputType = {
@@ -39,6 +41,7 @@ export type TrainingAnswerMinAggregateOutputType = {
   attemptQuestionId: string | null
   number: number | null
   isCorrect: boolean | null
+  durationSeconds: number | null
   answeredAt: Date | null
 }
 
@@ -47,6 +50,7 @@ export type TrainingAnswerMaxAggregateOutputType = {
   attemptQuestionId: string | null
   number: number | null
   isCorrect: boolean | null
+  durationSeconds: number | null
   answeredAt: Date | null
 }
 
@@ -56,6 +60,7 @@ export type TrainingAnswerCountAggregateOutputType = {
   number: number
   value: number
   isCorrect: number
+  durationSeconds: number
   answeredAt: number
   _all: number
 }
@@ -63,10 +68,12 @@ export type TrainingAnswerCountAggregateOutputType = {
 
 export type TrainingAnswerAvgAggregateInputType = {
   number?: true
+  durationSeconds?: true
 }
 
 export type TrainingAnswerSumAggregateInputType = {
   number?: true
+  durationSeconds?: true
 }
 
 export type TrainingAnswerMinAggregateInputType = {
@@ -74,6 +81,7 @@ export type TrainingAnswerMinAggregateInputType = {
   attemptQuestionId?: true
   number?: true
   isCorrect?: true
+  durationSeconds?: true
   answeredAt?: true
 }
 
@@ -82,6 +90,7 @@ export type TrainingAnswerMaxAggregateInputType = {
   attemptQuestionId?: true
   number?: true
   isCorrect?: true
+  durationSeconds?: true
   answeredAt?: true
 }
 
@@ -91,6 +100,7 @@ export type TrainingAnswerCountAggregateInputType = {
   number?: true
   value?: true
   isCorrect?: true
+  durationSeconds?: true
   answeredAt?: true
   _all?: true
 }
@@ -187,6 +197,7 @@ export type TrainingAnswerGroupByOutputType = {
   number: number
   value: runtime.JsonValue
   isCorrect: boolean | null
+  durationSeconds: number | null
   answeredAt: Date
   _count: TrainingAnswerCountAggregateOutputType | null
   _avg: TrainingAnswerAvgAggregateOutputType | null
@@ -219,6 +230,7 @@ export type TrainingAnswerWhereInput = {
   number?: Prisma.IntFilter<"TrainingAnswer"> | number
   value?: Prisma.JsonFilter<"TrainingAnswer">
   isCorrect?: Prisma.BoolNullableFilter<"TrainingAnswer"> | boolean | null
+  durationSeconds?: Prisma.IntNullableFilter<"TrainingAnswer"> | number | null
   answeredAt?: Prisma.DateTimeFilter<"TrainingAnswer"> | Date | string
   attemptQuestion?: Prisma.XOR<Prisma.TrainingAttemptQuestionScalarRelationFilter, Prisma.TrainingAttemptQuestionWhereInput>
 }
@@ -229,6 +241,7 @@ export type TrainingAnswerOrderByWithRelationInput = {
   number?: Prisma.SortOrder
   value?: Prisma.SortOrder
   isCorrect?: Prisma.SortOrderInput | Prisma.SortOrder
+  durationSeconds?: Prisma.SortOrderInput | Prisma.SortOrder
   answeredAt?: Prisma.SortOrder
   attemptQuestion?: Prisma.TrainingAttemptQuestionOrderByWithRelationInput
 }
@@ -243,6 +256,7 @@ export type TrainingAnswerWhereUniqueInput = Prisma.AtLeast<{
   number?: Prisma.IntFilter<"TrainingAnswer"> | number
   value?: Prisma.JsonFilter<"TrainingAnswer">
   isCorrect?: Prisma.BoolNullableFilter<"TrainingAnswer"> | boolean | null
+  durationSeconds?: Prisma.IntNullableFilter<"TrainingAnswer"> | number | null
   answeredAt?: Prisma.DateTimeFilter<"TrainingAnswer"> | Date | string
   attemptQuestion?: Prisma.XOR<Prisma.TrainingAttemptQuestionScalarRelationFilter, Prisma.TrainingAttemptQuestionWhereInput>
 }, "id" | "attemptQuestionId_number">
@@ -253,6 +267,7 @@ export type TrainingAnswerOrderByWithAggregationInput = {
   number?: Prisma.SortOrder
   value?: Prisma.SortOrder
   isCorrect?: Prisma.SortOrderInput | Prisma.SortOrder
+  durationSeconds?: Prisma.SortOrderInput | Prisma.SortOrder
   answeredAt?: Prisma.SortOrder
   _count?: Prisma.TrainingAnswerCountOrderByAggregateInput
   _avg?: Prisma.TrainingAnswerAvgOrderByAggregateInput
@@ -270,6 +285,7 @@ export type TrainingAnswerScalarWhereWithAggregatesInput = {
   number?: Prisma.IntWithAggregatesFilter<"TrainingAnswer"> | number
   value?: Prisma.JsonWithAggregatesFilter<"TrainingAnswer">
   isCorrect?: Prisma.BoolNullableWithAggregatesFilter<"TrainingAnswer"> | boolean | null
+  durationSeconds?: Prisma.IntNullableWithAggregatesFilter<"TrainingAnswer"> | number | null
   answeredAt?: Prisma.DateTimeWithAggregatesFilter<"TrainingAnswer"> | Date | string
 }
 
@@ -278,6 +294,7 @@ export type TrainingAnswerCreateInput = {
   number: number
   value: Prisma.JsonNullValueInput | runtime.InputJsonValue
   isCorrect?: boolean | null
+  durationSeconds?: number | null
   answeredAt?: Date | string
   attemptQuestion: Prisma.TrainingAttemptQuestionCreateNestedOneWithoutAnswersInput
 }
@@ -288,6 +305,7 @@ export type TrainingAnswerUncheckedCreateInput = {
   number: number
   value: Prisma.JsonNullValueInput | runtime.InputJsonValue
   isCorrect?: boolean | null
+  durationSeconds?: number | null
   answeredAt?: Date | string
 }
 
@@ -296,6 +314,7 @@ export type TrainingAnswerUpdateInput = {
   number?: Prisma.IntFieldUpdateOperationsInput | number
   value?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   isCorrect?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  durationSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   answeredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   attemptQuestion?: Prisma.TrainingAttemptQuestionUpdateOneRequiredWithoutAnswersNestedInput
 }
@@ -306,6 +325,7 @@ export type TrainingAnswerUncheckedUpdateInput = {
   number?: Prisma.IntFieldUpdateOperationsInput | number
   value?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   isCorrect?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  durationSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   answeredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -315,6 +335,7 @@ export type TrainingAnswerCreateManyInput = {
   number: number
   value: Prisma.JsonNullValueInput | runtime.InputJsonValue
   isCorrect?: boolean | null
+  durationSeconds?: number | null
   answeredAt?: Date | string
 }
 
@@ -323,6 +344,7 @@ export type TrainingAnswerUpdateManyMutationInput = {
   number?: Prisma.IntFieldUpdateOperationsInput | number
   value?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   isCorrect?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  durationSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   answeredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -332,6 +354,7 @@ export type TrainingAnswerUncheckedUpdateManyInput = {
   number?: Prisma.IntFieldUpdateOperationsInput | number
   value?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   isCorrect?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  durationSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   answeredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -356,11 +379,13 @@ export type TrainingAnswerCountOrderByAggregateInput = {
   number?: Prisma.SortOrder
   value?: Prisma.SortOrder
   isCorrect?: Prisma.SortOrder
+  durationSeconds?: Prisma.SortOrder
   answeredAt?: Prisma.SortOrder
 }
 
 export type TrainingAnswerAvgOrderByAggregateInput = {
   number?: Prisma.SortOrder
+  durationSeconds?: Prisma.SortOrder
 }
 
 export type TrainingAnswerMaxOrderByAggregateInput = {
@@ -368,6 +393,7 @@ export type TrainingAnswerMaxOrderByAggregateInput = {
   attemptQuestionId?: Prisma.SortOrder
   number?: Prisma.SortOrder
   isCorrect?: Prisma.SortOrder
+  durationSeconds?: Prisma.SortOrder
   answeredAt?: Prisma.SortOrder
 }
 
@@ -376,11 +402,13 @@ export type TrainingAnswerMinOrderByAggregateInput = {
   attemptQuestionId?: Prisma.SortOrder
   number?: Prisma.SortOrder
   isCorrect?: Prisma.SortOrder
+  durationSeconds?: Prisma.SortOrder
   answeredAt?: Prisma.SortOrder
 }
 
 export type TrainingAnswerSumOrderByAggregateInput = {
   number?: Prisma.SortOrder
+  durationSeconds?: Prisma.SortOrder
 }
 
 export type TrainingAnswerCreateNestedManyWithoutAttemptQuestionInput = {
@@ -430,6 +458,7 @@ export type TrainingAnswerCreateWithoutAttemptQuestionInput = {
   number: number
   value: Prisma.JsonNullValueInput | runtime.InputJsonValue
   isCorrect?: boolean | null
+  durationSeconds?: number | null
   answeredAt?: Date | string
 }
 
@@ -438,6 +467,7 @@ export type TrainingAnswerUncheckedCreateWithoutAttemptQuestionInput = {
   number: number
   value: Prisma.JsonNullValueInput | runtime.InputJsonValue
   isCorrect?: boolean | null
+  durationSeconds?: number | null
   answeredAt?: Date | string
 }
 
@@ -476,6 +506,7 @@ export type TrainingAnswerScalarWhereInput = {
   number?: Prisma.IntFilter<"TrainingAnswer"> | number
   value?: Prisma.JsonFilter<"TrainingAnswer">
   isCorrect?: Prisma.BoolNullableFilter<"TrainingAnswer"> | boolean | null
+  durationSeconds?: Prisma.IntNullableFilter<"TrainingAnswer"> | number | null
   answeredAt?: Prisma.DateTimeFilter<"TrainingAnswer"> | Date | string
 }
 
@@ -484,6 +515,7 @@ export type TrainingAnswerCreateManyAttemptQuestionInput = {
   number: number
   value: Prisma.JsonNullValueInput | runtime.InputJsonValue
   isCorrect?: boolean | null
+  durationSeconds?: number | null
   answeredAt?: Date | string
 }
 
@@ -492,6 +524,7 @@ export type TrainingAnswerUpdateWithoutAttemptQuestionInput = {
   number?: Prisma.IntFieldUpdateOperationsInput | number
   value?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   isCorrect?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  durationSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   answeredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -500,6 +533,7 @@ export type TrainingAnswerUncheckedUpdateWithoutAttemptQuestionInput = {
   number?: Prisma.IntFieldUpdateOperationsInput | number
   value?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   isCorrect?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  durationSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   answeredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -508,6 +542,7 @@ export type TrainingAnswerUncheckedUpdateManyWithoutAttemptQuestionInput = {
   number?: Prisma.IntFieldUpdateOperationsInput | number
   value?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   isCorrect?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  durationSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   answeredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -519,6 +554,7 @@ export type TrainingAnswerSelect<ExtArgs extends runtime.Types.Extensions.Intern
   number?: boolean
   value?: boolean
   isCorrect?: boolean
+  durationSeconds?: boolean
   answeredAt?: boolean
   attemptQuestion?: boolean | Prisma.TrainingAttemptQuestionDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["trainingAnswer"]>
@@ -529,6 +565,7 @@ export type TrainingAnswerSelectCreateManyAndReturn<ExtArgs extends runtime.Type
   number?: boolean
   value?: boolean
   isCorrect?: boolean
+  durationSeconds?: boolean
   answeredAt?: boolean
   attemptQuestion?: boolean | Prisma.TrainingAttemptQuestionDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["trainingAnswer"]>
@@ -539,6 +576,7 @@ export type TrainingAnswerSelectUpdateManyAndReturn<ExtArgs extends runtime.Type
   number?: boolean
   value?: boolean
   isCorrect?: boolean
+  durationSeconds?: boolean
   answeredAt?: boolean
   attemptQuestion?: boolean | Prisma.TrainingAttemptQuestionDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["trainingAnswer"]>
@@ -549,10 +587,11 @@ export type TrainingAnswerSelectScalar = {
   number?: boolean
   value?: boolean
   isCorrect?: boolean
+  durationSeconds?: boolean
   answeredAt?: boolean
 }
 
-export type TrainingAnswerOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "attemptQuestionId" | "number" | "value" | "isCorrect" | "answeredAt", ExtArgs["result"]["trainingAnswer"]>
+export type TrainingAnswerOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "attemptQuestionId" | "number" | "value" | "isCorrect" | "durationSeconds" | "answeredAt", ExtArgs["result"]["trainingAnswer"]>
 export type TrainingAnswerInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   attemptQuestion?: boolean | Prisma.TrainingAttemptQuestionDefaultArgs<ExtArgs>
 }
@@ -574,6 +613,7 @@ export type $TrainingAnswerPayload<ExtArgs extends runtime.Types.Extensions.Inte
     number: number
     value: runtime.JsonValue
     isCorrect: boolean | null
+    durationSeconds: number | null
     answeredAt: Date
   }, ExtArgs["result"]["trainingAnswer"]>
   composites: {}
@@ -1004,6 +1044,7 @@ export interface TrainingAnswerFieldRefs {
   readonly number: Prisma.FieldRef<"TrainingAnswer", 'Int'>
   readonly value: Prisma.FieldRef<"TrainingAnswer", 'Json'>
   readonly isCorrect: Prisma.FieldRef<"TrainingAnswer", 'Boolean'>
+  readonly durationSeconds: Prisma.FieldRef<"TrainingAnswer", 'Int'>
   readonly answeredAt: Prisma.FieldRef<"TrainingAnswer", 'DateTime'>
 }
     

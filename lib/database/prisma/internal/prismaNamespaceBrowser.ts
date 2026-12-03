@@ -68,6 +68,10 @@ export const ModelName = {
   Passage: 'Passage',
   Question: 'Question',
   QuestionOption: 'QuestionOption',
+  Competency: 'Competency',
+  QuestionCompetency: 'QuestionCompetency',
+  CompetencyLesson: 'CompetencyLesson',
+  CompetencyProgress: 'CompetencyProgress',
   QuestionFigure: 'QuestionFigure',
   ExerciseQuestion: 'ExerciseQuestion',
   DiscoveryAttempt: 'DiscoveryAttempt',
@@ -76,6 +80,7 @@ export const ModelName = {
   QuestionHint: 'QuestionHint',
   TrainingAttempt: 'TrainingAttempt',
   TrainingAttemptQuestion: 'TrainingAttemptQuestion',
+  TrainingQuestionSnapshot: 'TrainingQuestionSnapshot',
   TrainingAnswer: 'TrainingAnswer',
   TrainingHelp: 'TrainingHelp',
   TrainingAttemptResult: 'TrainingAttemptResult',
@@ -290,6 +295,8 @@ export const ExerciseScalarFieldEnum = {
   slug: 'slug',
   title: 'title',
   instructions: 'instructions',
+  objective: 'objective',
+  targetMinutes: 'targetMinutes',
   status: 'status',
   sortOrder: 'sortOrder',
   timeLimitSeconds: 'timeLimitSeconds',
@@ -384,11 +391,63 @@ export const QuestionOptionScalarFieldEnum = {
   position: 'position',
   text: 'text',
   isCorrect: 'isCorrect',
+  trapNote: 'trapNote',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
 
 export type QuestionOptionScalarFieldEnum = (typeof QuestionOptionScalarFieldEnum)[keyof typeof QuestionOptionScalarFieldEnum]
+
+
+export const CompetencyScalarFieldEnum = {
+  id: 'id',
+  programId: 'programId',
+  chapterId: 'chapterId',
+  slug: 'slug',
+  title: 'title',
+  status: 'status',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CompetencyScalarFieldEnum = (typeof CompetencyScalarFieldEnum)[keyof typeof CompetencyScalarFieldEnum]
+
+
+export const QuestionCompetencyScalarFieldEnum = {
+  questionId: 'questionId',
+  programId: 'programId',
+  chapterId: 'chapterId',
+  competencyId: 'competencyId',
+  isPrimary: 'isPrimary',
+  createdAt: 'createdAt'
+} as const
+
+export type QuestionCompetencyScalarFieldEnum = (typeof QuestionCompetencyScalarFieldEnum)[keyof typeof QuestionCompetencyScalarFieldEnum]
+
+
+export const CompetencyLessonScalarFieldEnum = {
+  competencyId: 'competencyId',
+  programId: 'programId',
+  lessonId: 'lessonId',
+  anchor: 'anchor'
+} as const
+
+export type CompetencyLessonScalarFieldEnum = (typeof CompetencyLessonScalarFieldEnum)[keyof typeof CompetencyLessonScalarFieldEnum]
+
+
+export const CompetencyProgressScalarFieldEnum = {
+  userId: 'userId',
+  competencyId: 'competencyId',
+  firstAttempts: 'firstAttempts',
+  firstCorrect: 'firstCorrect',
+  helpedQuestions: 'helpedQuestions',
+  recentQuestionIds: 'recentQuestionIds',
+  lastPracticedAt: 'lastPracticedAt',
+  lastMistakeAt: 'lastMistakeAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CompetencyProgressScalarFieldEnum = (typeof CompetencyProgressScalarFieldEnum)[keyof typeof CompetencyProgressScalarFieldEnum]
 
 
 export const QuestionFigureScalarFieldEnum = {
@@ -476,6 +535,7 @@ export type QuestionHintScalarFieldEnum = (typeof QuestionHintScalarFieldEnum)[k
 
 export const TrainingAttemptScalarFieldEnum = {
   id: 'id',
+  startKey: 'startKey',
   userId: 'userId',
   programId: 'programId',
   exerciseId: 'exerciseId',
@@ -487,7 +547,8 @@ export const TrainingAttemptScalarFieldEnum = {
   startedAt: 'startedAt',
   deadlineAt: 'deadlineAt',
   completedAt: 'completedAt',
-  updatedAt: 'updatedAt'
+  updatedAt: 'updatedAt',
+  selectionReason: 'selectionReason'
 } as const
 
 export type TrainingAttemptScalarFieldEnum = (typeof TrainingAttemptScalarFieldEnum)[keyof typeof TrainingAttemptScalarFieldEnum]
@@ -503,10 +564,20 @@ export const TrainingAttemptQuestionScalarFieldEnum = {
   difficulty: 'difficulty',
   position: 'position',
   questionVersion: 'questionVersion',
-  snapshot: 'snapshot'
+  snapshot: 'snapshot',
+  snapshotHash: 'snapshotHash'
 } as const
 
 export type TrainingAttemptQuestionScalarFieldEnum = (typeof TrainingAttemptQuestionScalarFieldEnum)[keyof typeof TrainingAttemptQuestionScalarFieldEnum]
+
+
+export const TrainingQuestionSnapshotScalarFieldEnum = {
+  hash: 'hash',
+  content: 'content',
+  createdAt: 'createdAt'
+} as const
+
+export type TrainingQuestionSnapshotScalarFieldEnum = (typeof TrainingQuestionSnapshotScalarFieldEnum)[keyof typeof TrainingQuestionSnapshotScalarFieldEnum]
 
 
 export const TrainingAnswerScalarFieldEnum = {
@@ -515,6 +586,7 @@ export const TrainingAnswerScalarFieldEnum = {
   number: 'number',
   value: 'value',
   isCorrect: 'isCorrect',
+  durationSeconds: 'durationSeconds',
   answeredAt: 'answeredAt'
 } as const
 

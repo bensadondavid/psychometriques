@@ -249,6 +249,7 @@ export type ProgramWhereInput = {
   discoveryAttempts?: Prisma.DiscoveryAttemptListRelationFilter
   trainingAttempts?: Prisma.TrainingAttemptListRelationFilter
   revisionPreferences?: Prisma.RevisionPreferenceListRelationFilter
+  competencies?: Prisma.CompetencyListRelationFilter
   revisionPlans?: Prisma.RevisionPlanListRelationFilter
 }
 
@@ -270,6 +271,7 @@ export type ProgramOrderByWithRelationInput = {
   discoveryAttempts?: Prisma.DiscoveryAttemptOrderByRelationAggregateInput
   trainingAttempts?: Prisma.TrainingAttemptOrderByRelationAggregateInput
   revisionPreferences?: Prisma.RevisionPreferenceOrderByRelationAggregateInput
+  competencies?: Prisma.CompetencyOrderByRelationAggregateInput
   revisionPlans?: Prisma.RevisionPlanOrderByRelationAggregateInput
 }
 
@@ -294,6 +296,7 @@ export type ProgramWhereUniqueInput = Prisma.AtLeast<{
   discoveryAttempts?: Prisma.DiscoveryAttemptListRelationFilter
   trainingAttempts?: Prisma.TrainingAttemptListRelationFilter
   revisionPreferences?: Prisma.RevisionPreferenceListRelationFilter
+  competencies?: Prisma.CompetencyListRelationFilter
   revisionPlans?: Prisma.RevisionPlanListRelationFilter
 }, "id" | "slug">
 
@@ -345,6 +348,7 @@ export type ProgramCreateInput = {
   discoveryAttempts?: Prisma.DiscoveryAttemptCreateNestedManyWithoutProgramInput
   trainingAttempts?: Prisma.TrainingAttemptCreateNestedManyWithoutProgramInput
   revisionPreferences?: Prisma.RevisionPreferenceCreateNestedManyWithoutProgramInput
+  competencies?: Prisma.CompetencyCreateNestedManyWithoutProgramInput
   revisionPlans?: Prisma.RevisionPlanCreateNestedManyWithoutProgramInput
 }
 
@@ -366,6 +370,7 @@ export type ProgramUncheckedCreateInput = {
   discoveryAttempts?: Prisma.DiscoveryAttemptUncheckedCreateNestedManyWithoutProgramInput
   trainingAttempts?: Prisma.TrainingAttemptUncheckedCreateNestedManyWithoutProgramInput
   revisionPreferences?: Prisma.RevisionPreferenceUncheckedCreateNestedManyWithoutProgramInput
+  competencies?: Prisma.CompetencyUncheckedCreateNestedManyWithoutProgramInput
   revisionPlans?: Prisma.RevisionPlanUncheckedCreateNestedManyWithoutProgramInput
 }
 
@@ -387,6 +392,7 @@ export type ProgramUpdateInput = {
   discoveryAttempts?: Prisma.DiscoveryAttemptUpdateManyWithoutProgramNestedInput
   trainingAttempts?: Prisma.TrainingAttemptUpdateManyWithoutProgramNestedInput
   revisionPreferences?: Prisma.RevisionPreferenceUpdateManyWithoutProgramNestedInput
+  competencies?: Prisma.CompetencyUpdateManyWithoutProgramNestedInput
   revisionPlans?: Prisma.RevisionPlanUpdateManyWithoutProgramNestedInput
 }
 
@@ -408,6 +414,7 @@ export type ProgramUncheckedUpdateInput = {
   discoveryAttempts?: Prisma.DiscoveryAttemptUncheckedUpdateManyWithoutProgramNestedInput
   trainingAttempts?: Prisma.TrainingAttemptUncheckedUpdateManyWithoutProgramNestedInput
   revisionPreferences?: Prisma.RevisionPreferenceUncheckedUpdateManyWithoutProgramNestedInput
+  competencies?: Prisma.CompetencyUncheckedUpdateManyWithoutProgramNestedInput
   revisionPlans?: Prisma.RevisionPlanUncheckedUpdateManyWithoutProgramNestedInput
 }
 
@@ -564,6 +571,20 @@ export type ProgramUpdateOneRequiredWithoutPassagesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.ProgramUpdateToOneWithWhereWithoutPassagesInput, Prisma.ProgramUpdateWithoutPassagesInput>, Prisma.ProgramUncheckedUpdateWithoutPassagesInput>
 }
 
+export type ProgramCreateNestedOneWithoutCompetenciesInput = {
+  create?: Prisma.XOR<Prisma.ProgramCreateWithoutCompetenciesInput, Prisma.ProgramUncheckedCreateWithoutCompetenciesInput>
+  connectOrCreate?: Prisma.ProgramCreateOrConnectWithoutCompetenciesInput
+  connect?: Prisma.ProgramWhereUniqueInput
+}
+
+export type ProgramUpdateOneRequiredWithoutCompetenciesNestedInput = {
+  create?: Prisma.XOR<Prisma.ProgramCreateWithoutCompetenciesInput, Prisma.ProgramUncheckedCreateWithoutCompetenciesInput>
+  connectOrCreate?: Prisma.ProgramCreateOrConnectWithoutCompetenciesInput
+  upsert?: Prisma.ProgramUpsertWithoutCompetenciesInput
+  connect?: Prisma.ProgramWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ProgramUpdateToOneWithWhereWithoutCompetenciesInput, Prisma.ProgramUpdateWithoutCompetenciesInput>, Prisma.ProgramUncheckedUpdateWithoutCompetenciesInput>
+}
+
 export type ProgramCreateNestedOneWithoutFiguresInput = {
   create?: Prisma.XOR<Prisma.ProgramCreateWithoutFiguresInput, Prisma.ProgramUncheckedCreateWithoutFiguresInput>
   connectOrCreate?: Prisma.ProgramCreateOrConnectWithoutFiguresInput
@@ -651,6 +672,7 @@ export type ProgramCreateWithoutCoursesInput = {
   discoveryAttempts?: Prisma.DiscoveryAttemptCreateNestedManyWithoutProgramInput
   trainingAttempts?: Prisma.TrainingAttemptCreateNestedManyWithoutProgramInput
   revisionPreferences?: Prisma.RevisionPreferenceCreateNestedManyWithoutProgramInput
+  competencies?: Prisma.CompetencyCreateNestedManyWithoutProgramInput
   revisionPlans?: Prisma.RevisionPlanCreateNestedManyWithoutProgramInput
 }
 
@@ -671,6 +693,7 @@ export type ProgramUncheckedCreateWithoutCoursesInput = {
   discoveryAttempts?: Prisma.DiscoveryAttemptUncheckedCreateNestedManyWithoutProgramInput
   trainingAttempts?: Prisma.TrainingAttemptUncheckedCreateNestedManyWithoutProgramInput
   revisionPreferences?: Prisma.RevisionPreferenceUncheckedCreateNestedManyWithoutProgramInput
+  competencies?: Prisma.CompetencyUncheckedCreateNestedManyWithoutProgramInput
   revisionPlans?: Prisma.RevisionPlanUncheckedCreateNestedManyWithoutProgramInput
 }
 
@@ -707,6 +730,7 @@ export type ProgramUpdateWithoutCoursesInput = {
   discoveryAttempts?: Prisma.DiscoveryAttemptUpdateManyWithoutProgramNestedInput
   trainingAttempts?: Prisma.TrainingAttemptUpdateManyWithoutProgramNestedInput
   revisionPreferences?: Prisma.RevisionPreferenceUpdateManyWithoutProgramNestedInput
+  competencies?: Prisma.CompetencyUpdateManyWithoutProgramNestedInput
   revisionPlans?: Prisma.RevisionPlanUpdateManyWithoutProgramNestedInput
 }
 
@@ -727,6 +751,7 @@ export type ProgramUncheckedUpdateWithoutCoursesInput = {
   discoveryAttempts?: Prisma.DiscoveryAttemptUncheckedUpdateManyWithoutProgramNestedInput
   trainingAttempts?: Prisma.TrainingAttemptUncheckedUpdateManyWithoutProgramNestedInput
   revisionPreferences?: Prisma.RevisionPreferenceUncheckedUpdateManyWithoutProgramNestedInput
+  competencies?: Prisma.CompetencyUncheckedUpdateManyWithoutProgramNestedInput
   revisionPlans?: Prisma.RevisionPlanUncheckedUpdateManyWithoutProgramNestedInput
 }
 
@@ -747,6 +772,7 @@ export type ProgramCreateWithoutAccessesInput = {
   discoveryAttempts?: Prisma.DiscoveryAttemptCreateNestedManyWithoutProgramInput
   trainingAttempts?: Prisma.TrainingAttemptCreateNestedManyWithoutProgramInput
   revisionPreferences?: Prisma.RevisionPreferenceCreateNestedManyWithoutProgramInput
+  competencies?: Prisma.CompetencyCreateNestedManyWithoutProgramInput
   revisionPlans?: Prisma.RevisionPlanCreateNestedManyWithoutProgramInput
 }
 
@@ -767,6 +793,7 @@ export type ProgramUncheckedCreateWithoutAccessesInput = {
   discoveryAttempts?: Prisma.DiscoveryAttemptUncheckedCreateNestedManyWithoutProgramInput
   trainingAttempts?: Prisma.TrainingAttemptUncheckedCreateNestedManyWithoutProgramInput
   revisionPreferences?: Prisma.RevisionPreferenceUncheckedCreateNestedManyWithoutProgramInput
+  competencies?: Prisma.CompetencyUncheckedCreateNestedManyWithoutProgramInput
   revisionPlans?: Prisma.RevisionPlanUncheckedCreateNestedManyWithoutProgramInput
 }
 
@@ -803,6 +830,7 @@ export type ProgramUpdateWithoutAccessesInput = {
   discoveryAttempts?: Prisma.DiscoveryAttemptUpdateManyWithoutProgramNestedInput
   trainingAttempts?: Prisma.TrainingAttemptUpdateManyWithoutProgramNestedInput
   revisionPreferences?: Prisma.RevisionPreferenceUpdateManyWithoutProgramNestedInput
+  competencies?: Prisma.CompetencyUpdateManyWithoutProgramNestedInput
   revisionPlans?: Prisma.RevisionPlanUpdateManyWithoutProgramNestedInput
 }
 
@@ -823,6 +851,7 @@ export type ProgramUncheckedUpdateWithoutAccessesInput = {
   discoveryAttempts?: Prisma.DiscoveryAttemptUncheckedUpdateManyWithoutProgramNestedInput
   trainingAttempts?: Prisma.TrainingAttemptUncheckedUpdateManyWithoutProgramNestedInput
   revisionPreferences?: Prisma.RevisionPreferenceUncheckedUpdateManyWithoutProgramNestedInput
+  competencies?: Prisma.CompetencyUncheckedUpdateManyWithoutProgramNestedInput
   revisionPlans?: Prisma.RevisionPlanUncheckedUpdateManyWithoutProgramNestedInput
 }
 
@@ -843,6 +872,7 @@ export type ProgramCreateWithoutExercisesInput = {
   discoveryAttempts?: Prisma.DiscoveryAttemptCreateNestedManyWithoutProgramInput
   trainingAttempts?: Prisma.TrainingAttemptCreateNestedManyWithoutProgramInput
   revisionPreferences?: Prisma.RevisionPreferenceCreateNestedManyWithoutProgramInput
+  competencies?: Prisma.CompetencyCreateNestedManyWithoutProgramInput
   revisionPlans?: Prisma.RevisionPlanCreateNestedManyWithoutProgramInput
 }
 
@@ -863,6 +893,7 @@ export type ProgramUncheckedCreateWithoutExercisesInput = {
   discoveryAttempts?: Prisma.DiscoveryAttemptUncheckedCreateNestedManyWithoutProgramInput
   trainingAttempts?: Prisma.TrainingAttemptUncheckedCreateNestedManyWithoutProgramInput
   revisionPreferences?: Prisma.RevisionPreferenceUncheckedCreateNestedManyWithoutProgramInput
+  competencies?: Prisma.CompetencyUncheckedCreateNestedManyWithoutProgramInput
   revisionPlans?: Prisma.RevisionPlanUncheckedCreateNestedManyWithoutProgramInput
 }
 
@@ -899,6 +930,7 @@ export type ProgramUpdateWithoutExercisesInput = {
   discoveryAttempts?: Prisma.DiscoveryAttemptUpdateManyWithoutProgramNestedInput
   trainingAttempts?: Prisma.TrainingAttemptUpdateManyWithoutProgramNestedInput
   revisionPreferences?: Prisma.RevisionPreferenceUpdateManyWithoutProgramNestedInput
+  competencies?: Prisma.CompetencyUpdateManyWithoutProgramNestedInput
   revisionPlans?: Prisma.RevisionPlanUpdateManyWithoutProgramNestedInput
 }
 
@@ -919,6 +951,7 @@ export type ProgramUncheckedUpdateWithoutExercisesInput = {
   discoveryAttempts?: Prisma.DiscoveryAttemptUncheckedUpdateManyWithoutProgramNestedInput
   trainingAttempts?: Prisma.TrainingAttemptUncheckedUpdateManyWithoutProgramNestedInput
   revisionPreferences?: Prisma.RevisionPreferenceUncheckedUpdateManyWithoutProgramNestedInput
+  competencies?: Prisma.CompetencyUncheckedUpdateManyWithoutProgramNestedInput
   revisionPlans?: Prisma.RevisionPlanUncheckedUpdateManyWithoutProgramNestedInput
 }
 
@@ -939,6 +972,7 @@ export type ProgramCreateWithoutChaptersInput = {
   discoveryAttempts?: Prisma.DiscoveryAttemptCreateNestedManyWithoutProgramInput
   trainingAttempts?: Prisma.TrainingAttemptCreateNestedManyWithoutProgramInput
   revisionPreferences?: Prisma.RevisionPreferenceCreateNestedManyWithoutProgramInput
+  competencies?: Prisma.CompetencyCreateNestedManyWithoutProgramInput
   revisionPlans?: Prisma.RevisionPlanCreateNestedManyWithoutProgramInput
 }
 
@@ -959,6 +993,7 @@ export type ProgramUncheckedCreateWithoutChaptersInput = {
   discoveryAttempts?: Prisma.DiscoveryAttemptUncheckedCreateNestedManyWithoutProgramInput
   trainingAttempts?: Prisma.TrainingAttemptUncheckedCreateNestedManyWithoutProgramInput
   revisionPreferences?: Prisma.RevisionPreferenceUncheckedCreateNestedManyWithoutProgramInput
+  competencies?: Prisma.CompetencyUncheckedCreateNestedManyWithoutProgramInput
   revisionPlans?: Prisma.RevisionPlanUncheckedCreateNestedManyWithoutProgramInput
 }
 
@@ -995,6 +1030,7 @@ export type ProgramUpdateWithoutChaptersInput = {
   discoveryAttempts?: Prisma.DiscoveryAttemptUpdateManyWithoutProgramNestedInput
   trainingAttempts?: Prisma.TrainingAttemptUpdateManyWithoutProgramNestedInput
   revisionPreferences?: Prisma.RevisionPreferenceUpdateManyWithoutProgramNestedInput
+  competencies?: Prisma.CompetencyUpdateManyWithoutProgramNestedInput
   revisionPlans?: Prisma.RevisionPlanUpdateManyWithoutProgramNestedInput
 }
 
@@ -1015,6 +1051,7 @@ export type ProgramUncheckedUpdateWithoutChaptersInput = {
   discoveryAttempts?: Prisma.DiscoveryAttemptUncheckedUpdateManyWithoutProgramNestedInput
   trainingAttempts?: Prisma.TrainingAttemptUncheckedUpdateManyWithoutProgramNestedInput
   revisionPreferences?: Prisma.RevisionPreferenceUncheckedUpdateManyWithoutProgramNestedInput
+  competencies?: Prisma.CompetencyUncheckedUpdateManyWithoutProgramNestedInput
   revisionPlans?: Prisma.RevisionPlanUncheckedUpdateManyWithoutProgramNestedInput
 }
 
@@ -1035,6 +1072,7 @@ export type ProgramCreateWithoutPassagesInput = {
   discoveryAttempts?: Prisma.DiscoveryAttemptCreateNestedManyWithoutProgramInput
   trainingAttempts?: Prisma.TrainingAttemptCreateNestedManyWithoutProgramInput
   revisionPreferences?: Prisma.RevisionPreferenceCreateNestedManyWithoutProgramInput
+  competencies?: Prisma.CompetencyCreateNestedManyWithoutProgramInput
   revisionPlans?: Prisma.RevisionPlanCreateNestedManyWithoutProgramInput
 }
 
@@ -1055,6 +1093,7 @@ export type ProgramUncheckedCreateWithoutPassagesInput = {
   discoveryAttempts?: Prisma.DiscoveryAttemptUncheckedCreateNestedManyWithoutProgramInput
   trainingAttempts?: Prisma.TrainingAttemptUncheckedCreateNestedManyWithoutProgramInput
   revisionPreferences?: Prisma.RevisionPreferenceUncheckedCreateNestedManyWithoutProgramInput
+  competencies?: Prisma.CompetencyUncheckedCreateNestedManyWithoutProgramInput
   revisionPlans?: Prisma.RevisionPlanUncheckedCreateNestedManyWithoutProgramInput
 }
 
@@ -1091,6 +1130,7 @@ export type ProgramUpdateWithoutPassagesInput = {
   discoveryAttempts?: Prisma.DiscoveryAttemptUpdateManyWithoutProgramNestedInput
   trainingAttempts?: Prisma.TrainingAttemptUpdateManyWithoutProgramNestedInput
   revisionPreferences?: Prisma.RevisionPreferenceUpdateManyWithoutProgramNestedInput
+  competencies?: Prisma.CompetencyUpdateManyWithoutProgramNestedInput
   revisionPlans?: Prisma.RevisionPlanUpdateManyWithoutProgramNestedInput
 }
 
@@ -1105,6 +1145,107 @@ export type ProgramUncheckedUpdateWithoutPassagesInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   courses?: Prisma.CourseUncheckedUpdateManyWithoutProgramNestedInput
   chapters?: Prisma.QuestionChapterUncheckedUpdateManyWithoutProgramNestedInput
+  figures?: Prisma.QuestionFigureUncheckedUpdateManyWithoutProgramNestedInput
+  accesses?: Prisma.ProgramAccessUncheckedUpdateManyWithoutProgramNestedInput
+  exercises?: Prisma.ExerciseUncheckedUpdateManyWithoutProgramNestedInput
+  discoveryAttempts?: Prisma.DiscoveryAttemptUncheckedUpdateManyWithoutProgramNestedInput
+  trainingAttempts?: Prisma.TrainingAttemptUncheckedUpdateManyWithoutProgramNestedInput
+  revisionPreferences?: Prisma.RevisionPreferenceUncheckedUpdateManyWithoutProgramNestedInput
+  competencies?: Prisma.CompetencyUncheckedUpdateManyWithoutProgramNestedInput
+  revisionPlans?: Prisma.RevisionPlanUncheckedUpdateManyWithoutProgramNestedInput
+}
+
+export type ProgramCreateWithoutCompetenciesInput = {
+  id?: string
+  slug: string
+  name: string
+  description?: string | null
+  status?: $Enums.ContentStatus
+  sortOrder?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  courses?: Prisma.CourseCreateNestedManyWithoutProgramInput
+  chapters?: Prisma.QuestionChapterCreateNestedManyWithoutProgramInput
+  passages?: Prisma.PassageCreateNestedManyWithoutProgramInput
+  figures?: Prisma.QuestionFigureCreateNestedManyWithoutProgramInput
+  accesses?: Prisma.ProgramAccessCreateNestedManyWithoutProgramInput
+  exercises?: Prisma.ExerciseCreateNestedManyWithoutProgramInput
+  discoveryAttempts?: Prisma.DiscoveryAttemptCreateNestedManyWithoutProgramInput
+  trainingAttempts?: Prisma.TrainingAttemptCreateNestedManyWithoutProgramInput
+  revisionPreferences?: Prisma.RevisionPreferenceCreateNestedManyWithoutProgramInput
+  revisionPlans?: Prisma.RevisionPlanCreateNestedManyWithoutProgramInput
+}
+
+export type ProgramUncheckedCreateWithoutCompetenciesInput = {
+  id?: string
+  slug: string
+  name: string
+  description?: string | null
+  status?: $Enums.ContentStatus
+  sortOrder?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  courses?: Prisma.CourseUncheckedCreateNestedManyWithoutProgramInput
+  chapters?: Prisma.QuestionChapterUncheckedCreateNestedManyWithoutProgramInput
+  passages?: Prisma.PassageUncheckedCreateNestedManyWithoutProgramInput
+  figures?: Prisma.QuestionFigureUncheckedCreateNestedManyWithoutProgramInput
+  accesses?: Prisma.ProgramAccessUncheckedCreateNestedManyWithoutProgramInput
+  exercises?: Prisma.ExerciseUncheckedCreateNestedManyWithoutProgramInput
+  discoveryAttempts?: Prisma.DiscoveryAttemptUncheckedCreateNestedManyWithoutProgramInput
+  trainingAttempts?: Prisma.TrainingAttemptUncheckedCreateNestedManyWithoutProgramInput
+  revisionPreferences?: Prisma.RevisionPreferenceUncheckedCreateNestedManyWithoutProgramInput
+  revisionPlans?: Prisma.RevisionPlanUncheckedCreateNestedManyWithoutProgramInput
+}
+
+export type ProgramCreateOrConnectWithoutCompetenciesInput = {
+  where: Prisma.ProgramWhereUniqueInput
+  create: Prisma.XOR<Prisma.ProgramCreateWithoutCompetenciesInput, Prisma.ProgramUncheckedCreateWithoutCompetenciesInput>
+}
+
+export type ProgramUpsertWithoutCompetenciesInput = {
+  update: Prisma.XOR<Prisma.ProgramUpdateWithoutCompetenciesInput, Prisma.ProgramUncheckedUpdateWithoutCompetenciesInput>
+  create: Prisma.XOR<Prisma.ProgramCreateWithoutCompetenciesInput, Prisma.ProgramUncheckedCreateWithoutCompetenciesInput>
+  where?: Prisma.ProgramWhereInput
+}
+
+export type ProgramUpdateToOneWithWhereWithoutCompetenciesInput = {
+  where?: Prisma.ProgramWhereInput
+  data: Prisma.XOR<Prisma.ProgramUpdateWithoutCompetenciesInput, Prisma.ProgramUncheckedUpdateWithoutCompetenciesInput>
+}
+
+export type ProgramUpdateWithoutCompetenciesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumContentStatusFieldUpdateOperationsInput | $Enums.ContentStatus
+  sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  courses?: Prisma.CourseUpdateManyWithoutProgramNestedInput
+  chapters?: Prisma.QuestionChapterUpdateManyWithoutProgramNestedInput
+  passages?: Prisma.PassageUpdateManyWithoutProgramNestedInput
+  figures?: Prisma.QuestionFigureUpdateManyWithoutProgramNestedInput
+  accesses?: Prisma.ProgramAccessUpdateManyWithoutProgramNestedInput
+  exercises?: Prisma.ExerciseUpdateManyWithoutProgramNestedInput
+  discoveryAttempts?: Prisma.DiscoveryAttemptUpdateManyWithoutProgramNestedInput
+  trainingAttempts?: Prisma.TrainingAttemptUpdateManyWithoutProgramNestedInput
+  revisionPreferences?: Prisma.RevisionPreferenceUpdateManyWithoutProgramNestedInput
+  revisionPlans?: Prisma.RevisionPlanUpdateManyWithoutProgramNestedInput
+}
+
+export type ProgramUncheckedUpdateWithoutCompetenciesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumContentStatusFieldUpdateOperationsInput | $Enums.ContentStatus
+  sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  courses?: Prisma.CourseUncheckedUpdateManyWithoutProgramNestedInput
+  chapters?: Prisma.QuestionChapterUncheckedUpdateManyWithoutProgramNestedInput
+  passages?: Prisma.PassageUncheckedUpdateManyWithoutProgramNestedInput
   figures?: Prisma.QuestionFigureUncheckedUpdateManyWithoutProgramNestedInput
   accesses?: Prisma.ProgramAccessUncheckedUpdateManyWithoutProgramNestedInput
   exercises?: Prisma.ExerciseUncheckedUpdateManyWithoutProgramNestedInput
@@ -1131,6 +1272,7 @@ export type ProgramCreateWithoutFiguresInput = {
   discoveryAttempts?: Prisma.DiscoveryAttemptCreateNestedManyWithoutProgramInput
   trainingAttempts?: Prisma.TrainingAttemptCreateNestedManyWithoutProgramInput
   revisionPreferences?: Prisma.RevisionPreferenceCreateNestedManyWithoutProgramInput
+  competencies?: Prisma.CompetencyCreateNestedManyWithoutProgramInput
   revisionPlans?: Prisma.RevisionPlanCreateNestedManyWithoutProgramInput
 }
 
@@ -1151,6 +1293,7 @@ export type ProgramUncheckedCreateWithoutFiguresInput = {
   discoveryAttempts?: Prisma.DiscoveryAttemptUncheckedCreateNestedManyWithoutProgramInput
   trainingAttempts?: Prisma.TrainingAttemptUncheckedCreateNestedManyWithoutProgramInput
   revisionPreferences?: Prisma.RevisionPreferenceUncheckedCreateNestedManyWithoutProgramInput
+  competencies?: Prisma.CompetencyUncheckedCreateNestedManyWithoutProgramInput
   revisionPlans?: Prisma.RevisionPlanUncheckedCreateNestedManyWithoutProgramInput
 }
 
@@ -1187,6 +1330,7 @@ export type ProgramUpdateWithoutFiguresInput = {
   discoveryAttempts?: Prisma.DiscoveryAttemptUpdateManyWithoutProgramNestedInput
   trainingAttempts?: Prisma.TrainingAttemptUpdateManyWithoutProgramNestedInput
   revisionPreferences?: Prisma.RevisionPreferenceUpdateManyWithoutProgramNestedInput
+  competencies?: Prisma.CompetencyUpdateManyWithoutProgramNestedInput
   revisionPlans?: Prisma.RevisionPlanUpdateManyWithoutProgramNestedInput
 }
 
@@ -1207,6 +1351,7 @@ export type ProgramUncheckedUpdateWithoutFiguresInput = {
   discoveryAttempts?: Prisma.DiscoveryAttemptUncheckedUpdateManyWithoutProgramNestedInput
   trainingAttempts?: Prisma.TrainingAttemptUncheckedUpdateManyWithoutProgramNestedInput
   revisionPreferences?: Prisma.RevisionPreferenceUncheckedUpdateManyWithoutProgramNestedInput
+  competencies?: Prisma.CompetencyUncheckedUpdateManyWithoutProgramNestedInput
   revisionPlans?: Prisma.RevisionPlanUncheckedUpdateManyWithoutProgramNestedInput
 }
 
@@ -1227,6 +1372,7 @@ export type ProgramCreateWithoutDiscoveryAttemptsInput = {
   exercises?: Prisma.ExerciseCreateNestedManyWithoutProgramInput
   trainingAttempts?: Prisma.TrainingAttemptCreateNestedManyWithoutProgramInput
   revisionPreferences?: Prisma.RevisionPreferenceCreateNestedManyWithoutProgramInput
+  competencies?: Prisma.CompetencyCreateNestedManyWithoutProgramInput
   revisionPlans?: Prisma.RevisionPlanCreateNestedManyWithoutProgramInput
 }
 
@@ -1247,6 +1393,7 @@ export type ProgramUncheckedCreateWithoutDiscoveryAttemptsInput = {
   exercises?: Prisma.ExerciseUncheckedCreateNestedManyWithoutProgramInput
   trainingAttempts?: Prisma.TrainingAttemptUncheckedCreateNestedManyWithoutProgramInput
   revisionPreferences?: Prisma.RevisionPreferenceUncheckedCreateNestedManyWithoutProgramInput
+  competencies?: Prisma.CompetencyUncheckedCreateNestedManyWithoutProgramInput
   revisionPlans?: Prisma.RevisionPlanUncheckedCreateNestedManyWithoutProgramInput
 }
 
@@ -1283,6 +1430,7 @@ export type ProgramUpdateWithoutDiscoveryAttemptsInput = {
   exercises?: Prisma.ExerciseUpdateManyWithoutProgramNestedInput
   trainingAttempts?: Prisma.TrainingAttemptUpdateManyWithoutProgramNestedInput
   revisionPreferences?: Prisma.RevisionPreferenceUpdateManyWithoutProgramNestedInput
+  competencies?: Prisma.CompetencyUpdateManyWithoutProgramNestedInput
   revisionPlans?: Prisma.RevisionPlanUpdateManyWithoutProgramNestedInput
 }
 
@@ -1303,6 +1451,7 @@ export type ProgramUncheckedUpdateWithoutDiscoveryAttemptsInput = {
   exercises?: Prisma.ExerciseUncheckedUpdateManyWithoutProgramNestedInput
   trainingAttempts?: Prisma.TrainingAttemptUncheckedUpdateManyWithoutProgramNestedInput
   revisionPreferences?: Prisma.RevisionPreferenceUncheckedUpdateManyWithoutProgramNestedInput
+  competencies?: Prisma.CompetencyUncheckedUpdateManyWithoutProgramNestedInput
   revisionPlans?: Prisma.RevisionPlanUncheckedUpdateManyWithoutProgramNestedInput
 }
 
@@ -1323,6 +1472,7 @@ export type ProgramCreateWithoutTrainingAttemptsInput = {
   exercises?: Prisma.ExerciseCreateNestedManyWithoutProgramInput
   discoveryAttempts?: Prisma.DiscoveryAttemptCreateNestedManyWithoutProgramInput
   revisionPreferences?: Prisma.RevisionPreferenceCreateNestedManyWithoutProgramInput
+  competencies?: Prisma.CompetencyCreateNestedManyWithoutProgramInput
   revisionPlans?: Prisma.RevisionPlanCreateNestedManyWithoutProgramInput
 }
 
@@ -1343,6 +1493,7 @@ export type ProgramUncheckedCreateWithoutTrainingAttemptsInput = {
   exercises?: Prisma.ExerciseUncheckedCreateNestedManyWithoutProgramInput
   discoveryAttempts?: Prisma.DiscoveryAttemptUncheckedCreateNestedManyWithoutProgramInput
   revisionPreferences?: Prisma.RevisionPreferenceUncheckedCreateNestedManyWithoutProgramInput
+  competencies?: Prisma.CompetencyUncheckedCreateNestedManyWithoutProgramInput
   revisionPlans?: Prisma.RevisionPlanUncheckedCreateNestedManyWithoutProgramInput
 }
 
@@ -1379,6 +1530,7 @@ export type ProgramUpdateWithoutTrainingAttemptsInput = {
   exercises?: Prisma.ExerciseUpdateManyWithoutProgramNestedInput
   discoveryAttempts?: Prisma.DiscoveryAttemptUpdateManyWithoutProgramNestedInput
   revisionPreferences?: Prisma.RevisionPreferenceUpdateManyWithoutProgramNestedInput
+  competencies?: Prisma.CompetencyUpdateManyWithoutProgramNestedInput
   revisionPlans?: Prisma.RevisionPlanUpdateManyWithoutProgramNestedInput
 }
 
@@ -1399,6 +1551,7 @@ export type ProgramUncheckedUpdateWithoutTrainingAttemptsInput = {
   exercises?: Prisma.ExerciseUncheckedUpdateManyWithoutProgramNestedInput
   discoveryAttempts?: Prisma.DiscoveryAttemptUncheckedUpdateManyWithoutProgramNestedInput
   revisionPreferences?: Prisma.RevisionPreferenceUncheckedUpdateManyWithoutProgramNestedInput
+  competencies?: Prisma.CompetencyUncheckedUpdateManyWithoutProgramNestedInput
   revisionPlans?: Prisma.RevisionPlanUncheckedUpdateManyWithoutProgramNestedInput
 }
 
@@ -1419,6 +1572,7 @@ export type ProgramCreateWithoutRevisionPreferencesInput = {
   exercises?: Prisma.ExerciseCreateNestedManyWithoutProgramInput
   discoveryAttempts?: Prisma.DiscoveryAttemptCreateNestedManyWithoutProgramInput
   trainingAttempts?: Prisma.TrainingAttemptCreateNestedManyWithoutProgramInput
+  competencies?: Prisma.CompetencyCreateNestedManyWithoutProgramInput
   revisionPlans?: Prisma.RevisionPlanCreateNestedManyWithoutProgramInput
 }
 
@@ -1439,6 +1593,7 @@ export type ProgramUncheckedCreateWithoutRevisionPreferencesInput = {
   exercises?: Prisma.ExerciseUncheckedCreateNestedManyWithoutProgramInput
   discoveryAttempts?: Prisma.DiscoveryAttemptUncheckedCreateNestedManyWithoutProgramInput
   trainingAttempts?: Prisma.TrainingAttemptUncheckedCreateNestedManyWithoutProgramInput
+  competencies?: Prisma.CompetencyUncheckedCreateNestedManyWithoutProgramInput
   revisionPlans?: Prisma.RevisionPlanUncheckedCreateNestedManyWithoutProgramInput
 }
 
@@ -1475,6 +1630,7 @@ export type ProgramUpdateWithoutRevisionPreferencesInput = {
   exercises?: Prisma.ExerciseUpdateManyWithoutProgramNestedInput
   discoveryAttempts?: Prisma.DiscoveryAttemptUpdateManyWithoutProgramNestedInput
   trainingAttempts?: Prisma.TrainingAttemptUpdateManyWithoutProgramNestedInput
+  competencies?: Prisma.CompetencyUpdateManyWithoutProgramNestedInput
   revisionPlans?: Prisma.RevisionPlanUpdateManyWithoutProgramNestedInput
 }
 
@@ -1495,6 +1651,7 @@ export type ProgramUncheckedUpdateWithoutRevisionPreferencesInput = {
   exercises?: Prisma.ExerciseUncheckedUpdateManyWithoutProgramNestedInput
   discoveryAttempts?: Prisma.DiscoveryAttemptUncheckedUpdateManyWithoutProgramNestedInput
   trainingAttempts?: Prisma.TrainingAttemptUncheckedUpdateManyWithoutProgramNestedInput
+  competencies?: Prisma.CompetencyUncheckedUpdateManyWithoutProgramNestedInput
   revisionPlans?: Prisma.RevisionPlanUncheckedUpdateManyWithoutProgramNestedInput
 }
 
@@ -1516,6 +1673,7 @@ export type ProgramCreateWithoutRevisionPlansInput = {
   discoveryAttempts?: Prisma.DiscoveryAttemptCreateNestedManyWithoutProgramInput
   trainingAttempts?: Prisma.TrainingAttemptCreateNestedManyWithoutProgramInput
   revisionPreferences?: Prisma.RevisionPreferenceCreateNestedManyWithoutProgramInput
+  competencies?: Prisma.CompetencyCreateNestedManyWithoutProgramInput
 }
 
 export type ProgramUncheckedCreateWithoutRevisionPlansInput = {
@@ -1536,6 +1694,7 @@ export type ProgramUncheckedCreateWithoutRevisionPlansInput = {
   discoveryAttempts?: Prisma.DiscoveryAttemptUncheckedCreateNestedManyWithoutProgramInput
   trainingAttempts?: Prisma.TrainingAttemptUncheckedCreateNestedManyWithoutProgramInput
   revisionPreferences?: Prisma.RevisionPreferenceUncheckedCreateNestedManyWithoutProgramInput
+  competencies?: Prisma.CompetencyUncheckedCreateNestedManyWithoutProgramInput
 }
 
 export type ProgramCreateOrConnectWithoutRevisionPlansInput = {
@@ -1572,6 +1731,7 @@ export type ProgramUpdateWithoutRevisionPlansInput = {
   discoveryAttempts?: Prisma.DiscoveryAttemptUpdateManyWithoutProgramNestedInput
   trainingAttempts?: Prisma.TrainingAttemptUpdateManyWithoutProgramNestedInput
   revisionPreferences?: Prisma.RevisionPreferenceUpdateManyWithoutProgramNestedInput
+  competencies?: Prisma.CompetencyUpdateManyWithoutProgramNestedInput
 }
 
 export type ProgramUncheckedUpdateWithoutRevisionPlansInput = {
@@ -1592,6 +1752,7 @@ export type ProgramUncheckedUpdateWithoutRevisionPlansInput = {
   discoveryAttempts?: Prisma.DiscoveryAttemptUncheckedUpdateManyWithoutProgramNestedInput
   trainingAttempts?: Prisma.TrainingAttemptUncheckedUpdateManyWithoutProgramNestedInput
   revisionPreferences?: Prisma.RevisionPreferenceUncheckedUpdateManyWithoutProgramNestedInput
+  competencies?: Prisma.CompetencyUncheckedUpdateManyWithoutProgramNestedInput
 }
 
 
@@ -1609,6 +1770,7 @@ export type ProgramCountOutputType = {
   discoveryAttempts: number
   trainingAttempts: number
   revisionPreferences: number
+  competencies: number
   revisionPlans: number
 }
 
@@ -1622,6 +1784,7 @@ export type ProgramCountOutputTypeSelect<ExtArgs extends runtime.Types.Extension
   discoveryAttempts?: boolean | ProgramCountOutputTypeCountDiscoveryAttemptsArgs
   trainingAttempts?: boolean | ProgramCountOutputTypeCountTrainingAttemptsArgs
   revisionPreferences?: boolean | ProgramCountOutputTypeCountRevisionPreferencesArgs
+  competencies?: boolean | ProgramCountOutputTypeCountCompetenciesArgs
   revisionPlans?: boolean | ProgramCountOutputTypeCountRevisionPlansArgs
 }
 
@@ -1701,6 +1864,13 @@ export type ProgramCountOutputTypeCountRevisionPreferencesArgs<ExtArgs extends r
 /**
  * ProgramCountOutputType without action
  */
+export type ProgramCountOutputTypeCountCompetenciesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CompetencyWhereInput
+}
+
+/**
+ * ProgramCountOutputType without action
+ */
 export type ProgramCountOutputTypeCountRevisionPlansArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.RevisionPlanWhereInput
 }
@@ -1724,6 +1894,7 @@ export type ProgramSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   discoveryAttempts?: boolean | Prisma.Program$discoveryAttemptsArgs<ExtArgs>
   trainingAttempts?: boolean | Prisma.Program$trainingAttemptsArgs<ExtArgs>
   revisionPreferences?: boolean | Prisma.Program$revisionPreferencesArgs<ExtArgs>
+  competencies?: boolean | Prisma.Program$competenciesArgs<ExtArgs>
   revisionPlans?: boolean | Prisma.Program$revisionPlansArgs<ExtArgs>
   _count?: boolean | Prisma.ProgramCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["program"]>
@@ -1772,6 +1943,7 @@ export type ProgramInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs
   discoveryAttempts?: boolean | Prisma.Program$discoveryAttemptsArgs<ExtArgs>
   trainingAttempts?: boolean | Prisma.Program$trainingAttemptsArgs<ExtArgs>
   revisionPreferences?: boolean | Prisma.Program$revisionPreferencesArgs<ExtArgs>
+  competencies?: boolean | Prisma.Program$competenciesArgs<ExtArgs>
   revisionPlans?: boolean | Prisma.Program$revisionPlansArgs<ExtArgs>
   _count?: boolean | Prisma.ProgramCountOutputTypeDefaultArgs<ExtArgs>
 }
@@ -1790,6 +1962,7 @@ export type $ProgramPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     discoveryAttempts: Prisma.$DiscoveryAttemptPayload<ExtArgs>[]
     trainingAttempts: Prisma.$TrainingAttemptPayload<ExtArgs>[]
     revisionPreferences: Prisma.$RevisionPreferencePayload<ExtArgs>[]
+    competencies: Prisma.$CompetencyPayload<ExtArgs>[]
     revisionPlans: Prisma.$RevisionPlanPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
@@ -2204,6 +2377,7 @@ export interface Prisma__ProgramClient<T, Null = never, ExtArgs extends runtime.
   discoveryAttempts<T extends Prisma.Program$discoveryAttemptsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Program$discoveryAttemptsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DiscoveryAttemptPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   trainingAttempts<T extends Prisma.Program$trainingAttemptsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Program$trainingAttemptsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TrainingAttemptPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   revisionPreferences<T extends Prisma.Program$revisionPreferencesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Program$revisionPreferencesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RevisionPreferencePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  competencies<T extends Prisma.Program$competenciesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Program$competenciesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CompetencyPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   revisionPlans<T extends Prisma.Program$revisionPlansArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Program$revisionPlansArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RevisionPlanPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -2848,6 +3022,30 @@ export type Program$revisionPreferencesArgs<ExtArgs extends runtime.Types.Extens
   take?: number
   skip?: number
   distinct?: Prisma.RevisionPreferenceScalarFieldEnum | Prisma.RevisionPreferenceScalarFieldEnum[]
+}
+
+/**
+ * Program.competencies
+ */
+export type Program$competenciesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Competency
+   */
+  select?: Prisma.CompetencySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Competency
+   */
+  omit?: Prisma.CompetencyOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CompetencyInclude<ExtArgs> | null
+  where?: Prisma.CompetencyWhereInput
+  orderBy?: Prisma.CompetencyOrderByWithRelationInput | Prisma.CompetencyOrderByWithRelationInput[]
+  cursor?: Prisma.CompetencyWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CompetencyScalarFieldEnum | Prisma.CompetencyScalarFieldEnum[]
 }
 
 /**

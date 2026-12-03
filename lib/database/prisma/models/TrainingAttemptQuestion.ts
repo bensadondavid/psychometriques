@@ -48,6 +48,7 @@ export type TrainingAttemptQuestionMinAggregateOutputType = {
   difficulty: number | null
   position: number | null
   questionVersion: number | null
+  snapshotHash: string | null
 }
 
 export type TrainingAttemptQuestionMaxAggregateOutputType = {
@@ -60,6 +61,7 @@ export type TrainingAttemptQuestionMaxAggregateOutputType = {
   difficulty: number | null
   position: number | null
   questionVersion: number | null
+  snapshotHash: string | null
 }
 
 export type TrainingAttemptQuestionCountAggregateOutputType = {
@@ -73,6 +75,7 @@ export type TrainingAttemptQuestionCountAggregateOutputType = {
   position: number
   questionVersion: number
   snapshot: number
+  snapshotHash: number
   _all: number
 }
 
@@ -99,6 +102,7 @@ export type TrainingAttemptQuestionMinAggregateInputType = {
   difficulty?: true
   position?: true
   questionVersion?: true
+  snapshotHash?: true
 }
 
 export type TrainingAttemptQuestionMaxAggregateInputType = {
@@ -111,6 +115,7 @@ export type TrainingAttemptQuestionMaxAggregateInputType = {
   difficulty?: true
   position?: true
   questionVersion?: true
+  snapshotHash?: true
 }
 
 export type TrainingAttemptQuestionCountAggregateInputType = {
@@ -124,6 +129,7 @@ export type TrainingAttemptQuestionCountAggregateInputType = {
   position?: true
   questionVersion?: true
   snapshot?: true
+  snapshotHash?: true
   _all?: true
 }
 
@@ -224,6 +230,7 @@ export type TrainingAttemptQuestionGroupByOutputType = {
   position: number
   questionVersion: number
   snapshot: runtime.JsonValue
+  snapshotHash: string | null
   _count: TrainingAttemptQuestionCountAggregateOutputType | null
   _avg: TrainingAttemptQuestionAvgAggregateOutputType | null
   _sum: TrainingAttemptQuestionSumAggregateOutputType | null
@@ -260,8 +267,10 @@ export type TrainingAttemptQuestionWhereInput = {
   position?: Prisma.IntFilter<"TrainingAttemptQuestion"> | number
   questionVersion?: Prisma.IntFilter<"TrainingAttemptQuestion"> | number
   snapshot?: Prisma.JsonFilter<"TrainingAttemptQuestion">
+  snapshotHash?: Prisma.StringNullableFilter<"TrainingAttemptQuestion"> | string | null
   attempt?: Prisma.XOR<Prisma.TrainingAttemptScalarRelationFilter, Prisma.TrainingAttemptWhereInput>
   question?: Prisma.XOR<Prisma.QuestionScalarRelationFilter, Prisma.QuestionWhereInput>
+  snapshotData?: Prisma.XOR<Prisma.TrainingQuestionSnapshotNullableScalarRelationFilter, Prisma.TrainingQuestionSnapshotWhereInput> | null
   answers?: Prisma.TrainingAnswerListRelationFilter
   helps?: Prisma.TrainingHelpListRelationFilter
 }
@@ -277,8 +286,10 @@ export type TrainingAttemptQuestionOrderByWithRelationInput = {
   position?: Prisma.SortOrder
   questionVersion?: Prisma.SortOrder
   snapshot?: Prisma.SortOrder
+  snapshotHash?: Prisma.SortOrderInput | Prisma.SortOrder
   attempt?: Prisma.TrainingAttemptOrderByWithRelationInput
   question?: Prisma.QuestionOrderByWithRelationInput
+  snapshotData?: Prisma.TrainingQuestionSnapshotOrderByWithRelationInput
   answers?: Prisma.TrainingAnswerOrderByRelationAggregateInput
   helps?: Prisma.TrainingHelpOrderByRelationAggregateInput
 }
@@ -299,8 +310,10 @@ export type TrainingAttemptQuestionWhereUniqueInput = Prisma.AtLeast<{
   position?: Prisma.IntFilter<"TrainingAttemptQuestion"> | number
   questionVersion?: Prisma.IntFilter<"TrainingAttemptQuestion"> | number
   snapshot?: Prisma.JsonFilter<"TrainingAttemptQuestion">
+  snapshotHash?: Prisma.StringNullableFilter<"TrainingAttemptQuestion"> | string | null
   attempt?: Prisma.XOR<Prisma.TrainingAttemptScalarRelationFilter, Prisma.TrainingAttemptWhereInput>
   question?: Prisma.XOR<Prisma.QuestionScalarRelationFilter, Prisma.QuestionWhereInput>
+  snapshotData?: Prisma.XOR<Prisma.TrainingQuestionSnapshotNullableScalarRelationFilter, Prisma.TrainingQuestionSnapshotWhereInput> | null
   answers?: Prisma.TrainingAnswerListRelationFilter
   helps?: Prisma.TrainingHelpListRelationFilter
 }, "id" | "attemptId_position" | "attemptId_questionId">
@@ -316,6 +329,7 @@ export type TrainingAttemptQuestionOrderByWithAggregationInput = {
   position?: Prisma.SortOrder
   questionVersion?: Prisma.SortOrder
   snapshot?: Prisma.SortOrder
+  snapshotHash?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.TrainingAttemptQuestionCountOrderByAggregateInput
   _avg?: Prisma.TrainingAttemptQuestionAvgOrderByAggregateInput
   _max?: Prisma.TrainingAttemptQuestionMaxOrderByAggregateInput
@@ -337,6 +351,7 @@ export type TrainingAttemptQuestionScalarWhereWithAggregatesInput = {
   position?: Prisma.IntWithAggregatesFilter<"TrainingAttemptQuestion"> | number
   questionVersion?: Prisma.IntWithAggregatesFilter<"TrainingAttemptQuestion"> | number
   snapshot?: Prisma.JsonWithAggregatesFilter<"TrainingAttemptQuestion">
+  snapshotHash?: Prisma.StringNullableWithAggregatesFilter<"TrainingAttemptQuestion"> | string | null
 }
 
 export type TrainingAttemptQuestionCreateInput = {
@@ -349,6 +364,7 @@ export type TrainingAttemptQuestionCreateInput = {
   snapshot: Prisma.JsonNullValueInput | runtime.InputJsonValue
   attempt: Prisma.TrainingAttemptCreateNestedOneWithoutQuestionsInput
   question: Prisma.QuestionCreateNestedOneWithoutTrainingQuestionsInput
+  snapshotData?: Prisma.TrainingQuestionSnapshotCreateNestedOneWithoutQuestionsInput
   answers?: Prisma.TrainingAnswerCreateNestedManyWithoutAttemptQuestionInput
   helps?: Prisma.TrainingHelpCreateNestedManyWithoutAttemptQuestionInput
 }
@@ -364,6 +380,7 @@ export type TrainingAttemptQuestionUncheckedCreateInput = {
   position: number
   questionVersion: number
   snapshot: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  snapshotHash?: string | null
   answers?: Prisma.TrainingAnswerUncheckedCreateNestedManyWithoutAttemptQuestionInput
   helps?: Prisma.TrainingHelpUncheckedCreateNestedManyWithoutAttemptQuestionInput
 }
@@ -378,6 +395,7 @@ export type TrainingAttemptQuestionUpdateInput = {
   snapshot?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   attempt?: Prisma.TrainingAttemptUpdateOneRequiredWithoutQuestionsNestedInput
   question?: Prisma.QuestionUpdateOneRequiredWithoutTrainingQuestionsNestedInput
+  snapshotData?: Prisma.TrainingQuestionSnapshotUpdateOneWithoutQuestionsNestedInput
   answers?: Prisma.TrainingAnswerUpdateManyWithoutAttemptQuestionNestedInput
   helps?: Prisma.TrainingHelpUpdateManyWithoutAttemptQuestionNestedInput
 }
@@ -393,6 +411,7 @@ export type TrainingAttemptQuestionUncheckedUpdateInput = {
   position?: Prisma.IntFieldUpdateOperationsInput | number
   questionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   snapshot?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  snapshotHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   answers?: Prisma.TrainingAnswerUncheckedUpdateManyWithoutAttemptQuestionNestedInput
   helps?: Prisma.TrainingHelpUncheckedUpdateManyWithoutAttemptQuestionNestedInput
 }
@@ -408,6 +427,7 @@ export type TrainingAttemptQuestionCreateManyInput = {
   position: number
   questionVersion: number
   snapshot: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  snapshotHash?: string | null
 }
 
 export type TrainingAttemptQuestionUpdateManyMutationInput = {
@@ -431,6 +451,7 @@ export type TrainingAttemptQuestionUncheckedUpdateManyInput = {
   position?: Prisma.IntFieldUpdateOperationsInput | number
   questionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   snapshot?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  snapshotHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type TrainingAttemptQuestionListRelationFilter = {
@@ -464,6 +485,7 @@ export type TrainingAttemptQuestionCountOrderByAggregateInput = {
   position?: Prisma.SortOrder
   questionVersion?: Prisma.SortOrder
   snapshot?: Prisma.SortOrder
+  snapshotHash?: Prisma.SortOrder
 }
 
 export type TrainingAttemptQuestionAvgOrderByAggregateInput = {
@@ -482,6 +504,7 @@ export type TrainingAttemptQuestionMaxOrderByAggregateInput = {
   difficulty?: Prisma.SortOrder
   position?: Prisma.SortOrder
   questionVersion?: Prisma.SortOrder
+  snapshotHash?: Prisma.SortOrder
 }
 
 export type TrainingAttemptQuestionMinOrderByAggregateInput = {
@@ -494,6 +517,7 @@ export type TrainingAttemptQuestionMinOrderByAggregateInput = {
   difficulty?: Prisma.SortOrder
   position?: Prisma.SortOrder
   questionVersion?: Prisma.SortOrder
+  snapshotHash?: Prisma.SortOrder
 }
 
 export type TrainingAttemptQuestionSumOrderByAggregateInput = {
@@ -591,6 +615,48 @@ export type TrainingAttemptQuestionUncheckedUpdateManyWithoutAttemptNestedInput 
   deleteMany?: Prisma.TrainingAttemptQuestionScalarWhereInput | Prisma.TrainingAttemptQuestionScalarWhereInput[]
 }
 
+export type TrainingAttemptQuestionCreateNestedManyWithoutSnapshotDataInput = {
+  create?: Prisma.XOR<Prisma.TrainingAttemptQuestionCreateWithoutSnapshotDataInput, Prisma.TrainingAttemptQuestionUncheckedCreateWithoutSnapshotDataInput> | Prisma.TrainingAttemptQuestionCreateWithoutSnapshotDataInput[] | Prisma.TrainingAttemptQuestionUncheckedCreateWithoutSnapshotDataInput[]
+  connectOrCreate?: Prisma.TrainingAttemptQuestionCreateOrConnectWithoutSnapshotDataInput | Prisma.TrainingAttemptQuestionCreateOrConnectWithoutSnapshotDataInput[]
+  createMany?: Prisma.TrainingAttemptQuestionCreateManySnapshotDataInputEnvelope
+  connect?: Prisma.TrainingAttemptQuestionWhereUniqueInput | Prisma.TrainingAttemptQuestionWhereUniqueInput[]
+}
+
+export type TrainingAttemptQuestionUncheckedCreateNestedManyWithoutSnapshotDataInput = {
+  create?: Prisma.XOR<Prisma.TrainingAttemptQuestionCreateWithoutSnapshotDataInput, Prisma.TrainingAttemptQuestionUncheckedCreateWithoutSnapshotDataInput> | Prisma.TrainingAttemptQuestionCreateWithoutSnapshotDataInput[] | Prisma.TrainingAttemptQuestionUncheckedCreateWithoutSnapshotDataInput[]
+  connectOrCreate?: Prisma.TrainingAttemptQuestionCreateOrConnectWithoutSnapshotDataInput | Prisma.TrainingAttemptQuestionCreateOrConnectWithoutSnapshotDataInput[]
+  createMany?: Prisma.TrainingAttemptQuestionCreateManySnapshotDataInputEnvelope
+  connect?: Prisma.TrainingAttemptQuestionWhereUniqueInput | Prisma.TrainingAttemptQuestionWhereUniqueInput[]
+}
+
+export type TrainingAttemptQuestionUpdateManyWithoutSnapshotDataNestedInput = {
+  create?: Prisma.XOR<Prisma.TrainingAttemptQuestionCreateWithoutSnapshotDataInput, Prisma.TrainingAttemptQuestionUncheckedCreateWithoutSnapshotDataInput> | Prisma.TrainingAttemptQuestionCreateWithoutSnapshotDataInput[] | Prisma.TrainingAttemptQuestionUncheckedCreateWithoutSnapshotDataInput[]
+  connectOrCreate?: Prisma.TrainingAttemptQuestionCreateOrConnectWithoutSnapshotDataInput | Prisma.TrainingAttemptQuestionCreateOrConnectWithoutSnapshotDataInput[]
+  upsert?: Prisma.TrainingAttemptQuestionUpsertWithWhereUniqueWithoutSnapshotDataInput | Prisma.TrainingAttemptQuestionUpsertWithWhereUniqueWithoutSnapshotDataInput[]
+  createMany?: Prisma.TrainingAttemptQuestionCreateManySnapshotDataInputEnvelope
+  set?: Prisma.TrainingAttemptQuestionWhereUniqueInput | Prisma.TrainingAttemptQuestionWhereUniqueInput[]
+  disconnect?: Prisma.TrainingAttemptQuestionWhereUniqueInput | Prisma.TrainingAttemptQuestionWhereUniqueInput[]
+  delete?: Prisma.TrainingAttemptQuestionWhereUniqueInput | Prisma.TrainingAttemptQuestionWhereUniqueInput[]
+  connect?: Prisma.TrainingAttemptQuestionWhereUniqueInput | Prisma.TrainingAttemptQuestionWhereUniqueInput[]
+  update?: Prisma.TrainingAttemptQuestionUpdateWithWhereUniqueWithoutSnapshotDataInput | Prisma.TrainingAttemptQuestionUpdateWithWhereUniqueWithoutSnapshotDataInput[]
+  updateMany?: Prisma.TrainingAttemptQuestionUpdateManyWithWhereWithoutSnapshotDataInput | Prisma.TrainingAttemptQuestionUpdateManyWithWhereWithoutSnapshotDataInput[]
+  deleteMany?: Prisma.TrainingAttemptQuestionScalarWhereInput | Prisma.TrainingAttemptQuestionScalarWhereInput[]
+}
+
+export type TrainingAttemptQuestionUncheckedUpdateManyWithoutSnapshotDataNestedInput = {
+  create?: Prisma.XOR<Prisma.TrainingAttemptQuestionCreateWithoutSnapshotDataInput, Prisma.TrainingAttemptQuestionUncheckedCreateWithoutSnapshotDataInput> | Prisma.TrainingAttemptQuestionCreateWithoutSnapshotDataInput[] | Prisma.TrainingAttemptQuestionUncheckedCreateWithoutSnapshotDataInput[]
+  connectOrCreate?: Prisma.TrainingAttemptQuestionCreateOrConnectWithoutSnapshotDataInput | Prisma.TrainingAttemptQuestionCreateOrConnectWithoutSnapshotDataInput[]
+  upsert?: Prisma.TrainingAttemptQuestionUpsertWithWhereUniqueWithoutSnapshotDataInput | Prisma.TrainingAttemptQuestionUpsertWithWhereUniqueWithoutSnapshotDataInput[]
+  createMany?: Prisma.TrainingAttemptQuestionCreateManySnapshotDataInputEnvelope
+  set?: Prisma.TrainingAttemptQuestionWhereUniqueInput | Prisma.TrainingAttemptQuestionWhereUniqueInput[]
+  disconnect?: Prisma.TrainingAttemptQuestionWhereUniqueInput | Prisma.TrainingAttemptQuestionWhereUniqueInput[]
+  delete?: Prisma.TrainingAttemptQuestionWhereUniqueInput | Prisma.TrainingAttemptQuestionWhereUniqueInput[]
+  connect?: Prisma.TrainingAttemptQuestionWhereUniqueInput | Prisma.TrainingAttemptQuestionWhereUniqueInput[]
+  update?: Prisma.TrainingAttemptQuestionUpdateWithWhereUniqueWithoutSnapshotDataInput | Prisma.TrainingAttemptQuestionUpdateWithWhereUniqueWithoutSnapshotDataInput[]
+  updateMany?: Prisma.TrainingAttemptQuestionUpdateManyWithWhereWithoutSnapshotDataInput | Prisma.TrainingAttemptQuestionUpdateManyWithWhereWithoutSnapshotDataInput[]
+  deleteMany?: Prisma.TrainingAttemptQuestionScalarWhereInput | Prisma.TrainingAttemptQuestionScalarWhereInput[]
+}
+
 export type TrainingAttemptQuestionCreateNestedOneWithoutAnswersInput = {
   create?: Prisma.XOR<Prisma.TrainingAttemptQuestionCreateWithoutAnswersInput, Prisma.TrainingAttemptQuestionUncheckedCreateWithoutAnswersInput>
   connectOrCreate?: Prisma.TrainingAttemptQuestionCreateOrConnectWithoutAnswersInput
@@ -628,6 +694,7 @@ export type TrainingAttemptQuestionCreateWithoutQuestionInput = {
   questionVersion: number
   snapshot: Prisma.JsonNullValueInput | runtime.InputJsonValue
   attempt: Prisma.TrainingAttemptCreateNestedOneWithoutQuestionsInput
+  snapshotData?: Prisma.TrainingQuestionSnapshotCreateNestedOneWithoutQuestionsInput
   answers?: Prisma.TrainingAnswerCreateNestedManyWithoutAttemptQuestionInput
   helps?: Prisma.TrainingHelpCreateNestedManyWithoutAttemptQuestionInput
 }
@@ -641,6 +708,7 @@ export type TrainingAttemptQuestionUncheckedCreateWithoutQuestionInput = {
   position: number
   questionVersion: number
   snapshot: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  snapshotHash?: string | null
   answers?: Prisma.TrainingAnswerUncheckedCreateNestedManyWithoutAttemptQuestionInput
   helps?: Prisma.TrainingHelpUncheckedCreateNestedManyWithoutAttemptQuestionInput
 }
@@ -685,6 +753,7 @@ export type TrainingAttemptQuestionScalarWhereInput = {
   position?: Prisma.IntFilter<"TrainingAttemptQuestion"> | number
   questionVersion?: Prisma.IntFilter<"TrainingAttemptQuestion"> | number
   snapshot?: Prisma.JsonFilter<"TrainingAttemptQuestion">
+  snapshotHash?: Prisma.StringNullableFilter<"TrainingAttemptQuestion"> | string | null
 }
 
 export type TrainingAttemptQuestionCreateWithoutAttemptInput = {
@@ -696,6 +765,7 @@ export type TrainingAttemptQuestionCreateWithoutAttemptInput = {
   questionVersion: number
   snapshot: Prisma.JsonNullValueInput | runtime.InputJsonValue
   question: Prisma.QuestionCreateNestedOneWithoutTrainingQuestionsInput
+  snapshotData?: Prisma.TrainingQuestionSnapshotCreateNestedOneWithoutQuestionsInput
   answers?: Prisma.TrainingAnswerCreateNestedManyWithoutAttemptQuestionInput
   helps?: Prisma.TrainingHelpCreateNestedManyWithoutAttemptQuestionInput
 }
@@ -709,6 +779,7 @@ export type TrainingAttemptQuestionUncheckedCreateWithoutAttemptInput = {
   position: number
   questionVersion: number
   snapshot: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  snapshotHash?: string | null
   answers?: Prisma.TrainingAnswerUncheckedCreateNestedManyWithoutAttemptQuestionInput
   helps?: Prisma.TrainingHelpUncheckedCreateNestedManyWithoutAttemptQuestionInput
 }
@@ -739,6 +810,61 @@ export type TrainingAttemptQuestionUpdateManyWithWhereWithoutAttemptInput = {
   data: Prisma.XOR<Prisma.TrainingAttemptQuestionUpdateManyMutationInput, Prisma.TrainingAttemptQuestionUncheckedUpdateManyWithoutAttemptInput>
 }
 
+export type TrainingAttemptQuestionCreateWithoutSnapshotDataInput = {
+  id?: string
+  chapterId: string
+  domain: $Enums.QuestionDomain
+  difficulty: number
+  position: number
+  questionVersion: number
+  snapshot: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  attempt: Prisma.TrainingAttemptCreateNestedOneWithoutQuestionsInput
+  question: Prisma.QuestionCreateNestedOneWithoutTrainingQuestionsInput
+  answers?: Prisma.TrainingAnswerCreateNestedManyWithoutAttemptQuestionInput
+  helps?: Prisma.TrainingHelpCreateNestedManyWithoutAttemptQuestionInput
+}
+
+export type TrainingAttemptQuestionUncheckedCreateWithoutSnapshotDataInput = {
+  id?: string
+  attemptId: string
+  questionId: string
+  programId: string
+  chapterId: string
+  domain: $Enums.QuestionDomain
+  difficulty: number
+  position: number
+  questionVersion: number
+  snapshot: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  answers?: Prisma.TrainingAnswerUncheckedCreateNestedManyWithoutAttemptQuestionInput
+  helps?: Prisma.TrainingHelpUncheckedCreateNestedManyWithoutAttemptQuestionInput
+}
+
+export type TrainingAttemptQuestionCreateOrConnectWithoutSnapshotDataInput = {
+  where: Prisma.TrainingAttemptQuestionWhereUniqueInput
+  create: Prisma.XOR<Prisma.TrainingAttemptQuestionCreateWithoutSnapshotDataInput, Prisma.TrainingAttemptQuestionUncheckedCreateWithoutSnapshotDataInput>
+}
+
+export type TrainingAttemptQuestionCreateManySnapshotDataInputEnvelope = {
+  data: Prisma.TrainingAttemptQuestionCreateManySnapshotDataInput | Prisma.TrainingAttemptQuestionCreateManySnapshotDataInput[]
+  skipDuplicates?: boolean
+}
+
+export type TrainingAttemptQuestionUpsertWithWhereUniqueWithoutSnapshotDataInput = {
+  where: Prisma.TrainingAttemptQuestionWhereUniqueInput
+  update: Prisma.XOR<Prisma.TrainingAttemptQuestionUpdateWithoutSnapshotDataInput, Prisma.TrainingAttemptQuestionUncheckedUpdateWithoutSnapshotDataInput>
+  create: Prisma.XOR<Prisma.TrainingAttemptQuestionCreateWithoutSnapshotDataInput, Prisma.TrainingAttemptQuestionUncheckedCreateWithoutSnapshotDataInput>
+}
+
+export type TrainingAttemptQuestionUpdateWithWhereUniqueWithoutSnapshotDataInput = {
+  where: Prisma.TrainingAttemptQuestionWhereUniqueInput
+  data: Prisma.XOR<Prisma.TrainingAttemptQuestionUpdateWithoutSnapshotDataInput, Prisma.TrainingAttemptQuestionUncheckedUpdateWithoutSnapshotDataInput>
+}
+
+export type TrainingAttemptQuestionUpdateManyWithWhereWithoutSnapshotDataInput = {
+  where: Prisma.TrainingAttemptQuestionScalarWhereInput
+  data: Prisma.XOR<Prisma.TrainingAttemptQuestionUpdateManyMutationInput, Prisma.TrainingAttemptQuestionUncheckedUpdateManyWithoutSnapshotDataInput>
+}
+
 export type TrainingAttemptQuestionCreateWithoutAnswersInput = {
   id?: string
   chapterId: string
@@ -749,6 +875,7 @@ export type TrainingAttemptQuestionCreateWithoutAnswersInput = {
   snapshot: Prisma.JsonNullValueInput | runtime.InputJsonValue
   attempt: Prisma.TrainingAttemptCreateNestedOneWithoutQuestionsInput
   question: Prisma.QuestionCreateNestedOneWithoutTrainingQuestionsInput
+  snapshotData?: Prisma.TrainingQuestionSnapshotCreateNestedOneWithoutQuestionsInput
   helps?: Prisma.TrainingHelpCreateNestedManyWithoutAttemptQuestionInput
 }
 
@@ -763,6 +890,7 @@ export type TrainingAttemptQuestionUncheckedCreateWithoutAnswersInput = {
   position: number
   questionVersion: number
   snapshot: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  snapshotHash?: string | null
   helps?: Prisma.TrainingHelpUncheckedCreateNestedManyWithoutAttemptQuestionInput
 }
 
@@ -792,6 +920,7 @@ export type TrainingAttemptQuestionUpdateWithoutAnswersInput = {
   snapshot?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   attempt?: Prisma.TrainingAttemptUpdateOneRequiredWithoutQuestionsNestedInput
   question?: Prisma.QuestionUpdateOneRequiredWithoutTrainingQuestionsNestedInput
+  snapshotData?: Prisma.TrainingQuestionSnapshotUpdateOneWithoutQuestionsNestedInput
   helps?: Prisma.TrainingHelpUpdateManyWithoutAttemptQuestionNestedInput
 }
 
@@ -806,6 +935,7 @@ export type TrainingAttemptQuestionUncheckedUpdateWithoutAnswersInput = {
   position?: Prisma.IntFieldUpdateOperationsInput | number
   questionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   snapshot?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  snapshotHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   helps?: Prisma.TrainingHelpUncheckedUpdateManyWithoutAttemptQuestionNestedInput
 }
 
@@ -819,6 +949,7 @@ export type TrainingAttemptQuestionCreateWithoutHelpsInput = {
   snapshot: Prisma.JsonNullValueInput | runtime.InputJsonValue
   attempt: Prisma.TrainingAttemptCreateNestedOneWithoutQuestionsInput
   question: Prisma.QuestionCreateNestedOneWithoutTrainingQuestionsInput
+  snapshotData?: Prisma.TrainingQuestionSnapshotCreateNestedOneWithoutQuestionsInput
   answers?: Prisma.TrainingAnswerCreateNestedManyWithoutAttemptQuestionInput
 }
 
@@ -833,6 +964,7 @@ export type TrainingAttemptQuestionUncheckedCreateWithoutHelpsInput = {
   position: number
   questionVersion: number
   snapshot: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  snapshotHash?: string | null
   answers?: Prisma.TrainingAnswerUncheckedCreateNestedManyWithoutAttemptQuestionInput
 }
 
@@ -862,6 +994,7 @@ export type TrainingAttemptQuestionUpdateWithoutHelpsInput = {
   snapshot?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   attempt?: Prisma.TrainingAttemptUpdateOneRequiredWithoutQuestionsNestedInput
   question?: Prisma.QuestionUpdateOneRequiredWithoutTrainingQuestionsNestedInput
+  snapshotData?: Prisma.TrainingQuestionSnapshotUpdateOneWithoutQuestionsNestedInput
   answers?: Prisma.TrainingAnswerUpdateManyWithoutAttemptQuestionNestedInput
 }
 
@@ -876,6 +1009,7 @@ export type TrainingAttemptQuestionUncheckedUpdateWithoutHelpsInput = {
   position?: Prisma.IntFieldUpdateOperationsInput | number
   questionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   snapshot?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  snapshotHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   answers?: Prisma.TrainingAnswerUncheckedUpdateManyWithoutAttemptQuestionNestedInput
 }
 
@@ -888,6 +1022,7 @@ export type TrainingAttemptQuestionCreateManyQuestionInput = {
   position: number
   questionVersion: number
   snapshot: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  snapshotHash?: string | null
 }
 
 export type TrainingAttemptQuestionUpdateWithoutQuestionInput = {
@@ -899,6 +1034,7 @@ export type TrainingAttemptQuestionUpdateWithoutQuestionInput = {
   questionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   snapshot?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   attempt?: Prisma.TrainingAttemptUpdateOneRequiredWithoutQuestionsNestedInput
+  snapshotData?: Prisma.TrainingQuestionSnapshotUpdateOneWithoutQuestionsNestedInput
   answers?: Prisma.TrainingAnswerUpdateManyWithoutAttemptQuestionNestedInput
   helps?: Prisma.TrainingHelpUpdateManyWithoutAttemptQuestionNestedInput
 }
@@ -912,6 +1048,7 @@ export type TrainingAttemptQuestionUncheckedUpdateWithoutQuestionInput = {
   position?: Prisma.IntFieldUpdateOperationsInput | number
   questionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   snapshot?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  snapshotHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   answers?: Prisma.TrainingAnswerUncheckedUpdateManyWithoutAttemptQuestionNestedInput
   helps?: Prisma.TrainingHelpUncheckedUpdateManyWithoutAttemptQuestionNestedInput
 }
@@ -925,6 +1062,7 @@ export type TrainingAttemptQuestionUncheckedUpdateManyWithoutQuestionInput = {
   position?: Prisma.IntFieldUpdateOperationsInput | number
   questionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   snapshot?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  snapshotHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type TrainingAttemptQuestionCreateManyAttemptInput = {
@@ -936,6 +1074,7 @@ export type TrainingAttemptQuestionCreateManyAttemptInput = {
   position: number
   questionVersion: number
   snapshot: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  snapshotHash?: string | null
 }
 
 export type TrainingAttemptQuestionUpdateWithoutAttemptInput = {
@@ -947,6 +1086,7 @@ export type TrainingAttemptQuestionUpdateWithoutAttemptInput = {
   questionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   snapshot?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   question?: Prisma.QuestionUpdateOneRequiredWithoutTrainingQuestionsNestedInput
+  snapshotData?: Prisma.TrainingQuestionSnapshotUpdateOneWithoutQuestionsNestedInput
   answers?: Prisma.TrainingAnswerUpdateManyWithoutAttemptQuestionNestedInput
   helps?: Prisma.TrainingHelpUpdateManyWithoutAttemptQuestionNestedInput
 }
@@ -960,6 +1100,7 @@ export type TrainingAttemptQuestionUncheckedUpdateWithoutAttemptInput = {
   position?: Prisma.IntFieldUpdateOperationsInput | number
   questionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   snapshot?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  snapshotHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   answers?: Prisma.TrainingAnswerUncheckedUpdateManyWithoutAttemptQuestionNestedInput
   helps?: Prisma.TrainingHelpUncheckedUpdateManyWithoutAttemptQuestionNestedInput
 }
@@ -967,6 +1108,62 @@ export type TrainingAttemptQuestionUncheckedUpdateWithoutAttemptInput = {
 export type TrainingAttemptQuestionUncheckedUpdateManyWithoutAttemptInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   questionId?: Prisma.StringFieldUpdateOperationsInput | string
+  chapterId?: Prisma.StringFieldUpdateOperationsInput | string
+  domain?: Prisma.EnumQuestionDomainFieldUpdateOperationsInput | $Enums.QuestionDomain
+  difficulty?: Prisma.IntFieldUpdateOperationsInput | number
+  position?: Prisma.IntFieldUpdateOperationsInput | number
+  questionVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  snapshot?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  snapshotHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+}
+
+export type TrainingAttemptQuestionCreateManySnapshotDataInput = {
+  id?: string
+  attemptId: string
+  questionId: string
+  programId: string
+  chapterId: string
+  domain: $Enums.QuestionDomain
+  difficulty: number
+  position: number
+  questionVersion: number
+  snapshot: Prisma.JsonNullValueInput | runtime.InputJsonValue
+}
+
+export type TrainingAttemptQuestionUpdateWithoutSnapshotDataInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  chapterId?: Prisma.StringFieldUpdateOperationsInput | string
+  domain?: Prisma.EnumQuestionDomainFieldUpdateOperationsInput | $Enums.QuestionDomain
+  difficulty?: Prisma.IntFieldUpdateOperationsInput | number
+  position?: Prisma.IntFieldUpdateOperationsInput | number
+  questionVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  snapshot?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  attempt?: Prisma.TrainingAttemptUpdateOneRequiredWithoutQuestionsNestedInput
+  question?: Prisma.QuestionUpdateOneRequiredWithoutTrainingQuestionsNestedInput
+  answers?: Prisma.TrainingAnswerUpdateManyWithoutAttemptQuestionNestedInput
+  helps?: Prisma.TrainingHelpUpdateManyWithoutAttemptQuestionNestedInput
+}
+
+export type TrainingAttemptQuestionUncheckedUpdateWithoutSnapshotDataInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  attemptId?: Prisma.StringFieldUpdateOperationsInput | string
+  questionId?: Prisma.StringFieldUpdateOperationsInput | string
+  programId?: Prisma.StringFieldUpdateOperationsInput | string
+  chapterId?: Prisma.StringFieldUpdateOperationsInput | string
+  domain?: Prisma.EnumQuestionDomainFieldUpdateOperationsInput | $Enums.QuestionDomain
+  difficulty?: Prisma.IntFieldUpdateOperationsInput | number
+  position?: Prisma.IntFieldUpdateOperationsInput | number
+  questionVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  snapshot?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  answers?: Prisma.TrainingAnswerUncheckedUpdateManyWithoutAttemptQuestionNestedInput
+  helps?: Prisma.TrainingHelpUncheckedUpdateManyWithoutAttemptQuestionNestedInput
+}
+
+export type TrainingAttemptQuestionUncheckedUpdateManyWithoutSnapshotDataInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  attemptId?: Prisma.StringFieldUpdateOperationsInput | string
+  questionId?: Prisma.StringFieldUpdateOperationsInput | string
+  programId?: Prisma.StringFieldUpdateOperationsInput | string
   chapterId?: Prisma.StringFieldUpdateOperationsInput | string
   domain?: Prisma.EnumQuestionDomainFieldUpdateOperationsInput | $Enums.QuestionDomain
   difficulty?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1026,8 +1223,10 @@ export type TrainingAttemptQuestionSelect<ExtArgs extends runtime.Types.Extensio
   position?: boolean
   questionVersion?: boolean
   snapshot?: boolean
+  snapshotHash?: boolean
   attempt?: boolean | Prisma.TrainingAttemptDefaultArgs<ExtArgs>
   question?: boolean | Prisma.QuestionDefaultArgs<ExtArgs>
+  snapshotData?: boolean | Prisma.TrainingAttemptQuestion$snapshotDataArgs<ExtArgs>
   answers?: boolean | Prisma.TrainingAttemptQuestion$answersArgs<ExtArgs>
   helps?: boolean | Prisma.TrainingAttemptQuestion$helpsArgs<ExtArgs>
   _count?: boolean | Prisma.TrainingAttemptQuestionCountOutputTypeDefaultArgs<ExtArgs>
@@ -1044,8 +1243,10 @@ export type TrainingAttemptQuestionSelectCreateManyAndReturn<ExtArgs extends run
   position?: boolean
   questionVersion?: boolean
   snapshot?: boolean
+  snapshotHash?: boolean
   attempt?: boolean | Prisma.TrainingAttemptDefaultArgs<ExtArgs>
   question?: boolean | Prisma.QuestionDefaultArgs<ExtArgs>
+  snapshotData?: boolean | Prisma.TrainingAttemptQuestion$snapshotDataArgs<ExtArgs>
 }, ExtArgs["result"]["trainingAttemptQuestion"]>
 
 export type TrainingAttemptQuestionSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -1059,8 +1260,10 @@ export type TrainingAttemptQuestionSelectUpdateManyAndReturn<ExtArgs extends run
   position?: boolean
   questionVersion?: boolean
   snapshot?: boolean
+  snapshotHash?: boolean
   attempt?: boolean | Prisma.TrainingAttemptDefaultArgs<ExtArgs>
   question?: boolean | Prisma.QuestionDefaultArgs<ExtArgs>
+  snapshotData?: boolean | Prisma.TrainingAttemptQuestion$snapshotDataArgs<ExtArgs>
 }, ExtArgs["result"]["trainingAttemptQuestion"]>
 
 export type TrainingAttemptQuestionSelectScalar = {
@@ -1074,12 +1277,14 @@ export type TrainingAttemptQuestionSelectScalar = {
   position?: boolean
   questionVersion?: boolean
   snapshot?: boolean
+  snapshotHash?: boolean
 }
 
-export type TrainingAttemptQuestionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "attemptId" | "questionId" | "programId" | "chapterId" | "domain" | "difficulty" | "position" | "questionVersion" | "snapshot", ExtArgs["result"]["trainingAttemptQuestion"]>
+export type TrainingAttemptQuestionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "attemptId" | "questionId" | "programId" | "chapterId" | "domain" | "difficulty" | "position" | "questionVersion" | "snapshot" | "snapshotHash", ExtArgs["result"]["trainingAttemptQuestion"]>
 export type TrainingAttemptQuestionInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   attempt?: boolean | Prisma.TrainingAttemptDefaultArgs<ExtArgs>
   question?: boolean | Prisma.QuestionDefaultArgs<ExtArgs>
+  snapshotData?: boolean | Prisma.TrainingAttemptQuestion$snapshotDataArgs<ExtArgs>
   answers?: boolean | Prisma.TrainingAttemptQuestion$answersArgs<ExtArgs>
   helps?: boolean | Prisma.TrainingAttemptQuestion$helpsArgs<ExtArgs>
   _count?: boolean | Prisma.TrainingAttemptQuestionCountOutputTypeDefaultArgs<ExtArgs>
@@ -1087,10 +1292,12 @@ export type TrainingAttemptQuestionInclude<ExtArgs extends runtime.Types.Extensi
 export type TrainingAttemptQuestionIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   attempt?: boolean | Prisma.TrainingAttemptDefaultArgs<ExtArgs>
   question?: boolean | Prisma.QuestionDefaultArgs<ExtArgs>
+  snapshotData?: boolean | Prisma.TrainingAttemptQuestion$snapshotDataArgs<ExtArgs>
 }
 export type TrainingAttemptQuestionIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   attempt?: boolean | Prisma.TrainingAttemptDefaultArgs<ExtArgs>
   question?: boolean | Prisma.QuestionDefaultArgs<ExtArgs>
+  snapshotData?: boolean | Prisma.TrainingAttemptQuestion$snapshotDataArgs<ExtArgs>
 }
 
 export type $TrainingAttemptQuestionPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1098,6 +1305,7 @@ export type $TrainingAttemptQuestionPayload<ExtArgs extends runtime.Types.Extens
   objects: {
     attempt: Prisma.$TrainingAttemptPayload<ExtArgs>
     question: Prisma.$QuestionPayload<ExtArgs>
+    snapshotData: Prisma.$TrainingQuestionSnapshotPayload<ExtArgs> | null
     answers: Prisma.$TrainingAnswerPayload<ExtArgs>[]
     helps: Prisma.$TrainingHelpPayload<ExtArgs>[]
   }
@@ -1112,6 +1320,7 @@ export type $TrainingAttemptQuestionPayload<ExtArgs extends runtime.Types.Extens
     position: number
     questionVersion: number
     snapshot: runtime.JsonValue
+    snapshotHash: string | null
   }, ExtArgs["result"]["trainingAttemptQuestion"]>
   composites: {}
 }
@@ -1508,6 +1717,7 @@ export interface Prisma__TrainingAttemptQuestionClient<T, Null = never, ExtArgs 
   readonly [Symbol.toStringTag]: "PrismaPromise"
   attempt<T extends Prisma.TrainingAttemptDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TrainingAttemptDefaultArgs<ExtArgs>>): Prisma.Prisma__TrainingAttemptClient<runtime.Types.Result.GetResult<Prisma.$TrainingAttemptPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   question<T extends Prisma.QuestionDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.QuestionDefaultArgs<ExtArgs>>): Prisma.Prisma__QuestionClient<runtime.Types.Result.GetResult<Prisma.$QuestionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  snapshotData<T extends Prisma.TrainingAttemptQuestion$snapshotDataArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TrainingAttemptQuestion$snapshotDataArgs<ExtArgs>>): Prisma.Prisma__TrainingQuestionSnapshotClient<runtime.Types.Result.GetResult<Prisma.$TrainingQuestionSnapshotPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   answers<T extends Prisma.TrainingAttemptQuestion$answersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TrainingAttemptQuestion$answersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TrainingAnswerPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   helps<T extends Prisma.TrainingAttemptQuestion$helpsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TrainingAttemptQuestion$helpsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TrainingHelpPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
@@ -1549,6 +1759,7 @@ export interface TrainingAttemptQuestionFieldRefs {
   readonly position: Prisma.FieldRef<"TrainingAttemptQuestion", 'Int'>
   readonly questionVersion: Prisma.FieldRef<"TrainingAttemptQuestion", 'Int'>
   readonly snapshot: Prisma.FieldRef<"TrainingAttemptQuestion", 'Json'>
+  readonly snapshotHash: Prisma.FieldRef<"TrainingAttemptQuestion", 'String'>
 }
     
 
@@ -1947,6 +2158,25 @@ export type TrainingAttemptQuestionDeleteManyArgs<ExtArgs extends runtime.Types.
    * Limit how many TrainingAttemptQuestions to delete.
    */
   limit?: number
+}
+
+/**
+ * TrainingAttemptQuestion.snapshotData
+ */
+export type TrainingAttemptQuestion$snapshotDataArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the TrainingQuestionSnapshot
+   */
+  select?: Prisma.TrainingQuestionSnapshotSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the TrainingQuestionSnapshot
+   */
+  omit?: Prisma.TrainingQuestionSnapshotOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TrainingQuestionSnapshotInclude<ExtArgs> | null
+  where?: Prisma.TrainingQuestionSnapshotWhereInput
 }
 
 /**

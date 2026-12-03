@@ -40,6 +40,7 @@ export type QuestionOptionMinAggregateOutputType = {
   position: number | null
   text: string | null
   isCorrect: boolean | null
+  trapNote: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -50,6 +51,7 @@ export type QuestionOptionMaxAggregateOutputType = {
   position: number | null
   text: string | null
   isCorrect: boolean | null
+  trapNote: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -60,6 +62,7 @@ export type QuestionOptionCountAggregateOutputType = {
   position: number
   text: number
   isCorrect: number
+  trapNote: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -80,6 +83,7 @@ export type QuestionOptionMinAggregateInputType = {
   position?: true
   text?: true
   isCorrect?: true
+  trapNote?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -90,6 +94,7 @@ export type QuestionOptionMaxAggregateInputType = {
   position?: true
   text?: true
   isCorrect?: true
+  trapNote?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -100,6 +105,7 @@ export type QuestionOptionCountAggregateInputType = {
   position?: true
   text?: true
   isCorrect?: true
+  trapNote?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -197,6 +203,7 @@ export type QuestionOptionGroupByOutputType = {
   position: number
   text: string
   isCorrect: boolean
+  trapNote: string | null
   createdAt: Date
   updatedAt: Date
   _count: QuestionOptionCountAggregateOutputType | null
@@ -230,6 +237,7 @@ export type QuestionOptionWhereInput = {
   position?: Prisma.IntFilter<"QuestionOption"> | number
   text?: Prisma.StringFilter<"QuestionOption"> | string
   isCorrect?: Prisma.BoolFilter<"QuestionOption"> | boolean
+  trapNote?: Prisma.StringNullableFilter<"QuestionOption"> | string | null
   createdAt?: Prisma.DateTimeFilter<"QuestionOption"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"QuestionOption"> | Date | string
   question?: Prisma.XOR<Prisma.QuestionScalarRelationFilter, Prisma.QuestionWhereInput>
@@ -241,6 +249,7 @@ export type QuestionOptionOrderByWithRelationInput = {
   position?: Prisma.SortOrder
   text?: Prisma.SortOrder
   isCorrect?: Prisma.SortOrder
+  trapNote?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   question?: Prisma.QuestionOrderByWithRelationInput
@@ -256,6 +265,7 @@ export type QuestionOptionWhereUniqueInput = Prisma.AtLeast<{
   position?: Prisma.IntFilter<"QuestionOption"> | number
   text?: Prisma.StringFilter<"QuestionOption"> | string
   isCorrect?: Prisma.BoolFilter<"QuestionOption"> | boolean
+  trapNote?: Prisma.StringNullableFilter<"QuestionOption"> | string | null
   createdAt?: Prisma.DateTimeFilter<"QuestionOption"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"QuestionOption"> | Date | string
   question?: Prisma.XOR<Prisma.QuestionScalarRelationFilter, Prisma.QuestionWhereInput>
@@ -267,6 +277,7 @@ export type QuestionOptionOrderByWithAggregationInput = {
   position?: Prisma.SortOrder
   text?: Prisma.SortOrder
   isCorrect?: Prisma.SortOrder
+  trapNote?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.QuestionOptionCountOrderByAggregateInput
@@ -285,6 +296,7 @@ export type QuestionOptionScalarWhereWithAggregatesInput = {
   position?: Prisma.IntWithAggregatesFilter<"QuestionOption"> | number
   text?: Prisma.StringWithAggregatesFilter<"QuestionOption"> | string
   isCorrect?: Prisma.BoolWithAggregatesFilter<"QuestionOption"> | boolean
+  trapNote?: Prisma.StringNullableWithAggregatesFilter<"QuestionOption"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"QuestionOption"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"QuestionOption"> | Date | string
 }
@@ -294,6 +306,7 @@ export type QuestionOptionCreateInput = {
   position: number
   text: string
   isCorrect?: boolean
+  trapNote?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   question: Prisma.QuestionCreateNestedOneWithoutOptionsInput
@@ -305,6 +318,7 @@ export type QuestionOptionUncheckedCreateInput = {
   position: number
   text: string
   isCorrect?: boolean
+  trapNote?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -314,6 +328,7 @@ export type QuestionOptionUpdateInput = {
   position?: Prisma.IntFieldUpdateOperationsInput | number
   text?: Prisma.StringFieldUpdateOperationsInput | string
   isCorrect?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  trapNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   question?: Prisma.QuestionUpdateOneRequiredWithoutOptionsNestedInput
@@ -325,6 +340,7 @@ export type QuestionOptionUncheckedUpdateInput = {
   position?: Prisma.IntFieldUpdateOperationsInput | number
   text?: Prisma.StringFieldUpdateOperationsInput | string
   isCorrect?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  trapNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -335,6 +351,7 @@ export type QuestionOptionCreateManyInput = {
   position: number
   text: string
   isCorrect?: boolean
+  trapNote?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -344,6 +361,7 @@ export type QuestionOptionUpdateManyMutationInput = {
   position?: Prisma.IntFieldUpdateOperationsInput | number
   text?: Prisma.StringFieldUpdateOperationsInput | string
   isCorrect?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  trapNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -354,6 +372,7 @@ export type QuestionOptionUncheckedUpdateManyInput = {
   position?: Prisma.IntFieldUpdateOperationsInput | number
   text?: Prisma.StringFieldUpdateOperationsInput | string
   isCorrect?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  trapNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -379,6 +398,7 @@ export type QuestionOptionCountOrderByAggregateInput = {
   position?: Prisma.SortOrder
   text?: Prisma.SortOrder
   isCorrect?: Prisma.SortOrder
+  trapNote?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -393,6 +413,7 @@ export type QuestionOptionMaxOrderByAggregateInput = {
   position?: Prisma.SortOrder
   text?: Prisma.SortOrder
   isCorrect?: Prisma.SortOrder
+  trapNote?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -403,6 +424,7 @@ export type QuestionOptionMinOrderByAggregateInput = {
   position?: Prisma.SortOrder
   text?: Prisma.SortOrder
   isCorrect?: Prisma.SortOrder
+  trapNote?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -458,6 +480,7 @@ export type QuestionOptionCreateWithoutQuestionInput = {
   position: number
   text: string
   isCorrect?: boolean
+  trapNote?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -467,6 +490,7 @@ export type QuestionOptionUncheckedCreateWithoutQuestionInput = {
   position: number
   text: string
   isCorrect?: boolean
+  trapNote?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -506,6 +530,7 @@ export type QuestionOptionScalarWhereInput = {
   position?: Prisma.IntFilter<"QuestionOption"> | number
   text?: Prisma.StringFilter<"QuestionOption"> | string
   isCorrect?: Prisma.BoolFilter<"QuestionOption"> | boolean
+  trapNote?: Prisma.StringNullableFilter<"QuestionOption"> | string | null
   createdAt?: Prisma.DateTimeFilter<"QuestionOption"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"QuestionOption"> | Date | string
 }
@@ -515,6 +540,7 @@ export type QuestionOptionCreateManyQuestionInput = {
   position: number
   text: string
   isCorrect?: boolean
+  trapNote?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -524,6 +550,7 @@ export type QuestionOptionUpdateWithoutQuestionInput = {
   position?: Prisma.IntFieldUpdateOperationsInput | number
   text?: Prisma.StringFieldUpdateOperationsInput | string
   isCorrect?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  trapNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -533,6 +560,7 @@ export type QuestionOptionUncheckedUpdateWithoutQuestionInput = {
   position?: Prisma.IntFieldUpdateOperationsInput | number
   text?: Prisma.StringFieldUpdateOperationsInput | string
   isCorrect?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  trapNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -542,6 +570,7 @@ export type QuestionOptionUncheckedUpdateManyWithoutQuestionInput = {
   position?: Prisma.IntFieldUpdateOperationsInput | number
   text?: Prisma.StringFieldUpdateOperationsInput | string
   isCorrect?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  trapNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -554,6 +583,7 @@ export type QuestionOptionSelect<ExtArgs extends runtime.Types.Extensions.Intern
   position?: boolean
   text?: boolean
   isCorrect?: boolean
+  trapNote?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   question?: boolean | Prisma.QuestionDefaultArgs<ExtArgs>
@@ -565,6 +595,7 @@ export type QuestionOptionSelectCreateManyAndReturn<ExtArgs extends runtime.Type
   position?: boolean
   text?: boolean
   isCorrect?: boolean
+  trapNote?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   question?: boolean | Prisma.QuestionDefaultArgs<ExtArgs>
@@ -576,6 +607,7 @@ export type QuestionOptionSelectUpdateManyAndReturn<ExtArgs extends runtime.Type
   position?: boolean
   text?: boolean
   isCorrect?: boolean
+  trapNote?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   question?: boolean | Prisma.QuestionDefaultArgs<ExtArgs>
@@ -587,11 +619,12 @@ export type QuestionOptionSelectScalar = {
   position?: boolean
   text?: boolean
   isCorrect?: boolean
+  trapNote?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type QuestionOptionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "questionId" | "position" | "text" | "isCorrect" | "createdAt" | "updatedAt", ExtArgs["result"]["questionOption"]>
+export type QuestionOptionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "questionId" | "position" | "text" | "isCorrect" | "trapNote" | "createdAt" | "updatedAt", ExtArgs["result"]["questionOption"]>
 export type QuestionOptionInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   question?: boolean | Prisma.QuestionDefaultArgs<ExtArgs>
 }
@@ -613,6 +646,7 @@ export type $QuestionOptionPayload<ExtArgs extends runtime.Types.Extensions.Inte
     position: number
     text: string
     isCorrect: boolean
+    trapNote: string | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["questionOption"]>
@@ -1044,6 +1078,7 @@ export interface QuestionOptionFieldRefs {
   readonly position: Prisma.FieldRef<"QuestionOption", 'Int'>
   readonly text: Prisma.FieldRef<"QuestionOption", 'String'>
   readonly isCorrect: Prisma.FieldRef<"QuestionOption", 'Boolean'>
+  readonly trapNote: Prisma.FieldRef<"QuestionOption", 'String'>
   readonly createdAt: Prisma.FieldRef<"QuestionOption", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"QuestionOption", 'DateTime'>
 }

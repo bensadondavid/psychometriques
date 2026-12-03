@@ -21,7 +21,7 @@
 
 ## Schéma Prisma : points à surveiller
 
-- Les instantanés JSON de questions dans les tentatives préservent l'historique, mais dupliquent du contenu. Mesurer leur taille réelle avant toute compression ou changement de rétention.
+- Les nouvelles tentatives d’exercice utilisent une empreinte vers un instantané commun par contenu, préparée localement le 3 décembre ; les tentatives antérieures gardent leur JSON. Mesurer la taille réelle des instantanés et leur croissance une fois la migration appliquée, sans supprimer l’historique.
 - Les index sont utiles mais pas tous justifiés par des mesures. Vérifier taille des index et plans des requêtes avant d'en ajouter ou d'en retirer ; l'index `Question.subTheme` ne résout pas les recherches de fragments.
 - `ProgramAccess` est un droit d'accès, pas une preuve de paiement. Il manque un registre de transactions confirmées pour afficher un total payé fiable.
 - Les notes globales d'examen n'ont pas de barème versionné. La moyenne brute des premières réponses affichée dans l'administration ne doit pas être confondue avec une note officielle.
@@ -34,3 +34,7 @@ Le Next.js installé n'a pas `cacheComponents` activé. Le cache de données Pri
 
 - Ajouter progressivement des commentaires explicatifs dans les autres fichiers existants du projet, notamment ceux créés récemment sans revue du responsable. Priorité aux règles métier, contrôles d'accès, imports, calculs, mutations et requêtes coûteuses. Conserver les commentaires utiles à jour ; ne pas commenter chaque ligne évidente.
 - Le schéma Prisma et tout nouveau fichier source doivent être annotés dès leur création. Cette reprise générale est un chantier distinct à traiter après les étapes en cours.
+
+## Mise à jour locale du 3 décembre 2026
+
+Le nouveau sélecteur borne son historique à 200 questions et sa fenêtre de candidats à 160 métadonnées, puis ne charge en entier que les questions retenues (20 au plus). Les résumés par compétence évitent de recalculer tout l’historique pour le bilan. Les instantanés partagés réduisent le stockage récurrent. Les deux migrations sont testées sur PostgreSQL isolé, sans écriture Neon production. Restent à mesurer : requêtes par lancement et reprise avec un jeu de données représentatif, taille des instantanés et choix de pagination des listes admin au-delà de 200 questions. Aucun cache partagé n’est introduit sur les données d’élève.

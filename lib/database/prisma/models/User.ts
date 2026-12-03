@@ -236,6 +236,7 @@ export type UserWhereInput = {
   programAccesses?: Prisma.ProgramAccessListRelationFilter
   discoveryAttempts?: Prisma.DiscoveryAttemptListRelationFilter
   trainingAttempts?: Prisma.TrainingAttemptListRelationFilter
+  competencyProgress?: Prisma.CompetencyProgressListRelationFilter
   revisionPreferences?: Prisma.RevisionPreferenceListRelationFilter
   revisionPlans?: Prisma.RevisionPlanListRelationFilter
   aiRuns?: Prisma.AiRunListRelationFilter
@@ -264,6 +265,7 @@ export type UserOrderByWithRelationInput = {
   programAccesses?: Prisma.ProgramAccessOrderByRelationAggregateInput
   discoveryAttempts?: Prisma.DiscoveryAttemptOrderByRelationAggregateInput
   trainingAttempts?: Prisma.TrainingAttemptOrderByRelationAggregateInput
+  competencyProgress?: Prisma.CompetencyProgressOrderByRelationAggregateInput
   revisionPreferences?: Prisma.RevisionPreferenceOrderByRelationAggregateInput
   revisionPlans?: Prisma.RevisionPlanOrderByRelationAggregateInput
   aiRuns?: Prisma.AiRunOrderByRelationAggregateInput
@@ -295,6 +297,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   programAccesses?: Prisma.ProgramAccessListRelationFilter
   discoveryAttempts?: Prisma.DiscoveryAttemptListRelationFilter
   trainingAttempts?: Prisma.TrainingAttemptListRelationFilter
+  competencyProgress?: Prisma.CompetencyProgressListRelationFilter
   revisionPreferences?: Prisma.RevisionPreferenceListRelationFilter
   revisionPlans?: Prisma.RevisionPlanListRelationFilter
   aiRuns?: Prisma.AiRunListRelationFilter
@@ -357,6 +360,7 @@ export type UserCreateInput = {
   programAccesses?: Prisma.ProgramAccessCreateNestedManyWithoutUserInput
   discoveryAttempts?: Prisma.DiscoveryAttemptCreateNestedManyWithoutUserInput
   trainingAttempts?: Prisma.TrainingAttemptCreateNestedManyWithoutUserInput
+  competencyProgress?: Prisma.CompetencyProgressCreateNestedManyWithoutUserInput
   revisionPreferences?: Prisma.RevisionPreferenceCreateNestedManyWithoutUserInput
   revisionPlans?: Prisma.RevisionPlanCreateNestedManyWithoutUserInput
   aiRuns?: Prisma.AiRunCreateNestedManyWithoutUserInput
@@ -385,6 +389,7 @@ export type UserUncheckedCreateInput = {
   programAccesses?: Prisma.ProgramAccessUncheckedCreateNestedManyWithoutUserInput
   discoveryAttempts?: Prisma.DiscoveryAttemptUncheckedCreateNestedManyWithoutUserInput
   trainingAttempts?: Prisma.TrainingAttemptUncheckedCreateNestedManyWithoutUserInput
+  competencyProgress?: Prisma.CompetencyProgressUncheckedCreateNestedManyWithoutUserInput
   revisionPreferences?: Prisma.RevisionPreferenceUncheckedCreateNestedManyWithoutUserInput
   revisionPlans?: Prisma.RevisionPlanUncheckedCreateNestedManyWithoutUserInput
   aiRuns?: Prisma.AiRunUncheckedCreateNestedManyWithoutUserInput
@@ -413,6 +418,7 @@ export type UserUpdateInput = {
   programAccesses?: Prisma.ProgramAccessUpdateManyWithoutUserNestedInput
   discoveryAttempts?: Prisma.DiscoveryAttemptUpdateManyWithoutUserNestedInput
   trainingAttempts?: Prisma.TrainingAttemptUpdateManyWithoutUserNestedInput
+  competencyProgress?: Prisma.CompetencyProgressUpdateManyWithoutUserNestedInput
   revisionPreferences?: Prisma.RevisionPreferenceUpdateManyWithoutUserNestedInput
   revisionPlans?: Prisma.RevisionPlanUpdateManyWithoutUserNestedInput
   aiRuns?: Prisma.AiRunUpdateManyWithoutUserNestedInput
@@ -441,6 +447,7 @@ export type UserUncheckedUpdateInput = {
   programAccesses?: Prisma.ProgramAccessUncheckedUpdateManyWithoutUserNestedInput
   discoveryAttempts?: Prisma.DiscoveryAttemptUncheckedUpdateManyWithoutUserNestedInput
   trainingAttempts?: Prisma.TrainingAttemptUncheckedUpdateManyWithoutUserNestedInput
+  competencyProgress?: Prisma.CompetencyProgressUncheckedUpdateManyWithoutUserNestedInput
   revisionPreferences?: Prisma.RevisionPreferenceUncheckedUpdateManyWithoutUserNestedInput
   revisionPlans?: Prisma.RevisionPlanUncheckedUpdateManyWithoutUserNestedInput
   aiRuns?: Prisma.AiRunUncheckedUpdateManyWithoutUserNestedInput
@@ -639,6 +646,20 @@ export type UserUpdateOneRequiredWithoutProgramAccessesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutProgramAccessesInput, Prisma.UserUpdateWithoutProgramAccessesInput>, Prisma.UserUncheckedUpdateWithoutProgramAccessesInput>
 }
 
+export type UserCreateNestedOneWithoutCompetencyProgressInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCompetencyProgressInput, Prisma.UserUncheckedCreateWithoutCompetencyProgressInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCompetencyProgressInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutCompetencyProgressNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCompetencyProgressInput, Prisma.UserUncheckedCreateWithoutCompetencyProgressInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCompetencyProgressInput
+  upsert?: Prisma.UserUpsertWithoutCompetencyProgressInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutCompetencyProgressInput, Prisma.UserUpdateWithoutCompetencyProgressInput>, Prisma.UserUncheckedUpdateWithoutCompetencyProgressInput>
+}
+
 export type UserCreateNestedOneWithoutDiscoveryAttemptsInput = {
   create?: Prisma.XOR<Prisma.UserCreateWithoutDiscoveryAttemptsInput, Prisma.UserUncheckedCreateWithoutDiscoveryAttemptsInput>
   connectOrCreate?: Prisma.UserCreateOrConnectWithoutDiscoveryAttemptsInput
@@ -785,6 +806,7 @@ export type UserCreateWithoutStudyGoalInput = {
   programAccesses?: Prisma.ProgramAccessCreateNestedManyWithoutUserInput
   discoveryAttempts?: Prisma.DiscoveryAttemptCreateNestedManyWithoutUserInput
   trainingAttempts?: Prisma.TrainingAttemptCreateNestedManyWithoutUserInput
+  competencyProgress?: Prisma.CompetencyProgressCreateNestedManyWithoutUserInput
   revisionPreferences?: Prisma.RevisionPreferenceCreateNestedManyWithoutUserInput
   revisionPlans?: Prisma.RevisionPlanCreateNestedManyWithoutUserInput
   aiRuns?: Prisma.AiRunCreateNestedManyWithoutUserInput
@@ -812,6 +834,7 @@ export type UserUncheckedCreateWithoutStudyGoalInput = {
   programAccesses?: Prisma.ProgramAccessUncheckedCreateNestedManyWithoutUserInput
   discoveryAttempts?: Prisma.DiscoveryAttemptUncheckedCreateNestedManyWithoutUserInput
   trainingAttempts?: Prisma.TrainingAttemptUncheckedCreateNestedManyWithoutUserInput
+  competencyProgress?: Prisma.CompetencyProgressUncheckedCreateNestedManyWithoutUserInput
   revisionPreferences?: Prisma.RevisionPreferenceUncheckedCreateNestedManyWithoutUserInput
   revisionPlans?: Prisma.RevisionPlanUncheckedCreateNestedManyWithoutUserInput
   aiRuns?: Prisma.AiRunUncheckedCreateNestedManyWithoutUserInput
@@ -855,6 +878,7 @@ export type UserUpdateWithoutStudyGoalInput = {
   programAccesses?: Prisma.ProgramAccessUpdateManyWithoutUserNestedInput
   discoveryAttempts?: Prisma.DiscoveryAttemptUpdateManyWithoutUserNestedInput
   trainingAttempts?: Prisma.TrainingAttemptUpdateManyWithoutUserNestedInput
+  competencyProgress?: Prisma.CompetencyProgressUpdateManyWithoutUserNestedInput
   revisionPreferences?: Prisma.RevisionPreferenceUpdateManyWithoutUserNestedInput
   revisionPlans?: Prisma.RevisionPlanUpdateManyWithoutUserNestedInput
   aiRuns?: Prisma.AiRunUpdateManyWithoutUserNestedInput
@@ -882,6 +906,7 @@ export type UserUncheckedUpdateWithoutStudyGoalInput = {
   programAccesses?: Prisma.ProgramAccessUncheckedUpdateManyWithoutUserNestedInput
   discoveryAttempts?: Prisma.DiscoveryAttemptUncheckedUpdateManyWithoutUserNestedInput
   trainingAttempts?: Prisma.TrainingAttemptUncheckedUpdateManyWithoutUserNestedInput
+  competencyProgress?: Prisma.CompetencyProgressUncheckedUpdateManyWithoutUserNestedInput
   revisionPreferences?: Prisma.RevisionPreferenceUncheckedUpdateManyWithoutUserNestedInput
   revisionPlans?: Prisma.RevisionPlanUncheckedUpdateManyWithoutUserNestedInput
   aiRuns?: Prisma.AiRunUncheckedUpdateManyWithoutUserNestedInput
@@ -908,6 +933,7 @@ export type UserCreateWithoutSessionsInput = {
   programAccesses?: Prisma.ProgramAccessCreateNestedManyWithoutUserInput
   discoveryAttempts?: Prisma.DiscoveryAttemptCreateNestedManyWithoutUserInput
   trainingAttempts?: Prisma.TrainingAttemptCreateNestedManyWithoutUserInput
+  competencyProgress?: Prisma.CompetencyProgressCreateNestedManyWithoutUserInput
   revisionPreferences?: Prisma.RevisionPreferenceCreateNestedManyWithoutUserInput
   revisionPlans?: Prisma.RevisionPlanCreateNestedManyWithoutUserInput
   aiRuns?: Prisma.AiRunCreateNestedManyWithoutUserInput
@@ -935,6 +961,7 @@ export type UserUncheckedCreateWithoutSessionsInput = {
   programAccesses?: Prisma.ProgramAccessUncheckedCreateNestedManyWithoutUserInput
   discoveryAttempts?: Prisma.DiscoveryAttemptUncheckedCreateNestedManyWithoutUserInput
   trainingAttempts?: Prisma.TrainingAttemptUncheckedCreateNestedManyWithoutUserInput
+  competencyProgress?: Prisma.CompetencyProgressUncheckedCreateNestedManyWithoutUserInput
   revisionPreferences?: Prisma.RevisionPreferenceUncheckedCreateNestedManyWithoutUserInput
   revisionPlans?: Prisma.RevisionPlanUncheckedCreateNestedManyWithoutUserInput
   aiRuns?: Prisma.AiRunUncheckedCreateNestedManyWithoutUserInput
@@ -978,6 +1005,7 @@ export type UserUpdateWithoutSessionsInput = {
   programAccesses?: Prisma.ProgramAccessUpdateManyWithoutUserNestedInput
   discoveryAttempts?: Prisma.DiscoveryAttemptUpdateManyWithoutUserNestedInput
   trainingAttempts?: Prisma.TrainingAttemptUpdateManyWithoutUserNestedInput
+  competencyProgress?: Prisma.CompetencyProgressUpdateManyWithoutUserNestedInput
   revisionPreferences?: Prisma.RevisionPreferenceUpdateManyWithoutUserNestedInput
   revisionPlans?: Prisma.RevisionPlanUpdateManyWithoutUserNestedInput
   aiRuns?: Prisma.AiRunUpdateManyWithoutUserNestedInput
@@ -1005,6 +1033,7 @@ export type UserUncheckedUpdateWithoutSessionsInput = {
   programAccesses?: Prisma.ProgramAccessUncheckedUpdateManyWithoutUserNestedInput
   discoveryAttempts?: Prisma.DiscoveryAttemptUncheckedUpdateManyWithoutUserNestedInput
   trainingAttempts?: Prisma.TrainingAttemptUncheckedUpdateManyWithoutUserNestedInput
+  competencyProgress?: Prisma.CompetencyProgressUncheckedUpdateManyWithoutUserNestedInput
   revisionPreferences?: Prisma.RevisionPreferenceUncheckedUpdateManyWithoutUserNestedInput
   revisionPlans?: Prisma.RevisionPlanUncheckedUpdateManyWithoutUserNestedInput
   aiRuns?: Prisma.AiRunUncheckedUpdateManyWithoutUserNestedInput
@@ -1032,6 +1061,7 @@ export type UserCreateWithoutAccountsInput = {
   programAccesses?: Prisma.ProgramAccessCreateNestedManyWithoutUserInput
   discoveryAttempts?: Prisma.DiscoveryAttemptCreateNestedManyWithoutUserInput
   trainingAttempts?: Prisma.TrainingAttemptCreateNestedManyWithoutUserInput
+  competencyProgress?: Prisma.CompetencyProgressCreateNestedManyWithoutUserInput
   revisionPreferences?: Prisma.RevisionPreferenceCreateNestedManyWithoutUserInput
   revisionPlans?: Prisma.RevisionPlanCreateNestedManyWithoutUserInput
   aiRuns?: Prisma.AiRunCreateNestedManyWithoutUserInput
@@ -1059,6 +1089,7 @@ export type UserUncheckedCreateWithoutAccountsInput = {
   programAccesses?: Prisma.ProgramAccessUncheckedCreateNestedManyWithoutUserInput
   discoveryAttempts?: Prisma.DiscoveryAttemptUncheckedCreateNestedManyWithoutUserInput
   trainingAttempts?: Prisma.TrainingAttemptUncheckedCreateNestedManyWithoutUserInput
+  competencyProgress?: Prisma.CompetencyProgressUncheckedCreateNestedManyWithoutUserInput
   revisionPreferences?: Prisma.RevisionPreferenceUncheckedCreateNestedManyWithoutUserInput
   revisionPlans?: Prisma.RevisionPlanUncheckedCreateNestedManyWithoutUserInput
   aiRuns?: Prisma.AiRunUncheckedCreateNestedManyWithoutUserInput
@@ -1102,6 +1133,7 @@ export type UserUpdateWithoutAccountsInput = {
   programAccesses?: Prisma.ProgramAccessUpdateManyWithoutUserNestedInput
   discoveryAttempts?: Prisma.DiscoveryAttemptUpdateManyWithoutUserNestedInput
   trainingAttempts?: Prisma.TrainingAttemptUpdateManyWithoutUserNestedInput
+  competencyProgress?: Prisma.CompetencyProgressUpdateManyWithoutUserNestedInput
   revisionPreferences?: Prisma.RevisionPreferenceUpdateManyWithoutUserNestedInput
   revisionPlans?: Prisma.RevisionPlanUpdateManyWithoutUserNestedInput
   aiRuns?: Prisma.AiRunUpdateManyWithoutUserNestedInput
@@ -1129,6 +1161,7 @@ export type UserUncheckedUpdateWithoutAccountsInput = {
   programAccesses?: Prisma.ProgramAccessUncheckedUpdateManyWithoutUserNestedInput
   discoveryAttempts?: Prisma.DiscoveryAttemptUncheckedUpdateManyWithoutUserNestedInput
   trainingAttempts?: Prisma.TrainingAttemptUncheckedUpdateManyWithoutUserNestedInput
+  competencyProgress?: Prisma.CompetencyProgressUncheckedUpdateManyWithoutUserNestedInput
   revisionPreferences?: Prisma.RevisionPreferenceUncheckedUpdateManyWithoutUserNestedInput
   revisionPlans?: Prisma.RevisionPlanUncheckedUpdateManyWithoutUserNestedInput
   aiRuns?: Prisma.AiRunUncheckedUpdateManyWithoutUserNestedInput
@@ -1156,6 +1189,7 @@ export type UserCreateWithoutPasskeysInput = {
   programAccesses?: Prisma.ProgramAccessCreateNestedManyWithoutUserInput
   discoveryAttempts?: Prisma.DiscoveryAttemptCreateNestedManyWithoutUserInput
   trainingAttempts?: Prisma.TrainingAttemptCreateNestedManyWithoutUserInput
+  competencyProgress?: Prisma.CompetencyProgressCreateNestedManyWithoutUserInput
   revisionPreferences?: Prisma.RevisionPreferenceCreateNestedManyWithoutUserInput
   revisionPlans?: Prisma.RevisionPlanCreateNestedManyWithoutUserInput
   aiRuns?: Prisma.AiRunCreateNestedManyWithoutUserInput
@@ -1183,6 +1217,7 @@ export type UserUncheckedCreateWithoutPasskeysInput = {
   programAccesses?: Prisma.ProgramAccessUncheckedCreateNestedManyWithoutUserInput
   discoveryAttempts?: Prisma.DiscoveryAttemptUncheckedCreateNestedManyWithoutUserInput
   trainingAttempts?: Prisma.TrainingAttemptUncheckedCreateNestedManyWithoutUserInput
+  competencyProgress?: Prisma.CompetencyProgressUncheckedCreateNestedManyWithoutUserInput
   revisionPreferences?: Prisma.RevisionPreferenceUncheckedCreateNestedManyWithoutUserInput
   revisionPlans?: Prisma.RevisionPlanUncheckedCreateNestedManyWithoutUserInput
   aiRuns?: Prisma.AiRunUncheckedCreateNestedManyWithoutUserInput
@@ -1226,6 +1261,7 @@ export type UserUpdateWithoutPasskeysInput = {
   programAccesses?: Prisma.ProgramAccessUpdateManyWithoutUserNestedInput
   discoveryAttempts?: Prisma.DiscoveryAttemptUpdateManyWithoutUserNestedInput
   trainingAttempts?: Prisma.TrainingAttemptUpdateManyWithoutUserNestedInput
+  competencyProgress?: Prisma.CompetencyProgressUpdateManyWithoutUserNestedInput
   revisionPreferences?: Prisma.RevisionPreferenceUpdateManyWithoutUserNestedInput
   revisionPlans?: Prisma.RevisionPlanUpdateManyWithoutUserNestedInput
   aiRuns?: Prisma.AiRunUpdateManyWithoutUserNestedInput
@@ -1253,6 +1289,7 @@ export type UserUncheckedUpdateWithoutPasskeysInput = {
   programAccesses?: Prisma.ProgramAccessUncheckedUpdateManyWithoutUserNestedInput
   discoveryAttempts?: Prisma.DiscoveryAttemptUncheckedUpdateManyWithoutUserNestedInput
   trainingAttempts?: Prisma.TrainingAttemptUncheckedUpdateManyWithoutUserNestedInput
+  competencyProgress?: Prisma.CompetencyProgressUncheckedUpdateManyWithoutUserNestedInput
   revisionPreferences?: Prisma.RevisionPreferenceUncheckedUpdateManyWithoutUserNestedInput
   revisionPlans?: Prisma.RevisionPlanUncheckedUpdateManyWithoutUserNestedInput
   aiRuns?: Prisma.AiRunUncheckedUpdateManyWithoutUserNestedInput
@@ -1280,6 +1317,7 @@ export type UserCreateWithoutProgramAccessesInput = {
   passkeys?: Prisma.PasskeyCreateNestedManyWithoutUserInput
   discoveryAttempts?: Prisma.DiscoveryAttemptCreateNestedManyWithoutUserInput
   trainingAttempts?: Prisma.TrainingAttemptCreateNestedManyWithoutUserInput
+  competencyProgress?: Prisma.CompetencyProgressCreateNestedManyWithoutUserInput
   revisionPreferences?: Prisma.RevisionPreferenceCreateNestedManyWithoutUserInput
   revisionPlans?: Prisma.RevisionPlanCreateNestedManyWithoutUserInput
   aiRuns?: Prisma.AiRunCreateNestedManyWithoutUserInput
@@ -1307,6 +1345,7 @@ export type UserUncheckedCreateWithoutProgramAccessesInput = {
   passkeys?: Prisma.PasskeyUncheckedCreateNestedManyWithoutUserInput
   discoveryAttempts?: Prisma.DiscoveryAttemptUncheckedCreateNestedManyWithoutUserInput
   trainingAttempts?: Prisma.TrainingAttemptUncheckedCreateNestedManyWithoutUserInput
+  competencyProgress?: Prisma.CompetencyProgressUncheckedCreateNestedManyWithoutUserInput
   revisionPreferences?: Prisma.RevisionPreferenceUncheckedCreateNestedManyWithoutUserInput
   revisionPlans?: Prisma.RevisionPlanUncheckedCreateNestedManyWithoutUserInput
   aiRuns?: Prisma.AiRunUncheckedCreateNestedManyWithoutUserInput
@@ -1350,6 +1389,7 @@ export type UserUpdateWithoutProgramAccessesInput = {
   passkeys?: Prisma.PasskeyUpdateManyWithoutUserNestedInput
   discoveryAttempts?: Prisma.DiscoveryAttemptUpdateManyWithoutUserNestedInput
   trainingAttempts?: Prisma.TrainingAttemptUpdateManyWithoutUserNestedInput
+  competencyProgress?: Prisma.CompetencyProgressUpdateManyWithoutUserNestedInput
   revisionPreferences?: Prisma.RevisionPreferenceUpdateManyWithoutUserNestedInput
   revisionPlans?: Prisma.RevisionPlanUpdateManyWithoutUserNestedInput
   aiRuns?: Prisma.AiRunUpdateManyWithoutUserNestedInput
@@ -1375,6 +1415,135 @@ export type UserUncheckedUpdateWithoutProgramAccessesInput = {
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
   passkeys?: Prisma.PasskeyUncheckedUpdateManyWithoutUserNestedInput
+  discoveryAttempts?: Prisma.DiscoveryAttemptUncheckedUpdateManyWithoutUserNestedInput
+  trainingAttempts?: Prisma.TrainingAttemptUncheckedUpdateManyWithoutUserNestedInput
+  competencyProgress?: Prisma.CompetencyProgressUncheckedUpdateManyWithoutUserNestedInput
+  revisionPreferences?: Prisma.RevisionPreferenceUncheckedUpdateManyWithoutUserNestedInput
+  revisionPlans?: Prisma.RevisionPlanUncheckedUpdateManyWithoutUserNestedInput
+  aiRuns?: Prisma.AiRunUncheckedUpdateManyWithoutUserNestedInput
+  aiPolicyChanges?: Prisma.AiPolicyChangeUncheckedUpdateManyWithoutActorNestedInput
+  stripeCustomer?: Prisma.StripeCustomerUncheckedUpdateOneWithoutUserNestedInput
+  stripeSubscriptions?: Prisma.StripeSubscriptionUncheckedUpdateManyWithoutUserNestedInput
+  stripePayments?: Prisma.StripePaymentUncheckedUpdateManyWithoutUserNestedInput
+  studyGoal?: Prisma.StudyGoalUncheckedUpdateOneWithoutUserNestedInput
+}
+
+export type UserCreateWithoutCompetencyProgressInput = {
+  id: string
+  name: string
+  email: string
+  emailVerified?: boolean
+  image?: string | null
+  role?: $Enums.Role
+  banned?: boolean
+  banReason?: string | null
+  banExpires?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
+  passkeys?: Prisma.PasskeyCreateNestedManyWithoutUserInput
+  programAccesses?: Prisma.ProgramAccessCreateNestedManyWithoutUserInput
+  discoveryAttempts?: Prisma.DiscoveryAttemptCreateNestedManyWithoutUserInput
+  trainingAttempts?: Prisma.TrainingAttemptCreateNestedManyWithoutUserInput
+  revisionPreferences?: Prisma.RevisionPreferenceCreateNestedManyWithoutUserInput
+  revisionPlans?: Prisma.RevisionPlanCreateNestedManyWithoutUserInput
+  aiRuns?: Prisma.AiRunCreateNestedManyWithoutUserInput
+  aiPolicyChanges?: Prisma.AiPolicyChangeCreateNestedManyWithoutActorInput
+  stripeCustomer?: Prisma.StripeCustomerCreateNestedOneWithoutUserInput
+  stripeSubscriptions?: Prisma.StripeSubscriptionCreateNestedManyWithoutUserInput
+  stripePayments?: Prisma.StripePaymentCreateNestedManyWithoutUserInput
+  studyGoal?: Prisma.StudyGoalCreateNestedOneWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutCompetencyProgressInput = {
+  id: string
+  name: string
+  email: string
+  emailVerified?: boolean
+  image?: string | null
+  role?: $Enums.Role
+  banned?: boolean
+  banReason?: string | null
+  banExpires?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
+  passkeys?: Prisma.PasskeyUncheckedCreateNestedManyWithoutUserInput
+  programAccesses?: Prisma.ProgramAccessUncheckedCreateNestedManyWithoutUserInput
+  discoveryAttempts?: Prisma.DiscoveryAttemptUncheckedCreateNestedManyWithoutUserInput
+  trainingAttempts?: Prisma.TrainingAttemptUncheckedCreateNestedManyWithoutUserInput
+  revisionPreferences?: Prisma.RevisionPreferenceUncheckedCreateNestedManyWithoutUserInput
+  revisionPlans?: Prisma.RevisionPlanUncheckedCreateNestedManyWithoutUserInput
+  aiRuns?: Prisma.AiRunUncheckedCreateNestedManyWithoutUserInput
+  aiPolicyChanges?: Prisma.AiPolicyChangeUncheckedCreateNestedManyWithoutActorInput
+  stripeCustomer?: Prisma.StripeCustomerUncheckedCreateNestedOneWithoutUserInput
+  stripeSubscriptions?: Prisma.StripeSubscriptionUncheckedCreateNestedManyWithoutUserInput
+  stripePayments?: Prisma.StripePaymentUncheckedCreateNestedManyWithoutUserInput
+  studyGoal?: Prisma.StudyGoalUncheckedCreateNestedOneWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutCompetencyProgressInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutCompetencyProgressInput, Prisma.UserUncheckedCreateWithoutCompetencyProgressInput>
+}
+
+export type UserUpsertWithoutCompetencyProgressInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutCompetencyProgressInput, Prisma.UserUncheckedUpdateWithoutCompetencyProgressInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutCompetencyProgressInput, Prisma.UserUncheckedCreateWithoutCompetencyProgressInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutCompetencyProgressInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutCompetencyProgressInput, Prisma.UserUncheckedUpdateWithoutCompetencyProgressInput>
+}
+
+export type UserUpdateWithoutCompetencyProgressInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  banned?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  banReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  banExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
+  passkeys?: Prisma.PasskeyUpdateManyWithoutUserNestedInput
+  programAccesses?: Prisma.ProgramAccessUpdateManyWithoutUserNestedInput
+  discoveryAttempts?: Prisma.DiscoveryAttemptUpdateManyWithoutUserNestedInput
+  trainingAttempts?: Prisma.TrainingAttemptUpdateManyWithoutUserNestedInput
+  revisionPreferences?: Prisma.RevisionPreferenceUpdateManyWithoutUserNestedInput
+  revisionPlans?: Prisma.RevisionPlanUpdateManyWithoutUserNestedInput
+  aiRuns?: Prisma.AiRunUpdateManyWithoutUserNestedInput
+  aiPolicyChanges?: Prisma.AiPolicyChangeUpdateManyWithoutActorNestedInput
+  stripeCustomer?: Prisma.StripeCustomerUpdateOneWithoutUserNestedInput
+  stripeSubscriptions?: Prisma.StripeSubscriptionUpdateManyWithoutUserNestedInput
+  stripePayments?: Prisma.StripePaymentUpdateManyWithoutUserNestedInput
+  studyGoal?: Prisma.StudyGoalUpdateOneWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutCompetencyProgressInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  banned?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  banReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  banExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
+  passkeys?: Prisma.PasskeyUncheckedUpdateManyWithoutUserNestedInput
+  programAccesses?: Prisma.ProgramAccessUncheckedUpdateManyWithoutUserNestedInput
   discoveryAttempts?: Prisma.DiscoveryAttemptUncheckedUpdateManyWithoutUserNestedInput
   trainingAttempts?: Prisma.TrainingAttemptUncheckedUpdateManyWithoutUserNestedInput
   revisionPreferences?: Prisma.RevisionPreferenceUncheckedUpdateManyWithoutUserNestedInput
@@ -1404,6 +1573,7 @@ export type UserCreateWithoutDiscoveryAttemptsInput = {
   passkeys?: Prisma.PasskeyCreateNestedManyWithoutUserInput
   programAccesses?: Prisma.ProgramAccessCreateNestedManyWithoutUserInput
   trainingAttempts?: Prisma.TrainingAttemptCreateNestedManyWithoutUserInput
+  competencyProgress?: Prisma.CompetencyProgressCreateNestedManyWithoutUserInput
   revisionPreferences?: Prisma.RevisionPreferenceCreateNestedManyWithoutUserInput
   revisionPlans?: Prisma.RevisionPlanCreateNestedManyWithoutUserInput
   aiRuns?: Prisma.AiRunCreateNestedManyWithoutUserInput
@@ -1431,6 +1601,7 @@ export type UserUncheckedCreateWithoutDiscoveryAttemptsInput = {
   passkeys?: Prisma.PasskeyUncheckedCreateNestedManyWithoutUserInput
   programAccesses?: Prisma.ProgramAccessUncheckedCreateNestedManyWithoutUserInput
   trainingAttempts?: Prisma.TrainingAttemptUncheckedCreateNestedManyWithoutUserInput
+  competencyProgress?: Prisma.CompetencyProgressUncheckedCreateNestedManyWithoutUserInput
   revisionPreferences?: Prisma.RevisionPreferenceUncheckedCreateNestedManyWithoutUserInput
   revisionPlans?: Prisma.RevisionPlanUncheckedCreateNestedManyWithoutUserInput
   aiRuns?: Prisma.AiRunUncheckedCreateNestedManyWithoutUserInput
@@ -1474,6 +1645,7 @@ export type UserUpdateWithoutDiscoveryAttemptsInput = {
   passkeys?: Prisma.PasskeyUpdateManyWithoutUserNestedInput
   programAccesses?: Prisma.ProgramAccessUpdateManyWithoutUserNestedInput
   trainingAttempts?: Prisma.TrainingAttemptUpdateManyWithoutUserNestedInput
+  competencyProgress?: Prisma.CompetencyProgressUpdateManyWithoutUserNestedInput
   revisionPreferences?: Prisma.RevisionPreferenceUpdateManyWithoutUserNestedInput
   revisionPlans?: Prisma.RevisionPlanUpdateManyWithoutUserNestedInput
   aiRuns?: Prisma.AiRunUpdateManyWithoutUserNestedInput
@@ -1501,6 +1673,7 @@ export type UserUncheckedUpdateWithoutDiscoveryAttemptsInput = {
   passkeys?: Prisma.PasskeyUncheckedUpdateManyWithoutUserNestedInput
   programAccesses?: Prisma.ProgramAccessUncheckedUpdateManyWithoutUserNestedInput
   trainingAttempts?: Prisma.TrainingAttemptUncheckedUpdateManyWithoutUserNestedInput
+  competencyProgress?: Prisma.CompetencyProgressUncheckedUpdateManyWithoutUserNestedInput
   revisionPreferences?: Prisma.RevisionPreferenceUncheckedUpdateManyWithoutUserNestedInput
   revisionPlans?: Prisma.RevisionPlanUncheckedUpdateManyWithoutUserNestedInput
   aiRuns?: Prisma.AiRunUncheckedUpdateManyWithoutUserNestedInput
@@ -1528,6 +1701,7 @@ export type UserCreateWithoutTrainingAttemptsInput = {
   passkeys?: Prisma.PasskeyCreateNestedManyWithoutUserInput
   programAccesses?: Prisma.ProgramAccessCreateNestedManyWithoutUserInput
   discoveryAttempts?: Prisma.DiscoveryAttemptCreateNestedManyWithoutUserInput
+  competencyProgress?: Prisma.CompetencyProgressCreateNestedManyWithoutUserInput
   revisionPreferences?: Prisma.RevisionPreferenceCreateNestedManyWithoutUserInput
   revisionPlans?: Prisma.RevisionPlanCreateNestedManyWithoutUserInput
   aiRuns?: Prisma.AiRunCreateNestedManyWithoutUserInput
@@ -1555,6 +1729,7 @@ export type UserUncheckedCreateWithoutTrainingAttemptsInput = {
   passkeys?: Prisma.PasskeyUncheckedCreateNestedManyWithoutUserInput
   programAccesses?: Prisma.ProgramAccessUncheckedCreateNestedManyWithoutUserInput
   discoveryAttempts?: Prisma.DiscoveryAttemptUncheckedCreateNestedManyWithoutUserInput
+  competencyProgress?: Prisma.CompetencyProgressUncheckedCreateNestedManyWithoutUserInput
   revisionPreferences?: Prisma.RevisionPreferenceUncheckedCreateNestedManyWithoutUserInput
   revisionPlans?: Prisma.RevisionPlanUncheckedCreateNestedManyWithoutUserInput
   aiRuns?: Prisma.AiRunUncheckedCreateNestedManyWithoutUserInput
@@ -1598,6 +1773,7 @@ export type UserUpdateWithoutTrainingAttemptsInput = {
   passkeys?: Prisma.PasskeyUpdateManyWithoutUserNestedInput
   programAccesses?: Prisma.ProgramAccessUpdateManyWithoutUserNestedInput
   discoveryAttempts?: Prisma.DiscoveryAttemptUpdateManyWithoutUserNestedInput
+  competencyProgress?: Prisma.CompetencyProgressUpdateManyWithoutUserNestedInput
   revisionPreferences?: Prisma.RevisionPreferenceUpdateManyWithoutUserNestedInput
   revisionPlans?: Prisma.RevisionPlanUpdateManyWithoutUserNestedInput
   aiRuns?: Prisma.AiRunUpdateManyWithoutUserNestedInput
@@ -1625,6 +1801,7 @@ export type UserUncheckedUpdateWithoutTrainingAttemptsInput = {
   passkeys?: Prisma.PasskeyUncheckedUpdateManyWithoutUserNestedInput
   programAccesses?: Prisma.ProgramAccessUncheckedUpdateManyWithoutUserNestedInput
   discoveryAttempts?: Prisma.DiscoveryAttemptUncheckedUpdateManyWithoutUserNestedInput
+  competencyProgress?: Prisma.CompetencyProgressUncheckedUpdateManyWithoutUserNestedInput
   revisionPreferences?: Prisma.RevisionPreferenceUncheckedUpdateManyWithoutUserNestedInput
   revisionPlans?: Prisma.RevisionPlanUncheckedUpdateManyWithoutUserNestedInput
   aiRuns?: Prisma.AiRunUncheckedUpdateManyWithoutUserNestedInput
@@ -1653,6 +1830,7 @@ export type UserCreateWithoutRevisionPreferencesInput = {
   programAccesses?: Prisma.ProgramAccessCreateNestedManyWithoutUserInput
   discoveryAttempts?: Prisma.DiscoveryAttemptCreateNestedManyWithoutUserInput
   trainingAttempts?: Prisma.TrainingAttemptCreateNestedManyWithoutUserInput
+  competencyProgress?: Prisma.CompetencyProgressCreateNestedManyWithoutUserInput
   revisionPlans?: Prisma.RevisionPlanCreateNestedManyWithoutUserInput
   aiRuns?: Prisma.AiRunCreateNestedManyWithoutUserInput
   aiPolicyChanges?: Prisma.AiPolicyChangeCreateNestedManyWithoutActorInput
@@ -1680,6 +1858,7 @@ export type UserUncheckedCreateWithoutRevisionPreferencesInput = {
   programAccesses?: Prisma.ProgramAccessUncheckedCreateNestedManyWithoutUserInput
   discoveryAttempts?: Prisma.DiscoveryAttemptUncheckedCreateNestedManyWithoutUserInput
   trainingAttempts?: Prisma.TrainingAttemptUncheckedCreateNestedManyWithoutUserInput
+  competencyProgress?: Prisma.CompetencyProgressUncheckedCreateNestedManyWithoutUserInput
   revisionPlans?: Prisma.RevisionPlanUncheckedCreateNestedManyWithoutUserInput
   aiRuns?: Prisma.AiRunUncheckedCreateNestedManyWithoutUserInput
   aiPolicyChanges?: Prisma.AiPolicyChangeUncheckedCreateNestedManyWithoutActorInput
@@ -1723,6 +1902,7 @@ export type UserUpdateWithoutRevisionPreferencesInput = {
   programAccesses?: Prisma.ProgramAccessUpdateManyWithoutUserNestedInput
   discoveryAttempts?: Prisma.DiscoveryAttemptUpdateManyWithoutUserNestedInput
   trainingAttempts?: Prisma.TrainingAttemptUpdateManyWithoutUserNestedInput
+  competencyProgress?: Prisma.CompetencyProgressUpdateManyWithoutUserNestedInput
   revisionPlans?: Prisma.RevisionPlanUpdateManyWithoutUserNestedInput
   aiRuns?: Prisma.AiRunUpdateManyWithoutUserNestedInput
   aiPolicyChanges?: Prisma.AiPolicyChangeUpdateManyWithoutActorNestedInput
@@ -1750,6 +1930,7 @@ export type UserUncheckedUpdateWithoutRevisionPreferencesInput = {
   programAccesses?: Prisma.ProgramAccessUncheckedUpdateManyWithoutUserNestedInput
   discoveryAttempts?: Prisma.DiscoveryAttemptUncheckedUpdateManyWithoutUserNestedInput
   trainingAttempts?: Prisma.TrainingAttemptUncheckedUpdateManyWithoutUserNestedInput
+  competencyProgress?: Prisma.CompetencyProgressUncheckedUpdateManyWithoutUserNestedInput
   revisionPlans?: Prisma.RevisionPlanUncheckedUpdateManyWithoutUserNestedInput
   aiRuns?: Prisma.AiRunUncheckedUpdateManyWithoutUserNestedInput
   aiPolicyChanges?: Prisma.AiPolicyChangeUncheckedUpdateManyWithoutActorNestedInput
@@ -1777,6 +1958,7 @@ export type UserCreateWithoutRevisionPlansInput = {
   programAccesses?: Prisma.ProgramAccessCreateNestedManyWithoutUserInput
   discoveryAttempts?: Prisma.DiscoveryAttemptCreateNestedManyWithoutUserInput
   trainingAttempts?: Prisma.TrainingAttemptCreateNestedManyWithoutUserInput
+  competencyProgress?: Prisma.CompetencyProgressCreateNestedManyWithoutUserInput
   revisionPreferences?: Prisma.RevisionPreferenceCreateNestedManyWithoutUserInput
   aiRuns?: Prisma.AiRunCreateNestedManyWithoutUserInput
   aiPolicyChanges?: Prisma.AiPolicyChangeCreateNestedManyWithoutActorInput
@@ -1804,6 +1986,7 @@ export type UserUncheckedCreateWithoutRevisionPlansInput = {
   programAccesses?: Prisma.ProgramAccessUncheckedCreateNestedManyWithoutUserInput
   discoveryAttempts?: Prisma.DiscoveryAttemptUncheckedCreateNestedManyWithoutUserInput
   trainingAttempts?: Prisma.TrainingAttemptUncheckedCreateNestedManyWithoutUserInput
+  competencyProgress?: Prisma.CompetencyProgressUncheckedCreateNestedManyWithoutUserInput
   revisionPreferences?: Prisma.RevisionPreferenceUncheckedCreateNestedManyWithoutUserInput
   aiRuns?: Prisma.AiRunUncheckedCreateNestedManyWithoutUserInput
   aiPolicyChanges?: Prisma.AiPolicyChangeUncheckedCreateNestedManyWithoutActorInput
@@ -1847,6 +2030,7 @@ export type UserUpdateWithoutRevisionPlansInput = {
   programAccesses?: Prisma.ProgramAccessUpdateManyWithoutUserNestedInput
   discoveryAttempts?: Prisma.DiscoveryAttemptUpdateManyWithoutUserNestedInput
   trainingAttempts?: Prisma.TrainingAttemptUpdateManyWithoutUserNestedInput
+  competencyProgress?: Prisma.CompetencyProgressUpdateManyWithoutUserNestedInput
   revisionPreferences?: Prisma.RevisionPreferenceUpdateManyWithoutUserNestedInput
   aiRuns?: Prisma.AiRunUpdateManyWithoutUserNestedInput
   aiPolicyChanges?: Prisma.AiPolicyChangeUpdateManyWithoutActorNestedInput
@@ -1874,6 +2058,7 @@ export type UserUncheckedUpdateWithoutRevisionPlansInput = {
   programAccesses?: Prisma.ProgramAccessUncheckedUpdateManyWithoutUserNestedInput
   discoveryAttempts?: Prisma.DiscoveryAttemptUncheckedUpdateManyWithoutUserNestedInput
   trainingAttempts?: Prisma.TrainingAttemptUncheckedUpdateManyWithoutUserNestedInput
+  competencyProgress?: Prisma.CompetencyProgressUncheckedUpdateManyWithoutUserNestedInput
   revisionPreferences?: Prisma.RevisionPreferenceUncheckedUpdateManyWithoutUserNestedInput
   aiRuns?: Prisma.AiRunUncheckedUpdateManyWithoutUserNestedInput
   aiPolicyChanges?: Prisma.AiPolicyChangeUncheckedUpdateManyWithoutActorNestedInput
@@ -1901,6 +2086,7 @@ export type UserCreateWithoutAiPolicyChangesInput = {
   programAccesses?: Prisma.ProgramAccessCreateNestedManyWithoutUserInput
   discoveryAttempts?: Prisma.DiscoveryAttemptCreateNestedManyWithoutUserInput
   trainingAttempts?: Prisma.TrainingAttemptCreateNestedManyWithoutUserInput
+  competencyProgress?: Prisma.CompetencyProgressCreateNestedManyWithoutUserInput
   revisionPreferences?: Prisma.RevisionPreferenceCreateNestedManyWithoutUserInput
   revisionPlans?: Prisma.RevisionPlanCreateNestedManyWithoutUserInput
   aiRuns?: Prisma.AiRunCreateNestedManyWithoutUserInput
@@ -1928,6 +2114,7 @@ export type UserUncheckedCreateWithoutAiPolicyChangesInput = {
   programAccesses?: Prisma.ProgramAccessUncheckedCreateNestedManyWithoutUserInput
   discoveryAttempts?: Prisma.DiscoveryAttemptUncheckedCreateNestedManyWithoutUserInput
   trainingAttempts?: Prisma.TrainingAttemptUncheckedCreateNestedManyWithoutUserInput
+  competencyProgress?: Prisma.CompetencyProgressUncheckedCreateNestedManyWithoutUserInput
   revisionPreferences?: Prisma.RevisionPreferenceUncheckedCreateNestedManyWithoutUserInput
   revisionPlans?: Prisma.RevisionPlanUncheckedCreateNestedManyWithoutUserInput
   aiRuns?: Prisma.AiRunUncheckedCreateNestedManyWithoutUserInput
@@ -1971,6 +2158,7 @@ export type UserUpdateWithoutAiPolicyChangesInput = {
   programAccesses?: Prisma.ProgramAccessUpdateManyWithoutUserNestedInput
   discoveryAttempts?: Prisma.DiscoveryAttemptUpdateManyWithoutUserNestedInput
   trainingAttempts?: Prisma.TrainingAttemptUpdateManyWithoutUserNestedInput
+  competencyProgress?: Prisma.CompetencyProgressUpdateManyWithoutUserNestedInput
   revisionPreferences?: Prisma.RevisionPreferenceUpdateManyWithoutUserNestedInput
   revisionPlans?: Prisma.RevisionPlanUpdateManyWithoutUserNestedInput
   aiRuns?: Prisma.AiRunUpdateManyWithoutUserNestedInput
@@ -1998,6 +2186,7 @@ export type UserUncheckedUpdateWithoutAiPolicyChangesInput = {
   programAccesses?: Prisma.ProgramAccessUncheckedUpdateManyWithoutUserNestedInput
   discoveryAttempts?: Prisma.DiscoveryAttemptUncheckedUpdateManyWithoutUserNestedInput
   trainingAttempts?: Prisma.TrainingAttemptUncheckedUpdateManyWithoutUserNestedInput
+  competencyProgress?: Prisma.CompetencyProgressUncheckedUpdateManyWithoutUserNestedInput
   revisionPreferences?: Prisma.RevisionPreferenceUncheckedUpdateManyWithoutUserNestedInput
   revisionPlans?: Prisma.RevisionPlanUncheckedUpdateManyWithoutUserNestedInput
   aiRuns?: Prisma.AiRunUncheckedUpdateManyWithoutUserNestedInput
@@ -2025,6 +2214,7 @@ export type UserCreateWithoutAiRunsInput = {
   programAccesses?: Prisma.ProgramAccessCreateNestedManyWithoutUserInput
   discoveryAttempts?: Prisma.DiscoveryAttemptCreateNestedManyWithoutUserInput
   trainingAttempts?: Prisma.TrainingAttemptCreateNestedManyWithoutUserInput
+  competencyProgress?: Prisma.CompetencyProgressCreateNestedManyWithoutUserInput
   revisionPreferences?: Prisma.RevisionPreferenceCreateNestedManyWithoutUserInput
   revisionPlans?: Prisma.RevisionPlanCreateNestedManyWithoutUserInput
   aiPolicyChanges?: Prisma.AiPolicyChangeCreateNestedManyWithoutActorInput
@@ -2052,6 +2242,7 @@ export type UserUncheckedCreateWithoutAiRunsInput = {
   programAccesses?: Prisma.ProgramAccessUncheckedCreateNestedManyWithoutUserInput
   discoveryAttempts?: Prisma.DiscoveryAttemptUncheckedCreateNestedManyWithoutUserInput
   trainingAttempts?: Prisma.TrainingAttemptUncheckedCreateNestedManyWithoutUserInput
+  competencyProgress?: Prisma.CompetencyProgressUncheckedCreateNestedManyWithoutUserInput
   revisionPreferences?: Prisma.RevisionPreferenceUncheckedCreateNestedManyWithoutUserInput
   revisionPlans?: Prisma.RevisionPlanUncheckedCreateNestedManyWithoutUserInput
   aiPolicyChanges?: Prisma.AiPolicyChangeUncheckedCreateNestedManyWithoutActorInput
@@ -2095,6 +2286,7 @@ export type UserUpdateWithoutAiRunsInput = {
   programAccesses?: Prisma.ProgramAccessUpdateManyWithoutUserNestedInput
   discoveryAttempts?: Prisma.DiscoveryAttemptUpdateManyWithoutUserNestedInput
   trainingAttempts?: Prisma.TrainingAttemptUpdateManyWithoutUserNestedInput
+  competencyProgress?: Prisma.CompetencyProgressUpdateManyWithoutUserNestedInput
   revisionPreferences?: Prisma.RevisionPreferenceUpdateManyWithoutUserNestedInput
   revisionPlans?: Prisma.RevisionPlanUpdateManyWithoutUserNestedInput
   aiPolicyChanges?: Prisma.AiPolicyChangeUpdateManyWithoutActorNestedInput
@@ -2122,6 +2314,7 @@ export type UserUncheckedUpdateWithoutAiRunsInput = {
   programAccesses?: Prisma.ProgramAccessUncheckedUpdateManyWithoutUserNestedInput
   discoveryAttempts?: Prisma.DiscoveryAttemptUncheckedUpdateManyWithoutUserNestedInput
   trainingAttempts?: Prisma.TrainingAttemptUncheckedUpdateManyWithoutUserNestedInput
+  competencyProgress?: Prisma.CompetencyProgressUncheckedUpdateManyWithoutUserNestedInput
   revisionPreferences?: Prisma.RevisionPreferenceUncheckedUpdateManyWithoutUserNestedInput
   revisionPlans?: Prisma.RevisionPlanUncheckedUpdateManyWithoutUserNestedInput
   aiPolicyChanges?: Prisma.AiPolicyChangeUncheckedUpdateManyWithoutActorNestedInput
@@ -2149,6 +2342,7 @@ export type UserCreateWithoutStripeCustomerInput = {
   programAccesses?: Prisma.ProgramAccessCreateNestedManyWithoutUserInput
   discoveryAttempts?: Prisma.DiscoveryAttemptCreateNestedManyWithoutUserInput
   trainingAttempts?: Prisma.TrainingAttemptCreateNestedManyWithoutUserInput
+  competencyProgress?: Prisma.CompetencyProgressCreateNestedManyWithoutUserInput
   revisionPreferences?: Prisma.RevisionPreferenceCreateNestedManyWithoutUserInput
   revisionPlans?: Prisma.RevisionPlanCreateNestedManyWithoutUserInput
   aiRuns?: Prisma.AiRunCreateNestedManyWithoutUserInput
@@ -2176,6 +2370,7 @@ export type UserUncheckedCreateWithoutStripeCustomerInput = {
   programAccesses?: Prisma.ProgramAccessUncheckedCreateNestedManyWithoutUserInput
   discoveryAttempts?: Prisma.DiscoveryAttemptUncheckedCreateNestedManyWithoutUserInput
   trainingAttempts?: Prisma.TrainingAttemptUncheckedCreateNestedManyWithoutUserInput
+  competencyProgress?: Prisma.CompetencyProgressUncheckedCreateNestedManyWithoutUserInput
   revisionPreferences?: Prisma.RevisionPreferenceUncheckedCreateNestedManyWithoutUserInput
   revisionPlans?: Prisma.RevisionPlanUncheckedCreateNestedManyWithoutUserInput
   aiRuns?: Prisma.AiRunUncheckedCreateNestedManyWithoutUserInput
@@ -2219,6 +2414,7 @@ export type UserUpdateWithoutStripeCustomerInput = {
   programAccesses?: Prisma.ProgramAccessUpdateManyWithoutUserNestedInput
   discoveryAttempts?: Prisma.DiscoveryAttemptUpdateManyWithoutUserNestedInput
   trainingAttempts?: Prisma.TrainingAttemptUpdateManyWithoutUserNestedInput
+  competencyProgress?: Prisma.CompetencyProgressUpdateManyWithoutUserNestedInput
   revisionPreferences?: Prisma.RevisionPreferenceUpdateManyWithoutUserNestedInput
   revisionPlans?: Prisma.RevisionPlanUpdateManyWithoutUserNestedInput
   aiRuns?: Prisma.AiRunUpdateManyWithoutUserNestedInput
@@ -2246,6 +2442,7 @@ export type UserUncheckedUpdateWithoutStripeCustomerInput = {
   programAccesses?: Prisma.ProgramAccessUncheckedUpdateManyWithoutUserNestedInput
   discoveryAttempts?: Prisma.DiscoveryAttemptUncheckedUpdateManyWithoutUserNestedInput
   trainingAttempts?: Prisma.TrainingAttemptUncheckedUpdateManyWithoutUserNestedInput
+  competencyProgress?: Prisma.CompetencyProgressUncheckedUpdateManyWithoutUserNestedInput
   revisionPreferences?: Prisma.RevisionPreferenceUncheckedUpdateManyWithoutUserNestedInput
   revisionPlans?: Prisma.RevisionPlanUncheckedUpdateManyWithoutUserNestedInput
   aiRuns?: Prisma.AiRunUncheckedUpdateManyWithoutUserNestedInput
@@ -2273,6 +2470,7 @@ export type UserCreateWithoutStripeSubscriptionsInput = {
   programAccesses?: Prisma.ProgramAccessCreateNestedManyWithoutUserInput
   discoveryAttempts?: Prisma.DiscoveryAttemptCreateNestedManyWithoutUserInput
   trainingAttempts?: Prisma.TrainingAttemptCreateNestedManyWithoutUserInput
+  competencyProgress?: Prisma.CompetencyProgressCreateNestedManyWithoutUserInput
   revisionPreferences?: Prisma.RevisionPreferenceCreateNestedManyWithoutUserInput
   revisionPlans?: Prisma.RevisionPlanCreateNestedManyWithoutUserInput
   aiRuns?: Prisma.AiRunCreateNestedManyWithoutUserInput
@@ -2300,6 +2498,7 @@ export type UserUncheckedCreateWithoutStripeSubscriptionsInput = {
   programAccesses?: Prisma.ProgramAccessUncheckedCreateNestedManyWithoutUserInput
   discoveryAttempts?: Prisma.DiscoveryAttemptUncheckedCreateNestedManyWithoutUserInput
   trainingAttempts?: Prisma.TrainingAttemptUncheckedCreateNestedManyWithoutUserInput
+  competencyProgress?: Prisma.CompetencyProgressUncheckedCreateNestedManyWithoutUserInput
   revisionPreferences?: Prisma.RevisionPreferenceUncheckedCreateNestedManyWithoutUserInput
   revisionPlans?: Prisma.RevisionPlanUncheckedCreateNestedManyWithoutUserInput
   aiRuns?: Prisma.AiRunUncheckedCreateNestedManyWithoutUserInput
@@ -2343,6 +2542,7 @@ export type UserUpdateWithoutStripeSubscriptionsInput = {
   programAccesses?: Prisma.ProgramAccessUpdateManyWithoutUserNestedInput
   discoveryAttempts?: Prisma.DiscoveryAttemptUpdateManyWithoutUserNestedInput
   trainingAttempts?: Prisma.TrainingAttemptUpdateManyWithoutUserNestedInput
+  competencyProgress?: Prisma.CompetencyProgressUpdateManyWithoutUserNestedInput
   revisionPreferences?: Prisma.RevisionPreferenceUpdateManyWithoutUserNestedInput
   revisionPlans?: Prisma.RevisionPlanUpdateManyWithoutUserNestedInput
   aiRuns?: Prisma.AiRunUpdateManyWithoutUserNestedInput
@@ -2370,6 +2570,7 @@ export type UserUncheckedUpdateWithoutStripeSubscriptionsInput = {
   programAccesses?: Prisma.ProgramAccessUncheckedUpdateManyWithoutUserNestedInput
   discoveryAttempts?: Prisma.DiscoveryAttemptUncheckedUpdateManyWithoutUserNestedInput
   trainingAttempts?: Prisma.TrainingAttemptUncheckedUpdateManyWithoutUserNestedInput
+  competencyProgress?: Prisma.CompetencyProgressUncheckedUpdateManyWithoutUserNestedInput
   revisionPreferences?: Prisma.RevisionPreferenceUncheckedUpdateManyWithoutUserNestedInput
   revisionPlans?: Prisma.RevisionPlanUncheckedUpdateManyWithoutUserNestedInput
   aiRuns?: Prisma.AiRunUncheckedUpdateManyWithoutUserNestedInput
@@ -2397,6 +2598,7 @@ export type UserCreateWithoutStripePaymentsInput = {
   programAccesses?: Prisma.ProgramAccessCreateNestedManyWithoutUserInput
   discoveryAttempts?: Prisma.DiscoveryAttemptCreateNestedManyWithoutUserInput
   trainingAttempts?: Prisma.TrainingAttemptCreateNestedManyWithoutUserInput
+  competencyProgress?: Prisma.CompetencyProgressCreateNestedManyWithoutUserInput
   revisionPreferences?: Prisma.RevisionPreferenceCreateNestedManyWithoutUserInput
   revisionPlans?: Prisma.RevisionPlanCreateNestedManyWithoutUserInput
   aiRuns?: Prisma.AiRunCreateNestedManyWithoutUserInput
@@ -2424,6 +2626,7 @@ export type UserUncheckedCreateWithoutStripePaymentsInput = {
   programAccesses?: Prisma.ProgramAccessUncheckedCreateNestedManyWithoutUserInput
   discoveryAttempts?: Prisma.DiscoveryAttemptUncheckedCreateNestedManyWithoutUserInput
   trainingAttempts?: Prisma.TrainingAttemptUncheckedCreateNestedManyWithoutUserInput
+  competencyProgress?: Prisma.CompetencyProgressUncheckedCreateNestedManyWithoutUserInput
   revisionPreferences?: Prisma.RevisionPreferenceUncheckedCreateNestedManyWithoutUserInput
   revisionPlans?: Prisma.RevisionPlanUncheckedCreateNestedManyWithoutUserInput
   aiRuns?: Prisma.AiRunUncheckedCreateNestedManyWithoutUserInput
@@ -2467,6 +2670,7 @@ export type UserUpdateWithoutStripePaymentsInput = {
   programAccesses?: Prisma.ProgramAccessUpdateManyWithoutUserNestedInput
   discoveryAttempts?: Prisma.DiscoveryAttemptUpdateManyWithoutUserNestedInput
   trainingAttempts?: Prisma.TrainingAttemptUpdateManyWithoutUserNestedInput
+  competencyProgress?: Prisma.CompetencyProgressUpdateManyWithoutUserNestedInput
   revisionPreferences?: Prisma.RevisionPreferenceUpdateManyWithoutUserNestedInput
   revisionPlans?: Prisma.RevisionPlanUpdateManyWithoutUserNestedInput
   aiRuns?: Prisma.AiRunUpdateManyWithoutUserNestedInput
@@ -2494,6 +2698,7 @@ export type UserUncheckedUpdateWithoutStripePaymentsInput = {
   programAccesses?: Prisma.ProgramAccessUncheckedUpdateManyWithoutUserNestedInput
   discoveryAttempts?: Prisma.DiscoveryAttemptUncheckedUpdateManyWithoutUserNestedInput
   trainingAttempts?: Prisma.TrainingAttemptUncheckedUpdateManyWithoutUserNestedInput
+  competencyProgress?: Prisma.CompetencyProgressUncheckedUpdateManyWithoutUserNestedInput
   revisionPreferences?: Prisma.RevisionPreferenceUncheckedUpdateManyWithoutUserNestedInput
   revisionPlans?: Prisma.RevisionPlanUncheckedUpdateManyWithoutUserNestedInput
   aiRuns?: Prisma.AiRunUncheckedUpdateManyWithoutUserNestedInput
@@ -2515,6 +2720,7 @@ export type UserCountOutputType = {
   programAccesses: number
   discoveryAttempts: number
   trainingAttempts: number
+  competencyProgress: number
   revisionPreferences: number
   revisionPlans: number
   aiRuns: number
@@ -2530,6 +2736,7 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   programAccesses?: boolean | UserCountOutputTypeCountProgramAccessesArgs
   discoveryAttempts?: boolean | UserCountOutputTypeCountDiscoveryAttemptsArgs
   trainingAttempts?: boolean | UserCountOutputTypeCountTrainingAttemptsArgs
+  competencyProgress?: boolean | UserCountOutputTypeCountCompetencyProgressArgs
   revisionPreferences?: boolean | UserCountOutputTypeCountRevisionPreferencesArgs
   revisionPlans?: boolean | UserCountOutputTypeCountRevisionPlansArgs
   aiRuns?: boolean | UserCountOutputTypeCountAiRunsArgs
@@ -2593,6 +2800,13 @@ export type UserCountOutputTypeCountTrainingAttemptsArgs<ExtArgs extends runtime
 /**
  * UserCountOutputType without action
  */
+export type UserCountOutputTypeCountCompetencyProgressArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CompetencyProgressWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
 export type UserCountOutputTypeCountRevisionPreferencesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.RevisionPreferenceWhereInput
 }
@@ -2651,6 +2865,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   programAccesses?: boolean | Prisma.User$programAccessesArgs<ExtArgs>
   discoveryAttempts?: boolean | Prisma.User$discoveryAttemptsArgs<ExtArgs>
   trainingAttempts?: boolean | Prisma.User$trainingAttemptsArgs<ExtArgs>
+  competencyProgress?: boolean | Prisma.User$competencyProgressArgs<ExtArgs>
   revisionPreferences?: boolean | Prisma.User$revisionPreferencesArgs<ExtArgs>
   revisionPlans?: boolean | Prisma.User$revisionPlansArgs<ExtArgs>
   aiRuns?: boolean | Prisma.User$aiRunsArgs<ExtArgs>
@@ -2712,6 +2927,7 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   programAccesses?: boolean | Prisma.User$programAccessesArgs<ExtArgs>
   discoveryAttempts?: boolean | Prisma.User$discoveryAttemptsArgs<ExtArgs>
   trainingAttempts?: boolean | Prisma.User$trainingAttemptsArgs<ExtArgs>
+  competencyProgress?: boolean | Prisma.User$competencyProgressArgs<ExtArgs>
   revisionPreferences?: boolean | Prisma.User$revisionPreferencesArgs<ExtArgs>
   revisionPlans?: boolean | Prisma.User$revisionPlansArgs<ExtArgs>
   aiRuns?: boolean | Prisma.User$aiRunsArgs<ExtArgs>
@@ -2734,6 +2950,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     programAccesses: Prisma.$ProgramAccessPayload<ExtArgs>[]
     discoveryAttempts: Prisma.$DiscoveryAttemptPayload<ExtArgs>[]
     trainingAttempts: Prisma.$TrainingAttemptPayload<ExtArgs>[]
+    competencyProgress: Prisma.$CompetencyProgressPayload<ExtArgs>[]
     revisionPreferences: Prisma.$RevisionPreferencePayload<ExtArgs>[]
     revisionPlans: Prisma.$RevisionPlanPayload<ExtArgs>[]
     aiRuns: Prisma.$AiRunPayload<ExtArgs>[]
@@ -3155,6 +3372,7 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   programAccesses<T extends Prisma.User$programAccessesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$programAccessesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProgramAccessPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   discoveryAttempts<T extends Prisma.User$discoveryAttemptsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$discoveryAttemptsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DiscoveryAttemptPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   trainingAttempts<T extends Prisma.User$trainingAttemptsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$trainingAttemptsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TrainingAttemptPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  competencyProgress<T extends Prisma.User$competencyProgressArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$competencyProgressArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CompetencyProgressPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   revisionPreferences<T extends Prisma.User$revisionPreferencesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$revisionPreferencesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RevisionPreferencePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   revisionPlans<T extends Prisma.User$revisionPlansArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$revisionPlansArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RevisionPlanPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   aiRuns<T extends Prisma.User$aiRunsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$aiRunsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AiRunPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -3737,6 +3955,30 @@ export type User$trainingAttemptsArgs<ExtArgs extends runtime.Types.Extensions.I
   take?: number
   skip?: number
   distinct?: Prisma.TrainingAttemptScalarFieldEnum | Prisma.TrainingAttemptScalarFieldEnum[]
+}
+
+/**
+ * User.competencyProgress
+ */
+export type User$competencyProgressArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CompetencyProgress
+   */
+  select?: Prisma.CompetencyProgressSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CompetencyProgress
+   */
+  omit?: Prisma.CompetencyProgressOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CompetencyProgressInclude<ExtArgs> | null
+  where?: Prisma.CompetencyProgressWhereInput
+  orderBy?: Prisma.CompetencyProgressOrderByWithRelationInput | Prisma.CompetencyProgressOrderByWithRelationInput[]
+  cursor?: Prisma.CompetencyProgressWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CompetencyProgressScalarFieldEnum | Prisma.CompetencyProgressScalarFieldEnum[]
 }
 
 /**

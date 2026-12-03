@@ -103,6 +103,26 @@ export type Question = Prisma.QuestionModel
  */
 export type QuestionOption = Prisma.QuestionOptionModel
 /**
+ * Model Competency
+ * 
+ */
+export type Competency = Prisma.CompetencyModel
+/**
+ * Model QuestionCompetency
+ * 
+ */
+export type QuestionCompetency = Prisma.QuestionCompetencyModel
+/**
+ * Model CompetencyLesson
+ * 
+ */
+export type CompetencyLesson = Prisma.CompetencyLessonModel
+/**
+ * Model CompetencyProgress
+ * 
+ */
+export type CompetencyProgress = Prisma.CompetencyProgressModel
+/**
  * Model QuestionFigure
  * 
  */
@@ -142,6 +162,11 @@ export type TrainingAttempt = Prisma.TrainingAttemptModel
  * 
  */
 export type TrainingAttemptQuestion = Prisma.TrainingAttemptQuestionModel
+/**
+ * Model TrainingQuestionSnapshot
+ * 
+ */
+export type TrainingQuestionSnapshot = Prisma.TrainingQuestionSnapshotModel
 /**
  * Model TrainingAnswer
  * 

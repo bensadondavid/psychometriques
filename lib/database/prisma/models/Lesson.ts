@@ -279,6 +279,7 @@ export type LessonWhereInput = {
   course?: Prisma.XOR<Prisma.CourseScalarRelationFilter, Prisma.CourseWhereInput>
   exercises?: Prisma.ExerciseListRelationFilter
   chapters?: Prisma.LessonChapterListRelationFilter
+  competencies?: Prisma.CompetencyLessonListRelationFilter
 }
 
 export type LessonOrderByWithRelationInput = {
@@ -297,6 +298,7 @@ export type LessonOrderByWithRelationInput = {
   course?: Prisma.CourseOrderByWithRelationInput
   exercises?: Prisma.ExerciseOrderByRelationAggregateInput
   chapters?: Prisma.LessonChapterOrderByRelationAggregateInput
+  competencies?: Prisma.CompetencyLessonOrderByRelationAggregateInput
 }
 
 export type LessonWhereUniqueInput = Prisma.AtLeast<{
@@ -321,6 +323,7 @@ export type LessonWhereUniqueInput = Prisma.AtLeast<{
   course?: Prisma.XOR<Prisma.CourseScalarRelationFilter, Prisma.CourseWhereInput>
   exercises?: Prisma.ExerciseListRelationFilter
   chapters?: Prisma.LessonChapterListRelationFilter
+  competencies?: Prisma.CompetencyLessonListRelationFilter
 }, "id" | "sourceId" | "courseId_slug" | "id_courseId" | "id_programId">
 
 export type LessonOrderByWithAggregationInput = {
@@ -375,6 +378,7 @@ export type LessonCreateInput = {
   course: Prisma.CourseCreateNestedOneWithoutLessonsInput
   exercises?: Prisma.ExerciseCreateNestedManyWithoutLessonInput
   chapters?: Prisma.LessonChapterCreateNestedManyWithoutLessonInput
+  competencies?: Prisma.CompetencyLessonCreateNestedManyWithoutLessonInput
 }
 
 export type LessonUncheckedCreateInput = {
@@ -392,6 +396,7 @@ export type LessonUncheckedCreateInput = {
   updatedAt?: Date | string
   exercises?: Prisma.ExerciseUncheckedCreateNestedManyWithoutLessonInput
   chapters?: Prisma.LessonChapterUncheckedCreateNestedManyWithoutLessonInput
+  competencies?: Prisma.CompetencyLessonUncheckedCreateNestedManyWithoutLessonInput
 }
 
 export type LessonUpdateInput = {
@@ -408,6 +413,7 @@ export type LessonUpdateInput = {
   course?: Prisma.CourseUpdateOneRequiredWithoutLessonsNestedInput
   exercises?: Prisma.ExerciseUpdateManyWithoutLessonNestedInput
   chapters?: Prisma.LessonChapterUpdateManyWithoutLessonNestedInput
+  competencies?: Prisma.CompetencyLessonUpdateManyWithoutLessonNestedInput
 }
 
 export type LessonUncheckedUpdateInput = {
@@ -425,6 +431,7 @@ export type LessonUncheckedUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   exercises?: Prisma.ExerciseUncheckedUpdateManyWithoutLessonNestedInput
   chapters?: Prisma.LessonChapterUncheckedUpdateManyWithoutLessonNestedInput
+  competencies?: Prisma.CompetencyLessonUncheckedUpdateManyWithoutLessonNestedInput
 }
 
 export type LessonCreateManyInput = {
@@ -632,6 +639,20 @@ export type LessonUpdateOneRequiredWithoutChaptersNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.LessonUpdateToOneWithWhereWithoutChaptersInput, Prisma.LessonUpdateWithoutChaptersInput>, Prisma.LessonUncheckedUpdateWithoutChaptersInput>
 }
 
+export type LessonCreateNestedOneWithoutCompetenciesInput = {
+  create?: Prisma.XOR<Prisma.LessonCreateWithoutCompetenciesInput, Prisma.LessonUncheckedCreateWithoutCompetenciesInput>
+  connectOrCreate?: Prisma.LessonCreateOrConnectWithoutCompetenciesInput
+  connect?: Prisma.LessonWhereUniqueInput
+}
+
+export type LessonUpdateOneRequiredWithoutCompetenciesNestedInput = {
+  create?: Prisma.XOR<Prisma.LessonCreateWithoutCompetenciesInput, Prisma.LessonUncheckedCreateWithoutCompetenciesInput>
+  connectOrCreate?: Prisma.LessonCreateOrConnectWithoutCompetenciesInput
+  upsert?: Prisma.LessonUpsertWithoutCompetenciesInput
+  connect?: Prisma.LessonWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.LessonUpdateToOneWithWhereWithoutCompetenciesInput, Prisma.LessonUpdateWithoutCompetenciesInput>, Prisma.LessonUncheckedUpdateWithoutCompetenciesInput>
+}
+
 export type LessonCreateWithoutCourseInput = {
   id?: string
   sourceId?: string | null
@@ -645,6 +666,7 @@ export type LessonCreateWithoutCourseInput = {
   updatedAt?: Date | string
   exercises?: Prisma.ExerciseCreateNestedManyWithoutLessonInput
   chapters?: Prisma.LessonChapterCreateNestedManyWithoutLessonInput
+  competencies?: Prisma.CompetencyLessonCreateNestedManyWithoutLessonInput
 }
 
 export type LessonUncheckedCreateWithoutCourseInput = {
@@ -660,6 +682,7 @@ export type LessonUncheckedCreateWithoutCourseInput = {
   updatedAt?: Date | string
   exercises?: Prisma.ExerciseUncheckedCreateNestedManyWithoutLessonInput
   chapters?: Prisma.LessonChapterUncheckedCreateNestedManyWithoutLessonInput
+  competencies?: Prisma.CompetencyLessonUncheckedCreateNestedManyWithoutLessonInput
 }
 
 export type LessonCreateOrConnectWithoutCourseInput = {
@@ -719,6 +742,7 @@ export type LessonCreateWithoutExercisesInput = {
   updatedAt?: Date | string
   course: Prisma.CourseCreateNestedOneWithoutLessonsInput
   chapters?: Prisma.LessonChapterCreateNestedManyWithoutLessonInput
+  competencies?: Prisma.CompetencyLessonCreateNestedManyWithoutLessonInput
 }
 
 export type LessonUncheckedCreateWithoutExercisesInput = {
@@ -735,6 +759,7 @@ export type LessonUncheckedCreateWithoutExercisesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   chapters?: Prisma.LessonChapterUncheckedCreateNestedManyWithoutLessonInput
+  competencies?: Prisma.CompetencyLessonUncheckedCreateNestedManyWithoutLessonInput
 }
 
 export type LessonCreateOrConnectWithoutExercisesInput = {
@@ -766,6 +791,7 @@ export type LessonUpdateWithoutExercisesInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   course?: Prisma.CourseUpdateOneRequiredWithoutLessonsNestedInput
   chapters?: Prisma.LessonChapterUpdateManyWithoutLessonNestedInput
+  competencies?: Prisma.CompetencyLessonUpdateManyWithoutLessonNestedInput
 }
 
 export type LessonUncheckedUpdateWithoutExercisesInput = {
@@ -782,6 +808,7 @@ export type LessonUncheckedUpdateWithoutExercisesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   chapters?: Prisma.LessonChapterUncheckedUpdateManyWithoutLessonNestedInput
+  competencies?: Prisma.CompetencyLessonUncheckedUpdateManyWithoutLessonNestedInput
 }
 
 export type LessonCreateWithoutChaptersInput = {
@@ -797,6 +824,7 @@ export type LessonCreateWithoutChaptersInput = {
   updatedAt?: Date | string
   course: Prisma.CourseCreateNestedOneWithoutLessonsInput
   exercises?: Prisma.ExerciseCreateNestedManyWithoutLessonInput
+  competencies?: Prisma.CompetencyLessonCreateNestedManyWithoutLessonInput
 }
 
 export type LessonUncheckedCreateWithoutChaptersInput = {
@@ -813,6 +841,7 @@ export type LessonUncheckedCreateWithoutChaptersInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   exercises?: Prisma.ExerciseUncheckedCreateNestedManyWithoutLessonInput
+  competencies?: Prisma.CompetencyLessonUncheckedCreateNestedManyWithoutLessonInput
 }
 
 export type LessonCreateOrConnectWithoutChaptersInput = {
@@ -844,6 +873,7 @@ export type LessonUpdateWithoutChaptersInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   course?: Prisma.CourseUpdateOneRequiredWithoutLessonsNestedInput
   exercises?: Prisma.ExerciseUpdateManyWithoutLessonNestedInput
+  competencies?: Prisma.CompetencyLessonUpdateManyWithoutLessonNestedInput
 }
 
 export type LessonUncheckedUpdateWithoutChaptersInput = {
@@ -860,6 +890,89 @@ export type LessonUncheckedUpdateWithoutChaptersInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   exercises?: Prisma.ExerciseUncheckedUpdateManyWithoutLessonNestedInput
+  competencies?: Prisma.CompetencyLessonUncheckedUpdateManyWithoutLessonNestedInput
+}
+
+export type LessonCreateWithoutCompetenciesInput = {
+  id?: string
+  sourceId?: string | null
+  slug: string
+  title: string
+  content?: string | null
+  status?: $Enums.ContentStatus
+  contentVersion?: number
+  sortOrder?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  course: Prisma.CourseCreateNestedOneWithoutLessonsInput
+  exercises?: Prisma.ExerciseCreateNestedManyWithoutLessonInput
+  chapters?: Prisma.LessonChapterCreateNestedManyWithoutLessonInput
+}
+
+export type LessonUncheckedCreateWithoutCompetenciesInput = {
+  id?: string
+  programId: string
+  courseId: string
+  sourceId?: string | null
+  slug: string
+  title: string
+  content?: string | null
+  status?: $Enums.ContentStatus
+  contentVersion?: number
+  sortOrder?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  exercises?: Prisma.ExerciseUncheckedCreateNestedManyWithoutLessonInput
+  chapters?: Prisma.LessonChapterUncheckedCreateNestedManyWithoutLessonInput
+}
+
+export type LessonCreateOrConnectWithoutCompetenciesInput = {
+  where: Prisma.LessonWhereUniqueInput
+  create: Prisma.XOR<Prisma.LessonCreateWithoutCompetenciesInput, Prisma.LessonUncheckedCreateWithoutCompetenciesInput>
+}
+
+export type LessonUpsertWithoutCompetenciesInput = {
+  update: Prisma.XOR<Prisma.LessonUpdateWithoutCompetenciesInput, Prisma.LessonUncheckedUpdateWithoutCompetenciesInput>
+  create: Prisma.XOR<Prisma.LessonCreateWithoutCompetenciesInput, Prisma.LessonUncheckedCreateWithoutCompetenciesInput>
+  where?: Prisma.LessonWhereInput
+}
+
+export type LessonUpdateToOneWithWhereWithoutCompetenciesInput = {
+  where?: Prisma.LessonWhereInput
+  data: Prisma.XOR<Prisma.LessonUpdateWithoutCompetenciesInput, Prisma.LessonUncheckedUpdateWithoutCompetenciesInput>
+}
+
+export type LessonUpdateWithoutCompetenciesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  sourceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  content?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumContentStatusFieldUpdateOperationsInput | $Enums.ContentStatus
+  contentVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  course?: Prisma.CourseUpdateOneRequiredWithoutLessonsNestedInput
+  exercises?: Prisma.ExerciseUpdateManyWithoutLessonNestedInput
+  chapters?: Prisma.LessonChapterUpdateManyWithoutLessonNestedInput
+}
+
+export type LessonUncheckedUpdateWithoutCompetenciesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  programId?: Prisma.StringFieldUpdateOperationsInput | string
+  courseId?: Prisma.StringFieldUpdateOperationsInput | string
+  sourceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  content?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumContentStatusFieldUpdateOperationsInput | $Enums.ContentStatus
+  contentVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  exercises?: Prisma.ExerciseUncheckedUpdateManyWithoutLessonNestedInput
+  chapters?: Prisma.LessonChapterUncheckedUpdateManyWithoutLessonNestedInput
 }
 
 export type LessonCreateManyCourseInput = {
@@ -888,6 +1001,7 @@ export type LessonUpdateWithoutCourseInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   exercises?: Prisma.ExerciseUpdateManyWithoutLessonNestedInput
   chapters?: Prisma.LessonChapterUpdateManyWithoutLessonNestedInput
+  competencies?: Prisma.CompetencyLessonUpdateManyWithoutLessonNestedInput
 }
 
 export type LessonUncheckedUpdateWithoutCourseInput = {
@@ -903,6 +1017,7 @@ export type LessonUncheckedUpdateWithoutCourseInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   exercises?: Prisma.ExerciseUncheckedUpdateManyWithoutLessonNestedInput
   chapters?: Prisma.LessonChapterUncheckedUpdateManyWithoutLessonNestedInput
+  competencies?: Prisma.CompetencyLessonUncheckedUpdateManyWithoutLessonNestedInput
 }
 
 export type LessonUncheckedUpdateManyWithoutCourseInput = {
@@ -926,11 +1041,13 @@ export type LessonUncheckedUpdateManyWithoutCourseInput = {
 export type LessonCountOutputType = {
   exercises: number
   chapters: number
+  competencies: number
 }
 
 export type LessonCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   exercises?: boolean | LessonCountOutputTypeCountExercisesArgs
   chapters?: boolean | LessonCountOutputTypeCountChaptersArgs
+  competencies?: boolean | LessonCountOutputTypeCountCompetenciesArgs
 }
 
 /**
@@ -957,6 +1074,13 @@ export type LessonCountOutputTypeCountChaptersArgs<ExtArgs extends runtime.Types
   where?: Prisma.LessonChapterWhereInput
 }
 
+/**
+ * LessonCountOutputType without action
+ */
+export type LessonCountOutputTypeCountCompetenciesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CompetencyLessonWhereInput
+}
+
 
 export type LessonSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -974,6 +1098,7 @@ export type LessonSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   course?: boolean | Prisma.CourseDefaultArgs<ExtArgs>
   exercises?: boolean | Prisma.Lesson$exercisesArgs<ExtArgs>
   chapters?: boolean | Prisma.Lesson$chaptersArgs<ExtArgs>
+  competencies?: boolean | Prisma.Lesson$competenciesArgs<ExtArgs>
   _count?: boolean | Prisma.LessonCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["lesson"]>
 
@@ -1029,6 +1154,7 @@ export type LessonInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   course?: boolean | Prisma.CourseDefaultArgs<ExtArgs>
   exercises?: boolean | Prisma.Lesson$exercisesArgs<ExtArgs>
   chapters?: boolean | Prisma.Lesson$chaptersArgs<ExtArgs>
+  competencies?: boolean | Prisma.Lesson$competenciesArgs<ExtArgs>
   _count?: boolean | Prisma.LessonCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type LessonIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1044,6 +1170,7 @@ export type $LessonPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     course: Prisma.$CoursePayload<ExtArgs>
     exercises: Prisma.$ExercisePayload<ExtArgs>[]
     chapters: Prisma.$LessonChapterPayload<ExtArgs>[]
+    competencies: Prisma.$CompetencyLessonPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1455,6 +1582,7 @@ export interface Prisma__LessonClient<T, Null = never, ExtArgs extends runtime.T
   course<T extends Prisma.CourseDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CourseDefaultArgs<ExtArgs>>): Prisma.Prisma__CourseClient<runtime.Types.Result.GetResult<Prisma.$CoursePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   exercises<T extends Prisma.Lesson$exercisesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Lesson$exercisesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ExercisePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   chapters<T extends Prisma.Lesson$chaptersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Lesson$chaptersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LessonChapterPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  competencies<T extends Prisma.Lesson$competenciesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Lesson$competenciesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CompetencyLessonPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1942,6 +2070,30 @@ export type Lesson$chaptersArgs<ExtArgs extends runtime.Types.Extensions.Interna
   take?: number
   skip?: number
   distinct?: Prisma.LessonChapterScalarFieldEnum | Prisma.LessonChapterScalarFieldEnum[]
+}
+
+/**
+ * Lesson.competencies
+ */
+export type Lesson$competenciesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CompetencyLesson
+   */
+  select?: Prisma.CompetencyLessonSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CompetencyLesson
+   */
+  omit?: Prisma.CompetencyLessonOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CompetencyLessonInclude<ExtArgs> | null
+  where?: Prisma.CompetencyLessonWhereInput
+  orderBy?: Prisma.CompetencyLessonOrderByWithRelationInput | Prisma.CompetencyLessonOrderByWithRelationInput[]
+  cursor?: Prisma.CompetencyLessonWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CompetencyLessonScalarFieldEnum | Prisma.CompetencyLessonScalarFieldEnum[]
 }
 
 /**

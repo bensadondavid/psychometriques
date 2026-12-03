@@ -36,11 +36,38 @@ type AppSidebarProps = {
 };
 
 const adminPages = [
-  { href: "/account/admin/eleves", label: "Suivi des élèves", icon: UsersRound },
+  {
+    href: "/account/admin/eleves",
+    label: "Suivi des élèves",
+    icon: UsersRound,
+  },
   { href: "/account/admin/tarifs", label: "Tarifs", icon: Tags },
-  { href: "/account/admin/catalogue", label: "Catalogue pédagogique", icon: BookOpenCheck },
-  { href: "/account/admin/decouvertes", label: "Séries découvertes", icon: ClipboardCheck },
-  { href: "/account/admin/questions/import", label: "Import CSV et figures", icon: FileUp },
+  // Séries d’entraînement composées à partir des questions déjà relues.
+  {
+    href: "/account/admin/series",
+    label: "Séries d’exercices",
+    icon: ClipboardCheck,
+  },
+  {
+    href: "/account/admin/competences",
+    label: "Compétences",
+    icon: BookOpenCheck,
+  },
+  {
+    href: "/account/admin/catalogue",
+    label: "Catalogue pédagogique",
+    icon: BookOpenCheck,
+  },
+  {
+    href: "/account/admin/decouvertes",
+    label: "Séries découvertes",
+    icon: ClipboardCheck,
+  },
+  {
+    href: "/account/admin/questions/import",
+    label: "Import CSV et figures",
+    icon: FileUp,
+  },
 ] as const;
 
 export function AppSidebar({ user, isAdmin }: AppSidebarProps) {

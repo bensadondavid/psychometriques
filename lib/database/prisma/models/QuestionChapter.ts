@@ -266,6 +266,7 @@ export type QuestionChapterWhereInput = {
   lessons?: Prisma.LessonChapterListRelationFilter
   exercises?: Prisma.ExerciseListRelationFilter
   revisionSessions?: Prisma.RevisionPlanSessionListRelationFilter
+  competencies?: Prisma.CompetencyListRelationFilter
 }
 
 export type QuestionChapterOrderByWithRelationInput = {
@@ -285,6 +286,7 @@ export type QuestionChapterOrderByWithRelationInput = {
   lessons?: Prisma.LessonChapterOrderByRelationAggregateInput
   exercises?: Prisma.ExerciseOrderByRelationAggregateInput
   revisionSessions?: Prisma.RevisionPlanSessionOrderByRelationAggregateInput
+  competencies?: Prisma.CompetencyOrderByRelationAggregateInput
 }
 
 export type QuestionChapterWhereUniqueInput = Prisma.AtLeast<{
@@ -312,6 +314,7 @@ export type QuestionChapterWhereUniqueInput = Prisma.AtLeast<{
   lessons?: Prisma.LessonChapterListRelationFilter
   exercises?: Prisma.ExerciseListRelationFilter
   revisionSessions?: Prisma.RevisionPlanSessionListRelationFilter
+  competencies?: Prisma.CompetencyListRelationFilter
 }, "id" | "programId_domain_externalId" | "programId_domain_slug" | "id_programId_domain" | "id_programId" | "id_courseId">
 
 export type QuestionChapterOrderByWithAggregationInput = {
@@ -363,6 +366,7 @@ export type QuestionChapterCreateInput = {
   lessons?: Prisma.LessonChapterCreateNestedManyWithoutChapterInput
   exercises?: Prisma.ExerciseCreateNestedManyWithoutChapterInput
   revisionSessions?: Prisma.RevisionPlanSessionCreateNestedManyWithoutChapterInput
+  competencies?: Prisma.CompetencyCreateNestedManyWithoutChapterInput
 }
 
 export type QuestionChapterUncheckedCreateInput = {
@@ -380,6 +384,7 @@ export type QuestionChapterUncheckedCreateInput = {
   lessons?: Prisma.LessonChapterUncheckedCreateNestedManyWithoutChapterInput
   exercises?: Prisma.ExerciseUncheckedCreateNestedManyWithoutChapterInput
   revisionSessions?: Prisma.RevisionPlanSessionUncheckedCreateNestedManyWithoutChapterInput
+  competencies?: Prisma.CompetencyUncheckedCreateNestedManyWithoutChapterInput
 }
 
 export type QuestionChapterUpdateInput = {
@@ -397,6 +402,7 @@ export type QuestionChapterUpdateInput = {
   lessons?: Prisma.LessonChapterUpdateManyWithoutChapterNestedInput
   exercises?: Prisma.ExerciseUpdateManyWithoutChapterNestedInput
   revisionSessions?: Prisma.RevisionPlanSessionUpdateManyWithoutChapterNestedInput
+  competencies?: Prisma.CompetencyUpdateManyWithoutChapterNestedInput
 }
 
 export type QuestionChapterUncheckedUpdateInput = {
@@ -414,6 +420,7 @@ export type QuestionChapterUncheckedUpdateInput = {
   lessons?: Prisma.LessonChapterUncheckedUpdateManyWithoutChapterNestedInput
   exercises?: Prisma.ExerciseUncheckedUpdateManyWithoutChapterNestedInput
   revisionSessions?: Prisma.RevisionPlanSessionUncheckedUpdateManyWithoutChapterNestedInput
+  competencies?: Prisma.CompetencyUncheckedUpdateManyWithoutChapterNestedInput
 }
 
 export type QuestionChapterCreateManyInput = {
@@ -682,6 +689,20 @@ export type QuestionChapterUpdateOneRequiredWithoutQuestionsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.QuestionChapterUpdateToOneWithWhereWithoutQuestionsInput, Prisma.QuestionChapterUpdateWithoutQuestionsInput>, Prisma.QuestionChapterUncheckedUpdateWithoutQuestionsInput>
 }
 
+export type QuestionChapterCreateNestedOneWithoutCompetenciesInput = {
+  create?: Prisma.XOR<Prisma.QuestionChapterCreateWithoutCompetenciesInput, Prisma.QuestionChapterUncheckedCreateWithoutCompetenciesInput>
+  connectOrCreate?: Prisma.QuestionChapterCreateOrConnectWithoutCompetenciesInput
+  connect?: Prisma.QuestionChapterWhereUniqueInput
+}
+
+export type QuestionChapterUpdateOneRequiredWithoutCompetenciesNestedInput = {
+  create?: Prisma.XOR<Prisma.QuestionChapterCreateWithoutCompetenciesInput, Prisma.QuestionChapterUncheckedCreateWithoutCompetenciesInput>
+  connectOrCreate?: Prisma.QuestionChapterCreateOrConnectWithoutCompetenciesInput
+  upsert?: Prisma.QuestionChapterUpsertWithoutCompetenciesInput
+  connect?: Prisma.QuestionChapterWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.QuestionChapterUpdateToOneWithWhereWithoutCompetenciesInput, Prisma.QuestionChapterUpdateWithoutCompetenciesInput>, Prisma.QuestionChapterUncheckedUpdateWithoutCompetenciesInput>
+}
+
 export type QuestionChapterCreateNestedOneWithoutRevisionSessionsInput = {
   create?: Prisma.XOR<Prisma.QuestionChapterCreateWithoutRevisionSessionsInput, Prisma.QuestionChapterUncheckedCreateWithoutRevisionSessionsInput>
   connectOrCreate?: Prisma.QuestionChapterCreateOrConnectWithoutRevisionSessionsInput
@@ -712,6 +733,7 @@ export type QuestionChapterCreateWithoutProgramInput = {
   lessons?: Prisma.LessonChapterCreateNestedManyWithoutChapterInput
   exercises?: Prisma.ExerciseCreateNestedManyWithoutChapterInput
   revisionSessions?: Prisma.RevisionPlanSessionCreateNestedManyWithoutChapterInput
+  competencies?: Prisma.CompetencyCreateNestedManyWithoutChapterInput
 }
 
 export type QuestionChapterUncheckedCreateWithoutProgramInput = {
@@ -728,6 +750,7 @@ export type QuestionChapterUncheckedCreateWithoutProgramInput = {
   lessons?: Prisma.LessonChapterUncheckedCreateNestedManyWithoutChapterInput
   exercises?: Prisma.ExerciseUncheckedCreateNestedManyWithoutChapterInput
   revisionSessions?: Prisma.RevisionPlanSessionUncheckedCreateNestedManyWithoutChapterInput
+  competencies?: Prisma.CompetencyUncheckedCreateNestedManyWithoutChapterInput
 }
 
 export type QuestionChapterCreateOrConnectWithoutProgramInput = {
@@ -786,6 +809,7 @@ export type QuestionChapterCreateWithoutCourseInput = {
   lessons?: Prisma.LessonChapterCreateNestedManyWithoutChapterInput
   exercises?: Prisma.ExerciseCreateNestedManyWithoutChapterInput
   revisionSessions?: Prisma.RevisionPlanSessionCreateNestedManyWithoutChapterInput
+  competencies?: Prisma.CompetencyCreateNestedManyWithoutChapterInput
 }
 
 export type QuestionChapterUncheckedCreateWithoutCourseInput = {
@@ -801,6 +825,7 @@ export type QuestionChapterUncheckedCreateWithoutCourseInput = {
   lessons?: Prisma.LessonChapterUncheckedCreateNestedManyWithoutChapterInput
   exercises?: Prisma.ExerciseUncheckedCreateNestedManyWithoutChapterInput
   revisionSessions?: Prisma.RevisionPlanSessionUncheckedCreateNestedManyWithoutChapterInput
+  competencies?: Prisma.CompetencyUncheckedCreateNestedManyWithoutChapterInput
 }
 
 export type QuestionChapterCreateOrConnectWithoutCourseInput = {
@@ -843,6 +868,7 @@ export type QuestionChapterCreateWithoutExercisesInput = {
   questions?: Prisma.QuestionCreateNestedManyWithoutChapterInput
   lessons?: Prisma.LessonChapterCreateNestedManyWithoutChapterInput
   revisionSessions?: Prisma.RevisionPlanSessionCreateNestedManyWithoutChapterInput
+  competencies?: Prisma.CompetencyCreateNestedManyWithoutChapterInput
 }
 
 export type QuestionChapterUncheckedCreateWithoutExercisesInput = {
@@ -859,6 +885,7 @@ export type QuestionChapterUncheckedCreateWithoutExercisesInput = {
   questions?: Prisma.QuestionUncheckedCreateNestedManyWithoutChapterInput
   lessons?: Prisma.LessonChapterUncheckedCreateNestedManyWithoutChapterInput
   revisionSessions?: Prisma.RevisionPlanSessionUncheckedCreateNestedManyWithoutChapterInput
+  competencies?: Prisma.CompetencyUncheckedCreateNestedManyWithoutChapterInput
 }
 
 export type QuestionChapterCreateOrConnectWithoutExercisesInput = {
@@ -891,6 +918,7 @@ export type QuestionChapterUpdateWithoutExercisesInput = {
   questions?: Prisma.QuestionUpdateManyWithoutChapterNestedInput
   lessons?: Prisma.LessonChapterUpdateManyWithoutChapterNestedInput
   revisionSessions?: Prisma.RevisionPlanSessionUpdateManyWithoutChapterNestedInput
+  competencies?: Prisma.CompetencyUpdateManyWithoutChapterNestedInput
 }
 
 export type QuestionChapterUncheckedUpdateWithoutExercisesInput = {
@@ -907,6 +935,7 @@ export type QuestionChapterUncheckedUpdateWithoutExercisesInput = {
   questions?: Prisma.QuestionUncheckedUpdateManyWithoutChapterNestedInput
   lessons?: Prisma.LessonChapterUncheckedUpdateManyWithoutChapterNestedInput
   revisionSessions?: Prisma.RevisionPlanSessionUncheckedUpdateManyWithoutChapterNestedInput
+  competencies?: Prisma.CompetencyUncheckedUpdateManyWithoutChapterNestedInput
 }
 
 export type QuestionChapterCreateWithoutLessonsInput = {
@@ -923,6 +952,7 @@ export type QuestionChapterCreateWithoutLessonsInput = {
   questions?: Prisma.QuestionCreateNestedManyWithoutChapterInput
   exercises?: Prisma.ExerciseCreateNestedManyWithoutChapterInput
   revisionSessions?: Prisma.RevisionPlanSessionCreateNestedManyWithoutChapterInput
+  competencies?: Prisma.CompetencyCreateNestedManyWithoutChapterInput
 }
 
 export type QuestionChapterUncheckedCreateWithoutLessonsInput = {
@@ -939,6 +969,7 @@ export type QuestionChapterUncheckedCreateWithoutLessonsInput = {
   questions?: Prisma.QuestionUncheckedCreateNestedManyWithoutChapterInput
   exercises?: Prisma.ExerciseUncheckedCreateNestedManyWithoutChapterInput
   revisionSessions?: Prisma.RevisionPlanSessionUncheckedCreateNestedManyWithoutChapterInput
+  competencies?: Prisma.CompetencyUncheckedCreateNestedManyWithoutChapterInput
 }
 
 export type QuestionChapterCreateOrConnectWithoutLessonsInput = {
@@ -971,6 +1002,7 @@ export type QuestionChapterUpdateWithoutLessonsInput = {
   questions?: Prisma.QuestionUpdateManyWithoutChapterNestedInput
   exercises?: Prisma.ExerciseUpdateManyWithoutChapterNestedInput
   revisionSessions?: Prisma.RevisionPlanSessionUpdateManyWithoutChapterNestedInput
+  competencies?: Prisma.CompetencyUpdateManyWithoutChapterNestedInput
 }
 
 export type QuestionChapterUncheckedUpdateWithoutLessonsInput = {
@@ -987,6 +1019,7 @@ export type QuestionChapterUncheckedUpdateWithoutLessonsInput = {
   questions?: Prisma.QuestionUncheckedUpdateManyWithoutChapterNestedInput
   exercises?: Prisma.ExerciseUncheckedUpdateManyWithoutChapterNestedInput
   revisionSessions?: Prisma.RevisionPlanSessionUncheckedUpdateManyWithoutChapterNestedInput
+  competencies?: Prisma.CompetencyUncheckedUpdateManyWithoutChapterNestedInput
 }
 
 export type QuestionChapterCreateWithoutQuestionsInput = {
@@ -1003,6 +1036,7 @@ export type QuestionChapterCreateWithoutQuestionsInput = {
   lessons?: Prisma.LessonChapterCreateNestedManyWithoutChapterInput
   exercises?: Prisma.ExerciseCreateNestedManyWithoutChapterInput
   revisionSessions?: Prisma.RevisionPlanSessionCreateNestedManyWithoutChapterInput
+  competencies?: Prisma.CompetencyCreateNestedManyWithoutChapterInput
 }
 
 export type QuestionChapterUncheckedCreateWithoutQuestionsInput = {
@@ -1019,6 +1053,7 @@ export type QuestionChapterUncheckedCreateWithoutQuestionsInput = {
   lessons?: Prisma.LessonChapterUncheckedCreateNestedManyWithoutChapterInput
   exercises?: Prisma.ExerciseUncheckedCreateNestedManyWithoutChapterInput
   revisionSessions?: Prisma.RevisionPlanSessionUncheckedCreateNestedManyWithoutChapterInput
+  competencies?: Prisma.CompetencyUncheckedCreateNestedManyWithoutChapterInput
 }
 
 export type QuestionChapterCreateOrConnectWithoutQuestionsInput = {
@@ -1051,6 +1086,7 @@ export type QuestionChapterUpdateWithoutQuestionsInput = {
   lessons?: Prisma.LessonChapterUpdateManyWithoutChapterNestedInput
   exercises?: Prisma.ExerciseUpdateManyWithoutChapterNestedInput
   revisionSessions?: Prisma.RevisionPlanSessionUpdateManyWithoutChapterNestedInput
+  competencies?: Prisma.CompetencyUpdateManyWithoutChapterNestedInput
 }
 
 export type QuestionChapterUncheckedUpdateWithoutQuestionsInput = {
@@ -1064,6 +1100,91 @@ export type QuestionChapterUncheckedUpdateWithoutQuestionsInput = {
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  lessons?: Prisma.LessonChapterUncheckedUpdateManyWithoutChapterNestedInput
+  exercises?: Prisma.ExerciseUncheckedUpdateManyWithoutChapterNestedInput
+  revisionSessions?: Prisma.RevisionPlanSessionUncheckedUpdateManyWithoutChapterNestedInput
+  competencies?: Prisma.CompetencyUncheckedUpdateManyWithoutChapterNestedInput
+}
+
+export type QuestionChapterCreateWithoutCompetenciesInput = {
+  id?: string
+  domain: $Enums.QuestionDomain
+  externalId: number
+  slug: string
+  name: string
+  sortOrder?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  program: Prisma.ProgramCreateNestedOneWithoutChaptersInput
+  course?: Prisma.CourseCreateNestedOneWithoutChaptersInput
+  questions?: Prisma.QuestionCreateNestedManyWithoutChapterInput
+  lessons?: Prisma.LessonChapterCreateNestedManyWithoutChapterInput
+  exercises?: Prisma.ExerciseCreateNestedManyWithoutChapterInput
+  revisionSessions?: Prisma.RevisionPlanSessionCreateNestedManyWithoutChapterInput
+}
+
+export type QuestionChapterUncheckedCreateWithoutCompetenciesInput = {
+  id?: string
+  programId: string
+  courseId?: string | null
+  domain: $Enums.QuestionDomain
+  externalId: number
+  slug: string
+  name: string
+  sortOrder?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  questions?: Prisma.QuestionUncheckedCreateNestedManyWithoutChapterInput
+  lessons?: Prisma.LessonChapterUncheckedCreateNestedManyWithoutChapterInput
+  exercises?: Prisma.ExerciseUncheckedCreateNestedManyWithoutChapterInput
+  revisionSessions?: Prisma.RevisionPlanSessionUncheckedCreateNestedManyWithoutChapterInput
+}
+
+export type QuestionChapterCreateOrConnectWithoutCompetenciesInput = {
+  where: Prisma.QuestionChapterWhereUniqueInput
+  create: Prisma.XOR<Prisma.QuestionChapterCreateWithoutCompetenciesInput, Prisma.QuestionChapterUncheckedCreateWithoutCompetenciesInput>
+}
+
+export type QuestionChapterUpsertWithoutCompetenciesInput = {
+  update: Prisma.XOR<Prisma.QuestionChapterUpdateWithoutCompetenciesInput, Prisma.QuestionChapterUncheckedUpdateWithoutCompetenciesInput>
+  create: Prisma.XOR<Prisma.QuestionChapterCreateWithoutCompetenciesInput, Prisma.QuestionChapterUncheckedCreateWithoutCompetenciesInput>
+  where?: Prisma.QuestionChapterWhereInput
+}
+
+export type QuestionChapterUpdateToOneWithWhereWithoutCompetenciesInput = {
+  where?: Prisma.QuestionChapterWhereInput
+  data: Prisma.XOR<Prisma.QuestionChapterUpdateWithoutCompetenciesInput, Prisma.QuestionChapterUncheckedUpdateWithoutCompetenciesInput>
+}
+
+export type QuestionChapterUpdateWithoutCompetenciesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  domain?: Prisma.EnumQuestionDomainFieldUpdateOperationsInput | $Enums.QuestionDomain
+  externalId?: Prisma.IntFieldUpdateOperationsInput | number
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  program?: Prisma.ProgramUpdateOneRequiredWithoutChaptersNestedInput
+  course?: Prisma.CourseUpdateOneWithoutChaptersNestedInput
+  questions?: Prisma.QuestionUpdateManyWithoutChapterNestedInput
+  lessons?: Prisma.LessonChapterUpdateManyWithoutChapterNestedInput
+  exercises?: Prisma.ExerciseUpdateManyWithoutChapterNestedInput
+  revisionSessions?: Prisma.RevisionPlanSessionUpdateManyWithoutChapterNestedInput
+}
+
+export type QuestionChapterUncheckedUpdateWithoutCompetenciesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  programId?: Prisma.StringFieldUpdateOperationsInput | string
+  courseId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  domain?: Prisma.EnumQuestionDomainFieldUpdateOperationsInput | $Enums.QuestionDomain
+  externalId?: Prisma.IntFieldUpdateOperationsInput | number
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  questions?: Prisma.QuestionUncheckedUpdateManyWithoutChapterNestedInput
   lessons?: Prisma.LessonChapterUncheckedUpdateManyWithoutChapterNestedInput
   exercises?: Prisma.ExerciseUncheckedUpdateManyWithoutChapterNestedInput
   revisionSessions?: Prisma.RevisionPlanSessionUncheckedUpdateManyWithoutChapterNestedInput
@@ -1083,6 +1204,7 @@ export type QuestionChapterCreateWithoutRevisionSessionsInput = {
   questions?: Prisma.QuestionCreateNestedManyWithoutChapterInput
   lessons?: Prisma.LessonChapterCreateNestedManyWithoutChapterInput
   exercises?: Prisma.ExerciseCreateNestedManyWithoutChapterInput
+  competencies?: Prisma.CompetencyCreateNestedManyWithoutChapterInput
 }
 
 export type QuestionChapterUncheckedCreateWithoutRevisionSessionsInput = {
@@ -1099,6 +1221,7 @@ export type QuestionChapterUncheckedCreateWithoutRevisionSessionsInput = {
   questions?: Prisma.QuestionUncheckedCreateNestedManyWithoutChapterInput
   lessons?: Prisma.LessonChapterUncheckedCreateNestedManyWithoutChapterInput
   exercises?: Prisma.ExerciseUncheckedCreateNestedManyWithoutChapterInput
+  competencies?: Prisma.CompetencyUncheckedCreateNestedManyWithoutChapterInput
 }
 
 export type QuestionChapterCreateOrConnectWithoutRevisionSessionsInput = {
@@ -1131,6 +1254,7 @@ export type QuestionChapterUpdateWithoutRevisionSessionsInput = {
   questions?: Prisma.QuestionUpdateManyWithoutChapterNestedInput
   lessons?: Prisma.LessonChapterUpdateManyWithoutChapterNestedInput
   exercises?: Prisma.ExerciseUpdateManyWithoutChapterNestedInput
+  competencies?: Prisma.CompetencyUpdateManyWithoutChapterNestedInput
 }
 
 export type QuestionChapterUncheckedUpdateWithoutRevisionSessionsInput = {
@@ -1147,6 +1271,7 @@ export type QuestionChapterUncheckedUpdateWithoutRevisionSessionsInput = {
   questions?: Prisma.QuestionUncheckedUpdateManyWithoutChapterNestedInput
   lessons?: Prisma.LessonChapterUncheckedUpdateManyWithoutChapterNestedInput
   exercises?: Prisma.ExerciseUncheckedUpdateManyWithoutChapterNestedInput
+  competencies?: Prisma.CompetencyUncheckedUpdateManyWithoutChapterNestedInput
 }
 
 export type QuestionChapterCreateManyProgramInput = {
@@ -1175,6 +1300,7 @@ export type QuestionChapterUpdateWithoutProgramInput = {
   lessons?: Prisma.LessonChapterUpdateManyWithoutChapterNestedInput
   exercises?: Prisma.ExerciseUpdateManyWithoutChapterNestedInput
   revisionSessions?: Prisma.RevisionPlanSessionUpdateManyWithoutChapterNestedInput
+  competencies?: Prisma.CompetencyUpdateManyWithoutChapterNestedInput
 }
 
 export type QuestionChapterUncheckedUpdateWithoutProgramInput = {
@@ -1191,6 +1317,7 @@ export type QuestionChapterUncheckedUpdateWithoutProgramInput = {
   lessons?: Prisma.LessonChapterUncheckedUpdateManyWithoutChapterNestedInput
   exercises?: Prisma.ExerciseUncheckedUpdateManyWithoutChapterNestedInput
   revisionSessions?: Prisma.RevisionPlanSessionUncheckedUpdateManyWithoutChapterNestedInput
+  competencies?: Prisma.CompetencyUncheckedUpdateManyWithoutChapterNestedInput
 }
 
 export type QuestionChapterUncheckedUpdateManyWithoutProgramInput = {
@@ -1230,6 +1357,7 @@ export type QuestionChapterUpdateWithoutCourseInput = {
   lessons?: Prisma.LessonChapterUpdateManyWithoutChapterNestedInput
   exercises?: Prisma.ExerciseUpdateManyWithoutChapterNestedInput
   revisionSessions?: Prisma.RevisionPlanSessionUpdateManyWithoutChapterNestedInput
+  competencies?: Prisma.CompetencyUpdateManyWithoutChapterNestedInput
 }
 
 export type QuestionChapterUncheckedUpdateWithoutCourseInput = {
@@ -1245,6 +1373,7 @@ export type QuestionChapterUncheckedUpdateWithoutCourseInput = {
   lessons?: Prisma.LessonChapterUncheckedUpdateManyWithoutChapterNestedInput
   exercises?: Prisma.ExerciseUncheckedUpdateManyWithoutChapterNestedInput
   revisionSessions?: Prisma.RevisionPlanSessionUncheckedUpdateManyWithoutChapterNestedInput
+  competencies?: Prisma.CompetencyUncheckedUpdateManyWithoutChapterNestedInput
 }
 
 export type QuestionChapterUncheckedUpdateManyWithoutCourseInput = {
@@ -1268,6 +1397,7 @@ export type QuestionChapterCountOutputType = {
   lessons: number
   exercises: number
   revisionSessions: number
+  competencies: number
 }
 
 export type QuestionChapterCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1275,6 +1405,7 @@ export type QuestionChapterCountOutputTypeSelect<ExtArgs extends runtime.Types.E
   lessons?: boolean | QuestionChapterCountOutputTypeCountLessonsArgs
   exercises?: boolean | QuestionChapterCountOutputTypeCountExercisesArgs
   revisionSessions?: boolean | QuestionChapterCountOutputTypeCountRevisionSessionsArgs
+  competencies?: boolean | QuestionChapterCountOutputTypeCountCompetenciesArgs
 }
 
 /**
@@ -1315,6 +1446,13 @@ export type QuestionChapterCountOutputTypeCountRevisionSessionsArgs<ExtArgs exte
   where?: Prisma.RevisionPlanSessionWhereInput
 }
 
+/**
+ * QuestionChapterCountOutputType without action
+ */
+export type QuestionChapterCountOutputTypeCountCompetenciesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CompetencyWhereInput
+}
+
 
 export type QuestionChapterSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1333,6 +1471,7 @@ export type QuestionChapterSelect<ExtArgs extends runtime.Types.Extensions.Inter
   lessons?: boolean | Prisma.QuestionChapter$lessonsArgs<ExtArgs>
   exercises?: boolean | Prisma.QuestionChapter$exercisesArgs<ExtArgs>
   revisionSessions?: boolean | Prisma.QuestionChapter$revisionSessionsArgs<ExtArgs>
+  competencies?: boolean | Prisma.QuestionChapter$competenciesArgs<ExtArgs>
   _count?: boolean | Prisma.QuestionChapterCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["questionChapter"]>
 
@@ -1387,6 +1526,7 @@ export type QuestionChapterInclude<ExtArgs extends runtime.Types.Extensions.Inte
   lessons?: boolean | Prisma.QuestionChapter$lessonsArgs<ExtArgs>
   exercises?: boolean | Prisma.QuestionChapter$exercisesArgs<ExtArgs>
   revisionSessions?: boolean | Prisma.QuestionChapter$revisionSessionsArgs<ExtArgs>
+  competencies?: boolean | Prisma.QuestionChapter$competenciesArgs<ExtArgs>
   _count?: boolean | Prisma.QuestionChapterCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type QuestionChapterIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1407,6 +1547,7 @@ export type $QuestionChapterPayload<ExtArgs extends runtime.Types.Extensions.Int
     lessons: Prisma.$LessonChapterPayload<ExtArgs>[]
     exercises: Prisma.$ExercisePayload<ExtArgs>[]
     revisionSessions: Prisma.$RevisionPlanSessionPayload<ExtArgs>[]
+    competencies: Prisma.$CompetencyPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1819,6 +1960,7 @@ export interface Prisma__QuestionChapterClient<T, Null = never, ExtArgs extends 
   lessons<T extends Prisma.QuestionChapter$lessonsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.QuestionChapter$lessonsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LessonChapterPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   exercises<T extends Prisma.QuestionChapter$exercisesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.QuestionChapter$exercisesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ExercisePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   revisionSessions<T extends Prisma.QuestionChapter$revisionSessionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.QuestionChapter$revisionSessionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RevisionPlanSessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  competencies<T extends Prisma.QuestionChapter$competenciesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.QuestionChapter$competenciesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CompetencyPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2371,6 +2513,30 @@ export type QuestionChapter$revisionSessionsArgs<ExtArgs extends runtime.Types.E
   take?: number
   skip?: number
   distinct?: Prisma.RevisionPlanSessionScalarFieldEnum | Prisma.RevisionPlanSessionScalarFieldEnum[]
+}
+
+/**
+ * QuestionChapter.competencies
+ */
+export type QuestionChapter$competenciesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Competency
+   */
+  select?: Prisma.CompetencySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Competency
+   */
+  omit?: Prisma.CompetencyOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CompetencyInclude<ExtArgs> | null
+  where?: Prisma.CompetencyWhereInput
+  orderBy?: Prisma.CompetencyOrderByWithRelationInput | Prisma.CompetencyOrderByWithRelationInput[]
+  cursor?: Prisma.CompetencyWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CompetencyScalarFieldEnum | Prisma.CompetencyScalarFieldEnum[]
 }
 
 /**
