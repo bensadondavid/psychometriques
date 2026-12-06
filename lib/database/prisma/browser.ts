@@ -73,6 +73,11 @@ export type Lesson = Prisma.LessonModel
  */
 export type ProgramAccess = Prisma.ProgramAccessModel
 /**
+ * Model ProgramTrial
+ * 
+ */
+export type ProgramTrial = Prisma.ProgramTrialModel
+/**
  * Model Exercise
  * 
  */

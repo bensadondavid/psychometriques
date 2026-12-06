@@ -1,4 +1,5 @@
 import { prisma } from "@/lib/database/prisma";
+import { getPublishedLesson, getPublishedLessons } from "./published-lesson-cache";
 
 export const yaelnetLessons = [
   {
@@ -184,6 +185,11 @@ export async function getYaelnetLesson(
 ) {
   if (!yaelnetLessons.some((lesson) => lesson.sourceId === sourceId))
     return null;
+  if (!includeUnpublished)
+    return getPublishedLesson(sourceId, {
+      programSlug: "yaelnet",
+      courseSlug: "hebreu",
+    });
   return prisma.lesson.findFirst({
     where: {
       sourceId,
@@ -202,6 +208,11 @@ export async function getYaelnetLesson(
 }
 
 export async function getYaelnetLessons(includeUnpublished = false) {
+  if (!includeUnpublished)
+    return getPublishedLessons(
+      yaelnetLessons.map((lesson) => lesson.sourceId),
+      { programSlug: "yaelnet", courseSlug: "hebreu" },
+    );
   return prisma.lesson.findMany({
     where: {
       sourceId: { in: yaelnetLessons.map((lesson) => lesson.sourceId) },

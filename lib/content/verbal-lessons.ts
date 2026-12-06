@@ -1,4 +1,5 @@
 import { prisma } from "@/lib/database/prisma";
+import { getPublishedLesson, getPublishedLessons } from "./published-lesson-cache";
 
 export const verbalLessons = [
   {
@@ -171,6 +172,11 @@ export async function getVerbalLesson(
 ) {
   if (!verbalLessons.some((lesson) => lesson.sourceId === sourceId))
     return null;
+  if (!includeUnpublished)
+    return getPublishedLesson(sourceId, {
+      programSlug: "psychometriques",
+      courseSlug: "reflexion-verbale",
+    });
   return prisma.lesson.findFirst({
     where: {
       sourceId,
@@ -189,6 +195,11 @@ export async function getVerbalLesson(
 }
 
 export async function getVerbalLessons(includeUnpublished = false) {
+  if (!includeUnpublished)
+    return getPublishedLessons(
+      verbalLessons.map((lesson) => lesson.sourceId),
+      { programSlug: "psychometriques", courseSlug: "reflexion-verbale" },
+    );
   return prisma.lesson.findMany({
     where: {
       sourceId: { in: verbalLessons.map((lesson) => lesson.sourceId) },

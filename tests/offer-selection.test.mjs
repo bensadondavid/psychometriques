@@ -4,12 +4,22 @@ import test from "node:test";
 import {
   getAuthUrl,
   getPostAuthDestination,
+  offerKeyForInterval,
   parseSelectableOffer,
 } from "../lib/offers/selection.ts";
 
 test("conserve une clé d'offre connue", () => {
   assert.equal(parseSelectableOffer("psychometriques"), "psychometriques");
+  assert.equal(parseSelectableOffer("psychometriques-year"), "psychometriques-year");
+  assert.equal(parseSelectableOffer("psychometriques-month"), "psychometriques-month");
   assert.equal(parseSelectableOffer("langues"), "langues");
+});
+
+test("garde la clé historique pour sa durée et réserve l'autre clé", () => {
+  assert.equal(offerKeyForInterval("amirnet", "month"), "amirnet");
+  assert.equal(offerKeyForInterval("amirnet", "year"), "amirnet-year");
+  assert.equal(offerKeyForInterval("amirnet", "year", "year"), "amirnet");
+  assert.equal(offerKeyForInterval("amirnet", "month", "year"), "amirnet-month");
 });
 
 test("ignore une clé inconnue ou ambiguë", () => {

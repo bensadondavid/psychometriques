@@ -75,6 +75,7 @@ export async function POST(request: Request) {
       !price.active ||
       price.currency.toUpperCase() !== currency ||
       price.type !== "recurring" ||
+      price.recurring?.interval !== offer.interval ||
       !price.unit_amount ||
       price.unit_amount <= 0
     ) {

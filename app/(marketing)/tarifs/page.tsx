@@ -6,8 +6,8 @@ import Link from "next/link";
 
 import { publicPrograms } from "@/lib/content/catalog";
 import { prisma } from "@/lib/database/prisma";
-import { isStripeCheckoutReady } from "@/lib/billing/stripe-catalog";
-import { getAuthUrl, parseSelectableOffer } from "@/lib/offers/selection";
+import { baseOffers, offerKeyMatchesInterval, parseSelectableOffer } from "@/lib/offers/selection";
+import { OfferCard } from "./offer-card";
 
 export const metadata: Metadata = {
   title: "Tarifs | Psychometriques.fr",
@@ -15,10 +15,12 @@ export const metadata: Metadata = {
     "Découvrez les préparations Psychométriques, AMIRNET et YAELNET et leurs offres disponibles.",
 };
 
+// Les offres publiées changent sans rebuild : lire la base à chaque requête.
+export const dynamic = "force-dynamic";
+
 export default async function TarifsPage() {
-  // Les brouillons restent privés ; aucun prix n'est promis tant que Checkout est fermé.
-  const offers = isStripeCheckoutReady()
-    ? await prisma.billingOffer.findMany({
+  // Une offre publiée peut ouvrir l'essai sans que Checkout soit activé.
+  const offers = await prisma.billingOffer.findMany({
         where: {
           published: true,
           currentEurPrice: { not: null },
@@ -32,8 +34,7 @@ export default async function TarifsPage() {
           interval: true,
         },
         take: 20,
-      })
-    : [];
+      });
 
   // Les montants du brouillon peuvent avoir changé sans publication : lire
   // BillingPrice évite d'afficher un tarif qui n'est pas encore vendu.
@@ -58,11 +59,22 @@ export default async function TarifsPage() {
   const visible = offers.flatMap((offer) => {
     const eur = priceById.get(offer.currentEurPrice ?? "");
     const ils = priceById.get(offer.currentIlsPrice ?? "");
-    return parseSelectableOffer(offer.key) && eur && ils
+    const key = parseSelectableOffer(offer.key);
+    return key && (offer.interval === "month" || offer.interval === "year") &&
+      offerKeyMatchesInterval(key, offer.interval) && eur && ils
       ? [{ ...offer, eur, ils }]
       : [];
   });
-  const period = (interval: string) => (interval === "year" ? "an" : "mois");
+  // Une seule carte par pack ; les deux prix publiés sont les seules options
+  // activables dans le sélecteur côté navigateur.
+  const cards = Object.keys(baseOffers).flatMap((baseKey) => {
+    const matching = visible.filter((offer) =>
+      offer.key === baseKey || offer.key === `${baseKey}-month` || offer.key === `${baseKey}-year`,
+    );
+    const monthly = matching.find((offer) => offer.interval === "month") ?? null;
+    const annual = matching.find((offer) => offer.interval === "year") ?? null;
+    return monthly || annual ? [{ key: baseKey, monthly, annual }] : [];
+  });
   return (
     <main className="bg-[#fef9f0] text-[#2a211d]">
       <section className="border-b border-[#e7e2d9] px-6 py-20 lg:py-28">
@@ -71,49 +83,22 @@ export default async function TarifsPage() {
             Tarifs
           </p>
           <h1 className="mt-5 max-w-4xl font-serif text-[clamp(3rem,7vw,6rem)] leading-[0.95] tracking-tight text-[#45121d]">
-            {visible.length
+            {cards.length
               ? "Choisissez votre préparation."
               : "Les offres sont en cours de définition."}
           </h1>
           <p className="mt-8 max-w-2xl text-lg leading-8 text-[#524344]">
-            {visible.length
-              ? "Choisissez votre formule et votre devise. Le montant final est confirmé sur Stripe Checkout."
+            {cards.length
+              ? "Choisissez votre formule et démarrez 3 jours d’essai sans carte bancaire. Le paiement reste facultatif et explicite."
               : "Les prix et les limites gratuites ne sont pas encore fixés. Stripe Checkout est retenu, mais aucun paiement n'est proposé pour le moment."}
           </p>
         </div>
       </section>
 
-      {visible.length > 0 && (
+      {cards.length > 0 && (
         <section className="mx-auto grid max-w-7xl gap-4 px-6 py-12 md:grid-cols-3 lg:px-12">
-          {visible.map((offer) => (
-            <article
-              key={offer.key}
-              className="border border-[#d8cbbc] bg-white p-6"
-            >
-              <h2 className="font-serif text-2xl text-[#45121d]">
-                {offer.title}
-              </h2>
-              <p className="mt-4 text-sm text-[#524344]">
-                {new Intl.NumberFormat("fr-FR", {
-                  style: "currency",
-                  currency: "EUR",
-                }).format(offer.eur / 100)}{" "}
-                / {period(offer.interval)}
-              </p>
-              <p className="mt-1 text-sm text-[#524344]">
-                {new Intl.NumberFormat("fr-FR", {
-                  style: "currency",
-                  currency: "ILS",
-                }).format(offer.ils / 100)}{" "}
-                / {period(offer.interval)}
-              </p>
-              <Link
-                href={getAuthUrl("/sign-up", offer.key)}
-                className="mt-5 inline-block bg-[#45121d] px-4 py-2 text-sm text-white"
-              >
-                Choisir cette offre
-              </Link>
-            </article>
+          {cards.map((card) => (
+            <OfferCard key={card.key} monthly={card.monthly} annual={card.annual} />
           ))}
         </section>
       )}

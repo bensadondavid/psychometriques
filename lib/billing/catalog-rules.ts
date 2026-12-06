@@ -1,5 +1,5 @@
 // Règles pures du catalogue : seuls les prix complets et les programmes connus sont exposés.
-import { parseSelectableOffer } from "@/lib/offers/selection";
+import { offerKeyMatchesInterval, parseSelectableOffer } from "@/lib/offers/selection";
 
 const allowedPrograms = new Set(["psychometriques", "amirnet", "yaelnet"]);
 
@@ -16,6 +16,7 @@ export function parseMoneyAmount(value: string | null) {
 
 export function toPublicOffer(value: {
   key: string;
+  interval: string;
   published: boolean;
   programSlugs: string[];
   currentEurPrice: string | null;
@@ -26,6 +27,8 @@ export function toPublicOffer(value: {
   const key = parseSelectableOffer(value.key);
   if (
     !key ||
+    (value.interval !== "month" && value.interval !== "year") ||
+    !offerKeyMatchesInterval(key, value.interval as "month" | "year") ||
     !value.published ||
     !value.currentEurPrice ||
     !value.currentIlsPrice ||
@@ -37,6 +40,7 @@ export function toPublicOffer(value: {
     return null;
   return {
     key,
+    interval: value.interval as "month" | "year",
     programSlugs: value.programSlugs,
     prices: { EUR: value.currentEurPrice, ILS: value.currentIlsPrice },
   };

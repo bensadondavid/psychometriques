@@ -42,6 +42,7 @@ const adminPages = [
     icon: UsersRound,
   },
   { href: "/account/admin/tarifs", label: "Tarifs", icon: Tags },
+  { href: "/account/admin/lecons", label: "Édition des leçons", icon: BookOpen },
   // Séries d’entraînement composées à partir des questions déjà relues.
   {
     href: "/account/admin/series",

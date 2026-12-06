@@ -1,6 +1,7 @@
 import * as Sentry from "@sentry/nextjs";
 import { prisma } from "@/lib/database/prisma";
 import { publicPrograms } from "@/lib/content/catalog";
+import { isActiveTrial } from "@/lib/billing/program-trial";
 
 /** Programs visible in the signed-in account, based on current verified access. */
 export async function getAccessiblePrograms(userId: string) {
@@ -13,6 +14,13 @@ export async function getAccessiblePrograms(userId: string) {
     });
     if (!user || user.banned) return [];
 
+    // L'essai est lu pour ce seul compte ; son contenu n'entre jamais dans un
+    // cache partagé. Sa date de fin est recontrôlée à chaque requête.
+    const trial = user.role === "admin" ? null : await prisma.programTrial.findUnique({
+      where: { userId },
+      select: { startedAt: true, endsAt: true, revokedAt: true, programSlugs: true },
+    });
+    const trialSlugs = trial && isActiveTrial(trial, now) ? trial.programSlugs : [];
     return await prisma.program.findMany({
       where: {
         slug: { in: publicPrograms.map((program) => program.slug) },
@@ -20,14 +28,15 @@ export async function getAccessiblePrograms(userId: string) {
           ? {}
           : {
               status: "PUBLISHED" as const,
-              accesses: {
-                some: {
+              OR: [
+                { accesses: { some: {
                   userId,
                   startsAt: { lte: now },
                   endsAt: { gt: now },
                   revokedAt: null,
-                },
-              },
+                } } },
+                { slug: { in: trialSlugs } },
+              ],
             }),
       },
       select: { id: true, slug: true, name: true, status: true },
@@ -56,7 +65,8 @@ export async function getProgramAuthorization(
     if (!user || user.banned) return { allowed: false, isAdmin: false };
     if (user.role === "admin") return { allowed: true, isAdmin: true };
 
-    const access = await prisma.programAccess.findFirst({
+    const [access, trial] = await Promise.all([
+      prisma.programAccess.findFirst({
       where: {
         userId,
         program: { slug: programSlug, status: "PUBLISHED" },
@@ -65,9 +75,22 @@ export async function getProgramAuthorization(
         revokedAt: null,
       },
       select: { id: true },
-    });
+      }),
+      prisma.programTrial.findUnique({
+        where: { userId },
+        select: { startedAt: true, endsAt: true, revokedAt: true, programSlugs: true },
+      }),
+    ]);
+    if (access) return { allowed: true, isAdmin: false };
+    if (trial && isActiveTrial(trial, now) && trial.programSlugs.includes(programSlug)) {
+      const published = await prisma.program.findFirst({
+        where: { slug: programSlug, status: "PUBLISHED" },
+        select: { id: true },
+      });
+      if (published) return { allowed: true, isAdmin: false };
+    }
 
-    return { allowed: access !== null, isAdmin: false };
+    return { allowed: false, isAdmin: false };
   } catch (error) {
     // A missing migration or database outage must never expose paid content.
     Sentry.captureException(error);

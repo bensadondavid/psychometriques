@@ -1,4 +1,5 @@
 import { prisma } from "@/lib/database/prisma";
+import { getPublishedLesson, getPublishedLessons } from "./published-lesson-cache";
 
 export const amirnetLessons = [
   {
@@ -155,6 +156,11 @@ export async function getAmirnetLesson(
 ) {
   if (!amirnetLessons.some((lesson) => lesson.sourceId === sourceId))
     return null;
+  if (!includeUnpublished)
+    return getPublishedLesson(sourceId, {
+      programSlug: "amirnet",
+      courseSlug: "anglais",
+    });
   return prisma.lesson.findFirst({
     where: {
       sourceId,
@@ -173,6 +179,11 @@ export async function getAmirnetLesson(
 }
 
 export async function getAmirnetLessons(includeUnpublished = false) {
+  if (!includeUnpublished)
+    return getPublishedLessons(
+      amirnetLessons.map((lesson) => lesson.sourceId),
+      { programSlug: "amirnet", courseSlug: "anglais" },
+    );
   return prisma.lesson.findMany({
     where: {
       sourceId: { in: amirnetLessons.map((lesson) => lesson.sourceId) },

@@ -165,6 +165,7 @@ model User {
   accounts            Account[]
   passkeys            Passkey[]
   programAccesses     ProgramAccess[]
+  programTrial        ProgramTrial?
   discoveryAttempts   DiscoveryAttempt[]
   trainingAttempts    TrainingAttempt[]
   competencyProgress  CompetencyProgress[]
@@ -382,6 +383,22 @@ model ProgramAccess {
   @@unique([verifiedSubscriptionKey, programId])
   @@index([programId, endsAt])
   @@map("program_access")
+}
+
+// Un seul essai premium de 72 heures peut être activé par compte. Les programmes
+// sont figés au démarrage pour qu'une modification du pack ne change pas l'essai.
+// Cette table ne prouve aucun paiement et ne crée aucun abonnement Stripe.
+model ProgramTrial {
+  userId       String   @id
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  offerKey     String
+  programSlugs String[]
+  startedAt    DateTime @default(now())
+  endsAt       DateTime
+  revokedAt    DateTime?
+
+  @@index([endsAt])
+  @@map("program_trial")
 }
 
 // Série éditoriale : découverte, entraînement préparé ou pratique liée à une leçon.

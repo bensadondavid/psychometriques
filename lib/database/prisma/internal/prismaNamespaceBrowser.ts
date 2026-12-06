@@ -62,6 +62,7 @@ export const ModelName = {
   Course: 'Course',
   Lesson: 'Lesson',
   ProgramAccess: 'ProgramAccess',
+  ProgramTrial: 'ProgramTrial',
   Exercise: 'Exercise',
   LessonChapter: 'LessonChapter',
   QuestionChapter: 'QuestionChapter',
@@ -283,6 +284,18 @@ export const ProgramAccessScalarFieldEnum = {
 } as const
 
 export type ProgramAccessScalarFieldEnum = (typeof ProgramAccessScalarFieldEnum)[keyof typeof ProgramAccessScalarFieldEnum]
+
+
+export const ProgramTrialScalarFieldEnum = {
+  userId: 'userId',
+  offerKey: 'offerKey',
+  programSlugs: 'programSlugs',
+  startedAt: 'startedAt',
+  endsAt: 'endsAt',
+  revokedAt: 'revokedAt'
+} as const
+
+export type ProgramTrialScalarFieldEnum = (typeof ProgramTrialScalarFieldEnum)[keyof typeof ProgramTrialScalarFieldEnum]
 
 
 export const ExerciseScalarFieldEnum = {

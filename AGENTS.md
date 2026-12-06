@@ -56,3 +56,11 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 - Check changes in proportion to their impact. For implementation, run relevant tests, TypeScript, ESLint, Prisma checks and build checks.
 - Distinguish local code validation from database state, deployment and actual provider delivery.
 - Do not mark a phase complete while errors caused by that phase remain.
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->

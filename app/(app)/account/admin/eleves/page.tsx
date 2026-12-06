@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { getCurrentSession } from "@/lib/auth/get-current-session";
 import { isActiveAdmin } from "@/lib/auth/is-active-admin";
 import { prisma } from "@/lib/database/prisma";
+import { isActiveTrial } from "@/lib/billing/program-trial";
 
 // Dossier privé : une recherche bornée précède toute lecture des résultats.
 // Les agrégats restent séparés par élève et ne sont jamais mis en cache partagé.
@@ -68,6 +69,7 @@ export default async function AdminStudentsPage({ searchParams }: { searchParams
   let recentAttempts: { id: string; kind: string; status: string; startedAt: Date; questions: number }[] = [];
   let plans: { id: string; version: number; status: string; source: string; sessions: number; reasons: string[] }[] = [];
   let access: { program: { name: string }; startsAt: Date; endsAt: Date; revokedAt: Date | null }[] = [];
+  let trial: { programSlugs: string[]; startedAt: Date; endsAt: Date; revokedAt: Date | null } | null = null;
   let modules: ModuleRow[] = [];
   let weeks: WeekRow[] = [];
   let tests: TestRow[] = [];
@@ -139,10 +141,13 @@ export default async function AdminStudentsPage({ searchParams }: { searchParams
       startedAt: item.startedAt, questions: item._count.questions }));
     plans = revisionPlans.map((item) => ({ id: item.id, version: item.version, status: item.status,
       source: item.source, sessions: item._count.sessions, reasons: item.sessions.map((session) => session.reason) }));
-    [access, modules, weeks, tests] = await Promise.all([
+    [access, trial, modules, weeks, tests] = await Promise.all([
       prisma.programAccess.findMany({ where: { userId: selectedStudent.id },
         select: { startsAt: true, endsAt: true, revokedAt: true, program: { select: { name: true } } },
         orderBy: { startsAt: "desc" } }),
+      // L'essai est distinct des droits Stripe et reste visible après expiration.
+      prisma.programTrial.findUnique({ where: { userId: selectedStudent.id },
+        select: { programSlugs: true, startedAt: true, endsAt: true, revokedAt: true } }),
       schemaReady ? prisma.$queryRaw<ModuleRow[]>`
         SELECT COALESCE(co.id, ch.id) AS id, p.name AS program, COALESCE(co.name, ch.name) AS module,
           count(a.id)::int AS answered,
@@ -230,6 +235,7 @@ export default async function AdminStudentsPage({ searchParams }: { searchParams
       <section className="grid gap-4 md:grid-cols-2">
         <div className="border border-border bg-card p-5"><h2 className="font-serif text-xl text-primary">Accès aux programmes</h2>
           {access.length ? <ul className="mt-3 space-y-2 text-sm">{access.map((item) => <li key={item.program.name}>{item.program.name} · {!item.revokedAt && item.startsAt <= new Date() && item.endsAt > new Date() ? "Actif" : item.revokedAt ? "Révoqué" : item.startsAt > new Date() ? "À venir" : "Expiré"} · jusqu’au {item.endsAt.toLocaleDateString("fr-FR")}</li>)}</ul> : <p className="mt-3 text-sm text-muted-foreground">Aucun accès enregistré.</p>}
+          {trial && <p className="mt-3 text-sm">Essai gratuit · {trial.programSlugs.join(", ")} · {isActiveTrial(trial, new Date()) ? "actif" : trial.revokedAt ? "révoqué" : "expiré"} · jusqu’au {trial.endsAt.toLocaleString("fr-FR", { timeZone: "Asia/Jerusalem" })}</p>}
           <p className="mt-3 text-xs text-muted-foreground">Un droit d’accès ne prouve pas qu’un paiement a été effectué.</p></div>
         <div className="border border-border bg-card p-5"><h2 className="font-serif text-xl text-primary">Total des paiements</h2>
           {paymentTotals.length ? <ul className="mt-3 space-y-1 font-serif text-2xl">{paymentTotals.map((item) => <li key={item.currency}>{new Intl.NumberFormat("fr-FR", { style: "currency", currency: item.currency }).format(item.minor / 100)}</li>)}</ul>

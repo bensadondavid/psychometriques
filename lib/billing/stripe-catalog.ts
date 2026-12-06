@@ -7,6 +7,7 @@ import { toPublicOffer } from "./catalog-rules";
 export type BillingCurrency = "EUR" | "ILS";
 export type StripeOffer = {
   key: SelectableOfferKey;
+  interval: "month" | "year";
   programSlugs: string[];
   prices: Record<BillingCurrency, string>;
 };
@@ -22,6 +23,7 @@ export async function readStripeCatalog(): Promise<StripeOffer[]> {
     },
     select: {
       key: true,
+      interval: true,
       published: true,
       programSlugs: true,
       currentEurPrice: true,

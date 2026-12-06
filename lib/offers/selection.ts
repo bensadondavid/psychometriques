@@ -1,6 +1,6 @@
 // Ces clés préservent le choix pendant l'authentification. Les prix historiques
 // ne sont plus une offre validée et ne doivent pas alimenter Stripe Checkout.
-export const selectableOffers = {
+export const baseOffers = {
   amirnet: { title: "AMIRNET" },
   psychometriques: { title: "Psychométriques" },
   yaelnet: { title: "YAELNET" },
@@ -8,7 +8,40 @@ export const selectableOffers = {
   complet: { title: "Pack complet" },
 } as const;
 
+// Les clés historiques restent valides, même si leur brouillon était annuel.
+// Les suffixes identifient la seconde durée sans modifier les prix déjà liés.
+export const selectableOffers = {
+  ...baseOffers,
+  "amirnet-month": { title: "AMIRNET · mensuel" },
+  "amirnet-year": { title: "AMIRNET · annuel" },
+  "psychometriques-month": { title: "Psychométriques · mensuel" },
+  "psychometriques-year": { title: "Psychométriques · annuel" },
+  "yaelnet-month": { title: "YAELNET · mensuel" },
+  "yaelnet-year": { title: "YAELNET · annuel" },
+  "langues-month": { title: "Pack langues · mensuel" },
+  "langues-year": { title: "Pack langues · annuel" },
+  "complet-month": { title: "Pack complet · mensuel" },
+  "complet-year": { title: "Pack complet · annuel" },
+} as const;
+
+export type BaseOfferKey = keyof typeof baseOffers;
 export type SelectableOfferKey = keyof typeof selectableOffers;
+
+export function parseBaseOffer(value: FormDataEntryValue | null): BaseOfferKey | null {
+  return typeof value === "string" && Object.prototype.hasOwnProperty.call(baseOffers, value)
+    ? value as BaseOfferKey
+    : null;
+}
+
+export function offerKeyMatchesInterval(key: SelectableOfferKey, interval: "month" | "year") {
+  return key.endsWith("-month") ? interval === "month" : key.endsWith("-year") ? interval === "year" : true;
+}
+
+export function offerKeyForInterval(base: BaseOfferKey, interval: "month" | "year", historicalInterval?: string) {
+  return historicalInterval === interval || (!historicalInterval && interval === "month")
+    ? base
+    : (`${base}-${interval}` as SelectableOfferKey);
+}
 
 export function parseSelectableOffer(
   value: string | string[] | null | undefined,

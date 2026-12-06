@@ -408,6 +408,7 @@ export const ModelName = {
   Course: 'Course',
   Lesson: 'Lesson',
   ProgramAccess: 'ProgramAccess',
+  ProgramTrial: 'ProgramTrial',
   Exercise: 'Exercise',
   LessonChapter: 'LessonChapter',
   QuestionChapter: 'QuestionChapter',
@@ -457,7 +458,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "studyGoal" | "studySession" | "session" | "account" | "verification" | "passkey" | "program" | "course" | "lesson" | "programAccess" | "exercise" | "lessonChapter" | "questionChapter" | "passage" | "question" | "questionOption" | "competency" | "questionCompetency" | "competencyLesson" | "competencyProgress" | "questionFigure" | "exerciseQuestion" | "discoveryAttempt" | "discoveryAttemptQuestion" | "discoveryAttemptAnswer" | "questionHint" | "trainingAttempt" | "trainingAttemptQuestion" | "trainingQuestionSnapshot" | "trainingAnswer" | "trainingHelp" | "trainingAttemptResult" | "revisionPreference" | "revisionPlan" | "revisionPlanSession" | "aiPolicy" | "aiPolicyChange" | "aiRun" | "stripeCustomer" | "stripeSubscription" | "stripePayment" | "stripeWebhookEvent" | "billingOffer" | "billingPrice"
+    modelProps: "user" | "studyGoal" | "studySession" | "session" | "account" | "verification" | "passkey" | "program" | "course" | "lesson" | "programAccess" | "programTrial" | "exercise" | "lessonChapter" | "questionChapter" | "passage" | "question" | "questionOption" | "competency" | "questionCompetency" | "competencyLesson" | "competencyProgress" | "questionFigure" | "exerciseQuestion" | "discoveryAttempt" | "discoveryAttemptQuestion" | "discoveryAttemptAnswer" | "questionHint" | "trainingAttempt" | "trainingAttemptQuestion" | "trainingQuestionSnapshot" | "trainingAnswer" | "trainingHelp" | "trainingAttemptResult" | "revisionPreference" | "revisionPlan" | "revisionPlanSession" | "aiPolicy" | "aiPolicyChange" | "aiRun" | "stripeCustomer" | "stripeSubscription" | "stripePayment" | "stripeWebhookEvent" | "billingOffer" | "billingPrice"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1272,6 +1273,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.ProgramAccessCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.ProgramAccessCountAggregateOutputType> | number
+        }
+      }
+    }
+    ProgramTrial: {
+      payload: Prisma.$ProgramTrialPayload<ExtArgs>
+      fields: Prisma.ProgramTrialFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ProgramTrialFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProgramTrialPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ProgramTrialFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProgramTrialPayload>
+        }
+        findFirst: {
+          args: Prisma.ProgramTrialFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProgramTrialPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ProgramTrialFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProgramTrialPayload>
+        }
+        findMany: {
+          args: Prisma.ProgramTrialFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProgramTrialPayload>[]
+        }
+        create: {
+          args: Prisma.ProgramTrialCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProgramTrialPayload>
+        }
+        createMany: {
+          args: Prisma.ProgramTrialCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ProgramTrialCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProgramTrialPayload>[]
+        }
+        delete: {
+          args: Prisma.ProgramTrialDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProgramTrialPayload>
+        }
+        update: {
+          args: Prisma.ProgramTrialUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProgramTrialPayload>
+        }
+        deleteMany: {
+          args: Prisma.ProgramTrialDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ProgramTrialUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ProgramTrialUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProgramTrialPayload>[]
+        }
+        upsert: {
+          args: Prisma.ProgramTrialUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProgramTrialPayload>
+        }
+        aggregate: {
+          args: Prisma.ProgramTrialAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateProgramTrial>
+        }
+        groupBy: {
+          args: Prisma.ProgramTrialGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ProgramTrialGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ProgramTrialCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ProgramTrialCountAggregateOutputType> | number
         }
       }
     }
@@ -4001,6 +4076,18 @@ export const ProgramAccessScalarFieldEnum = {
 export type ProgramAccessScalarFieldEnum = (typeof ProgramAccessScalarFieldEnum)[keyof typeof ProgramAccessScalarFieldEnum]
 
 
+export const ProgramTrialScalarFieldEnum = {
+  userId: 'userId',
+  offerKey: 'offerKey',
+  programSlugs: 'programSlugs',
+  startedAt: 'startedAt',
+  endsAt: 'endsAt',
+  revokedAt: 'revokedAt'
+} as const
+
+export type ProgramTrialScalarFieldEnum = (typeof ProgramTrialScalarFieldEnum)[keyof typeof ProgramTrialScalarFieldEnum]
+
+
 export const ExerciseScalarFieldEnum = {
   id: 'id',
   programId: 'programId',
@@ -5115,6 +5202,7 @@ export type GlobalOmitConfig = {
   course?: Prisma.CourseOmit
   lesson?: Prisma.LessonOmit
   programAccess?: Prisma.ProgramAccessOmit
+  programTrial?: Prisma.ProgramTrialOmit
   exercise?: Prisma.ExerciseOmit
   lessonChapter?: Prisma.LessonChapterOmit
   questionChapter?: Prisma.QuestionChapterOmit

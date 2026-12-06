@@ -11,10 +11,12 @@ import {
 } from "@/lib/billing/stripe-catalog";
 import { getStripeDisplayPrice } from "@/lib/billing/stripe-prices";
 import { prisma } from "@/lib/database/prisma";
+import { isActiveTrial } from "@/lib/billing/program-trial";
 import { parseSelectableOffer, selectableOffers } from "@/lib/offers/selection";
+import { startProgramTrial } from "./actions";
 
 type SubscriptionPageProps = {
-  searchParams: Promise<{ offer?: string | string[]; checkout?: string }>;
+  searchParams: Promise<{ offer?: string | string[]; checkout?: string; trial?: string }>;
 };
 
 export default async function SubscriptionPage({
@@ -23,9 +25,11 @@ export default async function SubscriptionPage({
   const params = await searchParams;
   const offerKey = parseSelectableOffer(params.offer);
   const ready = isStripeCheckoutReady();
-  const configuredOffer = ready
+  // L'essai n'a besoin que d'une offre publiée, même si Checkout est désactivé.
+  const publishedOffer = offerKey
     ? (await readStripeCatalog()).find((item) => item.key === offerKey)
     : null;
+  const configuredOffer = ready ? publishedOffer : null;
   const sessionPromise = getCurrentSession();
   // Les montants affichés proviennent de Stripe et sont vérifiés à nouveau
   // lors de la création de Checkout. Les deux lectures peuvent être parallèles.
@@ -45,26 +49,29 @@ export default async function SubscriptionPage({
       )
     : Promise.resolve([]);
   const session = await sessionPromise;
-  const [customer, activeAccess, prices] = await Promise.all([
+  const [customer, activeAccess, trial, prices] = await Promise.all([
     session
       ? prisma.stripeCustomer.findUnique({
           where: { userId: session.user.id },
           select: { stripeCustomerId: true },
         })
       : null,
-    session && configuredOffer
+    session && publishedOffer
       ? prisma.programAccess.findFirst({
           where: {
             userId: session.user.id,
-            program: { slug: { in: configuredOffer.programSlugs } },
+            program: { slug: { in: publishedOffer.programSlugs } },
             revokedAt: null,
             endsAt: { gt: new Date() },
           },
           select: { id: true },
         })
       : null,
+    session ? prisma.programTrial.findUnique({ where: { userId: session.user.id },
+      select: { startedAt: true, endsAt: true, revokedAt: true, offerKey: true } }) : null,
     pricesPromise,
   ]);
+  const trialActive = isActiveTrial(trial, new Date());
 
   if (!offerKey) {
     return (
@@ -92,6 +99,13 @@ export default async function SubscriptionPage({
             </button>
           </form>
         )}
+        {trialActive && (
+          <p className="mt-5 text-sm text-primary">
+            Essai gratuit actif jusqu’au {new Intl.DateTimeFormat("fr-FR", {
+              dateStyle: "long", timeStyle: "short", timeZone: "Asia/Jerusalem",
+            }).format(trial!.endsAt)} (heure d’Israël). <Link href="/account/programmes" className="underline">Ouvrir mes programmes</Link>
+          </p>
+        )}
       </main>
     );
   }
@@ -108,9 +122,13 @@ export default async function SubscriptionPage({
           Votre pack a bien été conservé.
         </h1>
         <p className="mt-4 leading-7 text-muted-foreground">
-          {configuredOffer && prices.every(Boolean)
+          {trialActive
+            ? "Votre essai est en cours. Vous pouvez souscrire quand vous le souhaitez."
+            : configuredOffer && prices.every(Boolean)
             ? "Choisissez la devise du paiement. Le montant exact sera confirmé sur Stripe Checkout."
-            : "Vous pourrez poursuivre vers le paiement depuis cette page lorsque celui-ci sera activé."}
+            : publishedOffer
+              ? "Vous pouvez commencer l’essai sans carte. Le paiement sera proposé quand Checkout sera activé."
+              : "Ce pack n’est pas encore publié. Consultez les offres disponibles."}
         </p>
       </header>
 
@@ -144,6 +162,37 @@ export default async function SubscriptionPage({
           <p className="mt-4 text-sm text-primary">
             Un accès actif existe déjà pour cette préparation.
           </p>
+        )}
+        {trialActive && (
+          <p className="mt-4 text-sm text-primary">
+            Essai gratuit pour {selectableOffers[trial!.offerKey as keyof typeof selectableOffers]?.title ?? "votre pack"} actif jusqu’au {new Intl.DateTimeFormat("fr-FR", {
+              dateStyle: "long", timeStyle: "short", timeZone: "Asia/Jerusalem",
+            }).format(trial!.endsAt)} (heure d’Israël). <Link href="/account/programmes" className="underline">Ouvrir mes programmes</Link>
+          </p>
+        )}
+        {trial && !trialActive && (
+          <p className="mt-4 text-sm text-muted-foreground">Votre essai gratuit est terminé ou a été désactivé. Il ne se renouvelle pas automatiquement.</p>
+        )}
+        {params.trial === "commence" && trialActive && (
+          <p className="mt-4 text-sm text-primary">Votre essai de 3 jours a commencé, sans carte bancaire.</p>
+        )}
+        {params.trial === "deja-utilise" && (
+          <p className="mt-4 text-sm text-muted-foreground">Un essai a déjà été utilisé ou un accès payant existe pour ce compte.</p>
+        )}
+        {params.trial === "compte" && (
+          <p className="mt-4 text-sm text-muted-foreground">Vérifiez votre adresse e-mail pour démarrer l’essai.</p>
+        )}
+        {(params.trial === "indisponible" || params.trial === "erreur") && (
+          <p className="mt-4 text-sm text-muted-foreground">L’essai n’a pas pu démarrer pour ce pack. Réessayez plus tard.</p>
+        )}
+        {!trial && !activeAccess && publishedOffer && session && (
+          <form action={startProgramTrial} className="mt-6">
+            <input type="hidden" name="offer" value={offerKey} />
+            <button className="border border-primary bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground">
+              Commencer 3 jours gratuits
+            </button>
+            <p className="mt-2 text-xs text-muted-foreground">Sans carte bancaire. Aucun prélèvement automatique. Un seul essai par compte.</p>
+          </form>
         )}
         {params.checkout === "retour" && !activeAccess && (
           <p className="mt-4 text-sm text-muted-foreground">

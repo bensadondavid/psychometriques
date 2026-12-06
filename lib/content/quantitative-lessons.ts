@@ -1,4 +1,5 @@
 import { prisma } from "@/lib/database/prisma";
+import { getPublishedLesson, getPublishedLessons } from "./published-lesson-cache";
 
 export const quantitativeLessons = [
   {
@@ -138,6 +139,8 @@ export async function getQuantitativeLesson(
 ) {
   if (!quantitativeLessons.some((lesson) => lesson.sourceId === sourceId))
     return null;
+  if (!includeUnpublished)
+    return getPublishedLesson(sourceId, { programSlug: "psychometriques" });
   return prisma.lesson.findFirst({
     where: {
       sourceId,
@@ -155,6 +158,11 @@ export async function getQuantitativeLesson(
 }
 
 export async function getQuantitativeLessons(includeUnpublished = false) {
+  if (!includeUnpublished)
+    return getPublishedLessons(
+      quantitativeLessons.map((lesson) => lesson.sourceId),
+      { programSlug: "psychometriques" },
+    );
   return prisma.lesson.findMany({
     where: {
       sourceId: { in: quantitativeLessons.map((lesson) => lesson.sourceId) },

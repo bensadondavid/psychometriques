@@ -1,12 +1,11 @@
 import { prisma } from "@/lib/database/prisma";
-
-export type LessonSection = {
-  id: string;
-  title: string;
-  markdown: string;
-};
+import { getPublishedLesson } from "./published-lesson-cache";
+export { parseLessonMarkdown } from "./lesson-markdown-parser";
+export type { LessonSection } from "./lesson-markdown-parser";
 
 export async function getNombresLesson(includeUnpublished = false) {
+  if (!includeUnpublished)
+    return getPublishedLesson("quant-nombres", { programSlug: "psychometriques" });
   return prisma.lesson.findFirst({
     where: {
       sourceId: "quant-nombres",
@@ -24,6 +23,8 @@ export async function getNombresLesson(includeUnpublished = false) {
 }
 
 export async function getDivisibiliteLesson(includeUnpublished = false) {
+  if (!includeUnpublished)
+    return getPublishedLesson("quant-divisibilite", { programSlug: "psychometriques" });
   return prisma.lesson.findFirst({
     where: {
       sourceId: "quant-divisibilite",
@@ -38,23 +39,4 @@ export async function getDivisibiliteLesson(includeUnpublished = false) {
     },
     select: { id: true, title: true, content: true },
   });
-}
-
-export function parseLessonMarkdown(source: string) {
-  const parts = source.split(/^## /m);
-  const introduction =
-    parts
-      .shift()
-      ?.replace(/^# [^\n]+\n/, "")
-      .trim() ?? "";
-  const sections: LessonSection[] = parts.map((part, index) => {
-    const newline = part.indexOf("\n");
-    return {
-      id: `partie-${index + 1}`,
-      title: part.slice(0, newline).trim(),
-      markdown: part.slice(newline + 1).trim(),
-    };
-  });
-
-  return { introduction, sections };
 }

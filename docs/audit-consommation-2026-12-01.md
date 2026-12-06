@@ -38,3 +38,7 @@ Le Next.js installé n'a pas `cacheComponents` activé. Le cache de données Pri
 ## Mise à jour locale du 3 décembre 2026
 
 Le nouveau sélecteur borne son historique à 200 questions et sa fenêtre de candidats à 160 métadonnées, puis ne charge en entier que les questions retenues (20 au plus). Les résumés par compétence évitent de recalculer tout l’historique pour le bilan. Les instantanés partagés réduisent le stockage récurrent. Les deux migrations sont testées sur PostgreSQL isolé, sans écriture Neon production. Restent à mesurer : requêtes par lancement et reprise avec un jeu de données représentatif, taille des instantanés et choix de pagination des listes admin au-delà de 200 questions. Aucun cache partagé n’est introduit sur les données d’élève.
+
+## Mise à jour locale du 6 décembre 2026
+
+Les lectures des leçons publiées passent désormais par `lib/content/published-lesson-cache.ts` après le contrôle d'accès. Une petite requête de révision (`id`, `updatedAt`) reste nécessaire à chaque lecture ; le contenu Markdown et les listes de leçons sont partagés via le cache de données Next.js pendant une heure tant que les révisions ne changent pas. Un changement de statut de la leçon, du cours ou du programme est vérifié avant l'accès au cache. Les brouillons et droits restent dynamiques, les PDF protégés gardent `private, no-store`. Aucun gain de requêtes ou de latence n'est revendiqué sans mesure sur un déploiement représentatif.
