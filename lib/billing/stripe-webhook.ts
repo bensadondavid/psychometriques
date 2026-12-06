@@ -31,16 +31,65 @@ type RefundSync = {
   latestInvoiceId: string | null;
   refundedSettledEurMinor: number | null;
 };
+type SeasonSync = {
+  kind: "season";
+  purchaseId: string;
+  sessionId: string;
+  paymentId: string;
+  charge: Stripe.Charge;
+  balance: Stripe.BalanceTransaction | null;
+};
+type SeasonRefundSync = {
+  kind: "seasonRefund";
+  purchaseId: string;
+  paymentId: string;
+  charge: Stripe.Charge;
+  refundedSettledEurMinor: number | null;
+};
 
 // Résultat de la phase de lecture : les écritures en base sont faites ensuite
 // par applyStripeEvent, sous verrou et dans une seule transaction.
-type Prepared = SubscriptionSync | RefundSync | { kind: "ignored" };
+type Prepared = SubscriptionSync | RefundSync | SeasonSync | SeasonRefundSync | { kind: "ignored" };
 
 /** Prépare les faits vérifiés : les webhooks peuvent arriver en retard ou dans le désordre. */
 export async function prepareStripeEvent(
   event: Stripe.Event,
   stripe: Stripe,
 ): Promise<Prepared> {
+  if (event.type === "checkout.session.completed" ||
+      event.type === "checkout.session.async_payment_succeeded") {
+    const received = event.data.object as Stripe.Checkout.Session;
+    if (received.mode === "payment") {
+      // La ligne PENDING précède la session : elle fige le montant et les
+      // programmes, même si le tarif est modifié entre achat et webhook.
+      const session = await stripe.checkout.sessions.retrieve(received.id);
+      const purchaseId = session.metadata?.purchaseId;
+      if (!purchaseId) return { kind: "ignored" };
+      const purchase = await prisma.seasonPurchase.findUnique({ where: { id: purchaseId } });
+      if (!purchase) throw new Error("Achat saisonnier préparé introuvable");
+      const paymentId = idOf(session.payment_intent);
+      if (session.payment_status !== "paid" || !paymentId) return { kind: "ignored" };
+      if ((purchase.stripeSessionId && purchase.stripeSessionId !== session.id) ||
+          session.customer !== purchase.stripeCustomerId ||
+          session.client_reference_id !== purchase.userId ||
+          session.amount_total !== purchase.amountMinor ||
+          session.currency?.toUpperCase() !== purchase.currency)
+        throw new Error("Session saisonnière Stripe incohérente");
+      const intent = await stripe.paymentIntents.retrieve(paymentId);
+      if (intent.status !== "succeeded" || intent.amount_received !== purchase.amountMinor ||
+          intent.currency.toUpperCase() !== purchase.currency)
+        throw new Error("Paiement saisonnier Stripe non confirmé");
+      const chargeId = idOf(intent.latest_charge);
+      if (!chargeId) throw new Error("Charge saisonnière absente");
+      const charge = await stripe.charges.retrieve(chargeId, { expand: ["balance_transaction"] });
+      if (!charge.paid || charge.amount !== purchase.amountMinor ||
+          charge.currency.toUpperCase() !== purchase.currency ||
+          idOf(charge.payment_intent) !== paymentId)
+        throw new Error("Charge saisonnière incohérente");
+      return { kind: "season", purchaseId, sessionId: session.id, paymentId, charge,
+        balance: typeof charge.balance_transaction === "object" ? charge.balance_transaction : null };
+    }
+  }
   if (
     [
       "checkout.session.completed",
@@ -159,10 +208,12 @@ export async function prepareStripeEvent(
       where: { id: paymentId },
       select: { subscriptionId: true },
     });
-    if (!local?.subscriptionId) return { kind: "ignored" };
-    const subscription = await stripe.subscriptions.retrieve(
-      local.subscriptionId,
-    );
+    const season = local && !local.subscriptionId
+      ? await prisma.seasonPurchase.findUnique({ where: { stripePaymentIntentId: paymentId },
+          select: { id: true } }) : null;
+    if (!local?.subscriptionId && !season) return { kind: "ignored" };
+    const subscription = local?.subscriptionId
+      ? await stripe.subscriptions.retrieve(local.subscriptionId) : null;
     const refunds = await stripe.refunds.list({
       charge: chargeId,
       limit: 100,
@@ -192,11 +243,13 @@ export async function prepareStripeEvent(
             ),
           )
         : null;
+    if (season) return { kind: "seasonRefund", purchaseId: season.id, charge,
+      paymentId, refundedSettledEurMinor };
     return {
       kind: "refund",
       charge,
       paymentId,
-      latestInvoiceId: idOf(subscription.latest_invoice),
+      latestInvoiceId: idOf(subscription?.latest_invoice),
       refundedSettledEurMinor,
     };
   }
@@ -390,6 +443,51 @@ export async function applyStripeEvent(
           });
         }
       }
+    } else if (prepared.kind === "season") {
+      const purchase = await tx.seasonPurchase.findUnique({ where: { id: prepared.purchaseId } });
+      if (!purchase || (purchase.stripeSessionId && purchase.stripeSessionId !== prepared.sessionId) ||
+          (purchase.stripePaymentIntentId && purchase.stripePaymentIntentId !== prepared.paymentId))
+        throw new Error("Achat saisonnier local incohérent");
+      const fullyRefunded = prepared.charge.refunded ||
+        prepared.charge.amount_refunded >= prepared.charge.amount;
+      const existingPayment = await tx.stripePayment.findUnique({ where: { id: prepared.paymentId } });
+      if (existingPayment && (existingPayment.userId !== purchase.userId || existingPayment.subscriptionId))
+        throw new Error("Paiement saisonnier attribué à un autre compte");
+      const paidData = {
+        userId: purchase.userId,
+        subscriptionId: null,
+        stripeInvoiceId: null,
+        stripeBalanceTransactionId: prepared.balance?.id ?? null,
+        chargedAmountMinor: purchase.amountMinor,
+        chargedCurrency: purchase.currency,
+        settledAmountEurMinor: prepared.balance?.currency === "eur" ? prepared.balance.amount : null,
+        refundedAmountMinor: Math.min(prepared.charge.amount_refunded, purchase.amountMinor),
+        status: fullyRefunded ? ("REFUNDED" as const) : prepared.charge.amount_refunded > 0
+          ? ("PARTIALLY_REFUNDED" as const) : ("PAID" as const),
+        confirmedAt: date(prepared.charge.created),
+      };
+      await tx.stripePayment.upsert({ where: { id: prepared.paymentId },
+        create: { id: prepared.paymentId, ...paidData }, update: paidData });
+      await tx.seasonPurchase.update({ where: { id: purchase.id }, data: {
+        stripeSessionId: prepared.sessionId,
+        stripePaymentIntentId: prepared.paymentId,
+        status: fullyRefunded || purchase.status === "REFUNDED" ? "REFUNDED" : "PAID",
+        paidAt: purchase.paidAt ?? date(prepared.charge.created),
+        refundedAt: fullyRefunded ? new Date() : purchase.refundedAt,
+      } });
+    } else if (prepared.kind === "seasonRefund") {
+      const purchase = await tx.seasonPurchase.findUnique({ where: { id: prepared.purchaseId } });
+      if (!purchase || purchase.stripePaymentIntentId !== prepared.paymentId)
+        throw new Error("Remboursement saisonnier sans achat correspondant");
+      const amount = Math.min(prepared.charge.amount_refunded, purchase.amountMinor);
+      const fullyRefunded = prepared.charge.refunded || amount >= purchase.amountMinor;
+      await tx.stripePayment.update({ where: { id: prepared.paymentId }, data: {
+        refundedAmountMinor: amount,
+        refundedSettledEurMinor: prepared.refundedSettledEurMinor,
+        status: fullyRefunded ? "REFUNDED" : amount > 0 ? "PARTIALLY_REFUNDED" : "PAID",
+      } });
+      if (fullyRefunded) await tx.seasonPurchase.update({ where: { id: purchase.id },
+        data: { status: "REFUNDED", refundedAt: new Date() } });
     } else {
       // Un remboursement total de la dernière facture retire l'accès.
       const local = await tx.stripePayment.findUnique({

@@ -6,6 +6,7 @@ import Link from "next/link";
 
 import { publicPrograms } from "@/lib/content/catalog";
 import { prisma } from "@/lib/database/prisma";
+import { seasonPrice } from "@/lib/billing/season";
 import { baseOffers, offerKeyMatchesInterval, parseSelectableOffer } from "@/lib/offers/selection";
 import { OfferCard } from "./offer-card";
 
@@ -25,6 +26,7 @@ export default async function TarifsPage() {
           published: true,
           currentEurPrice: { not: null },
           currentIlsPrice: { not: null },
+          interval: "month",
         },
         select: {
           key: true,
@@ -32,6 +34,7 @@ export default async function TarifsPage() {
           currentEurPrice: true,
           currentIlsPrice: true,
           interval: true,
+          stripeProductId: true,
         },
         take: 20,
       });
@@ -65,15 +68,22 @@ export default async function TarifsPage() {
       ? [{ ...offer, eur, ils }]
       : [];
   });
-  // Une seule carte par pack ; les deux prix publiés sont les seules options
-  // activables dans le sélecteur côté navigateur.
+  // La période est dérivée du prix mensuel publié, sans prix annuel Stripe.
+  const now = new Date();
   const cards = Object.keys(baseOffers).flatMap((baseKey) => {
     const matching = visible.filter((offer) =>
       offer.key === baseKey || offer.key === `${baseKey}-month` || offer.key === `${baseKey}-year`,
     );
     const monthly = matching.find((offer) => offer.interval === "month") ?? null;
-    const annual = matching.find((offer) => offer.interval === "year") ?? null;
-    return monthly || annual ? [{ key: baseKey, monthly, annual }] : [];
+    if (!monthly) return [];
+    const eur = seasonPrice(monthly.eur, now);
+    const ils = seasonPrice(monthly.ils, now);
+    const seasonKey = parseSelectableOffer(`${baseKey}-season`);
+    const season = monthly.stripeProductId && eur && ils && seasonKey
+      ? { key: seasonKey, title: monthly.title, eur: eur.amountMinor, ils: ils.amountMinor,
+          label: eur.label }
+      : null;
+    return [{ key: baseKey, monthly, season }];
   });
   return (
     <main className="bg-[#fef9f0] text-[#2a211d]">
@@ -89,7 +99,7 @@ export default async function TarifsPage() {
           </h1>
           <p className="mt-8 max-w-2xl text-lg leading-8 text-[#524344]">
             {cards.length
-              ? "Choisissez votre formule et démarrez 3 jours d’essai sans carte bancaire. Le paiement reste facultatif et explicite."
+              ? "Choisissez le mensuel ou la période septembre–juillet, puis démarrez 3 jours d’essai sans carte bancaire. Le paiement reste facultatif et explicite."
               : "Les prix et les limites gratuites ne sont pas encore fixés. Stripe Checkout est retenu, mais aucun paiement n'est proposé pour le moment."}
           </p>
         </div>
@@ -98,7 +108,7 @@ export default async function TarifsPage() {
       {cards.length > 0 && (
         <section className="mx-auto grid max-w-7xl gap-4 px-6 py-12 md:grid-cols-3 lg:px-12">
           {cards.map((card) => (
-            <OfferCard key={card.key} monthly={card.monthly} annual={card.annual} />
+            <OfferCard key={card.key} monthly={card.monthly} season={card.season} />
           ))}
         </section>
       )}

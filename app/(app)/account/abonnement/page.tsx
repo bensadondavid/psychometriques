@@ -10,6 +10,8 @@ import {
   readStripeCatalog,
 } from "@/lib/billing/stripe-catalog";
 import { getStripeDisplayPrice } from "@/lib/billing/stripe-prices";
+import { readSeasonCatalog } from "@/lib/billing/season-catalog";
+import { seasonPrice } from "@/lib/billing/season";
 import { prisma } from "@/lib/database/prisma";
 import { isActiveTrial } from "@/lib/billing/program-trial";
 import { parseSelectableOffer, selectableOffers } from "@/lib/offers/selection";
@@ -26,18 +28,24 @@ export default async function SubscriptionPage({
   const offerKey = parseSelectableOffer(params.offer);
   const ready = isStripeCheckoutReady();
   // L'essai n'a besoin que d'une offre publiée, même si Checkout est désactivé.
-  const publishedOffer = offerKey
-    ? (await readStripeCatalog()).find((item) => item.key === offerKey)
-    : null;
+  const [monthlyCatalog, seasonCatalog] = offerKey
+    ? await Promise.all([readStripeCatalog(), readSeasonCatalog()]) : [[], []];
+  const monthlyOffer = monthlyCatalog.find((item) => item.key === offerKey);
+  const seasonCandidate = seasonCatalog.find((item) => item.key === offerKey);
+  const now = new Date();
+  const seasonEur = seasonCandidate ? seasonPrice(seasonCandidate.monthlyMinor.EUR, now) : null;
+  const seasonIls = seasonCandidate ? seasonPrice(seasonCandidate.monthlyMinor.ILS, now) : null;
+  const seasonOffer = seasonEur && seasonIls ? seasonCandidate : null;
+  const publishedOffer = monthlyOffer ?? seasonOffer;
   const configuredOffer = ready ? publishedOffer : null;
   const sessionPromise = getCurrentSession();
   // Les montants affichés proviennent de Stripe et sont vérifiés à nouveau
   // lors de la création de Checkout. Les deux lectures peuvent être parallèles.
-  const pricesPromise = configuredOffer
+  const pricesPromise = ready && monthlyOffer
     ? Promise.all(
         ["EUR", "ILS"].map(async (currency) => {
           try {
-            const id = configuredOffer.prices[currency as "EUR" | "ILS"];
+            const id = monthlyOffer.prices[currency as "EUR" | "ILS"];
             return await getStripeDisplayPrice(id, currency as "EUR" | "ILS");
           } catch (error) {
             // Un échec de lecture masque le bouton de paiement et doit être
@@ -47,9 +55,12 @@ export default async function SubscriptionPage({
           }
         }),
       )
-    : Promise.resolve([]);
+    : Promise.resolve(ready && seasonOffer && seasonEur && seasonIls
+        ? ([{ currency: "EUR" as const, label: `${new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR" }).format(seasonEur.amountMinor / 100)} jusqu’au 31 juillet` },
+            { currency: "ILS" as const, label: `${new Intl.NumberFormat("fr-FR", { style: "currency", currency: "ILS" }).format(seasonIls.amountMinor / 100)} jusqu’au 31 juillet` }])
+        : []);
   const session = await sessionPromise;
-  const [customer, activeAccess, trial, prices] = await Promise.all([
+  const [customer, activeSubscription, activeSeason, trial, prices] = await Promise.all([
     session
       ? prisma.stripeCustomer.findUnique({
           where: { userId: session.user.id },
@@ -67,10 +78,14 @@ export default async function SubscriptionPage({
           select: { id: true },
         })
       : null,
+    session && publishedOffer ? prisma.seasonPurchase.findFirst({
+      where: { userId: session.user.id, status: "PAID", seasonEndsAt: { gt: now },
+        programSlugs: { hasSome: publishedOffer.programSlugs } }, select: { id: true } }) : null,
     session ? prisma.programTrial.findUnique({ where: { userId: session.user.id },
       select: { startedAt: true, endsAt: true, revokedAt: true, offerKey: true } }) : null,
     pricesPromise,
   ]);
+  const activeAccess = activeSubscription || activeSeason;
   const trialActive = isActiveTrial(trial, new Date());
 
   if (!offerKey) {
@@ -143,7 +158,7 @@ export default async function SubscriptionPage({
             </h2>
             <p className="mt-3 flex items-center gap-2 text-sm text-muted-foreground">
               <Check className="size-4 text-primary" aria-hidden="true" />{" "}
-              Abonnement gérable depuis votre compte
+              {seasonOffer ? "Paiement unique, sans renouvellement automatique" : "Abonnement gérable depuis votre compte"}
             </p>
           </div>
           <p className="text-sm text-muted-foreground">
@@ -179,8 +194,11 @@ export default async function SubscriptionPage({
         {params.trial === "deja-utilise" && (
           <p className="mt-4 text-sm text-muted-foreground">Un essai a déjà été utilisé ou un accès payant existe pour ce compte.</p>
         )}
-        {params.trial === "compte" && (
+        {params.trial === "email" && (
           <p className="mt-4 text-sm text-muted-foreground">Vérifiez votre adresse e-mail pour démarrer l’essai.</p>
+        )}
+        {params.trial === "compte" && (
+          <p className="mt-4 text-sm text-muted-foreground">Ce compte ne peut pas démarrer l’essai. Contactez l’assistance si nécessaire.</p>
         )}
         {(params.trial === "indisponible" || params.trial === "erreur") && (
           <p className="mt-4 text-sm text-muted-foreground">L’essai n’a pas pu démarrer pour ce pack. Réessayez plus tard.</p>
@@ -207,8 +225,7 @@ export default async function SubscriptionPage({
         )}
         {params.checkout === "deja-actif" && !activeAccess && (
           <p className="mt-4 text-sm text-muted-foreground">
-            Un abonnement Stripe existe déjà pour cette préparation. Consultez
-            le portail pour le gérer.
+            Un accès payant existe déjà pour cette préparation.
           </p>
         )}
         {params.checkout === "en-cours" && (
@@ -222,6 +239,11 @@ export default async function SubscriptionPage({
             Le paiement n’a pas pu démarrer. Réessayez plus tard.
           </p>
         )}
+        {params.checkout === "configuration-fiscale" && (
+          <p className="mt-4 text-sm text-muted-foreground">
+            Le paiement est momentanément indisponible : la configuration fiscale du produit Stripe doit être complétée.
+          </p>
+        )}
         {!activeAccess &&
           configuredOffer &&
           prices.length === 2 &&
@@ -232,7 +254,7 @@ export default async function SubscriptionPage({
                   price && (
                     <form
                       key={price.currency}
-                      action="/api/checkout/stripe"
+                      action={seasonOffer ? "/api/checkout/season" : "/api/checkout/stripe"}
                       method="post"
                     >
                       <input type="hidden" name="offer" value={offerKey} />

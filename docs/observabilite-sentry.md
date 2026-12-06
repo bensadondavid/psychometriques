@@ -32,7 +32,15 @@ L'action de publication capture une erreur inattendue interceptée avant de renv
 
 ## Tarifs — 6 décembre 2026
 
-La publication des deux durées d'un pack peut créer des produits et prix Stripe avant la transaction locale finale. Une erreur interceptée est signalée une fois par l'action administrateur ; les clés d'idempotence permettent la reprise. Les refus de droit, saisies invalides et configurations incomplètes ne sont pas envoyés. Les montants saisis, formulaires, jetons et identités ne sont pas joints à l'événement. La réception réelle dans Sentry et les appels Stripe restent à vérifier sur un environnement configuré.
+La publication du tarif mensuel d'un pack peut créer un produit et des prix Stripe avant la transaction locale finale. Une erreur interceptée est signalée une fois par l'action administrateur ; les clés d'idempotence permettent la reprise. Les refus de droit, saisies invalides et configurations incomplètes ne sont pas envoyés. Les montants saisis, formulaires, jetons et identités ne sont pas joints à l'événement. La réception réelle dans Sentry et les appels Stripe restent à vérifier sur un environnement configuré.
+
+## Paiement saisonnier — 6 décembre 2026
+
+La route `/api/checkout/season` capte une erreur inattendue interceptée avant de rediriger vers un état d'échec fixe ; le formulaire, l'adresse e-mail, le montant et la session Stripe ne sont pas joints. Les refus d'origine, de connexion, de droit déjà actif et de saisie sont des réponses attendues. Le traitement webhook partage la capture existante de `/api/webhooks/stripe` : une erreur de vérification ou de transaction y est signalée une fois et reste rejouable. Les lectures de droit interceptées dans `has-program-access` sont captées avant de fermer l'accès. Les erreurs de rendu ou de base non interceptées remontent à `onRequestError` et à la frontière de rendu. La réception réelle des événements Sentry reste à vérifier.
+
+## Refus de création Checkout — 6 décembre 2026
+
+Les routes mensuelle et saisonnière captent déjà l'erreur Stripe avant la redirection. Si Stripe indique qu'un produit n'a pas de code fiscal avec Managed Payments, le navigateur reçoit uniquement l'état fixe `configuration-fiscale` et un message de configuration, tandis que Sentry reçoit l'exception une fois. Le message brut Stripe, les données du client et le formulaire ne sont pas renvoyés à l'élève. Le refus du compte administrateur sur l'essai gratuit était un résultat métier masqué sous « vérifiez votre adresse » ; cette condition a été retirée et les refus de compte suspendu et d'e-mail non vérifié sont maintenant distingués sans capture Sentry.
 
 ## Essai gratuit — 6 décembre 2026
 

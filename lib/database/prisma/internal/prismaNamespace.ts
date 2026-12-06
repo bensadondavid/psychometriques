@@ -440,6 +440,7 @@ export const ModelName = {
   StripeCustomer: 'StripeCustomer',
   StripeSubscription: 'StripeSubscription',
   StripePayment: 'StripePayment',
+  SeasonPurchase: 'SeasonPurchase',
   StripeWebhookEvent: 'StripeWebhookEvent',
   BillingOffer: 'BillingOffer',
   BillingPrice: 'BillingPrice'
@@ -458,7 +459,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "studyGoal" | "studySession" | "session" | "account" | "verification" | "passkey" | "program" | "course" | "lesson" | "programAccess" | "programTrial" | "exercise" | "lessonChapter" | "questionChapter" | "passage" | "question" | "questionOption" | "competency" | "questionCompetency" | "competencyLesson" | "competencyProgress" | "questionFigure" | "exerciseQuestion" | "discoveryAttempt" | "discoveryAttemptQuestion" | "discoveryAttemptAnswer" | "questionHint" | "trainingAttempt" | "trainingAttemptQuestion" | "trainingQuestionSnapshot" | "trainingAnswer" | "trainingHelp" | "trainingAttemptResult" | "revisionPreference" | "revisionPlan" | "revisionPlanSession" | "aiPolicy" | "aiPolicyChange" | "aiRun" | "stripeCustomer" | "stripeSubscription" | "stripePayment" | "stripeWebhookEvent" | "billingOffer" | "billingPrice"
+    modelProps: "user" | "studyGoal" | "studySession" | "session" | "account" | "verification" | "passkey" | "program" | "course" | "lesson" | "programAccess" | "programTrial" | "exercise" | "lessonChapter" | "questionChapter" | "passage" | "question" | "questionOption" | "competency" | "questionCompetency" | "competencyLesson" | "competencyProgress" | "questionFigure" | "exerciseQuestion" | "discoveryAttempt" | "discoveryAttemptQuestion" | "discoveryAttemptAnswer" | "questionHint" | "trainingAttempt" | "trainingAttemptQuestion" | "trainingQuestionSnapshot" | "trainingAnswer" | "trainingHelp" | "trainingAttemptResult" | "revisionPreference" | "revisionPlan" | "revisionPlanSession" | "aiPolicy" | "aiPolicyChange" | "aiRun" | "stripeCustomer" | "stripeSubscription" | "stripePayment" | "seasonPurchase" | "stripeWebhookEvent" | "billingOffer" | "billingPrice"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -3644,6 +3645,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    SeasonPurchase: {
+      payload: Prisma.$SeasonPurchasePayload<ExtArgs>
+      fields: Prisma.SeasonPurchaseFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SeasonPurchaseFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SeasonPurchasePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SeasonPurchaseFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SeasonPurchasePayload>
+        }
+        findFirst: {
+          args: Prisma.SeasonPurchaseFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SeasonPurchasePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SeasonPurchaseFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SeasonPurchasePayload>
+        }
+        findMany: {
+          args: Prisma.SeasonPurchaseFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SeasonPurchasePayload>[]
+        }
+        create: {
+          args: Prisma.SeasonPurchaseCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SeasonPurchasePayload>
+        }
+        createMany: {
+          args: Prisma.SeasonPurchaseCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SeasonPurchaseCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SeasonPurchasePayload>[]
+        }
+        delete: {
+          args: Prisma.SeasonPurchaseDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SeasonPurchasePayload>
+        }
+        update: {
+          args: Prisma.SeasonPurchaseUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SeasonPurchasePayload>
+        }
+        deleteMany: {
+          args: Prisma.SeasonPurchaseDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SeasonPurchaseUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SeasonPurchaseUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SeasonPurchasePayload>[]
+        }
+        upsert: {
+          args: Prisma.SeasonPurchaseUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SeasonPurchasePayload>
+        }
+        aggregate: {
+          args: Prisma.SeasonPurchaseAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSeasonPurchase>
+        }
+        groupBy: {
+          args: Prisma.SeasonPurchaseGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SeasonPurchaseGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SeasonPurchaseCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SeasonPurchaseCountAggregateOutputType> | number
+        }
+      }
+    }
     StripeWebhookEvent: {
       payload: Prisma.$StripeWebhookEventPayload<ExtArgs>
       fields: Prisma.StripeWebhookEventFieldRefs
@@ -4568,6 +4643,27 @@ export const StripePaymentScalarFieldEnum = {
 export type StripePaymentScalarFieldEnum = (typeof StripePaymentScalarFieldEnum)[keyof typeof StripePaymentScalarFieldEnum]
 
 
+export const SeasonPurchaseScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  stripeCustomerId: 'stripeCustomerId',
+  stripeSessionId: 'stripeSessionId',
+  stripePaymentIntentId: 'stripePaymentIntentId',
+  offerKey: 'offerKey',
+  programSlugs: 'programSlugs',
+  currency: 'currency',
+  amountMinor: 'amountMinor',
+  seasonStartsAt: 'seasonStartsAt',
+  seasonEndsAt: 'seasonEndsAt',
+  status: 'status',
+  createdAt: 'createdAt',
+  paidAt: 'paidAt',
+  refundedAt: 'refundedAt'
+} as const
+
+export type SeasonPurchaseScalarFieldEnum = (typeof SeasonPurchaseScalarFieldEnum)[keyof typeof SeasonPurchaseScalarFieldEnum]
+
+
 export const StripeWebhookEventScalarFieldEnum = {
   id: 'id',
   type: 'type',
@@ -5014,6 +5110,20 @@ export type ListEnumStripePaymentStatusFieldRefInput<$PrismaModel> = FieldRefInp
 
 
 /**
+ * Reference to a field of type 'SeasonPurchaseStatus'
+ */
+export type EnumSeasonPurchaseStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SeasonPurchaseStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'SeasonPurchaseStatus[]'
+ */
+export type ListEnumSeasonPurchaseStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SeasonPurchaseStatus[]'>
+    
+
+
+/**
  * Reference to a field of type 'StripeEventStatus'
  */
 export type EnumStripeEventStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'StripeEventStatus'>
@@ -5234,6 +5344,7 @@ export type GlobalOmitConfig = {
   stripeCustomer?: Prisma.StripeCustomerOmit
   stripeSubscription?: Prisma.StripeSubscriptionOmit
   stripePayment?: Prisma.StripePaymentOmit
+  seasonPurchase?: Prisma.SeasonPurchaseOmit
   stripeWebhookEvent?: Prisma.StripeWebhookEventOmit
   billingOffer?: Prisma.BillingOfferOmit
   billingPrice?: Prisma.BillingPriceOmit

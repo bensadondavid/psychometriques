@@ -16,11 +16,15 @@ export async function getAccessiblePrograms(userId: string) {
 
     // L'essai est lu pour ce seul compte ; son contenu n'entre jamais dans un
     // cache partagé. Sa date de fin est recontrôlée à chaque requête.
-    const trial = user.role === "admin" ? null : await prisma.programTrial.findUnique({
-      where: { userId },
-      select: { startedAt: true, endsAt: true, revokedAt: true, programSlugs: true },
-    });
+    const [trial, seasonal] = user.role === "admin" ? [null, []] : await Promise.all([
+      prisma.programTrial.findUnique({ where: { userId },
+        select: { startedAt: true, endsAt: true, revokedAt: true, programSlugs: true } }),
+      prisma.seasonPurchase.findMany({ where: { userId, status: "PAID",
+        seasonStartsAt: { lte: now }, seasonEndsAt: { gt: now } },
+        select: { programSlugs: true }, take: 20 }),
+    ]);
     const trialSlugs = trial && isActiveTrial(trial, now) ? trial.programSlugs : [];
+    const seasonSlugs = seasonal.flatMap((purchase) => purchase.programSlugs);
     return await prisma.program.findMany({
       where: {
         slug: { in: publicPrograms.map((program) => program.slug) },
@@ -36,6 +40,7 @@ export async function getAccessiblePrograms(userId: string) {
                   revokedAt: null,
                 } } },
                 { slug: { in: trialSlugs } },
+                { slug: { in: seasonSlugs } },
               ],
             }),
       },
@@ -65,7 +70,7 @@ export async function getProgramAuthorization(
     if (!user || user.banned) return { allowed: false, isAdmin: false };
     if (user.role === "admin") return { allowed: true, isAdmin: true };
 
-    const [access, trial] = await Promise.all([
+    const [access, trial, season] = await Promise.all([
       prisma.programAccess.findFirst({
       where: {
         userId,
@@ -80,8 +85,16 @@ export async function getProgramAuthorization(
         where: { userId },
         select: { startedAt: true, endsAt: true, revokedAt: true, programSlugs: true },
       }),
+      prisma.seasonPurchase.findFirst({ where: { userId, status: "PAID",
+        seasonStartsAt: { lte: now }, seasonEndsAt: { gt: now },
+        programSlugs: { has: programSlug } }, select: { id: true } }),
     ]);
     if (access) return { allowed: true, isAdmin: false };
+    if (season) {
+      const published = await prisma.program.findFirst({ where: { slug: programSlug, status: "PUBLISHED" },
+        select: { id: true } });
+      if (published) return { allowed: true, isAdmin: false };
+    }
     if (trial && isActiveTrial(trial, now) && trial.programSlugs.includes(programSlug)) {
       const published = await prisma.program.findFirst({
         where: { slug: programSlug, status: "PUBLISHED" },

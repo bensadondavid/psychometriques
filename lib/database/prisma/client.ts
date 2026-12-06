@@ -257,6 +257,11 @@ export type StripeSubscription = Prisma.StripeSubscriptionModel
  */
 export type StripePayment = Prisma.StripePaymentModel
 /**
+ * Model SeasonPurchase
+ * 
+ */
+export type SeasonPurchase = Prisma.SeasonPurchaseModel
+/**
  * Model StripeWebhookEvent
  * 
  */

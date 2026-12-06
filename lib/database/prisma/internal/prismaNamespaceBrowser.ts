@@ -94,6 +94,7 @@ export const ModelName = {
   StripeCustomer: 'StripeCustomer',
   StripeSubscription: 'StripeSubscription',
   StripePayment: 'StripePayment',
+  SeasonPurchase: 'SeasonPurchase',
   StripeWebhookEvent: 'StripeWebhookEvent',
   BillingOffer: 'BillingOffer',
   BillingPrice: 'BillingPrice'
@@ -776,6 +777,27 @@ export const StripePaymentScalarFieldEnum = {
 } as const
 
 export type StripePaymentScalarFieldEnum = (typeof StripePaymentScalarFieldEnum)[keyof typeof StripePaymentScalarFieldEnum]
+
+
+export const SeasonPurchaseScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  stripeCustomerId: 'stripeCustomerId',
+  stripeSessionId: 'stripeSessionId',
+  stripePaymentIntentId: 'stripePaymentIntentId',
+  offerKey: 'offerKey',
+  programSlugs: 'programSlugs',
+  currency: 'currency',
+  amountMinor: 'amountMinor',
+  seasonStartsAt: 'seasonStartsAt',
+  seasonEndsAt: 'seasonEndsAt',
+  status: 'status',
+  createdAt: 'createdAt',
+  paidAt: 'paidAt',
+  refundedAt: 'refundedAt'
+} as const
+
+export type SeasonPurchaseScalarFieldEnum = (typeof SeasonPurchaseScalarFieldEnum)[keyof typeof SeasonPurchaseScalarFieldEnum]
 
 
 export const StripeWebhookEventScalarFieldEnum = {

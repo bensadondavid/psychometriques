@@ -148,6 +148,13 @@ enum StripeEventStatus {
   FAILED
 }
 
+// Achat unique d'une période septembre-juillet ; jamais un abonnement récurrent.
+enum SeasonPurchaseStatus {
+  PENDING
+  PAID
+  REFUNDED
+}
+
 // Identité Better Auth et point d'ancrage de toutes les données d'un élève.
 model User {
   id                  String               @id
@@ -176,6 +183,7 @@ model User {
   stripeCustomer      StripeCustomer?
   stripeSubscriptions StripeSubscription[]
   stripePayments      StripePayment[]
+  seasonPurchases     SeasonPurchase[]
   studyGoal           StudyGoal?
 
   @@unique([email])
@@ -1077,6 +1085,31 @@ model StripePayment {
   @@index([userId, confirmedAt])
   @@index([stripeInvoiceId])
   @@map("stripe_payment")
+}
+
+// La session est préparée avant l'appel Stripe pour que le webhook puisse
+// vérifier un prix figé, même si l'administrateur modifie ensuite le tarif.
+// Seul PAID ouvre l'accès, jusqu'au 1er août de la saison achetée.
+model SeasonPurchase {
+  id                    String               @id
+  userId                String
+  user                  User                 @relation(fields: [userId], references: [id], onDelete: Cascade)
+  stripeCustomerId      String
+  stripeSessionId       String?              @unique
+  stripePaymentIntentId String?              @unique
+  offerKey              String
+  programSlugs          String[]
+  currency              PaymentCurrency
+  amountMinor           Int
+  seasonStartsAt        DateTime
+  seasonEndsAt          DateTime
+  status                SeasonPurchaseStatus @default(PENDING)
+  createdAt             DateTime             @default(now())
+  paidAt                DateTime?
+  refundedAt            DateTime?
+
+  @@index([userId, status, seasonEndsAt])
+  @@map("season_purchase")
 }
 
 // Déduplication des webhooks ; une erreur reste visible et doit pouvoir être rejouée.

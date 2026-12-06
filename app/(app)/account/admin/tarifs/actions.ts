@@ -1,16 +1,16 @@
 "use server";
 
-// Une seule saisie mensuelle alimente les deux durées du pack. La publication
-// prépare les quatre prix Stripe puis rend les deux durées visibles ensemble.
+// Le tarif mensuel publié sert aussi de base au prix unique septembre-juillet.
+// Les anciens prix annuels restent en base pour interpréter l'historique.
 import * as Sentry from "@sentry/nextjs";
+import { createHash } from "node:crypto";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 
 import { getCurrentSession } from "@/lib/auth/get-current-session";
 import { isActiveAdmin } from "@/lib/auth/is-active-admin";
-import { annualAmountFromMonthly } from "@/lib/billing/annual-savings";
 import { parseMoneyAmount } from "@/lib/billing/catalog-rules";
-import { getStripeClient } from "@/lib/billing/stripe-client";
+import { getStripeClient, STRIPE_PRODUCT_TAX_CODE } from "@/lib/billing/stripe-client";
 import { prisma } from "@/lib/database/prisma";
 import { offerKeyForInterval, parseBaseOffer } from "@/lib/offers/selection";
 
@@ -25,10 +25,18 @@ async function prepareStripeOffer(offer: Offer, stripe: ReturnType<typeof getStr
   const product = offer.stripeProductId
     ? await stripe.products.retrieve(offer.stripeProductId)
     : await stripe.products.create(
-        { name: offer.title, metadata: { offerKey: offer.key } },
+        { name: offer.title, tax_code: STRIPE_PRODUCT_TAX_CODE,
+          metadata: { offerKey: offer.key } },
         { idempotencyKey: `billing-product:${offer.key}` },
       );
   if (product.deleted) throw new Error("Produit Stripe archivé");
+  if (product.name !== offer.title || product.tax_code !== STRIPE_PRODUCT_TAX_CODE) {
+    // Le code fiscal est fixé sur le produit, partagé par le mensuel et la
+    // saison. Les anciens prix gardent leur instantané de programmes.
+    await stripe.products.update(product.id, {
+      name: offer.title, tax_code: STRIPE_PRODUCT_TAX_CODE,
+    });
+  }
   if (!offer.stripeProductId) {
     await prisma.billingOffer.update({
       where: { key: offer.key },
@@ -45,13 +53,16 @@ async function prepareStripeOffer(offer: Offer, stripe: ReturnType<typeof getStr
   });
   const ensurePrice = async (currency: "EUR" | "ILS", wanted: number, priorId: string | null) => {
     const prior = current.find((item) => item.stripePriceId === priorId);
-    if (prior?.amountMinor === wanted) {
+    const samePrograms = prior?.programSlugs.length === offer.programSlugs.length &&
+      prior.programSlugs.every((slug) => offer.programSlugs.includes(slug));
+    if (prior?.amountMinor === wanted && samePrograms) {
       const oldPrice = await stripe.prices.retrieve(prior.stripePriceId);
       if (oldPrice.active && oldPrice.currency.toUpperCase() === currency &&
           oldPrice.unit_amount === wanted && oldPrice.recurring?.interval === offer.interval) {
         return prior.stripePriceId;
       }
     }
+    const programVersion = createHash("sha256").update([...offer.programSlugs].sort().join("|")).digest("hex").slice(0, 12);
     const created = await stripe.prices.create(
       {
         product: product.id,
@@ -61,7 +72,7 @@ async function prepareStripeOffer(offer: Offer, stripe: ReturnType<typeof getStr
         metadata: { offerKey: offer.key },
       },
       {
-        idempotencyKey: `billing-price:${offer.key}:${product.id}:${currency}:${offer.interval}:${wanted}:${priorId ?? "first"}`,
+        idempotencyKey: `billing-price:${offer.key}:${product.id}:${currency}:${offer.interval}:${wanted}:${programVersion}:${priorId ?? "first"}`,
       },
     );
     await prisma.billingPrice.upsert({
@@ -98,13 +109,12 @@ export async function updateBillingOffer(form: FormData) {
     const byKey = new Map(existing.map((offer) => [offer.key, offer]));
     const historicalInterval = byKey.get(pack)?.interval;
     const monthlyKey = offerKeyForInterval(pack, "month", historicalInterval);
-    const annualKey = offerKeyForInterval(pack, "year", historicalInterval);
     const monthly = byKey.get(monthlyKey);
-    const annual = byKey.get(annualKey);
+    const oldAnnualKey = offerKeyForInterval(pack, "year", historicalInterval);
 
     if (operation === "disable") {
       await prisma.billingOffer.updateMany({
-        where: { key: { in: [monthlyKey, annualKey] } },
+        where: { key: { in: [monthlyKey, oldAnnualKey] } },
         data: { published: false },
       });
     } else if (operation === "save") {
@@ -112,36 +122,24 @@ export async function updateBillingOffer(form: FormData) {
       const selected = form.getAll("programs").map(String).filter((slug) => slugs.includes(slug));
       const eur = parseMoneyAmount(typeof form.get("eur") === "string" ? String(form.get("eur")) : null);
       const ils = parseMoneyAmount(typeof form.get("ils") === "string" ? String(form.get("ils")) : null);
-      const annualEur = eur === null ? null : annualAmountFromMonthly(eur);
-      const annualIls = ils === null ? null : annualAmountFromMonthly(ils);
-      const fixedIdentity = [monthly, annual].some((offer) => offer?.stripeProductId);
+      const historicalUse = await prisma.stripeSubscription.count({ where: { offerKey: monthlyKey } });
+      const fixedIdentity = !!monthly?.published || historicalUse > 0;
       if (!title || title.length > 80 || !selected.length ||
-          new Set(selected).size !== selected.length || annualEur === null || annualIls === null ||
-          (fixedIdentity && [monthly, annual].some((offer) => offer?.stripeProductId &&
-            (offer.title !== title || offer.programSlugs.length !== selected.length ||
-             selected.some((slug) => !offer.programSlugs.includes(slug)))))) {
+          new Set(selected).size !== selected.length || eur === null || ils === null ||
+          (fixedIdentity && (monthly?.title !== title || monthly.programSlugs.length !== selected.length ||
+            selected.some((slug) => !monthly.programSlugs.includes(slug))))) {
         redirect(`${base}?status=invalide`);
       }
-      await prisma.$transaction([
-        prisma.billingOffer.upsert({
+      await prisma.$transaction(async (tx) => {
+        await tx.billingOffer.upsert({
           where: { key: monthlyKey },
-          create: { key: monthlyKey, title, programSlugs: selected, interval: "month", eurAmountMinor: eur!, ilsAmountMinor: ils! },
-          update: { title, programSlugs: selected, eurAmountMinor: eur!, ilsAmountMinor: ils! },
-        }),
-        prisma.billingOffer.upsert({
-          where: { key: annualKey },
-          create: { key: annualKey, title, programSlugs: selected, interval: "year", eurAmountMinor: annualEur, ilsAmountMinor: annualIls },
-          update: { title, programSlugs: selected, eurAmountMinor: annualEur, ilsAmountMinor: annualIls },
-        }),
-      ]);
+          create: { key: monthlyKey, title, programSlugs: selected, interval: "month", eurAmountMinor: eur, ilsAmountMinor: ils },
+          update: { title, programSlugs: selected, eurAmountMinor: eur, ilsAmountMinor: ils },
+        });
+        await tx.billingOffer.updateMany({ where: { key: oldAnnualKey }, data: { published: false } });
+      });
     } else {
-      // Les deux brouillons doivent refléter une seule offre commerciale.
-      if (!monthly || !annual || !monthly.eurAmountMinor || !monthly.ilsAmountMinor ||
-          annual.eurAmountMinor !== annualAmountFromMonthly(monthly.eurAmountMinor) ||
-          annual.ilsAmountMinor !== annualAmountFromMonthly(monthly.ilsAmountMinor) ||
-          monthly.title !== annual.title || monthly.programSlugs.length !== annual.programSlugs.length ||
-          monthly.programSlugs.some((slug) => !annual.programSlugs.includes(slug)) ||
-          !process.env.STRIPE_SECRET_KEY) {
+      if (!monthly || !monthly.eurAmountMinor || !monthly.ilsAmountMinor || !process.env.STRIPE_SECRET_KEY) {
         redirect(`${base}?status=configuration`);
       }
       const programs = await prisma.program.findMany({
@@ -151,21 +149,17 @@ export async function updateBillingOffer(form: FormData) {
       if (programs.length !== monthly.programSlugs.length)
         redirect(`${base}?status=configuration`);
       const stripe = getStripeClient();
-      const preparedMonthly = await prepareStripeOffer(monthly, stripe);
-      const preparedAnnual = await prepareStripeOffer(annual, stripe);
-      // La vente des deux durées devient visible dans une seule transaction.
-      await prisma.$transaction([
-        prisma.billingOffer.update({
-          where: { key: preparedMonthly.key },
-          data: { stripeProductId: preparedMonthly.productId, currentEurPrice: preparedMonthly.eurId,
-            currentIlsPrice: preparedMonthly.ilsId, published: true },
-        }),
-        prisma.billingOffer.update({
-          where: { key: preparedAnnual.key },
-          data: { stripeProductId: preparedAnnual.productId, currentEurPrice: preparedAnnual.eurId,
-            currentIlsPrice: preparedAnnual.ilsId, published: true },
-        }),
-      ]);
+      const prepared = await prepareStripeOffer(monthly, stripe);
+      // Le prix unique saisonnier est calculé à la demande depuis ce prix
+      // mensuel publié ; aucun second prix récurrent n'est créé chez Stripe.
+      await prisma.$transaction(async (tx) => {
+        await tx.billingOffer.update({
+          where: { key: prepared.key },
+          data: { stripeProductId: prepared.productId, currentEurPrice: prepared.eurId,
+            currentIlsPrice: prepared.ilsId, published: true },
+        });
+        await tx.billingOffer.updateMany({ where: { key: oldAnnualKey }, data: { published: false } });
+      });
     }
   } catch (error) {
     // Une erreur Stripe ou base est captée une fois, sans champs du formulaire.

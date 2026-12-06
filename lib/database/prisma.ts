@@ -49,6 +49,11 @@ const globalForPrisma = globalThis as unknown as {
   prisma: ReturnType<typeof createPrismaClient> | undefined;
 };
 
-export const prisma = globalForPrisma.prisma ?? createPrismaClient();
+// Après une génération Prisma pendant `next dev`, le module est rechargé mais
+// l'ancien client peut rester dans globalThis sans les nouveaux modèles.
+const cachedPrisma = globalForPrisma.prisma;
+export const prisma = cachedPrisma && "seasonPurchase" in cachedPrisma
+  ? cachedPrisma
+  : createPrismaClient();
 
 if (process.env.NODE_ENV !== "production") globalForPrisma.prisma = prisma;

@@ -8,6 +8,8 @@ import { redirect } from "next/navigation";
 
 import { getCurrentSession } from "@/lib/auth/get-current-session";
 import { readStripeCatalog } from "@/lib/billing/stripe-catalog";
+import { readSeasonCatalog } from "@/lib/billing/season-catalog";
+import { seasonPrice } from "@/lib/billing/season";
 import { trialEndsAt } from "@/lib/billing/program-trial";
 import { prisma } from "@/lib/database/prisma";
 import { parseSelectableOffer } from "@/lib/offers/selection";
@@ -24,14 +26,18 @@ export async function startProgramTrial(form: FormData) {
   try {
     // Seuls les packs publiés, avec leurs deux prix validés, ouvrent un essai.
     // Les droits sont une copie figée de l'offre au moment de l'activation.
-    const offer = (await readStripeCatalog()).find((candidate) => candidate.key === key);
+    const [monthly, seasonal] = await Promise.all([readStripeCatalog(), readSeasonCatalog()]);
+    const offer = [...monthly, ...seasonal.filter((candidate) =>
+      seasonPrice(candidate.monthlyMinor.EUR, new Date()) &&
+      seasonPrice(candidate.monthlyMinor.ILS, new Date()))]
+      .find((candidate) => candidate.key === key);
     if (!offer) result = "indisponible";
     else {
       result = await prisma.$transaction(async (tx) => {
         const now = new Date();
         const [user, previousTrial, activeAccess, previousPayment, programs] = await Promise.all([
           tx.user.findUnique({ where: { id: session.user.id },
-            select: { banned: true, role: true, emailVerified: true } }),
+            select: { banned: true, emailVerified: true } }),
           tx.programTrial.findUnique({ where: { userId: session.user.id }, select: { userId: true } }),
           tx.programAccess.findFirst({ where: { userId: session.user.id, revokedAt: null,
             endsAt: { gt: now }, program: { slug: { in: offer.programSlugs } } }, select: { id: true } }),
@@ -40,8 +46,10 @@ export async function startProgramTrial(form: FormData) {
           tx.program.findMany({ where: { slug: { in: offer.programSlugs }, status: "PUBLISHED" },
             select: { slug: true } }),
         ]);
-        if (!user || user.banned || user.role === "admin" || !user.emailVerified)
-          return "compte";
+        // L'administrateur peut aussi tester l'essai sur son propre compte ;
+        // son rôle ne transforme pas une adresse vérifiée en refus d'e-mail.
+        if (!user || user.banned) return "compte";
+        if (!user.emailVerified) return "email";
         if (previousTrial || activeAccess || previousPayment) return "deja-utilise";
         if (programs.length !== offer.programSlugs.length) return "indisponible";
         await tx.programTrial.create({

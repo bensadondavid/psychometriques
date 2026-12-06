@@ -245,6 +245,7 @@ export type UserWhereInput = {
   stripeCustomer?: Prisma.XOR<Prisma.StripeCustomerNullableScalarRelationFilter, Prisma.StripeCustomerWhereInput> | null
   stripeSubscriptions?: Prisma.StripeSubscriptionListRelationFilter
   stripePayments?: Prisma.StripePaymentListRelationFilter
+  seasonPurchases?: Prisma.SeasonPurchaseListRelationFilter
   studyGoal?: Prisma.XOR<Prisma.StudyGoalNullableScalarRelationFilter, Prisma.StudyGoalWhereInput> | null
 }
 
@@ -275,6 +276,7 @@ export type UserOrderByWithRelationInput = {
   stripeCustomer?: Prisma.StripeCustomerOrderByWithRelationInput
   stripeSubscriptions?: Prisma.StripeSubscriptionOrderByRelationAggregateInput
   stripePayments?: Prisma.StripePaymentOrderByRelationAggregateInput
+  seasonPurchases?: Prisma.SeasonPurchaseOrderByRelationAggregateInput
   studyGoal?: Prisma.StudyGoalOrderByWithRelationInput
 }
 
@@ -308,6 +310,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   stripeCustomer?: Prisma.XOR<Prisma.StripeCustomerNullableScalarRelationFilter, Prisma.StripeCustomerWhereInput> | null
   stripeSubscriptions?: Prisma.StripeSubscriptionListRelationFilter
   stripePayments?: Prisma.StripePaymentListRelationFilter
+  seasonPurchases?: Prisma.SeasonPurchaseListRelationFilter
   studyGoal?: Prisma.XOR<Prisma.StudyGoalNullableScalarRelationFilter, Prisma.StudyGoalWhereInput> | null
 }, "id" | "email">
 
@@ -372,6 +375,7 @@ export type UserCreateInput = {
   stripeCustomer?: Prisma.StripeCustomerCreateNestedOneWithoutUserInput
   stripeSubscriptions?: Prisma.StripeSubscriptionCreateNestedManyWithoutUserInput
   stripePayments?: Prisma.StripePaymentCreateNestedManyWithoutUserInput
+  seasonPurchases?: Prisma.SeasonPurchaseCreateNestedManyWithoutUserInput
   studyGoal?: Prisma.StudyGoalCreateNestedOneWithoutUserInput
 }
 
@@ -402,6 +406,7 @@ export type UserUncheckedCreateInput = {
   stripeCustomer?: Prisma.StripeCustomerUncheckedCreateNestedOneWithoutUserInput
   stripeSubscriptions?: Prisma.StripeSubscriptionUncheckedCreateNestedManyWithoutUserInput
   stripePayments?: Prisma.StripePaymentUncheckedCreateNestedManyWithoutUserInput
+  seasonPurchases?: Prisma.SeasonPurchaseUncheckedCreateNestedManyWithoutUserInput
   studyGoal?: Prisma.StudyGoalUncheckedCreateNestedOneWithoutUserInput
 }
 
@@ -432,6 +437,7 @@ export type UserUpdateInput = {
   stripeCustomer?: Prisma.StripeCustomerUpdateOneWithoutUserNestedInput
   stripeSubscriptions?: Prisma.StripeSubscriptionUpdateManyWithoutUserNestedInput
   stripePayments?: Prisma.StripePaymentUpdateManyWithoutUserNestedInput
+  seasonPurchases?: Prisma.SeasonPurchaseUpdateManyWithoutUserNestedInput
   studyGoal?: Prisma.StudyGoalUpdateOneWithoutUserNestedInput
 }
 
@@ -462,6 +468,7 @@ export type UserUncheckedUpdateInput = {
   stripeCustomer?: Prisma.StripeCustomerUncheckedUpdateOneWithoutUserNestedInput
   stripeSubscriptions?: Prisma.StripeSubscriptionUncheckedUpdateManyWithoutUserNestedInput
   stripePayments?: Prisma.StripePaymentUncheckedUpdateManyWithoutUserNestedInput
+  seasonPurchases?: Prisma.SeasonPurchaseUncheckedUpdateManyWithoutUserNestedInput
   studyGoal?: Prisma.StudyGoalUncheckedUpdateOneWithoutUserNestedInput
 }
 
@@ -809,6 +816,20 @@ export type UserUpdateOneRequiredWithoutStripePaymentsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutStripePaymentsInput, Prisma.UserUpdateWithoutStripePaymentsInput>, Prisma.UserUncheckedUpdateWithoutStripePaymentsInput>
 }
 
+export type UserCreateNestedOneWithoutSeasonPurchasesInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutSeasonPurchasesInput, Prisma.UserUncheckedCreateWithoutSeasonPurchasesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutSeasonPurchasesInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutSeasonPurchasesNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutSeasonPurchasesInput, Prisma.UserUncheckedCreateWithoutSeasonPurchasesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutSeasonPurchasesInput
+  upsert?: Prisma.UserUpsertWithoutSeasonPurchasesInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutSeasonPurchasesInput, Prisma.UserUpdateWithoutSeasonPurchasesInput>, Prisma.UserUncheckedUpdateWithoutSeasonPurchasesInput>
+}
+
 export type UserCreateWithoutStudyGoalInput = {
   id: string
   name: string
@@ -836,6 +857,7 @@ export type UserCreateWithoutStudyGoalInput = {
   stripeCustomer?: Prisma.StripeCustomerCreateNestedOneWithoutUserInput
   stripeSubscriptions?: Prisma.StripeSubscriptionCreateNestedManyWithoutUserInput
   stripePayments?: Prisma.StripePaymentCreateNestedManyWithoutUserInput
+  seasonPurchases?: Prisma.SeasonPurchaseCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutStudyGoalInput = {
@@ -865,6 +887,7 @@ export type UserUncheckedCreateWithoutStudyGoalInput = {
   stripeCustomer?: Prisma.StripeCustomerUncheckedCreateNestedOneWithoutUserInput
   stripeSubscriptions?: Prisma.StripeSubscriptionUncheckedCreateNestedManyWithoutUserInput
   stripePayments?: Prisma.StripePaymentUncheckedCreateNestedManyWithoutUserInput
+  seasonPurchases?: Prisma.SeasonPurchaseUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutStudyGoalInput = {
@@ -910,6 +933,7 @@ export type UserUpdateWithoutStudyGoalInput = {
   stripeCustomer?: Prisma.StripeCustomerUpdateOneWithoutUserNestedInput
   stripeSubscriptions?: Prisma.StripeSubscriptionUpdateManyWithoutUserNestedInput
   stripePayments?: Prisma.StripePaymentUpdateManyWithoutUserNestedInput
+  seasonPurchases?: Prisma.SeasonPurchaseUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutStudyGoalInput = {
@@ -939,6 +963,7 @@ export type UserUncheckedUpdateWithoutStudyGoalInput = {
   stripeCustomer?: Prisma.StripeCustomerUncheckedUpdateOneWithoutUserNestedInput
   stripeSubscriptions?: Prisma.StripeSubscriptionUncheckedUpdateManyWithoutUserNestedInput
   stripePayments?: Prisma.StripePaymentUncheckedUpdateManyWithoutUserNestedInput
+  seasonPurchases?: Prisma.SeasonPurchaseUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutSessionsInput = {
@@ -967,6 +992,7 @@ export type UserCreateWithoutSessionsInput = {
   stripeCustomer?: Prisma.StripeCustomerCreateNestedOneWithoutUserInput
   stripeSubscriptions?: Prisma.StripeSubscriptionCreateNestedManyWithoutUserInput
   stripePayments?: Prisma.StripePaymentCreateNestedManyWithoutUserInput
+  seasonPurchases?: Prisma.SeasonPurchaseCreateNestedManyWithoutUserInput
   studyGoal?: Prisma.StudyGoalCreateNestedOneWithoutUserInput
 }
 
@@ -996,6 +1022,7 @@ export type UserUncheckedCreateWithoutSessionsInput = {
   stripeCustomer?: Prisma.StripeCustomerUncheckedCreateNestedOneWithoutUserInput
   stripeSubscriptions?: Prisma.StripeSubscriptionUncheckedCreateNestedManyWithoutUserInput
   stripePayments?: Prisma.StripePaymentUncheckedCreateNestedManyWithoutUserInput
+  seasonPurchases?: Prisma.SeasonPurchaseUncheckedCreateNestedManyWithoutUserInput
   studyGoal?: Prisma.StudyGoalUncheckedCreateNestedOneWithoutUserInput
 }
 
@@ -1041,6 +1068,7 @@ export type UserUpdateWithoutSessionsInput = {
   stripeCustomer?: Prisma.StripeCustomerUpdateOneWithoutUserNestedInput
   stripeSubscriptions?: Prisma.StripeSubscriptionUpdateManyWithoutUserNestedInput
   stripePayments?: Prisma.StripePaymentUpdateManyWithoutUserNestedInput
+  seasonPurchases?: Prisma.SeasonPurchaseUpdateManyWithoutUserNestedInput
   studyGoal?: Prisma.StudyGoalUpdateOneWithoutUserNestedInput
 }
 
@@ -1070,6 +1098,7 @@ export type UserUncheckedUpdateWithoutSessionsInput = {
   stripeCustomer?: Prisma.StripeCustomerUncheckedUpdateOneWithoutUserNestedInput
   stripeSubscriptions?: Prisma.StripeSubscriptionUncheckedUpdateManyWithoutUserNestedInput
   stripePayments?: Prisma.StripePaymentUncheckedUpdateManyWithoutUserNestedInput
+  seasonPurchases?: Prisma.SeasonPurchaseUncheckedUpdateManyWithoutUserNestedInput
   studyGoal?: Prisma.StudyGoalUncheckedUpdateOneWithoutUserNestedInput
 }
 
@@ -1099,6 +1128,7 @@ export type UserCreateWithoutAccountsInput = {
   stripeCustomer?: Prisma.StripeCustomerCreateNestedOneWithoutUserInput
   stripeSubscriptions?: Prisma.StripeSubscriptionCreateNestedManyWithoutUserInput
   stripePayments?: Prisma.StripePaymentCreateNestedManyWithoutUserInput
+  seasonPurchases?: Prisma.SeasonPurchaseCreateNestedManyWithoutUserInput
   studyGoal?: Prisma.StudyGoalCreateNestedOneWithoutUserInput
 }
 
@@ -1128,6 +1158,7 @@ export type UserUncheckedCreateWithoutAccountsInput = {
   stripeCustomer?: Prisma.StripeCustomerUncheckedCreateNestedOneWithoutUserInput
   stripeSubscriptions?: Prisma.StripeSubscriptionUncheckedCreateNestedManyWithoutUserInput
   stripePayments?: Prisma.StripePaymentUncheckedCreateNestedManyWithoutUserInput
+  seasonPurchases?: Prisma.SeasonPurchaseUncheckedCreateNestedManyWithoutUserInput
   studyGoal?: Prisma.StudyGoalUncheckedCreateNestedOneWithoutUserInput
 }
 
@@ -1173,6 +1204,7 @@ export type UserUpdateWithoutAccountsInput = {
   stripeCustomer?: Prisma.StripeCustomerUpdateOneWithoutUserNestedInput
   stripeSubscriptions?: Prisma.StripeSubscriptionUpdateManyWithoutUserNestedInput
   stripePayments?: Prisma.StripePaymentUpdateManyWithoutUserNestedInput
+  seasonPurchases?: Prisma.SeasonPurchaseUpdateManyWithoutUserNestedInput
   studyGoal?: Prisma.StudyGoalUpdateOneWithoutUserNestedInput
 }
 
@@ -1202,6 +1234,7 @@ export type UserUncheckedUpdateWithoutAccountsInput = {
   stripeCustomer?: Prisma.StripeCustomerUncheckedUpdateOneWithoutUserNestedInput
   stripeSubscriptions?: Prisma.StripeSubscriptionUncheckedUpdateManyWithoutUserNestedInput
   stripePayments?: Prisma.StripePaymentUncheckedUpdateManyWithoutUserNestedInput
+  seasonPurchases?: Prisma.SeasonPurchaseUncheckedUpdateManyWithoutUserNestedInput
   studyGoal?: Prisma.StudyGoalUncheckedUpdateOneWithoutUserNestedInput
 }
 
@@ -1231,6 +1264,7 @@ export type UserCreateWithoutPasskeysInput = {
   stripeCustomer?: Prisma.StripeCustomerCreateNestedOneWithoutUserInput
   stripeSubscriptions?: Prisma.StripeSubscriptionCreateNestedManyWithoutUserInput
   stripePayments?: Prisma.StripePaymentCreateNestedManyWithoutUserInput
+  seasonPurchases?: Prisma.SeasonPurchaseCreateNestedManyWithoutUserInput
   studyGoal?: Prisma.StudyGoalCreateNestedOneWithoutUserInput
 }
 
@@ -1260,6 +1294,7 @@ export type UserUncheckedCreateWithoutPasskeysInput = {
   stripeCustomer?: Prisma.StripeCustomerUncheckedCreateNestedOneWithoutUserInput
   stripeSubscriptions?: Prisma.StripeSubscriptionUncheckedCreateNestedManyWithoutUserInput
   stripePayments?: Prisma.StripePaymentUncheckedCreateNestedManyWithoutUserInput
+  seasonPurchases?: Prisma.SeasonPurchaseUncheckedCreateNestedManyWithoutUserInput
   studyGoal?: Prisma.StudyGoalUncheckedCreateNestedOneWithoutUserInput
 }
 
@@ -1305,6 +1340,7 @@ export type UserUpdateWithoutPasskeysInput = {
   stripeCustomer?: Prisma.StripeCustomerUpdateOneWithoutUserNestedInput
   stripeSubscriptions?: Prisma.StripeSubscriptionUpdateManyWithoutUserNestedInput
   stripePayments?: Prisma.StripePaymentUpdateManyWithoutUserNestedInput
+  seasonPurchases?: Prisma.SeasonPurchaseUpdateManyWithoutUserNestedInput
   studyGoal?: Prisma.StudyGoalUpdateOneWithoutUserNestedInput
 }
 
@@ -1334,6 +1370,7 @@ export type UserUncheckedUpdateWithoutPasskeysInput = {
   stripeCustomer?: Prisma.StripeCustomerUncheckedUpdateOneWithoutUserNestedInput
   stripeSubscriptions?: Prisma.StripeSubscriptionUncheckedUpdateManyWithoutUserNestedInput
   stripePayments?: Prisma.StripePaymentUncheckedUpdateManyWithoutUserNestedInput
+  seasonPurchases?: Prisma.SeasonPurchaseUncheckedUpdateManyWithoutUserNestedInput
   studyGoal?: Prisma.StudyGoalUncheckedUpdateOneWithoutUserNestedInput
 }
 
@@ -1363,6 +1400,7 @@ export type UserCreateWithoutProgramAccessesInput = {
   stripeCustomer?: Prisma.StripeCustomerCreateNestedOneWithoutUserInput
   stripeSubscriptions?: Prisma.StripeSubscriptionCreateNestedManyWithoutUserInput
   stripePayments?: Prisma.StripePaymentCreateNestedManyWithoutUserInput
+  seasonPurchases?: Prisma.SeasonPurchaseCreateNestedManyWithoutUserInput
   studyGoal?: Prisma.StudyGoalCreateNestedOneWithoutUserInput
 }
 
@@ -1392,6 +1430,7 @@ export type UserUncheckedCreateWithoutProgramAccessesInput = {
   stripeCustomer?: Prisma.StripeCustomerUncheckedCreateNestedOneWithoutUserInput
   stripeSubscriptions?: Prisma.StripeSubscriptionUncheckedCreateNestedManyWithoutUserInput
   stripePayments?: Prisma.StripePaymentUncheckedCreateNestedManyWithoutUserInput
+  seasonPurchases?: Prisma.SeasonPurchaseUncheckedCreateNestedManyWithoutUserInput
   studyGoal?: Prisma.StudyGoalUncheckedCreateNestedOneWithoutUserInput
 }
 
@@ -1437,6 +1476,7 @@ export type UserUpdateWithoutProgramAccessesInput = {
   stripeCustomer?: Prisma.StripeCustomerUpdateOneWithoutUserNestedInput
   stripeSubscriptions?: Prisma.StripeSubscriptionUpdateManyWithoutUserNestedInput
   stripePayments?: Prisma.StripePaymentUpdateManyWithoutUserNestedInput
+  seasonPurchases?: Prisma.SeasonPurchaseUpdateManyWithoutUserNestedInput
   studyGoal?: Prisma.StudyGoalUpdateOneWithoutUserNestedInput
 }
 
@@ -1466,6 +1506,7 @@ export type UserUncheckedUpdateWithoutProgramAccessesInput = {
   stripeCustomer?: Prisma.StripeCustomerUncheckedUpdateOneWithoutUserNestedInput
   stripeSubscriptions?: Prisma.StripeSubscriptionUncheckedUpdateManyWithoutUserNestedInput
   stripePayments?: Prisma.StripePaymentUncheckedUpdateManyWithoutUserNestedInput
+  seasonPurchases?: Prisma.SeasonPurchaseUncheckedUpdateManyWithoutUserNestedInput
   studyGoal?: Prisma.StudyGoalUncheckedUpdateOneWithoutUserNestedInput
 }
 
@@ -1495,6 +1536,7 @@ export type UserCreateWithoutProgramTrialInput = {
   stripeCustomer?: Prisma.StripeCustomerCreateNestedOneWithoutUserInput
   stripeSubscriptions?: Prisma.StripeSubscriptionCreateNestedManyWithoutUserInput
   stripePayments?: Prisma.StripePaymentCreateNestedManyWithoutUserInput
+  seasonPurchases?: Prisma.SeasonPurchaseCreateNestedManyWithoutUserInput
   studyGoal?: Prisma.StudyGoalCreateNestedOneWithoutUserInput
 }
 
@@ -1524,6 +1566,7 @@ export type UserUncheckedCreateWithoutProgramTrialInput = {
   stripeCustomer?: Prisma.StripeCustomerUncheckedCreateNestedOneWithoutUserInput
   stripeSubscriptions?: Prisma.StripeSubscriptionUncheckedCreateNestedManyWithoutUserInput
   stripePayments?: Prisma.StripePaymentUncheckedCreateNestedManyWithoutUserInput
+  seasonPurchases?: Prisma.SeasonPurchaseUncheckedCreateNestedManyWithoutUserInput
   studyGoal?: Prisma.StudyGoalUncheckedCreateNestedOneWithoutUserInput
 }
 
@@ -1569,6 +1612,7 @@ export type UserUpdateWithoutProgramTrialInput = {
   stripeCustomer?: Prisma.StripeCustomerUpdateOneWithoutUserNestedInput
   stripeSubscriptions?: Prisma.StripeSubscriptionUpdateManyWithoutUserNestedInput
   stripePayments?: Prisma.StripePaymentUpdateManyWithoutUserNestedInput
+  seasonPurchases?: Prisma.SeasonPurchaseUpdateManyWithoutUserNestedInput
   studyGoal?: Prisma.StudyGoalUpdateOneWithoutUserNestedInput
 }
 
@@ -1598,6 +1642,7 @@ export type UserUncheckedUpdateWithoutProgramTrialInput = {
   stripeCustomer?: Prisma.StripeCustomerUncheckedUpdateOneWithoutUserNestedInput
   stripeSubscriptions?: Prisma.StripeSubscriptionUncheckedUpdateManyWithoutUserNestedInput
   stripePayments?: Prisma.StripePaymentUncheckedUpdateManyWithoutUserNestedInput
+  seasonPurchases?: Prisma.SeasonPurchaseUncheckedUpdateManyWithoutUserNestedInput
   studyGoal?: Prisma.StudyGoalUncheckedUpdateOneWithoutUserNestedInput
 }
 
@@ -1627,6 +1672,7 @@ export type UserCreateWithoutCompetencyProgressInput = {
   stripeCustomer?: Prisma.StripeCustomerCreateNestedOneWithoutUserInput
   stripeSubscriptions?: Prisma.StripeSubscriptionCreateNestedManyWithoutUserInput
   stripePayments?: Prisma.StripePaymentCreateNestedManyWithoutUserInput
+  seasonPurchases?: Prisma.SeasonPurchaseCreateNestedManyWithoutUserInput
   studyGoal?: Prisma.StudyGoalCreateNestedOneWithoutUserInput
 }
 
@@ -1656,6 +1702,7 @@ export type UserUncheckedCreateWithoutCompetencyProgressInput = {
   stripeCustomer?: Prisma.StripeCustomerUncheckedCreateNestedOneWithoutUserInput
   stripeSubscriptions?: Prisma.StripeSubscriptionUncheckedCreateNestedManyWithoutUserInput
   stripePayments?: Prisma.StripePaymentUncheckedCreateNestedManyWithoutUserInput
+  seasonPurchases?: Prisma.SeasonPurchaseUncheckedCreateNestedManyWithoutUserInput
   studyGoal?: Prisma.StudyGoalUncheckedCreateNestedOneWithoutUserInput
 }
 
@@ -1701,6 +1748,7 @@ export type UserUpdateWithoutCompetencyProgressInput = {
   stripeCustomer?: Prisma.StripeCustomerUpdateOneWithoutUserNestedInput
   stripeSubscriptions?: Prisma.StripeSubscriptionUpdateManyWithoutUserNestedInput
   stripePayments?: Prisma.StripePaymentUpdateManyWithoutUserNestedInput
+  seasonPurchases?: Prisma.SeasonPurchaseUpdateManyWithoutUserNestedInput
   studyGoal?: Prisma.StudyGoalUpdateOneWithoutUserNestedInput
 }
 
@@ -1730,6 +1778,7 @@ export type UserUncheckedUpdateWithoutCompetencyProgressInput = {
   stripeCustomer?: Prisma.StripeCustomerUncheckedUpdateOneWithoutUserNestedInput
   stripeSubscriptions?: Prisma.StripeSubscriptionUncheckedUpdateManyWithoutUserNestedInput
   stripePayments?: Prisma.StripePaymentUncheckedUpdateManyWithoutUserNestedInput
+  seasonPurchases?: Prisma.SeasonPurchaseUncheckedUpdateManyWithoutUserNestedInput
   studyGoal?: Prisma.StudyGoalUncheckedUpdateOneWithoutUserNestedInput
 }
 
@@ -1759,6 +1808,7 @@ export type UserCreateWithoutDiscoveryAttemptsInput = {
   stripeCustomer?: Prisma.StripeCustomerCreateNestedOneWithoutUserInput
   stripeSubscriptions?: Prisma.StripeSubscriptionCreateNestedManyWithoutUserInput
   stripePayments?: Prisma.StripePaymentCreateNestedManyWithoutUserInput
+  seasonPurchases?: Prisma.SeasonPurchaseCreateNestedManyWithoutUserInput
   studyGoal?: Prisma.StudyGoalCreateNestedOneWithoutUserInput
 }
 
@@ -1788,6 +1838,7 @@ export type UserUncheckedCreateWithoutDiscoveryAttemptsInput = {
   stripeCustomer?: Prisma.StripeCustomerUncheckedCreateNestedOneWithoutUserInput
   stripeSubscriptions?: Prisma.StripeSubscriptionUncheckedCreateNestedManyWithoutUserInput
   stripePayments?: Prisma.StripePaymentUncheckedCreateNestedManyWithoutUserInput
+  seasonPurchases?: Prisma.SeasonPurchaseUncheckedCreateNestedManyWithoutUserInput
   studyGoal?: Prisma.StudyGoalUncheckedCreateNestedOneWithoutUserInput
 }
 
@@ -1833,6 +1884,7 @@ export type UserUpdateWithoutDiscoveryAttemptsInput = {
   stripeCustomer?: Prisma.StripeCustomerUpdateOneWithoutUserNestedInput
   stripeSubscriptions?: Prisma.StripeSubscriptionUpdateManyWithoutUserNestedInput
   stripePayments?: Prisma.StripePaymentUpdateManyWithoutUserNestedInput
+  seasonPurchases?: Prisma.SeasonPurchaseUpdateManyWithoutUserNestedInput
   studyGoal?: Prisma.StudyGoalUpdateOneWithoutUserNestedInput
 }
 
@@ -1862,6 +1914,7 @@ export type UserUncheckedUpdateWithoutDiscoveryAttemptsInput = {
   stripeCustomer?: Prisma.StripeCustomerUncheckedUpdateOneWithoutUserNestedInput
   stripeSubscriptions?: Prisma.StripeSubscriptionUncheckedUpdateManyWithoutUserNestedInput
   stripePayments?: Prisma.StripePaymentUncheckedUpdateManyWithoutUserNestedInput
+  seasonPurchases?: Prisma.SeasonPurchaseUncheckedUpdateManyWithoutUserNestedInput
   studyGoal?: Prisma.StudyGoalUncheckedUpdateOneWithoutUserNestedInput
 }
 
@@ -1891,6 +1944,7 @@ export type UserCreateWithoutTrainingAttemptsInput = {
   stripeCustomer?: Prisma.StripeCustomerCreateNestedOneWithoutUserInput
   stripeSubscriptions?: Prisma.StripeSubscriptionCreateNestedManyWithoutUserInput
   stripePayments?: Prisma.StripePaymentCreateNestedManyWithoutUserInput
+  seasonPurchases?: Prisma.SeasonPurchaseCreateNestedManyWithoutUserInput
   studyGoal?: Prisma.StudyGoalCreateNestedOneWithoutUserInput
 }
 
@@ -1920,6 +1974,7 @@ export type UserUncheckedCreateWithoutTrainingAttemptsInput = {
   stripeCustomer?: Prisma.StripeCustomerUncheckedCreateNestedOneWithoutUserInput
   stripeSubscriptions?: Prisma.StripeSubscriptionUncheckedCreateNestedManyWithoutUserInput
   stripePayments?: Prisma.StripePaymentUncheckedCreateNestedManyWithoutUserInput
+  seasonPurchases?: Prisma.SeasonPurchaseUncheckedCreateNestedManyWithoutUserInput
   studyGoal?: Prisma.StudyGoalUncheckedCreateNestedOneWithoutUserInput
 }
 
@@ -1965,6 +2020,7 @@ export type UserUpdateWithoutTrainingAttemptsInput = {
   stripeCustomer?: Prisma.StripeCustomerUpdateOneWithoutUserNestedInput
   stripeSubscriptions?: Prisma.StripeSubscriptionUpdateManyWithoutUserNestedInput
   stripePayments?: Prisma.StripePaymentUpdateManyWithoutUserNestedInput
+  seasonPurchases?: Prisma.SeasonPurchaseUpdateManyWithoutUserNestedInput
   studyGoal?: Prisma.StudyGoalUpdateOneWithoutUserNestedInput
 }
 
@@ -1994,6 +2050,7 @@ export type UserUncheckedUpdateWithoutTrainingAttemptsInput = {
   stripeCustomer?: Prisma.StripeCustomerUncheckedUpdateOneWithoutUserNestedInput
   stripeSubscriptions?: Prisma.StripeSubscriptionUncheckedUpdateManyWithoutUserNestedInput
   stripePayments?: Prisma.StripePaymentUncheckedUpdateManyWithoutUserNestedInput
+  seasonPurchases?: Prisma.SeasonPurchaseUncheckedUpdateManyWithoutUserNestedInput
   studyGoal?: Prisma.StudyGoalUncheckedUpdateOneWithoutUserNestedInput
 }
 
@@ -2023,6 +2080,7 @@ export type UserCreateWithoutRevisionPreferencesInput = {
   stripeCustomer?: Prisma.StripeCustomerCreateNestedOneWithoutUserInput
   stripeSubscriptions?: Prisma.StripeSubscriptionCreateNestedManyWithoutUserInput
   stripePayments?: Prisma.StripePaymentCreateNestedManyWithoutUserInput
+  seasonPurchases?: Prisma.SeasonPurchaseCreateNestedManyWithoutUserInput
   studyGoal?: Prisma.StudyGoalCreateNestedOneWithoutUserInput
 }
 
@@ -2052,6 +2110,7 @@ export type UserUncheckedCreateWithoutRevisionPreferencesInput = {
   stripeCustomer?: Prisma.StripeCustomerUncheckedCreateNestedOneWithoutUserInput
   stripeSubscriptions?: Prisma.StripeSubscriptionUncheckedCreateNestedManyWithoutUserInput
   stripePayments?: Prisma.StripePaymentUncheckedCreateNestedManyWithoutUserInput
+  seasonPurchases?: Prisma.SeasonPurchaseUncheckedCreateNestedManyWithoutUserInput
   studyGoal?: Prisma.StudyGoalUncheckedCreateNestedOneWithoutUserInput
 }
 
@@ -2097,6 +2156,7 @@ export type UserUpdateWithoutRevisionPreferencesInput = {
   stripeCustomer?: Prisma.StripeCustomerUpdateOneWithoutUserNestedInput
   stripeSubscriptions?: Prisma.StripeSubscriptionUpdateManyWithoutUserNestedInput
   stripePayments?: Prisma.StripePaymentUpdateManyWithoutUserNestedInput
+  seasonPurchases?: Prisma.SeasonPurchaseUpdateManyWithoutUserNestedInput
   studyGoal?: Prisma.StudyGoalUpdateOneWithoutUserNestedInput
 }
 
@@ -2126,6 +2186,7 @@ export type UserUncheckedUpdateWithoutRevisionPreferencesInput = {
   stripeCustomer?: Prisma.StripeCustomerUncheckedUpdateOneWithoutUserNestedInput
   stripeSubscriptions?: Prisma.StripeSubscriptionUncheckedUpdateManyWithoutUserNestedInput
   stripePayments?: Prisma.StripePaymentUncheckedUpdateManyWithoutUserNestedInput
+  seasonPurchases?: Prisma.SeasonPurchaseUncheckedUpdateManyWithoutUserNestedInput
   studyGoal?: Prisma.StudyGoalUncheckedUpdateOneWithoutUserNestedInput
 }
 
@@ -2155,6 +2216,7 @@ export type UserCreateWithoutRevisionPlansInput = {
   stripeCustomer?: Prisma.StripeCustomerCreateNestedOneWithoutUserInput
   stripeSubscriptions?: Prisma.StripeSubscriptionCreateNestedManyWithoutUserInput
   stripePayments?: Prisma.StripePaymentCreateNestedManyWithoutUserInput
+  seasonPurchases?: Prisma.SeasonPurchaseCreateNestedManyWithoutUserInput
   studyGoal?: Prisma.StudyGoalCreateNestedOneWithoutUserInput
 }
 
@@ -2184,6 +2246,7 @@ export type UserUncheckedCreateWithoutRevisionPlansInput = {
   stripeCustomer?: Prisma.StripeCustomerUncheckedCreateNestedOneWithoutUserInput
   stripeSubscriptions?: Prisma.StripeSubscriptionUncheckedCreateNestedManyWithoutUserInput
   stripePayments?: Prisma.StripePaymentUncheckedCreateNestedManyWithoutUserInput
+  seasonPurchases?: Prisma.SeasonPurchaseUncheckedCreateNestedManyWithoutUserInput
   studyGoal?: Prisma.StudyGoalUncheckedCreateNestedOneWithoutUserInput
 }
 
@@ -2229,6 +2292,7 @@ export type UserUpdateWithoutRevisionPlansInput = {
   stripeCustomer?: Prisma.StripeCustomerUpdateOneWithoutUserNestedInput
   stripeSubscriptions?: Prisma.StripeSubscriptionUpdateManyWithoutUserNestedInput
   stripePayments?: Prisma.StripePaymentUpdateManyWithoutUserNestedInput
+  seasonPurchases?: Prisma.SeasonPurchaseUpdateManyWithoutUserNestedInput
   studyGoal?: Prisma.StudyGoalUpdateOneWithoutUserNestedInput
 }
 
@@ -2258,6 +2322,7 @@ export type UserUncheckedUpdateWithoutRevisionPlansInput = {
   stripeCustomer?: Prisma.StripeCustomerUncheckedUpdateOneWithoutUserNestedInput
   stripeSubscriptions?: Prisma.StripeSubscriptionUncheckedUpdateManyWithoutUserNestedInput
   stripePayments?: Prisma.StripePaymentUncheckedUpdateManyWithoutUserNestedInput
+  seasonPurchases?: Prisma.SeasonPurchaseUncheckedUpdateManyWithoutUserNestedInput
   studyGoal?: Prisma.StudyGoalUncheckedUpdateOneWithoutUserNestedInput
 }
 
@@ -2287,6 +2352,7 @@ export type UserCreateWithoutAiPolicyChangesInput = {
   stripeCustomer?: Prisma.StripeCustomerCreateNestedOneWithoutUserInput
   stripeSubscriptions?: Prisma.StripeSubscriptionCreateNestedManyWithoutUserInput
   stripePayments?: Prisma.StripePaymentCreateNestedManyWithoutUserInput
+  seasonPurchases?: Prisma.SeasonPurchaseCreateNestedManyWithoutUserInput
   studyGoal?: Prisma.StudyGoalCreateNestedOneWithoutUserInput
 }
 
@@ -2316,6 +2382,7 @@ export type UserUncheckedCreateWithoutAiPolicyChangesInput = {
   stripeCustomer?: Prisma.StripeCustomerUncheckedCreateNestedOneWithoutUserInput
   stripeSubscriptions?: Prisma.StripeSubscriptionUncheckedCreateNestedManyWithoutUserInput
   stripePayments?: Prisma.StripePaymentUncheckedCreateNestedManyWithoutUserInput
+  seasonPurchases?: Prisma.SeasonPurchaseUncheckedCreateNestedManyWithoutUserInput
   studyGoal?: Prisma.StudyGoalUncheckedCreateNestedOneWithoutUserInput
 }
 
@@ -2361,6 +2428,7 @@ export type UserUpdateWithoutAiPolicyChangesInput = {
   stripeCustomer?: Prisma.StripeCustomerUpdateOneWithoutUserNestedInput
   stripeSubscriptions?: Prisma.StripeSubscriptionUpdateManyWithoutUserNestedInput
   stripePayments?: Prisma.StripePaymentUpdateManyWithoutUserNestedInput
+  seasonPurchases?: Prisma.SeasonPurchaseUpdateManyWithoutUserNestedInput
   studyGoal?: Prisma.StudyGoalUpdateOneWithoutUserNestedInput
 }
 
@@ -2390,6 +2458,7 @@ export type UserUncheckedUpdateWithoutAiPolicyChangesInput = {
   stripeCustomer?: Prisma.StripeCustomerUncheckedUpdateOneWithoutUserNestedInput
   stripeSubscriptions?: Prisma.StripeSubscriptionUncheckedUpdateManyWithoutUserNestedInput
   stripePayments?: Prisma.StripePaymentUncheckedUpdateManyWithoutUserNestedInput
+  seasonPurchases?: Prisma.SeasonPurchaseUncheckedUpdateManyWithoutUserNestedInput
   studyGoal?: Prisma.StudyGoalUncheckedUpdateOneWithoutUserNestedInput
 }
 
@@ -2419,6 +2488,7 @@ export type UserCreateWithoutAiRunsInput = {
   stripeCustomer?: Prisma.StripeCustomerCreateNestedOneWithoutUserInput
   stripeSubscriptions?: Prisma.StripeSubscriptionCreateNestedManyWithoutUserInput
   stripePayments?: Prisma.StripePaymentCreateNestedManyWithoutUserInput
+  seasonPurchases?: Prisma.SeasonPurchaseCreateNestedManyWithoutUserInput
   studyGoal?: Prisma.StudyGoalCreateNestedOneWithoutUserInput
 }
 
@@ -2448,6 +2518,7 @@ export type UserUncheckedCreateWithoutAiRunsInput = {
   stripeCustomer?: Prisma.StripeCustomerUncheckedCreateNestedOneWithoutUserInput
   stripeSubscriptions?: Prisma.StripeSubscriptionUncheckedCreateNestedManyWithoutUserInput
   stripePayments?: Prisma.StripePaymentUncheckedCreateNestedManyWithoutUserInput
+  seasonPurchases?: Prisma.SeasonPurchaseUncheckedCreateNestedManyWithoutUserInput
   studyGoal?: Prisma.StudyGoalUncheckedCreateNestedOneWithoutUserInput
 }
 
@@ -2493,6 +2564,7 @@ export type UserUpdateWithoutAiRunsInput = {
   stripeCustomer?: Prisma.StripeCustomerUpdateOneWithoutUserNestedInput
   stripeSubscriptions?: Prisma.StripeSubscriptionUpdateManyWithoutUserNestedInput
   stripePayments?: Prisma.StripePaymentUpdateManyWithoutUserNestedInput
+  seasonPurchases?: Prisma.SeasonPurchaseUpdateManyWithoutUserNestedInput
   studyGoal?: Prisma.StudyGoalUpdateOneWithoutUserNestedInput
 }
 
@@ -2522,6 +2594,7 @@ export type UserUncheckedUpdateWithoutAiRunsInput = {
   stripeCustomer?: Prisma.StripeCustomerUncheckedUpdateOneWithoutUserNestedInput
   stripeSubscriptions?: Prisma.StripeSubscriptionUncheckedUpdateManyWithoutUserNestedInput
   stripePayments?: Prisma.StripePaymentUncheckedUpdateManyWithoutUserNestedInput
+  seasonPurchases?: Prisma.SeasonPurchaseUncheckedUpdateManyWithoutUserNestedInput
   studyGoal?: Prisma.StudyGoalUncheckedUpdateOneWithoutUserNestedInput
 }
 
@@ -2551,6 +2624,7 @@ export type UserCreateWithoutStripeCustomerInput = {
   aiPolicyChanges?: Prisma.AiPolicyChangeCreateNestedManyWithoutActorInput
   stripeSubscriptions?: Prisma.StripeSubscriptionCreateNestedManyWithoutUserInput
   stripePayments?: Prisma.StripePaymentCreateNestedManyWithoutUserInput
+  seasonPurchases?: Prisma.SeasonPurchaseCreateNestedManyWithoutUserInput
   studyGoal?: Prisma.StudyGoalCreateNestedOneWithoutUserInput
 }
 
@@ -2580,6 +2654,7 @@ export type UserUncheckedCreateWithoutStripeCustomerInput = {
   aiPolicyChanges?: Prisma.AiPolicyChangeUncheckedCreateNestedManyWithoutActorInput
   stripeSubscriptions?: Prisma.StripeSubscriptionUncheckedCreateNestedManyWithoutUserInput
   stripePayments?: Prisma.StripePaymentUncheckedCreateNestedManyWithoutUserInput
+  seasonPurchases?: Prisma.SeasonPurchaseUncheckedCreateNestedManyWithoutUserInput
   studyGoal?: Prisma.StudyGoalUncheckedCreateNestedOneWithoutUserInput
 }
 
@@ -2625,6 +2700,7 @@ export type UserUpdateWithoutStripeCustomerInput = {
   aiPolicyChanges?: Prisma.AiPolicyChangeUpdateManyWithoutActorNestedInput
   stripeSubscriptions?: Prisma.StripeSubscriptionUpdateManyWithoutUserNestedInput
   stripePayments?: Prisma.StripePaymentUpdateManyWithoutUserNestedInput
+  seasonPurchases?: Prisma.SeasonPurchaseUpdateManyWithoutUserNestedInput
   studyGoal?: Prisma.StudyGoalUpdateOneWithoutUserNestedInput
 }
 
@@ -2654,6 +2730,7 @@ export type UserUncheckedUpdateWithoutStripeCustomerInput = {
   aiPolicyChanges?: Prisma.AiPolicyChangeUncheckedUpdateManyWithoutActorNestedInput
   stripeSubscriptions?: Prisma.StripeSubscriptionUncheckedUpdateManyWithoutUserNestedInput
   stripePayments?: Prisma.StripePaymentUncheckedUpdateManyWithoutUserNestedInput
+  seasonPurchases?: Prisma.SeasonPurchaseUncheckedUpdateManyWithoutUserNestedInput
   studyGoal?: Prisma.StudyGoalUncheckedUpdateOneWithoutUserNestedInput
 }
 
@@ -2683,6 +2760,7 @@ export type UserCreateWithoutStripeSubscriptionsInput = {
   aiPolicyChanges?: Prisma.AiPolicyChangeCreateNestedManyWithoutActorInput
   stripeCustomer?: Prisma.StripeCustomerCreateNestedOneWithoutUserInput
   stripePayments?: Prisma.StripePaymentCreateNestedManyWithoutUserInput
+  seasonPurchases?: Prisma.SeasonPurchaseCreateNestedManyWithoutUserInput
   studyGoal?: Prisma.StudyGoalCreateNestedOneWithoutUserInput
 }
 
@@ -2712,6 +2790,7 @@ export type UserUncheckedCreateWithoutStripeSubscriptionsInput = {
   aiPolicyChanges?: Prisma.AiPolicyChangeUncheckedCreateNestedManyWithoutActorInput
   stripeCustomer?: Prisma.StripeCustomerUncheckedCreateNestedOneWithoutUserInput
   stripePayments?: Prisma.StripePaymentUncheckedCreateNestedManyWithoutUserInput
+  seasonPurchases?: Prisma.SeasonPurchaseUncheckedCreateNestedManyWithoutUserInput
   studyGoal?: Prisma.StudyGoalUncheckedCreateNestedOneWithoutUserInput
 }
 
@@ -2757,6 +2836,7 @@ export type UserUpdateWithoutStripeSubscriptionsInput = {
   aiPolicyChanges?: Prisma.AiPolicyChangeUpdateManyWithoutActorNestedInput
   stripeCustomer?: Prisma.StripeCustomerUpdateOneWithoutUserNestedInput
   stripePayments?: Prisma.StripePaymentUpdateManyWithoutUserNestedInput
+  seasonPurchases?: Prisma.SeasonPurchaseUpdateManyWithoutUserNestedInput
   studyGoal?: Prisma.StudyGoalUpdateOneWithoutUserNestedInput
 }
 
@@ -2786,6 +2866,7 @@ export type UserUncheckedUpdateWithoutStripeSubscriptionsInput = {
   aiPolicyChanges?: Prisma.AiPolicyChangeUncheckedUpdateManyWithoutActorNestedInput
   stripeCustomer?: Prisma.StripeCustomerUncheckedUpdateOneWithoutUserNestedInput
   stripePayments?: Prisma.StripePaymentUncheckedUpdateManyWithoutUserNestedInput
+  seasonPurchases?: Prisma.SeasonPurchaseUncheckedUpdateManyWithoutUserNestedInput
   studyGoal?: Prisma.StudyGoalUncheckedUpdateOneWithoutUserNestedInput
 }
 
@@ -2815,6 +2896,7 @@ export type UserCreateWithoutStripePaymentsInput = {
   aiPolicyChanges?: Prisma.AiPolicyChangeCreateNestedManyWithoutActorInput
   stripeCustomer?: Prisma.StripeCustomerCreateNestedOneWithoutUserInput
   stripeSubscriptions?: Prisma.StripeSubscriptionCreateNestedManyWithoutUserInput
+  seasonPurchases?: Prisma.SeasonPurchaseCreateNestedManyWithoutUserInput
   studyGoal?: Prisma.StudyGoalCreateNestedOneWithoutUserInput
 }
 
@@ -2844,6 +2926,7 @@ export type UserUncheckedCreateWithoutStripePaymentsInput = {
   aiPolicyChanges?: Prisma.AiPolicyChangeUncheckedCreateNestedManyWithoutActorInput
   stripeCustomer?: Prisma.StripeCustomerUncheckedCreateNestedOneWithoutUserInput
   stripeSubscriptions?: Prisma.StripeSubscriptionUncheckedCreateNestedManyWithoutUserInput
+  seasonPurchases?: Prisma.SeasonPurchaseUncheckedCreateNestedManyWithoutUserInput
   studyGoal?: Prisma.StudyGoalUncheckedCreateNestedOneWithoutUserInput
 }
 
@@ -2889,6 +2972,7 @@ export type UserUpdateWithoutStripePaymentsInput = {
   aiPolicyChanges?: Prisma.AiPolicyChangeUpdateManyWithoutActorNestedInput
   stripeCustomer?: Prisma.StripeCustomerUpdateOneWithoutUserNestedInput
   stripeSubscriptions?: Prisma.StripeSubscriptionUpdateManyWithoutUserNestedInput
+  seasonPurchases?: Prisma.SeasonPurchaseUpdateManyWithoutUserNestedInput
   studyGoal?: Prisma.StudyGoalUpdateOneWithoutUserNestedInput
 }
 
@@ -2918,6 +3002,143 @@ export type UserUncheckedUpdateWithoutStripePaymentsInput = {
   aiPolicyChanges?: Prisma.AiPolicyChangeUncheckedUpdateManyWithoutActorNestedInput
   stripeCustomer?: Prisma.StripeCustomerUncheckedUpdateOneWithoutUserNestedInput
   stripeSubscriptions?: Prisma.StripeSubscriptionUncheckedUpdateManyWithoutUserNestedInput
+  seasonPurchases?: Prisma.SeasonPurchaseUncheckedUpdateManyWithoutUserNestedInput
+  studyGoal?: Prisma.StudyGoalUncheckedUpdateOneWithoutUserNestedInput
+}
+
+export type UserCreateWithoutSeasonPurchasesInput = {
+  id: string
+  name: string
+  email: string
+  emailVerified?: boolean
+  image?: string | null
+  role?: $Enums.Role
+  banned?: boolean
+  banReason?: string | null
+  banExpires?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
+  passkeys?: Prisma.PasskeyCreateNestedManyWithoutUserInput
+  programAccesses?: Prisma.ProgramAccessCreateNestedManyWithoutUserInput
+  programTrial?: Prisma.ProgramTrialCreateNestedOneWithoutUserInput
+  discoveryAttempts?: Prisma.DiscoveryAttemptCreateNestedManyWithoutUserInput
+  trainingAttempts?: Prisma.TrainingAttemptCreateNestedManyWithoutUserInput
+  competencyProgress?: Prisma.CompetencyProgressCreateNestedManyWithoutUserInput
+  revisionPreferences?: Prisma.RevisionPreferenceCreateNestedManyWithoutUserInput
+  revisionPlans?: Prisma.RevisionPlanCreateNestedManyWithoutUserInput
+  aiRuns?: Prisma.AiRunCreateNestedManyWithoutUserInput
+  aiPolicyChanges?: Prisma.AiPolicyChangeCreateNestedManyWithoutActorInput
+  stripeCustomer?: Prisma.StripeCustomerCreateNestedOneWithoutUserInput
+  stripeSubscriptions?: Prisma.StripeSubscriptionCreateNestedManyWithoutUserInput
+  stripePayments?: Prisma.StripePaymentCreateNestedManyWithoutUserInput
+  studyGoal?: Prisma.StudyGoalCreateNestedOneWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutSeasonPurchasesInput = {
+  id: string
+  name: string
+  email: string
+  emailVerified?: boolean
+  image?: string | null
+  role?: $Enums.Role
+  banned?: boolean
+  banReason?: string | null
+  banExpires?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
+  passkeys?: Prisma.PasskeyUncheckedCreateNestedManyWithoutUserInput
+  programAccesses?: Prisma.ProgramAccessUncheckedCreateNestedManyWithoutUserInput
+  programTrial?: Prisma.ProgramTrialUncheckedCreateNestedOneWithoutUserInput
+  discoveryAttempts?: Prisma.DiscoveryAttemptUncheckedCreateNestedManyWithoutUserInput
+  trainingAttempts?: Prisma.TrainingAttemptUncheckedCreateNestedManyWithoutUserInput
+  competencyProgress?: Prisma.CompetencyProgressUncheckedCreateNestedManyWithoutUserInput
+  revisionPreferences?: Prisma.RevisionPreferenceUncheckedCreateNestedManyWithoutUserInput
+  revisionPlans?: Prisma.RevisionPlanUncheckedCreateNestedManyWithoutUserInput
+  aiRuns?: Prisma.AiRunUncheckedCreateNestedManyWithoutUserInput
+  aiPolicyChanges?: Prisma.AiPolicyChangeUncheckedCreateNestedManyWithoutActorInput
+  stripeCustomer?: Prisma.StripeCustomerUncheckedCreateNestedOneWithoutUserInput
+  stripeSubscriptions?: Prisma.StripeSubscriptionUncheckedCreateNestedManyWithoutUserInput
+  stripePayments?: Prisma.StripePaymentUncheckedCreateNestedManyWithoutUserInput
+  studyGoal?: Prisma.StudyGoalUncheckedCreateNestedOneWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutSeasonPurchasesInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutSeasonPurchasesInput, Prisma.UserUncheckedCreateWithoutSeasonPurchasesInput>
+}
+
+export type UserUpsertWithoutSeasonPurchasesInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutSeasonPurchasesInput, Prisma.UserUncheckedUpdateWithoutSeasonPurchasesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutSeasonPurchasesInput, Prisma.UserUncheckedCreateWithoutSeasonPurchasesInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutSeasonPurchasesInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutSeasonPurchasesInput, Prisma.UserUncheckedUpdateWithoutSeasonPurchasesInput>
+}
+
+export type UserUpdateWithoutSeasonPurchasesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  banned?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  banReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  banExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
+  passkeys?: Prisma.PasskeyUpdateManyWithoutUserNestedInput
+  programAccesses?: Prisma.ProgramAccessUpdateManyWithoutUserNestedInput
+  programTrial?: Prisma.ProgramTrialUpdateOneWithoutUserNestedInput
+  discoveryAttempts?: Prisma.DiscoveryAttemptUpdateManyWithoutUserNestedInput
+  trainingAttempts?: Prisma.TrainingAttemptUpdateManyWithoutUserNestedInput
+  competencyProgress?: Prisma.CompetencyProgressUpdateManyWithoutUserNestedInput
+  revisionPreferences?: Prisma.RevisionPreferenceUpdateManyWithoutUserNestedInput
+  revisionPlans?: Prisma.RevisionPlanUpdateManyWithoutUserNestedInput
+  aiRuns?: Prisma.AiRunUpdateManyWithoutUserNestedInput
+  aiPolicyChanges?: Prisma.AiPolicyChangeUpdateManyWithoutActorNestedInput
+  stripeCustomer?: Prisma.StripeCustomerUpdateOneWithoutUserNestedInput
+  stripeSubscriptions?: Prisma.StripeSubscriptionUpdateManyWithoutUserNestedInput
+  stripePayments?: Prisma.StripePaymentUpdateManyWithoutUserNestedInput
+  studyGoal?: Prisma.StudyGoalUpdateOneWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutSeasonPurchasesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  banned?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  banReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  banExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
+  passkeys?: Prisma.PasskeyUncheckedUpdateManyWithoutUserNestedInput
+  programAccesses?: Prisma.ProgramAccessUncheckedUpdateManyWithoutUserNestedInput
+  programTrial?: Prisma.ProgramTrialUncheckedUpdateOneWithoutUserNestedInput
+  discoveryAttempts?: Prisma.DiscoveryAttemptUncheckedUpdateManyWithoutUserNestedInput
+  trainingAttempts?: Prisma.TrainingAttemptUncheckedUpdateManyWithoutUserNestedInput
+  competencyProgress?: Prisma.CompetencyProgressUncheckedUpdateManyWithoutUserNestedInput
+  revisionPreferences?: Prisma.RevisionPreferenceUncheckedUpdateManyWithoutUserNestedInput
+  revisionPlans?: Prisma.RevisionPlanUncheckedUpdateManyWithoutUserNestedInput
+  aiRuns?: Prisma.AiRunUncheckedUpdateManyWithoutUserNestedInput
+  aiPolicyChanges?: Prisma.AiPolicyChangeUncheckedUpdateManyWithoutActorNestedInput
+  stripeCustomer?: Prisma.StripeCustomerUncheckedUpdateOneWithoutUserNestedInput
+  stripeSubscriptions?: Prisma.StripeSubscriptionUncheckedUpdateManyWithoutUserNestedInput
+  stripePayments?: Prisma.StripePaymentUncheckedUpdateManyWithoutUserNestedInput
   studyGoal?: Prisma.StudyGoalUncheckedUpdateOneWithoutUserNestedInput
 }
 
@@ -2940,6 +3161,7 @@ export type UserCountOutputType = {
   aiPolicyChanges: number
   stripeSubscriptions: number
   stripePayments: number
+  seasonPurchases: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2956,6 +3178,7 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   aiPolicyChanges?: boolean | UserCountOutputTypeCountAiPolicyChangesArgs
   stripeSubscriptions?: boolean | UserCountOutputTypeCountStripeSubscriptionsArgs
   stripePayments?: boolean | UserCountOutputTypeCountStripePaymentsArgs
+  seasonPurchases?: boolean | UserCountOutputTypeCountSeasonPurchasesArgs
 }
 
 /**
@@ -3059,6 +3282,13 @@ export type UserCountOutputTypeCountStripePaymentsArgs<ExtArgs extends runtime.T
   where?: Prisma.StripePaymentWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountSeasonPurchasesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.SeasonPurchaseWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -3087,6 +3317,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   stripeCustomer?: boolean | Prisma.User$stripeCustomerArgs<ExtArgs>
   stripeSubscriptions?: boolean | Prisma.User$stripeSubscriptionsArgs<ExtArgs>
   stripePayments?: boolean | Prisma.User$stripePaymentsArgs<ExtArgs>
+  seasonPurchases?: boolean | Prisma.User$seasonPurchasesArgs<ExtArgs>
   studyGoal?: boolean | Prisma.User$studyGoalArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
@@ -3150,6 +3381,7 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   stripeCustomer?: boolean | Prisma.User$stripeCustomerArgs<ExtArgs>
   stripeSubscriptions?: boolean | Prisma.User$stripeSubscriptionsArgs<ExtArgs>
   stripePayments?: boolean | Prisma.User$stripePaymentsArgs<ExtArgs>
+  seasonPurchases?: boolean | Prisma.User$seasonPurchasesArgs<ExtArgs>
   studyGoal?: boolean | Prisma.User$studyGoalArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
@@ -3174,6 +3406,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     stripeCustomer: Prisma.$StripeCustomerPayload<ExtArgs> | null
     stripeSubscriptions: Prisma.$StripeSubscriptionPayload<ExtArgs>[]
     stripePayments: Prisma.$StripePaymentPayload<ExtArgs>[]
+    seasonPurchases: Prisma.$SeasonPurchasePayload<ExtArgs>[]
     studyGoal: Prisma.$StudyGoalPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
@@ -3597,6 +3830,7 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   stripeCustomer<T extends Prisma.User$stripeCustomerArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$stripeCustomerArgs<ExtArgs>>): Prisma.Prisma__StripeCustomerClient<runtime.Types.Result.GetResult<Prisma.$StripeCustomerPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   stripeSubscriptions<T extends Prisma.User$stripeSubscriptionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$stripeSubscriptionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StripeSubscriptionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   stripePayments<T extends Prisma.User$stripePaymentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$stripePaymentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StripePaymentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  seasonPurchases<T extends Prisma.User$seasonPurchasesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$seasonPurchasesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SeasonPurchasePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   studyGoal<T extends Prisma.User$studyGoalArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$studyGoalArgs<ExtArgs>>): Prisma.Prisma__StudyGoalClient<runtime.Types.Result.GetResult<Prisma.$StudyGoalPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -4378,6 +4612,30 @@ export type User$stripePaymentsArgs<ExtArgs extends runtime.Types.Extensions.Int
   take?: number
   skip?: number
   distinct?: Prisma.StripePaymentScalarFieldEnum | Prisma.StripePaymentScalarFieldEnum[]
+}
+
+/**
+ * User.seasonPurchases
+ */
+export type User$seasonPurchasesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the SeasonPurchase
+   */
+  select?: Prisma.SeasonPurchaseSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the SeasonPurchase
+   */
+  omit?: Prisma.SeasonPurchaseOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SeasonPurchaseInclude<ExtArgs> | null
+  where?: Prisma.SeasonPurchaseWhereInput
+  orderBy?: Prisma.SeasonPurchaseOrderByWithRelationInput | Prisma.SeasonPurchaseOrderByWithRelationInput[]
+  cursor?: Prisma.SeasonPurchaseWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.SeasonPurchaseScalarFieldEnum | Prisma.SeasonPurchaseScalarFieldEnum[]
 }
 
 /**

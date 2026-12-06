@@ -670,6 +670,23 @@ export type EnumStripePaymentStatusWithAggregatesFilter<$PrismaModel = never> = 
   _max?: Prisma.NestedEnumStripePaymentStatusFilter<$PrismaModel>
 }
 
+export type EnumSeasonPurchaseStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.SeasonPurchaseStatus | Prisma.EnumSeasonPurchaseStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.SeasonPurchaseStatus[] | Prisma.ListEnumSeasonPurchaseStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.SeasonPurchaseStatus[] | Prisma.ListEnumSeasonPurchaseStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumSeasonPurchaseStatusFilter<$PrismaModel> | $Enums.SeasonPurchaseStatus
+}
+
+export type EnumSeasonPurchaseStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.SeasonPurchaseStatus | Prisma.EnumSeasonPurchaseStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.SeasonPurchaseStatus[] | Prisma.ListEnumSeasonPurchaseStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.SeasonPurchaseStatus[] | Prisma.ListEnumSeasonPurchaseStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumSeasonPurchaseStatusWithAggregatesFilter<$PrismaModel> | $Enums.SeasonPurchaseStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumSeasonPurchaseStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumSeasonPurchaseStatusFilter<$PrismaModel>
+}
+
 export type EnumStripeEventStatusFilter<$PrismaModel = never> = {
   equals?: $Enums.StripeEventStatus | Prisma.EnumStripeEventStatusFieldRefInput<$PrismaModel>
   in?: $Enums.StripeEventStatus[] | Prisma.ListEnumStripeEventStatusFieldRefInput<$PrismaModel>
@@ -1327,6 +1344,23 @@ export type NestedEnumStripePaymentStatusWithAggregatesFilter<$PrismaModel = nev
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumStripePaymentStatusFilter<$PrismaModel>
   _max?: Prisma.NestedEnumStripePaymentStatusFilter<$PrismaModel>
+}
+
+export type NestedEnumSeasonPurchaseStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.SeasonPurchaseStatus | Prisma.EnumSeasonPurchaseStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.SeasonPurchaseStatus[] | Prisma.ListEnumSeasonPurchaseStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.SeasonPurchaseStatus[] | Prisma.ListEnumSeasonPurchaseStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumSeasonPurchaseStatusFilter<$PrismaModel> | $Enums.SeasonPurchaseStatus
+}
+
+export type NestedEnumSeasonPurchaseStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.SeasonPurchaseStatus | Prisma.EnumSeasonPurchaseStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.SeasonPurchaseStatus[] | Prisma.ListEnumSeasonPurchaseStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.SeasonPurchaseStatus[] | Prisma.ListEnumSeasonPurchaseStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumSeasonPurchaseStatusWithAggregatesFilter<$PrismaModel> | $Enums.SeasonPurchaseStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumSeasonPurchaseStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumSeasonPurchaseStatusFilter<$PrismaModel>
 }
 
 export type NestedEnumStripeEventStatusFilter<$PrismaModel = never> = {

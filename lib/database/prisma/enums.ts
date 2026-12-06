@@ -186,3 +186,12 @@ export const StripeEventStatus = {
 } as const
 
 export type StripeEventStatus = (typeof StripeEventStatus)[keyof typeof StripeEventStatus]
+
+
+export const SeasonPurchaseStatus = {
+  PENDING: 'PENDING',
+  PAID: 'PAID',
+  REFUNDED: 'REFUNDED'
+} as const
+
+export type SeasonPurchaseStatus = (typeof SeasonPurchaseStatus)[keyof typeof SeasonPurchaseStatus]

@@ -22,6 +22,13 @@ export const selectableOffers = {
   "langues-year": { title: "Pack langues · annuel" },
   "complet-month": { title: "Pack complet · mensuel" },
   "complet-year": { title: "Pack complet · annuel" },
+  // La nouvelle période fixe est un achat unique ; les clés -year restent
+  // acceptées uniquement pour interpréter les abonnements historiques.
+  "amirnet-season": { title: "AMIRNET · septembre–juillet" },
+  "psychometriques-season": { title: "Psychométriques · septembre–juillet" },
+  "yaelnet-season": { title: "YAELNET · septembre–juillet" },
+  "langues-season": { title: "Pack langues · septembre–juillet" },
+  "complet-season": { title: "Pack complet · septembre–juillet" },
 } as const;
 
 export type BaseOfferKey = keyof typeof baseOffers;

@@ -18,6 +18,7 @@ export async function readStripeCatalog(): Promise<StripeOffer[]> {
   const offers = await prisma.billingOffer.findMany({
     where: {
       published: true,
+      interval: "month",
       currentEurPrice: { not: null },
       currentIlsPrice: { not: null },
     },

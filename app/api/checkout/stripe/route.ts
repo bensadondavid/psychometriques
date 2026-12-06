@@ -65,6 +65,11 @@ export async function POST(request: Request) {
     select: { id: true },
   });
   if (activeAccess) return back("deja-actif");
+  const seasonalAccess = await prisma.seasonPurchase.findFirst({
+    where: { userId: user.id, status: "PAID", seasonEndsAt: { gt: new Date() },
+      programSlugs: { hasSome: offer.programSlugs } }, select: { id: true },
+  });
+  if (seasonalAccess) return back("deja-actif");
 
   try {
     // 3. Relire le prix chez Stripe pour ne pas faire payer un prix désactivé.
@@ -184,6 +189,9 @@ export async function POST(request: Request) {
   } catch (error) {
     // Stripe et la base peuvent échouer après authentification ; aucune donnée de formulaire n'est jointe.
     Sentry.captureException(error);
-    return back("erreur");
+    // Managed Payments exige un code fiscal sur le produit. Montrer un état
+    // exploitable sans exposer le message brut du fournisseur au navigateur.
+    return back(error instanceof Error && error.message.includes("product tax code is missing")
+      ? "configuration-fiscale" : "erreur");
   }
 }

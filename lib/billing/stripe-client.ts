@@ -2,6 +2,10 @@
 // le portail, la publication des prix et le traitement des événements.
 import Stripe from "stripe";
 
+// Catégorie validée pour les préparations autonomes en ligne. Managed Payments
+// refuse une session Checkout si le produit vendu n'a pas de code fiscal.
+export const STRIPE_PRODUCT_TAX_CODE = "txcd_20060058";
+
 /** Client serveur unique ; aucune clé privée n'entre dans le bundle du navigateur. */
 export function getStripeClient() {
   const key = process.env.STRIPE_SECRET_KEY;

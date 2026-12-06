@@ -1,10 +1,9 @@
 "use client";
 
-// L'administrateur saisit deux montants mensuels ; l'année affichée et
-// enregistrée vaut exactement onze mensualités dans chaque devise.
+// L'administrateur saisit les montants mensuels ; la saison est un paiement
+// unique calculé depuis ces montants à la date de l'achat.
 import { useState } from "react";
 
-import { annualAmountFromMonthly } from "@/lib/billing/annual-savings";
 import { parseMoneyAmount } from "@/lib/billing/catalog-rules";
 import { updateBillingOffer } from "./actions";
 
@@ -23,7 +22,6 @@ type Props = {
   locked: boolean;
   hasDraft: boolean;
   published: boolean;
-  partiallyPublished: boolean;
   pendingChanges: boolean;
   canPublish: boolean;
   stripeConfigured: boolean;
@@ -39,8 +37,8 @@ export function PackPriceForm(props: Props) {
   const [ils, setIls] = useState(props.initialIls);
   const eurMonthly = parseMoneyAmount(eur);
   const ilsMonthly = parseMoneyAmount(ils);
-  const eurAnnual = eurMonthly === null ? null : annualAmountFromMonthly(eurMonthly);
-  const ilsAnnual = ilsMonthly === null ? null : annualAmountFromMonthly(ilsMonthly);
+  const eurFullSeason = eurMonthly === null ? null : eurMonthly * 10;
+  const ilsFullSeason = ilsMonthly === null ? null : ilsMonthly * 10;
   const amountsChanged = eur !== props.initialEur || ils !== props.initialIls;
   const identityChanged = title !== props.title ||
     selectedPrograms.length !== props.programSlugs.length ||
@@ -51,8 +49,7 @@ export function PackPriceForm(props: Props) {
       <div className="flex flex-wrap items-start justify-between gap-3">
         <h2 className="font-serif text-2xl text-primary">{props.title}</h2>
         <span className="text-xs text-muted-foreground">
-          {props.pendingChanges ? "Nouveaux montants à publier" : props.published ? "Mensuel et annuel publiés" : props.partiallyPublished
-            ? "Une seule durée publiée" : props.hasDraft ? "Brouillon enregistré" : "Aucun brouillon"}
+          {props.pendingChanges ? "Nouveaux montants à publier" : props.published ? "Mensuel et période publiés" : props.hasDraft ? "Brouillon enregistré" : "Aucun brouillon"}
         </span>
       </div>
       <form action={updateBillingOffer} className="mt-5 grid gap-4 sm:grid-cols-2">
@@ -93,16 +90,16 @@ export function PackPriceForm(props: Props) {
             placeholder="Ex. 95,00" className="h-10 border border-border bg-background px-3" />
         </label>
         <div className="rounded border border-border bg-muted/50 p-4 text-sm sm:col-span-2" aria-live="polite">
-          <p className="font-semibold text-primary">Annuel : 11 mensualités · 1 mois offert · −8,3 %</p>
+          <p className="font-semibold text-primary">Période septembre–juillet : 11 mois d’accès au prix de 10, puis prorata des jours restants</p>
           <p className="mt-2 text-muted-foreground">
-            {eurAnnual === null ? "EUR : saisissez le prix mensuel" : `EUR : ${formatAmount(eurAnnual, "EUR")} / an`}
+            {eurFullSeason === null ? "EUR : saisissez le prix mensuel" : `EUR : ${formatAmount(eurFullSeason, "EUR")} pour la période complète`}
             {" · "}
-            {ilsAnnual === null ? "ILS : saisissez le prix mensuel" : `ILS : ${formatAmount(ilsAnnual, "ILS")} / an`}
+            {ilsFullSeason === null ? "ILS : saisissez le prix mensuel" : `ILS : ${formatAmount(ilsFullSeason, "ILS")} pour la période complète`}
           </p>
         </div>
         {props.locked && (
           <p className="text-xs text-muted-foreground sm:col-span-2">
-            Le nom et les programmes sont figés après la première création de produit Stripe.
+            Le nom et les programmes sont figés tant que l’offre est publiée ou utilisée par un abonnement existant.
           </p>
         )}
         <div className="flex flex-wrap gap-2 sm:col-span-2">
@@ -112,11 +109,11 @@ export function PackPriceForm(props: Props) {
           <button name="operation" value="publish" formNoValidate
             disabled={!props.canPublish || !props.stripeConfigured || amountsChanged || identityChanged}
             className="bg-primary px-4 py-2 text-sm text-primary-foreground disabled:opacity-40">
-            Publier mensuel et annuel sur Stripe
+            Publier le tarif mensuel
           </button>
-          {(props.published || props.partiallyPublished) && (
+          {props.published && (
             <button name="operation" value="disable" formNoValidate className="border border-border px-4 py-2 text-sm">
-              Retirer les deux durées de la vente
+              Retirer le pack de la vente
             </button>
           )}
         </div>
