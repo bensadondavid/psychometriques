@@ -331,9 +331,9 @@ Ne pas déplacer massivement les routes, modifier la base ou remplacer la stack 
 
 ### Exécuter le dépôt actuel
 
-Le code existant utilise pnpm. Les commandes disponibles sont :
+The repository pins pnpm 12.29.0 in `package.json`. Use Node.js 22.12 or newer in the Node 22 line for the project's Prisma tooling (verified with 22.23.2). Install dependencies from the repository root with `pnpm install --frozen-lockfile`. Build and agent skill permissions are explicit in `pnpm-workspace.yaml`; review any new requests with `pnpm permissions list` before approving them. CI and hosting must use pnpm 12.29.0 and include `pnpm-workspace.yaml` alongside the lockfile during installation. Available commands:
 
-    pnpm install
+    pnpm install --frozen-lockfile
     pnpm dev
     pnpm test
     pnpm lint
