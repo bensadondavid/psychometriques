@@ -1,7 +1,21 @@
-ignoredBuiltDependencies:
-  - sharp
-  - unrs-resolver
+overrides:
+  brace-expansion@^1.0.0: 1.1.21
+  js-yaml@^4.0.0: 4.3.2
 
-onlyBuiltDependencies:
-  - '@prisma/engines'
-  - prisma
+strictDepBuilds: true
+
+permissions:
+  '@prisma/engines':
+    build: true
+  prisma:
+    build: true
+  esbuild:
+    build: true
+  core-js:
+    build: false
+  sharp:
+    build: false
+  unrs-resolver:
+    build: false
+  dotenv:
+    skills: false

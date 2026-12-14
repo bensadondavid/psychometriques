@@ -2,6 +2,7 @@
   "name": "psychometriques",
   "version": "0.1.0",
   "private": true,
+  "packageManager": "pnpm@12.29.0",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -61,11 +62,5 @@
     "tailwindcss": "^4.3.5",
     "tsx": "^4.23.15",
     "typescript": "^5"
-  },
-  "pnpm": {
-    "overrides": {
-      "brace-expansion@^1.0.0": "1.1.21",
-      "js-yaml@^4.0.0": "4.3.2"
-    }
   }
 }
