@@ -116,8 +116,7 @@ export function DiscoveryBlueprintForm({
   const valid = Boolean(
     program &&
     title.trim() &&
-    total > 0 &&
-    total <= 30 &&
+    total === 20 &&
     (program.draftCount === 0 || allowAnother) &&
     isDiscoveryBlueprintForExam(exam, parsedRows) &&
     rows.length <= 12 &&
@@ -211,7 +210,7 @@ export function DiscoveryBlueprintForm({
             Répartition des questions
           </h3>
           <p className="text-sm text-muted-foreground">
-            {total} question(s) · maximum 30
+            {total} question(s) · 20 requises
           </p>
         </div>
         {rows.map((row, index) => (

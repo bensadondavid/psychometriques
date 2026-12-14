@@ -33,7 +33,7 @@ test("construit une destination interne sûre après authentification", () => {
     getPostAuthDestination("psychometriques"),
     "/account/abonnement?offer=psychometriques",
   );
-  assert.equal(getPostAuthDestination("https://example.com"), "/account/home");
+  assert.equal(getPostAuthDestination("https://example.com"), "/account");
 });
 
 test("transmet l'offre entre inscription et connexion", () => {

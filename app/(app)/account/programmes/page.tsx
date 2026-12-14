@@ -1,15 +1,13 @@
 import { ArrowRight, BookOpen } from "lucide-react";
 import Link from "next/link";
-import { redirect } from "next/navigation";
 
-import { getCurrentSession } from "@/lib/auth/get-current-session";
+import { requirePreparationAccess } from "@/lib/auth/require-preparation-access";
 import { getAccessiblePrograms } from "@/lib/auth/has-program-access";
 
 export const metadata = { title: "Mes programmes | Psychométriques" };
 
 export default async function AccountProgramsPage() {
-  const session = await getCurrentSession();
-  if (!session) redirect("/sign-in");
+  const session = await requirePreparationAccess();
   const programs = await getAccessiblePrograms(session.user.id);
 
   return (

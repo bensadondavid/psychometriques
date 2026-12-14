@@ -1,8 +1,7 @@
 import { ArrowRight, BookOpen } from "lucide-react";
 import Link from "next/link";
-import { redirect } from "next/navigation";
 
-import { getCurrentSession } from "@/lib/auth/get-current-session";
+import { requirePreparationAccess } from "@/lib/auth/require-preparation-access";
 import { getProgramAuthorization } from "@/lib/auth/has-program-access";
 import { getAmirnetLessons } from "@/lib/content/amirnet-lessons";
 import { getQuantitativeLessons } from "@/lib/content/quantitative-lessons";
@@ -12,8 +11,7 @@ import { getYaelnetLessons } from "@/lib/content/yaelnet-lessons";
 export const metadata = { title: "Modules de leçons | Psychométriques" };
 
 export default async function LessonsPage() {
-  const session = await getCurrentSession();
-  if (!session) redirect("/sign-in");
+  const session = await requirePreparationAccess();
   const authorization = await getProgramAuthorization(
     session.user.id,
     "psychometriques",

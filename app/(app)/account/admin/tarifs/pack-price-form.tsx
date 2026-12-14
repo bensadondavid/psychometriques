@@ -113,7 +113,7 @@ export function PackPriceForm(props: Props) {
           </button>
           {props.published && (
             <button name="operation" value="disable" formNoValidate className="border border-border px-4 py-2 text-sm">
-              Retirer le pack de la vente
+              Retirer la formule de la vente
             </button>
           )}
         </div>

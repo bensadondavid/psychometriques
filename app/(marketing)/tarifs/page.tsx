@@ -4,11 +4,9 @@ import type { Metadata } from "next";
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 
+import { OfferCard } from "@/components/billing/offer-card";
+import { getPublishedOfferCards } from "@/lib/billing/published-offers";
 import { publicPrograms } from "@/lib/content/catalog";
-import { prisma } from "@/lib/database/prisma";
-import { seasonPrice } from "@/lib/billing/season";
-import { baseOffers, offerKeyMatchesInterval, parseSelectableOffer } from "@/lib/offers/selection";
-import { OfferCard } from "./offer-card";
 
 export const metadata: Metadata = {
   title: "Tarifs | Psychometriques.fr",
@@ -20,71 +18,7 @@ export const metadata: Metadata = {
 export const dynamic = "force-dynamic";
 
 export default async function TarifsPage() {
-  // Une offre publiée peut ouvrir l'essai sans que Checkout soit activé.
-  const offers = await prisma.billingOffer.findMany({
-        where: {
-          published: true,
-          currentEurPrice: { not: null },
-          currentIlsPrice: { not: null },
-          interval: "month",
-        },
-        select: {
-          key: true,
-          title: true,
-          currentEurPrice: true,
-          currentIlsPrice: true,
-          interval: true,
-          stripeProductId: true,
-        },
-        take: 20,
-      });
-
-  // Les montants du brouillon peuvent avoir changé sans publication : lire
-  // BillingPrice évite d'afficher un tarif qui n'est pas encore vendu.
-  const prices = offers.length
-    ? await prisma.billingPrice.findMany({
-        where: {
-          stripePriceId: {
-            in: offers.flatMap((offer) =>
-              [offer.currentEurPrice, offer.currentIlsPrice].filter(
-                (id): id is string => !!id,
-              ),
-            ),
-          },
-        },
-        select: { stripePriceId: true, amountMinor: true },
-        take: 40,
-      })
-    : [];
-  const priceById = new Map(
-    prices.map((price) => [price.stripePriceId, price.amountMinor]),
-  );
-  const visible = offers.flatMap((offer) => {
-    const eur = priceById.get(offer.currentEurPrice ?? "");
-    const ils = priceById.get(offer.currentIlsPrice ?? "");
-    const key = parseSelectableOffer(offer.key);
-    return key && (offer.interval === "month" || offer.interval === "year") &&
-      offerKeyMatchesInterval(key, offer.interval) && eur && ils
-      ? [{ ...offer, eur, ils }]
-      : [];
-  });
-  // La période est dérivée du prix mensuel publié, sans prix annuel Stripe.
-  const now = new Date();
-  const cards = Object.keys(baseOffers).flatMap((baseKey) => {
-    const matching = visible.filter((offer) =>
-      offer.key === baseKey || offer.key === `${baseKey}-month` || offer.key === `${baseKey}-year`,
-    );
-    const monthly = matching.find((offer) => offer.interval === "month") ?? null;
-    if (!monthly) return [];
-    const eur = seasonPrice(monthly.eur, now);
-    const ils = seasonPrice(monthly.ils, now);
-    const seasonKey = parseSelectableOffer(`${baseKey}-season`);
-    const season = monthly.stripeProductId && eur && ils && seasonKey
-      ? { key: seasonKey, title: monthly.title, eur: eur.amountMinor, ils: ils.amountMinor,
-          label: eur.label }
-      : null;
-    return [{ key: baseKey, monthly, season }];
-  });
+  const cards = await getPublishedOfferCards();
   return (
     <main className="bg-[#fef9f0] text-[#2a211d]">
       <section className="border-b border-[#e7e2d9] px-6 py-20 lg:py-28">

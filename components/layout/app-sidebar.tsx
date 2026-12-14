@@ -1,11 +1,13 @@
 import {
   BookOpen,
   BookOpenCheck,
+  CreditCard,
   ClipboardList,
   ClipboardCheck,
   FileUp,
   GraduationCap,
   House,
+  ListChecks,
   Settings,
   Tags,
   Timer,
@@ -33,6 +35,7 @@ type AppSidebarProps = {
     image?: string | null;
   };
   isAdmin: boolean;
+  hasPreparationAccess: boolean;
 };
 
 const adminPages = [
@@ -71,7 +74,7 @@ const adminPages = [
   },
 ] as const;
 
-export function AppSidebar({ user, isAdmin }: AppSidebarProps) {
+export function AppSidebar({ user, isAdmin, hasPreparationAccess }: AppSidebarProps) {
   return (
     <Sidebar>
       <SidebarHeader className="border-b border-sidebar-border p-4">
@@ -94,25 +97,38 @@ export function AppSidebar({ user, isAdmin }: AppSidebarProps) {
       </SidebarHeader>
       <SidebarContent className="">
         <SidebarMenu className="px-3">
-          <NavLink href="/account/home">
+          {hasPreparationAccess ? <>
+            <NavLink href="/account/home">
+              <House aria-hidden="true" />
+              <span>Accueil</span>
+            </NavLink>
+            <NavLink href="/account/programmes">
+              <BookOpen aria-hidden="true" />
+              <span>Mes programmes</span>
+            </NavLink>
+            <NavLink href="/account/lecons">
+              <GraduationCap aria-hidden="true" />
+              <span>Leçons</span>
+            </NavLink>
+            <NavLink href="/account/exercices">
+              <ClipboardList aria-hidden="true" />
+              <span>Exercices</span>
+            </NavLink>
+            <NavLink href="/account/tests">
+              <Timer aria-hidden="true" />
+              <span>Tests</span>
+            </NavLink>
+          </> : <NavLink href="/account">
             <House aria-hidden="true" />
-            <span>Accueil</span>
+            <span>Mon compte</span>
+          </NavLink>}
+          <NavLink href="/account/decouverte">
+            <ListChecks aria-hidden="true" />
+            <span>Mes résultats</span>
           </NavLink>
-          <NavLink href="/account/programmes">
-            <BookOpen aria-hidden="true" />
-            <span>Mes programmes</span>
-          </NavLink>
-          <NavLink href="/account/lecons">
-            <GraduationCap aria-hidden="true" />
-            <span>Leçons</span>
-          </NavLink>
-          <NavLink href="/account/exercices">
-            <ClipboardList aria-hidden="true" />
-            <span>Exercices</span>
-          </NavLink>
-          <NavLink href="/account/tests">
-            <Timer aria-hidden="true" />
-            <span>Tests</span>
+          <NavLink href="/account/abonnement">
+            <CreditCard aria-hidden="true" />
+            <span>Offres et accès</span>
           </NavLink>
           <NavLink href="/account/parametres">
             <Settings aria-hidden="true" />

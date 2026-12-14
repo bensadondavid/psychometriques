@@ -24,7 +24,7 @@ export async function startProgramTrial(form: FormData) {
   let result = "erreur";
 
   try {
-    // Seuls les packs publiés, avec leurs deux prix validés, ouvrent un essai.
+    // Seules les formules publiées, avec leurs deux prix validés, ouvrent un essai.
     // Les droits sont une copie figée de l'offre au moment de l'activation.
     const [monthly, seasonal] = await Promise.all([readStripeCatalog(), readSeasonCatalog()]);
     const offer = [...monthly, ...seasonal.filter((candidate) =>
@@ -68,6 +68,8 @@ export async function startProgramTrial(form: FormData) {
   }
 
   if (result === "commence") {
+    // Le menu du layout doit refléter immédiatement le nouveau droit d'essai.
+    revalidatePath("/account", "layout");
     for (const path of ["/account/abonnement", "/account/programmes", "/account/lecons",
       "/account/exercices", "/account/tests", "/account/home"])
       revalidatePath(path);

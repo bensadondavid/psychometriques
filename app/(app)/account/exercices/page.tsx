@@ -2,8 +2,8 @@
 // reprise des séances de l'élève. Aucune donnée personnelle n'est mise en cache.
 import { randomUUID } from "node:crypto";
 import Link from "next/link";
-import { notFound, redirect } from "next/navigation";
-import { getCurrentSession } from "@/lib/auth/get-current-session";
+import { notFound } from "next/navigation";
+import { requirePreparationAccess } from "@/lib/auth/require-preparation-access";
 import { getAccessiblePrograms } from "@/lib/auth/has-program-access";
 import { prisma } from "@/lib/database/prisma";
 import { listPreparedExercises } from "@/lib/training/catalog";
@@ -17,8 +17,7 @@ export default async function ExercisesPage({
 }: {
   searchParams: Promise<{ programme?: string; erreur?: string }>;
 }) {
-  const session = await getCurrentSession();
-  if (!session) redirect("/sign-in");
+  const session = await requirePreparationAccess();
   const query = await searchParams;
   const programs = await getAccessiblePrograms(session.user.id);
   const program = query.programme

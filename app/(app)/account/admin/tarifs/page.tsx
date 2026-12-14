@@ -13,7 +13,7 @@ export const metadata: Metadata = { title: "Tarifs | Administration" };
 const messages: Record<string, string> = {
   enregistre: "Brouillon mensuel enregistré.",
   publie: "Tarif mensuel publié. La période septembre–juillet est calculée depuis ce tarif.",
-  desactive: "Le pack a été retiré des nouveaux achats.",
+  desactive: "La formule a été retirée des nouveaux achats.",
   invalide: "Vérifiez le titre, les programmes et les montants mensuels.",
   configuration: "Enregistrez le brouillon et configurez Stripe avant publication.",
   erreur: "La modification a échoué. L'erreur a été signalée ; vérifiez Stripe avant de réessayer.",

@@ -138,7 +138,7 @@ export default async function AdminDiscoveriesPage({ searchParams }: Props) {
       <p className="mt-3 leading-7 text-muted-foreground">
         Définissez la répartition souhaitée. La plateforme tire des questions
         publiées selon ces critères, puis conserve cette sélection fixe pour
-        tous les visiteurs.
+        tous les nouveaux élèves. Chaque série contient 20 questions.
       </p>
       {params.erreur && (
         <p
@@ -152,6 +152,8 @@ export default async function AdminDiscoveriesPage({ searchParams }: Props) {
               ? "un brouillon existe déjà pour cet examen. Relisez-le ci-dessous ou choisissez explicitement de créer une autre variante."
               : params.erreur === "structure"
                 ? "la structure doit couvrir le verbal et le quantitatif pour les Psychométriques, ou seulement la langue pour AMIRNET et YAELNET."
+                : params.erreur === "nombre"
+                  ? "la série découverte doit contenir exactement 20 questions."
                 : params.erreur === "questions"
                   ? "une question tirée a changé ou n’est pas complète. Réessayez après vérification du catalogue."
                   : params.erreur === "deja-publie"
@@ -246,7 +248,7 @@ export default async function AdminDiscoveriesPage({ searchParams }: Props) {
                     {series.status === "PUBLISHED" && (
                       <div className="flex gap-4">
                         <Link
-                          href={`/examens/${program.slug}/decouverte`}
+                          href={`/account/decouverte/${program.slug}`}
                           className="text-sm text-primary underline"
                         >
                           Voir

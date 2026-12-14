@@ -160,5 +160,14 @@ export function drawDiscoveryQuestions(
       selectedByRow[index].push(question.id);
     }
   }
-  return { ids: selectedByRow.flat(), shortageRow: null };
+  // Le tirage des quotas précède le mélange : la série reste fixe après
+  // publication, mais les domaines et niveaux ne sont pas affichés par blocs.
+  const ids = selectedByRow.flat();
+  for (let index = ids.length - 1; index > 0; index--) {
+    const swapIndex = randomIndex(index + 1);
+    if (!Number.isInteger(swapIndex) || swapIndex < 0 || swapIndex > index)
+      throw new Error("Invalid random index");
+    [ids[index], ids[swapIndex]] = [ids[swapIndex], ids[index]];
+  }
+  return { ids, shortageRow: null };
 }

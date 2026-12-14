@@ -6,30 +6,31 @@ Ce document décrit le produit à construire, les décisions prises avec le resp
 
 - Le lancement couvre trois préparations distinctes : Psychométriques, AMIRNET et YAELNET. Les Psychométriques constituent le cœur du site, mais les trois parcours doivent être utilisables au lancement.
 - L'Oulpan appartient à un autre projet. Il ne fait pas partie de ce site.
-- Le visiteur peut essayer une courte série de questions sans compte. Chaque examen possède sa propre série découverte, fixe et choisie éditorialement. La même série est présentée à tous les nouveaux visiteurs de cet examen.
+- Le visiteur choisit son examen et clique pour commencer la série découverte, puis crée un compte ou se connecte avant de répondre. Chaque examen possède sa propre série découverte fixe de 20 questions mélangées et choisies éditorialement. La même série est présentée à tous les nouveaux élèves de cet examen. Le lecteur exige désormais un compte avant de répondre et n'ouvre qu'une série publiée de 20 questions.
 - Après rattachement à un compte, un élève conserve au plus une tentative de découverte par examen. Il peut donc découvrir séparément Psychométriques, AMIRNET et YAELNET.
-- Le visiteur voit son résultat et ses explications avant toute demande d'inscription. Le compte gratuit lui permet ensuite de conserver ses résultats et de poursuivre.
+- L'élève voit son résultat et ses explications après la découverte et avant toute offre payante. La tentative est conservée sur son compte. L'inscription seule n'ouvre pas l'espace de préparation ; un essai actif ou un droit payé l'ouvre.
 - L'organisation principale de l'entraînement est examen → matière → thème. Les séries préparées guident l'élève. La composition libre d'une série est différée ; elle n'est pas requise pour la première version.
 - Deux modes sont prévus : apprentissage, sans chronomètre et avec correction après chaque réponse ; conditions d'examen, chronométré et avec correction à la fin.
 - Une série interrompue doit pouvoir être reprise. L'élève peut retrouver les explications, revoir ses erreurs et recevoir un bilan qui indique les compétences à travailler et une suite concrète.
-- Le tableau de bord doit guider l'élève avec un objectif et un planning définis par la plateforme. L'élève ne construit pas lui-même son programme de séances. Les données utilisées, les règles de calcul et la manière d'ajuster ce planning restent à définir lorsque les tentatives et leurs bilans seront disponibles.
+- Le tableau de bord démarre avec les réponses de la découverte, puis évolue après chaque série terminée, qu'elle soit en mode apprentissage ou test. L'élève choisira entre construire lui-même son programme de révision et accepter une proposition organisée par la plateforme avec l'IA. Les règles de calcul, les limites de l'IA et la forme de ces deux programmes restent à définir avant leur implémentation.
 - Les leçons Psychométriques nécessitent un accès payant actif ou un essai gratuit de 72 heures en cours ; un administrateur non suspendu peut accéder à toutes les leçons, y compris aux brouillons. Elles restent progressives, fondées sur la pratique et peuvent être proposées après une difficulté, sans être un préalable aux exercices. Les leçons AMIRNET et YAELNET suivent la même règle pour l'accès à leur programme respectif. Le responsable du projet crée leur contenu en parallèle de la reconstruction du site.
-- La condition d'accès aux leçons Psychométriques est décidée. Stripe Checkout est retenu comme fournisseur de paiement. Les montants mensuels EUR et ILS sont administrables par pack ; la formule septembre–juillet est calculée à partir d'eux. Les limites du compte gratuit restent à décider. Le compte Stripe est français et les versements EUR visés doivent être confirmés dans sa configuration. Le paiement réel et le déploiement du nouveau parcours restent à vérifier.
+- La condition d'accès aux leçons Psychométriques est décidée. Stripe Checkout est retenu comme fournisseur de paiement. Les montants mensuels EUR et ILS sont administrables par formule ; la formule septembre–juillet est calculée à partir d'eux. Les limites du compte gratuit restent à décider. Le compte Stripe est français et les versements EUR visés doivent être confirmés dans sa configuration. Le paiement réel et le déploiement du nouveau parcours restent à vérifier.
 
 ## Parcours utilisateur cible
 
-### Découverte sans compte
+### Découverte après inscription — parcours décidé, lecteur adapté localement
 
 1. Comprendre en quelques instants ce que la plateforme apporte.
 2. Choisir directement Psychométriques, AMIRNET ou YAELNET.
 3. Lire une présentation courte du parcours choisi.
-4. Faire la série découverte fixe de cet examen.
-5. Voir le bilan et les explications.
-6. Créer un compte pour sauvegarder ce résultat et continuer.
+4. Cliquer pour commencer, puis créer un compte ou se connecter.
+5. Faire les 20 questions mélangées de la série découverte fixe de cet examen.
+6. Voir le bilan et les explications, puis les formules mensuelles ou septembre–juillet et leurs éventuelles promotions réelles.
+7. Activer, si souhaité, un essai gratuit de 72 heures sans carte ou souscrire explicitement pour ouvrir l'espace de préparation.
 
-Le passage au compte doit conserver le contexte de l'examen et, si la solution technique le permet, le résultat de la découverte. Le mécanisme exact de conservation reste à définir avant l'implémentation.
+Le résultat enregistré servira de point de départ provisoire au futur tableau de bord. Après authentification, l'élève revient à la découverte choisie et démarre une tentative directement rattachée à son compte. Une tentative anonyme commencée avant ce changement peut encore être récupérée après connexion. Les séries déjà publiées ne sont pas modifiées : si l'une d'elles n'a pas exactement 20 questions, elle n'est pas proposée aux nouveaux élèves tant qu'une série conforme n'est pas publiée. L'essai gratuit actuel s'active une fois par compte à adresse vérifiée, sans abonnement Stripe ni prélèvement automatique. Son expiration est vérifiée à chaque lecture d'un droit, sans tâche planifiée. Les pages de préparation demandent un essai ou un accès payé actif ; la découverte, le choix d'une formule et les paramètres du compte restent accessibles après expiration. Sans accès actif, `/account` présente les découvertes à commencer, reprendre ou consulter, ainsi que les offres. Le lecteur connecté est `/account/decouverte/[slug]` et la sélection des formules publiées est sur `/account/abonnement` ; ces étapes restent dans l'espace du compte. Les routes publiques présentent l'examen et les tarifs avant connexion. Le compte limité ne montre pas le tableau de bord de préparation. Avec accès actif, `/account` redirige vers cet espace ; la connexion ordinaire passe par cette entrée. Le menu du compte limité conserve les résultats, les offres et les paramètres.
 
-### Entraînement avec compte
+### Entraînement avec essai ou droit payé actif
 
 1. Retrouver son examen et sa progression.
 2. Choisir matière, thème et série préparée.
@@ -42,7 +43,7 @@ Le niveau de détail du bilan et les règles de sélection des prochaines série
 
 ### Positionnement et parcours personnalisé — cible à construire
 
-**Séquence retenue pour la conception :** essai public → résultat et explications visibles sans compte → création du compte pour conserver le résultat → souscription et confirmation de l'accès → test de positionnement fortement conseillé → objectif, priorités et planning proposés par la plateforme. Le test complet vient après l'abonnement ; le résultat de l'essai doit donc déjà apporter une valeur concrète au visiteur et montrer, avec prudence, ce qu'un diagnostic plus complet permettrait d'éclaircir. Les tarifs sont administrables, mais le paiement réel du nouveau parcours reste à vérifier. Un retour depuis une page de paiement ne suffit jamais à ouvrir un accès : la confirmation doit être vérifiée côté serveur.
+**Séquence retenue pour la conception :** choix de l'examen → inscription ou connexion → série découverte de 20 questions → résultat et explications → présentation des formules → essai gratuit sans carte ou souscription confirmée → tableau de bord initial → programme créé par l'élève ou proposé par la plateforme avec l'IA. Le résultat de la découverte doit apporter une valeur concrète sans prétendre établir un diagnostic certain. Les tarifs sont administrables, mais le paiement réel du nouveau parcours reste à vérifier. Un retour depuis une page de paiement ne suffit jamais à ouvrir un accès : la confirmation doit être vérifiée côté serveur.
 
 - Le mini-bilan de l'essai signale seulement des pistes provisoires, car quelques questions ne permettent pas d'établir une lacune certaine. Après la création du compte, conserver si possible ce résultat pour éviter de reposer inutilement les mêmes questions.
 - Pour Psychométriques, le test complet devra explorer le quantitatif et le verbal. Un format reprenable d'environ 25 à 35 questions est une hypothèse de départ à éprouver avec les banques et les élèves. AMIRNET et YAELNET auront chacun un positionnement adapté à leur examen ; leur couverture précise reste à définir.
@@ -86,8 +87,8 @@ La structure fonctionnelle proposée comporte cinq espaces :
 
 1. **Accueil public** : valeur de la plateforme, choix immédiat de l'examen, accès à la découverte.
 2. **Présentation par examen** : objectif, matières, méthode et entrée vers la série découverte correspondante.
-3. **Découverte** : série sans compte, résultat complet, puis proposition de sauvegarde.
-4. **Espace élève** : tableau de bord par examen, entraînement, séries en cours, bilans, erreurs et leçons.
+3. **Découverte** : inscription avant les 20 questions, résultat complet enregistré, puis présentation des packs.
+4. **Espace élève** : ouvert par l'essai actif ou le paiement confirmé ; tableau de bord par examen, entraînement, séries en cours, bilans, erreurs et leçons.
 5. **Administration** : audit des banques, import, publication, composition des séries découvertes et préparées, gestion des leçons.
 
 Les URLs et la navigation précise seront arrêtées après validation de cette structure. Il ne faut pas créer de pages de remplissage ou promettre des contenus encore absents.
@@ -343,9 +344,11 @@ Le fichier .env.example ne documente pas encore toutes les variables requises po
 
 ## Feuille de route
 
-### Découverte publique — lecteur ajouté le 25 novembre 2026
+### Découverte — présentation publique et lecteur dans le compte
 
-Les pages `/examens/{psychometriques,amirnet,yaelnet}/decouverte` utilisent une série fixe publiée par examen. La page administrateur `/account/admin/decouvertes` permet de définir des groupes de questions avec domaine, difficulté, thème facultatif et nombre voulu. Elle indique le stock publié disponible, tire les questions sans doublon, enregistre une série en brouillon avec sa répartition et présente les énoncés retenus pour relecture avant publication explicite. La découverte Psychométriques doit couvrir le verbal et le quantitatif ; les découvertes AMIRNET et YAELNET utilisent les questions de langue. Les nombres et niveaux précis restent choisis par l'administrateur, sans quota pédagogique imposé par le code. La sélection est tirée une fois pour le brouillon, puis reste fixe pour les visiteurs après publication ; ce n'est pas un nouveau tirage à chaque tentative. Les questions et leurs passages doivent déjà être publiés. Le lecteur actuel accepte quatre choix et exclut les figures, dont le rendu protégé reste à intégrer. Il enregistre une tentative anonyme avec jeton aléatoire conservé sous forme d'empreinte en base et cookie HTTP only, une copie des questions au démarrage, puis une réponse par question. Le résultat et les explications apparaissent seulement après la dernière réponse, avant toute inscription. Après authentification, `/account/decouverte` propose d'associer la tentative au compte. Le lecteur ne représente pas encore les simulations officielles, les deux modes d'entraînement, les réponses successives ou un suivi détaillé des erreurs.
+Les pages `/examens/{psychometriques,amirnet,yaelnet}/decouverte` utilisent une série fixe publiée par examen. La page administrateur `/account/admin/decouvertes` permet de définir des groupes de questions avec domaine, difficulté, thème facultatif et nombre voulu. Elle indique le stock publié disponible, tire les questions sans doublon, enregistre une série en brouillon avec sa répartition et présente les énoncés retenus pour relecture avant publication explicite. La découverte Psychométriques doit couvrir le verbal et le quantitatif ; les découvertes AMIRNET et YAELNET utilisent les questions de langue. La sélection est tirée une fois pour le brouillon, puis reste fixe pour les élèves après publication ; ce n'est pas un nouveau tirage à chaque tentative. Les questions et leurs passages doivent déjà être publiés. Depuis le changement local du 14 décembre 2026, la composition et la publication exigent exactement 20 questions. Le lecteur exige une session et rattache immédiatement la tentative au compte ; les anciennes tentatives anonymes peuvent être réclamées après connexion. Il accepte quatre choix et exclut les figures, dont le rendu protégé reste à intégrer. Le résultat et les explications apparaissent après la dernière réponse, avant toute offre payante. Le lecteur ne représente pas encore les simulations officielles, les deux modes d'entraînement, les réponses successives ou un suivi détaillé des erreurs.
+
+Depuis le déplacement du lecteur, la page publique montre la présentation et l'inscription ; après connexion, les questions, le bilan et le lien vers les formules restent sur les routes `/account/decouverte/[slug]` et `/account/abonnement`.
 
 Lors du rattachement au compte, `userId` est enregistré et `claimTokenHash` ainsi que `claimExpiresAt` sont effacés dans la même écriture, conformément aux contraintes `attempt_claim_owner_check` et `attempt_claim_pair_check`. Le cookie de réclamation est ensuite supprimé ; le bilan enregistré reste consultable dans l'espace compte.
 
@@ -362,8 +365,8 @@ La barre latérale de l'espace compte affiche une section Administration uniquem
 ### 1. Cadrer le contenu et l'expérience
 
 - [x] Fixer les trois examens du site et exclure l'Oulpan.
-- [x] Définir le chemin accueil → examen → découverte → bilan → compte.
-- [x] Choisir une série découverte fixe par examen et afficher le bilan avant inscription.
+- [x] Définir le chemin accueil → examen → inscription → découverte → bilan → essai ou abonnement → espace de préparation.
+- [x] Choisir une série découverte fixe de 20 questions par examen et afficher le bilan avant l'offre payante.
 - [x] Définir les deux modes et le principe des leçons facultatives ; l'accès aux leçons Psychométriques est ensuite réservé aux abonnés.
 - [x] Consigner l'inventaire déclaré des banques sans le présenter comme audité.
 - [ ] Rendre les banques de questions accessibles à l'import, après construction du parcours.
@@ -386,9 +389,8 @@ La barre latérale de l'espace compte affiche une section Administration uniquem
 ### 3. Construire la découverte et l'entraînement sans contenu réel
 
 - [x] Créer une première présentation distincte pour chacun des trois examens.
-- [ ] Construire le lecteur public sur des séries publiées, sans inventer de questions.
-- [ ] Afficher le bilan et les explications avant inscription.
-- [ ] Transmettre le contexte de la découverte au compte.
+- [x] Adapter le lecteur pour exiger l'inscription avant les 20 questions, sans inventer de questions (code local, parcours navigateur à vérifier).
+- [x] Enregistrer directement la découverte sur le compte et afficher le bilan avant l'offre payante (code local, parcours navigateur à vérifier).
 - [ ] Construire les séries préparées par examen, matière et thème.
 - [ ] Implémenter les modes apprentissage et conditions d'examen.
 - [ ] Enregistrer les tentatives, la reprise, les réponses et les bilans.
@@ -405,13 +407,14 @@ La barre latérale de l'espace compte affiche une section Administration uniquem
 
 ### 5. Décider le modèle commercial
 
-- [ ] Définir ce qui est gratuit sans compte et avec compte.
+- [x] Décider qu'un compte seul conserve la découverte sans ouvrir l'espace de préparation, et qu'un essai de 72 heures sans carte ouvre temporairement cet espace.
+- [ ] Définir les éventuelles autres limites gratuites.
 - [ ] Valider ou abandonner l'abonnement, les offres et les prix antérieurs.
 - [ ] Appliquer et vérifier les droits d'accès Psychométriques préparés dans Prisma ; définir puis implémenter séparément le paiement.
 
 ## Critère de lancement
 
-Un visiteur doit pouvoir découvrir chacun des trois examens sans compte, recevoir un bilan honnête, créer un compte et poursuivre un entraînement complet dans les deux modes. Les contenus publiés doivent avoir été relus, les séries doivent être reprenables, les erreurs consultables et les leçons disponibles selon le périmètre validé. Le paiement n'est un critère de lancement que si le modèle commercial est explicitement retenu.
+Un visiteur doit pouvoir choisir chacun des trois examens, créer un compte avant sa série découverte de 20 questions, recevoir un bilan honnête et conserver ce résultat. Après un essai actif ou un paiement confirmé, il accède à l'espace de préparation et peut poursuivre un entraînement complet dans les deux modes. Les contenus publiés doivent avoir été relus, les séries doivent être reprenables, les erreurs consultables et les leçons disponibles selon le périmètre validé.
 
 ### Import CSV unifié — ajout préparé le 22 novembre 2026
 

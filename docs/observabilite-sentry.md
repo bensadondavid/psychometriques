@@ -20,6 +20,12 @@ Après configuration, provoquer une erreur **de test sans données personnelles*
 
 À chaque nouveau parcours ou modification, identifier les erreurs qui remontent déjà automatiquement à Next.js et celles qui sont interceptées (`catch`, résultat d'échec, travail en arrière-plan). Capturer explicitement les échecs interceptés qui empêchent une fonction importante, une fois par incident. Utiliser un nom d'opération fixe et des attributs non personnels ; ne jamais joindre les réponses d'examen, import CSV, courriels, formulaires, jetons, requêtes complètes ou contenu IA. Les refus d'accès et erreurs de saisie attendus ne sont pas des incidents Sentry.
 
+Depuis le parcours découverte après inscription du 14 décembre 2026, les erreurs inattendues de création, de lecture et de réponse ne sont plus absorbées par le lecteur et remontent au suivi serveur existant. Les collisions de contrainte uniques lors d'un double clic sont des cas attendus. L'authentification côté navigateur conserve des `catch` qui affichent une erreur générique sans capture Sentry ; leur observabilité reste à traiter sans envoyer de données de compte.
+
+L'entrée `/account` du compte limité ne récupère pas les erreurs de lecture de la découverte ou de l'essai : une panne remonte à la frontière serveur existante. Un essai expiré et l'absence de droit sont des états métier attendus, sans capture Sentry.
+
+Le lecteur connecté `/account/decouverte/[slug]` et la liste des formules `/account/abonnement` laissent remonter les erreurs de base non récupérées au suivi serveur. Une formule absente ou non publiée, une session expirée et une série indisponible sont des états attendus. Le prix Stripe lu dans le détail d'une formule conserve sa capture explicite en cas d'échec ; le contenu du formulaire et les réponses de l'élève ne sont pas transmis.
+
 Documentation de référence : [installation manuelle Next.js](https://docs.sentry.io/platforms/javascript/guides/nextjs/manual-setup/) et [protection des données](https://docs.sentry.io/platforms/javascript/guides/nextjs/data-management/sensitive-data/).
 
 ## Séries d’exercices — 3 décembre 2026

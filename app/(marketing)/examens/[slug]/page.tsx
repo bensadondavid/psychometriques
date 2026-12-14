@@ -61,8 +61,8 @@ export default async function ExamPage({ params }: PageProps) {
             <p className="text-sm font-semibold text-muted-foreground">01</p>
             <h3 className="mt-3 font-serif text-2xl">Essayer</h3>
             <p className="mt-3 leading-7 text-muted-foreground">
-              Une courte série découverte sera accessible sans compte, avec
-              résultat et explications à la fin.
+              Créez un compte, puis répondez aux 20 questions de la série
+              découverte. Votre résultat et les explications seront conservés.
             </p>
           </li>
           <li className="border-t border-border pt-5">

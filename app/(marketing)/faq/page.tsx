@@ -20,7 +20,7 @@ const groups: Group[] = [
       },
       {
         q: "Puis-je préparer plusieurs examens depuis le même compte ?",
-        a: "Oui. Un même compte donne accès à l'espace personnel. Les règles d'accès aux futures séries et aux éventuelles offres restent à définir.",
+        a: "Oui. Un même compte conserve une découverte par examen. L'accès aux pages de préparation dépend d'un essai actif ou d'un droit payé pour le programme concerné.",
       },
       {
         q: "Une leçon est-elle déjà disponible ?",
@@ -34,7 +34,7 @@ const groups: Group[] = [
     items: [
       {
         q: "Comment s'organise une séance de travail ?",
-        a: "Le parcours prévu permet d'essayer une courte série sans compte, de voir le résultat et les explications, puis de créer un compte pour sauvegarder et continuer. Cette série découverte n'est pas encore disponible.",
+        a: "Choisissez un examen, créez un compte ou connectez-vous, puis répondez aux 20 questions de sa série découverte publiée. Votre résultat et les explications sont enregistrés avant le choix d'une formule ou d'un essai gratuit.",
       },
       {
         q: "Puis-je avancer à mon propre rythme ?",

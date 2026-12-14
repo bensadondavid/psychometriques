@@ -1,8 +1,8 @@
 import { ArrowLeft, Timer } from "lucide-react";
 import Link from "next/link";
-import { notFound, redirect } from "next/navigation";
+import { notFound } from "next/navigation";
 
-import { getCurrentSession } from "@/lib/auth/get-current-session";
+import { requirePreparationAccess } from "@/lib/auth/require-preparation-access";
 import { getAccessiblePrograms } from "@/lib/auth/has-program-access";
 
 export const metadata = { title: "Tests | Psychométriques" };
@@ -12,8 +12,7 @@ export default async function TestsPage({
 }: {
   searchParams: Promise<{ programme?: string | string[] }>;
 }) {
-  const session = await getCurrentSession();
-  if (!session) redirect("/sign-in");
+  const session = await requirePreparationAccess();
 
   const requestedSlug = (await searchParams).programme;
   const program = requestedSlug

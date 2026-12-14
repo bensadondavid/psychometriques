@@ -1,7 +1,6 @@
 import Link from "next/link";
-import { redirect } from "next/navigation";
 
-import { getCurrentSession } from "@/lib/auth/get-current-session";
+import { requirePreparationAccess } from "@/lib/auth/require-preparation-access";
 import { publicPrograms } from "@/lib/content/catalog";
 import { prisma } from "@/lib/database/prisma";
 
@@ -38,8 +37,7 @@ export default async function HomePage({
 }: {
   searchParams: Promise<{ erreur?: string }>;
 }) {
-  const session = await getCurrentSession();
-  if (!session) redirect("/sign-in");
+  const session = await requirePreparationAccess();
   const today = dateInIsrael();
   const day = new Date(`${today}T12:00:00Z`).getUTCDay();
   const weekStart = dayOffset(today, -(day === 0 ? 6 : day - 1));

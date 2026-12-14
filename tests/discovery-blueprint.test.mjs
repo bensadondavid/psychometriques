@@ -80,7 +80,7 @@ test("le tirage respecte chaque quota et ne reprend jamais la même question", (
   ];
   assert.deepEqual(
     drawDiscoveryQuestions(rows, pool, () => 0),
-    { ids: ["a", "b", "c"], shortageRow: null },
+    { ids: ["b", "c", "a"], shortageRow: null },
   );
   assert.deepEqual(
     drawDiscoveryQuestions([{ ...rows[0], count: 3 }], pool, () => 0),
@@ -125,7 +125,7 @@ test("un groupe large ne consomme pas les questions réservées à un thème", (
   assert.deepEqual(
     drawDiscoveryQuestions(rows, pool, () => 0),
     {
-      ids: ["common-question", "rare-question"],
+      ids: ["rare-question", "common-question"],
       shortageRow: null,
     },
   );

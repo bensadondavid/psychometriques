@@ -5,7 +5,7 @@ export function parseDiscoveryReturn(value: string | null) {
 }
 
 export function discoveryReturnUrl(slug: string) {
-  return `/account/decouverte?examen=${encodeURIComponent(slug)}`;
+  return `/account/decouverte/${encodeURIComponent(slug)}`;
 }
 
 export function discoveryAuthUrl(path: "/sign-in" | "/sign-up", slug: string) {

@@ -4,7 +4,9 @@ import * as Sentry from "@sentry/nextjs";
 import { Check, CreditCard } from "lucide-react";
 import Link from "next/link";
 
+import { OfferCard } from "@/components/billing/offer-card";
 import { getCurrentSession } from "@/lib/auth/get-current-session";
+import { getPublishedOfferCards } from "@/lib/billing/published-offers";
 import {
   isStripeCheckoutReady,
   readStripeCatalog,
@@ -18,7 +20,7 @@ import { parseSelectableOffer, selectableOffers } from "@/lib/offers/selection";
 import { startProgramTrial } from "./actions";
 
 type SubscriptionPageProps = {
-  searchParams: Promise<{ offer?: string | string[]; checkout?: string; trial?: string }>;
+  searchParams: Promise<{ offer?: string | string[]; checkout?: string; trial?: string; acces?: string }>;
 };
 
 export default async function SubscriptionPage({
@@ -38,6 +40,7 @@ export default async function SubscriptionPage({
   const seasonOffer = seasonEur && seasonIls ? seasonCandidate : null;
   const publishedOffer = monthlyOffer ?? seasonOffer;
   const configuredOffer = ready ? publishedOffer : null;
+  const cardsPromise = offerKey ? Promise.resolve([]) : getPublishedOfferCards(now);
   const sessionPromise = getCurrentSession();
   // Les montants affichés proviennent de Stripe et sont vérifiés à nouveau
   // lors de la création de Checkout. Les deux lectures peuvent être parallèles.
@@ -89,24 +92,28 @@ export default async function SubscriptionPage({
   const trialActive = isActiveTrial(trial, new Date());
 
   if (!offerKey) {
+    const cards = await cardsPromise;
     return (
       <main className="mx-auto w-full max-w-4xl px-4 py-10 sm:px-6 lg:px-8">
         <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#9b7a48]">
-          Abonnement
+          Offres et accès
         </p>
         <h1 className="mt-3 font-serif text-4xl text-primary sm:text-5xl">
           Choisissez votre préparation
         </h1>
+        {params.acces === "necessaire" && (
+          <p role="status" className="mt-6 border border-primary/30 bg-primary/5 p-4 text-sm">
+            Votre essai est terminé ou vous n’avez pas encore d’accès actif. Votre compte et votre résultat de découverte restent accessibles ; choisissez une formule pour ouvrir l’espace de préparation.
+          </p>
+        )}
         <p className="mt-4 max-w-2xl leading-7 text-muted-foreground">
-          Aucun pack n’a encore été sélectionné. Consultez les formules pour
-          poursuivre votre inscription.
+          {cards.length
+            ? "Choisissez une préparation mensuelle ou jusqu’au 31 juillet. L’essai gratuit de 72 heures, sans carte, peut être commencé depuis le détail d’une formule si vous y êtes éligible."
+            : "Aucune formule n’est publiée pour le moment. Vos résultats restent disponibles dans votre compte."}
         </p>
-        <Link
-          href="/tarifs"
-          className="mt-8 inline-flex h-11 items-center justify-center bg-primary px-6 text-sm font-semibold text-primary-foreground hover:bg-primary/90"
-        >
-          Voir les packs
-        </Link>
+        {cards.length > 0 && <div className="mt-8 grid gap-4 md:grid-cols-2">
+          {cards.map((card) => <OfferCard key={card.key} monthly={card.monthly} season={card.season} context="account" />)}
+        </div>}
         {customer && (
           <form action="/api/billing/portal" method="post" className="mt-5">
             <button className="text-sm text-primary underline">
@@ -129,12 +136,13 @@ export default async function SubscriptionPage({
 
   return (
     <main className="mx-auto w-full max-w-4xl px-4 py-10 sm:px-6 lg:px-8">
+      <Link href="/account/abonnement" className="text-sm text-primary underline underline-offset-4">Voir toutes les formules</Link>
       <header className="max-w-2xl">
         <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#9b7a48]">
           Votre choix
         </p>
         <h1 className="mt-3 font-serif text-4xl text-primary sm:text-5xl">
-          Votre pack a bien été conservé.
+          Votre formule
         </h1>
         <p className="mt-4 leading-7 text-muted-foreground">
           {trialActive
@@ -143,7 +151,7 @@ export default async function SubscriptionPage({
             ? "Choisissez la devise du paiement. Le montant exact sera confirmé sur Stripe Checkout."
             : publishedOffer
               ? "Vous pouvez commencer l’essai sans carte. Le paiement sera proposé quand Checkout sera activé."
-              : "Ce pack n’est pas encore publié. Consultez les offres disponibles."}
+              : "Cette formule n’est pas publiée. Consultez les offres disponibles dans votre compte."}
         </p>
       </header>
 
@@ -151,7 +159,7 @@ export default async function SubscriptionPage({
         <div className="flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between">
           <div>
             <p className="text-[0.62rem] font-semibold uppercase tracking-[0.2em] text-[#9b7a48]">
-              Pack sélectionné
+              Formule sélectionnée
             </p>
             <h2 className="mt-2 font-serif text-3xl text-primary">
               {offer.title}
@@ -175,12 +183,12 @@ export default async function SubscriptionPage({
         </div>
         {activeAccess && (
           <p className="mt-4 text-sm text-primary">
-            Un accès actif existe déjà pour cette préparation.
+            Un accès actif existe déjà pour cette préparation. <Link href="/account/programmes" className="underline">Ouvrir mes programmes</Link>
           </p>
         )}
         {trialActive && (
           <p className="mt-4 text-sm text-primary">
-            Essai gratuit pour {selectableOffers[trial!.offerKey as keyof typeof selectableOffers]?.title ?? "votre pack"} actif jusqu’au {new Intl.DateTimeFormat("fr-FR", {
+            Essai gratuit pour {selectableOffers[trial!.offerKey as keyof typeof selectableOffers]?.title ?? "votre préparation"} actif jusqu’au {new Intl.DateTimeFormat("fr-FR", {
               dateStyle: "long", timeStyle: "short", timeZone: "Asia/Jerusalem",
             }).format(trial!.endsAt)} (heure d’Israël). <Link href="/account/programmes" className="underline">Ouvrir mes programmes</Link>
           </p>
@@ -201,7 +209,7 @@ export default async function SubscriptionPage({
           <p className="mt-4 text-sm text-muted-foreground">Ce compte ne peut pas démarrer l’essai. Contactez l’assistance si nécessaire.</p>
         )}
         {(params.trial === "indisponible" || params.trial === "erreur") && (
-          <p className="mt-4 text-sm text-muted-foreground">L’essai n’a pas pu démarrer pour ce pack. Réessayez plus tard.</p>
+          <p className="mt-4 text-sm text-muted-foreground">L’essai n’a pas pu démarrer pour cette formule. Réessayez plus tard.</p>
         )}
         {!trial && !activeAccess && publishedOffer && session && (
           <form action={startProgramTrial} className="mt-6">

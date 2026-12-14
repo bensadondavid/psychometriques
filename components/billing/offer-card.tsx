@@ -1,7 +1,7 @@
 "use client";
 
-// Le choix mensuel ou saisonnier suit l'élève pendant l'authentification ;
-// le montant saisonnier est recalculé au moment du paiement.
+// Les mêmes formules servent sur la vitrine et dans le compte. Le montant
+// saisonnier est recalculé côté serveur au moment du paiement.
 import { useState } from "react";
 import Link from "next/link";
 
@@ -12,7 +12,11 @@ type SeasonPeriod = PublishedPeriod & { label: string };
 const money = (minor: number, currency: "EUR" | "ILS") =>
   new Intl.NumberFormat("fr-FR", { style: "currency", currency }).format(minor / 100);
 
-export function OfferCard({ monthly, season }: { monthly: PublishedPeriod; season: SeasonPeriod | null }) {
+export function OfferCard({ monthly, season, context = "public" }: {
+  monthly: PublishedPeriod;
+  season: SeasonPeriod | null;
+  context?: "public" | "account";
+}) {
   const [period, setPeriod] = useState<"month" | "season">("month");
   const seasonal = period === "season" && !!season;
   const selected = seasonal ? season : monthly;
@@ -42,9 +46,11 @@ export function OfferCard({ monthly, season }: { monthly: PublishedPeriod; seaso
         ))}
       </div>
       {seasonal && <p className="mt-3 text-xs leading-5 text-[#524344]">La période complète de 11 mois coûte 10 mensualités. Le montant affiché tient compte des jours restants et sera recalculé avant paiement.</p>}
-      <Link href={getAuthUrl("/sign-up", selected.key)}
+      <Link href={context === "account"
+        ? `/account/abonnement?offer=${encodeURIComponent(selected.key)}`
+        : getAuthUrl("/sign-up", selected.key)}
         className="mt-6 inline-flex min-h-11 items-center justify-center bg-[#45121d] px-4 py-2 text-sm font-semibold text-white">
-        Essayer 3 jours sans carte
+        {context === "account" ? "Choisir cette formule" : "Essayer 3 jours sans carte"}
       </Link>
     </article>
   );

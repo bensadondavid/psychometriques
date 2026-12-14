@@ -113,9 +113,11 @@ function SignUpForm() {
           Bienvenue
         </h1>
         <p className="mt-3 text-sm leading-6 text-[#766a5e]">
-          {selectedOffer
-            ? `Créez votre espace pour poursuivre avec ${selectedOffer.title}.`
-            : "Créez votre espace puis choisissez vos packs de préparation."}
+          {discoverySlug
+            ? "Créez votre compte pour commencer la série découverte de 20 questions. Votre résultat sera enregistré."
+            : selectedOffer
+              ? `Créez votre espace pour poursuivre avec ${selectedOffer.title}.`
+              : "Créez votre espace puis choisissez votre préparation."}
         </p>
       </div>
 

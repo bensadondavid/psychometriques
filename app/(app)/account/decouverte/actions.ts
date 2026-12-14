@@ -10,7 +10,7 @@ import { prisma } from "@/lib/database/prisma";
 export async function saveDiscovery(slug: string) {
   const session = await getCurrentSession();
   if (!session) redirect("/sign-in");
-  if (!getPublicProgram(slug)) redirect("/account/home");
+  if (!getPublicProgram(slug)) redirect("/account/decouverte");
   const attempt = await getOwnedDiscovery(slug);
   if (!attempt || attempt.status !== "COMPLETED") redirect("/account/decouverte?examen=" + slug);
   if (attempt.userId && attempt.userId !== session.user.id) redirect("/account/home");

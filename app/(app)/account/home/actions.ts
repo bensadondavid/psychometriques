@@ -3,19 +3,12 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 
-import { getCurrentSession } from "@/lib/auth/get-current-session";
+import { requirePreparationAccess } from "@/lib/auth/require-preparation-access";
 import { publicPrograms } from "@/lib/content/catalog";
 import { prisma } from "@/lib/database/prisma";
 
 async function currentUserId() {
-  const session = await getCurrentSession();
-  if (!session) redirect("/sign-in");
-  const user = await prisma.user.findUnique({
-    where: { id: session.user.id },
-    select: { id: true, banned: true },
-  });
-  if (!user || user.banned) redirect("/sign-in");
-  return user.id;
+  return (await requirePreparationAccess()).user.id;
 }
 
 function validDate(value: string) {

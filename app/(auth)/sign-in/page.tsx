@@ -145,9 +145,11 @@ function SignInForm() {
           Bon retour
         </h1>
         <p className="mt-4 text-sm leading-6 text-[#766a5e]">
-          {selectedOffer
-            ? `Connectez-vous pour poursuivre avec ${selectedOffer.title}.`
-            : "Retrouvez vos packs Psychométriques, AMIRNET et YAEL/YAELNET."}
+          {discoverySlug
+            ? "Connectez-vous pour commencer ou reprendre votre série découverte."
+            : selectedOffer
+              ? `Connectez-vous pour poursuivre avec ${selectedOffer.title}.`
+              : "Retrouvez vos préparations Psychométriques, AMIRNET et YAEL/YAELNET."}
         </p>
       </div>
 

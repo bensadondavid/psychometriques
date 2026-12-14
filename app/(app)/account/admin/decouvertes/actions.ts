@@ -46,6 +46,8 @@ export async function createDiscoveryDraft(formData: FormData) {
   const blueprint = parseDiscoveryBlueprintForm(formData);
   if (!blueprint || !isDiscoveryBlueprintForExam(slug, blueprint))
     fail("structure");
+  if (blueprint.reduce((total, row) => total + row.count, 0) !== 20)
+    fail("nombre");
   const program = await prisma.program.findUnique({
     where: { slug },
     select: { id: true, status: true },
@@ -190,7 +192,7 @@ export async function publishDiscovery(formData: FormData) {
     series.kind !== "DISCOVERY" ||
     series.status !== "DRAFT" ||
     series.program.status !== "PUBLISHED" ||
-    !series.questions.length ||
+    series.questions.length !== 20 ||
     series.questions.some(
       ({ question }) =>
         question.status !== "PUBLISHED" ||
@@ -200,7 +202,7 @@ export async function publishDiscovery(formData: FormData) {
         question.options.filter((option) => option.isCorrect).length !== 1,
     )
   )
-    fail("questions");
+    fail(series?.questions.length !== 20 ? "nombre" : "questions");
   const replacePublished = formData.get("replacePublished") === "yes";
   try {
     await prisma.$transaction(async (tx) => {
@@ -234,11 +236,15 @@ export async function publishDiscovery(formData: FormData) {
       });
       if (published.count !== 1) throw new Error("Discovery draft changed");
     });
-  } catch {
-    fail("deja-publie");
+  } catch (error) {
+    if (error instanceof Error &&
+        (error.message === "Published discovery already exists" || error.message === "Discovery draft changed"))
+      fail("deja-publie");
+    throw error;
   }
   revalidatePath(`/examens/${series.program.slug}`);
   revalidatePath(`/examens/${series.program.slug}/decouverte`);
+  revalidatePath(`/account/decouverte/${series.program.slug}`);
   redirect(`${destination}?publie=1`);
 }
 
@@ -260,6 +266,7 @@ export async function withdrawDiscovery(formData: FormData) {
   await prisma.exercise.update({ where: { id }, data: { status: "ARCHIVED" } });
   revalidatePath(`/examens/${series.program.slug}`);
   revalidatePath(`/examens/${series.program.slug}/decouverte`);
+  revalidatePath(`/account/decouverte/${series.program.slug}`);
   redirect(`${destination}?retire=1`);
 }
 

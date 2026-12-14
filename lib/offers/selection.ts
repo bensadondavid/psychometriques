@@ -4,8 +4,8 @@ export const baseOffers = {
   amirnet: { title: "AMIRNET" },
   psychometriques: { title: "Psychométriques" },
   yaelnet: { title: "YAELNET" },
-  langues: { title: "Pack langues" },
-  complet: { title: "Pack complet" },
+  langues: { title: "Préparation langues" },
+  complet: { title: "Préparation complète" },
 } as const;
 
 // Les clés historiques restent valides, même si leur brouillon était annuel.
@@ -18,17 +18,17 @@ export const selectableOffers = {
   "psychometriques-year": { title: "Psychométriques · annuel" },
   "yaelnet-month": { title: "YAELNET · mensuel" },
   "yaelnet-year": { title: "YAELNET · annuel" },
-  "langues-month": { title: "Pack langues · mensuel" },
-  "langues-year": { title: "Pack langues · annuel" },
-  "complet-month": { title: "Pack complet · mensuel" },
-  "complet-year": { title: "Pack complet · annuel" },
+  "langues-month": { title: "Préparation langues · mensuel" },
+  "langues-year": { title: "Préparation langues · annuel" },
+  "complet-month": { title: "Préparation complète · mensuel" },
+  "complet-year": { title: "Préparation complète · annuel" },
   // La nouvelle période fixe est un achat unique ; les clés -year restent
   // acceptées uniquement pour interpréter les abonnements historiques.
   "amirnet-season": { title: "AMIRNET · septembre–juillet" },
   "psychometriques-season": { title: "Psychométriques · septembre–juillet" },
   "yaelnet-season": { title: "YAELNET · septembre–juillet" },
-  "langues-season": { title: "Pack langues · septembre–juillet" },
-  "complet-season": { title: "Pack complet · septembre–juillet" },
+  "langues-season": { title: "Préparation langues · septembre–juillet" },
+  "complet-season": { title: "Préparation complète · septembre–juillet" },
 } as const;
 
 export type BaseOfferKey = keyof typeof baseOffers;
@@ -67,7 +67,7 @@ export function getPostAuthDestination(
 
   return offer
     ? `/account/abonnement?offer=${encodeURIComponent(offer)}`
-    : "/account/home";
+    : "/account";
 }
 
 export function getAuthUrl(

@@ -28,6 +28,6 @@ test("un instantané sans unique réponse correcte est refusé", () => {
 
 test("le retour après inscription accepte uniquement un examen connu", () => {
   assert.equal(parseDiscoveryReturn("amirnet"), "amirnet");
-  assert.equal(discoveryReturnUrl("amirnet"), "/account/decouverte?examen=amirnet");
+  assert.equal(discoveryReturnUrl("amirnet"), "/account/decouverte/amirnet");
   assert.equal(parseDiscoveryReturn("//example.com"), null);
 });
