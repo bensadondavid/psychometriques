@@ -16,21 +16,20 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 - Keep README.md synchronized with decisions. Mark proposals and unknowns clearly; do not present them as approved features.
 - The project owner acts as architect. Implement decisions already made, give a reasoned technical opinion, and surface product choices that genuinely remain open.
 - Inspect the working tree before editing and preserve unrelated or unfinished changes.
-- Comment each new handwritten source file and explain the purpose of non-obvious tables, relations and business rules in French. Keep comments accurate when behavior changes. For generated Prisma files, document the source schema instead of editing generated output.
-- Pour chaque nouveau fichier ou modification, vérifier si ses erreurs sont déjà captées par Sentry. Signaler explicitement les erreurs récupérées puis masquées dans les parcours critiques, sans envoyer réponses, courriels, formulaires, jetons ou contenu IA. Garder la configuration Sentry et sa documentation à jour ; ne pas multiplier les captures d'une même erreur.
+- Write new technical documentation and comments in English. Explain intent and constraints. Document generated Prisma changes in the schema.
+- Check Sentry coverage for changed critical paths. Report swallowed failures once without including answers, emails, forms, tokens or AI content. Keep the monitoring guide current.
 - Use pnpm and the existing project scripts. Do not add another package manager lockfile.
 
 ## Product
 
 - The site prepares Psychométriques, AMIRNET and YAELNET. Psychométriques is central, and all three must have a complete usable path at launch.
 - Oulpan is a separate project. Do not add it to this site's new navigation, content model or commercial offers.
-- The public path is accueil → examen → short presentation → fixed curated discovery series → result and explanations → optional account creation to save and continue.
-- Discovery is available without an account. Show the result and explanations before asking the visitor to register.
+- Follow README.md for the student journey. Require authentication before answering. Keep one saved discovery per exam and show results before offers.
 - Organize training by exam, subject and theme. Start with prepared series; free composition of a series is deferred.
 - Provide learning mode with immediate explanations and exam mode with a timer and explanations at the end. Preserve interrupted attempts and make errors reviewable.
-- Psychométriques lessons require an active Psychométriques subscription, except for a current, unbanned admin, who may access all lessons including drafts. They can be suggested after difficulties and are not required before exercises. Access rules for lessons in the other exams remain undecided. The owner is creating lesson content in parallel; do not invent it.
-- The question banks currently live in another ChatGPT project and have not yet been audited in this repository. Do not infer their counts, quality, completeness or publication state.
-- The Psychométriques lesson access condition is decided. Stripe Checkout is the selected payment provider; free limits, prices and packaging remain undecided. Do not revive old prices or imply checkout is active.
+- Check program entitlements for lessons, including active trials and paid rights. Preserve active administrator access to drafts. Do not invent lesson content.
+- Confirm publication and editorial status in the intended database. Never infer readiness from an import or from historical counts.
+- Stripe Checkout and webhook routes exist. Verify configuration, published offers and test delivery before assuming payments are enabled.
 
 ## Content and data
 
@@ -41,15 +40,14 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 - Do not equate structural CSV validation with editorial, language or pedagogical review.
 - Apply RTL direction to Hebrew content blocks, not the whole French interface.
 - Date and cite official exam information that can change.
-- Never rewrite or delete a migration that may have been applied. Before a schema change, verify the target database and migration state. Follow the Prisma migration and client generation workflow if Prisma remains in use.
+- Never rewrite or delete a migration that may have been applied. Before a schema change, verify the target database and migration state. Follow the Prisma migration and client generation workflow for schema changes.
 
 ## Architecture
 
-- The stack and route structure are under review. Avoid broad moves or provider changes until the target architecture and the reusable parts of the current code are established.
-- The current model requiring every exercise to belong to a lesson does not fit autonomous discovery and training series; redesign that relationship before building the learner flow.
+- Preserve the current stack and independent discovery and training series unless a change is explicitly agreed.
 - Keep authentication and authorization checks server-side at every protected read and mutation. Technical roles and paid access remain separate concepts.
-- Do not grant access from a payment redirect. If payments are later implemented, verify provider confirmations and make webhooks idempotent.
-- If implementing in the existing Next.js application, follow the installed Next.js documentation and preserve one root layout. Prefer server reads and restrict client code to interactive boundaries.
+- Do not grant access from a payment redirect. Verify provider confirmations and make webhooks idempotent.
+- Follow the installed Next.js documentation and preserve one root layout. Prefer server reads and restrict client code to interactive boundaries.
 
 ## Verification
 
