@@ -19,6 +19,14 @@ Product decisions confirmed on 22 December 2026. These are target behaviors. See
 - After an incorrect answer, show the correction first. Let the student request further explanation in a chat about that question. Preserve delayed correction in timed mode.
 - Lead the dashboard with a start action for the next session. Then show the weekly plan, priority difficulties, progress by skill, mistakes to review, exam countdown and study history.
 
+### Guided planning horizon (approved)
+
+Show the strategy through the exam date, including milestones and practice exams. Schedule the next seven days in detail and update upcoming sessions as new results arrive. The planning horizon is independent of the choice of algorithm or AI provider.
+
+### Proposed onboarding change (pending validation)
+
+Offer five public practice questions without saving answers or a score. After registration, use a separate, resumable placement test to propose a first plan immediately. Keep diagnostic evidence separate from regular training and label unassessed skills explicitly. The test length and coverage per exam are still open. The current signed-in discovery flow remains in place until implementation.
+
 ### Implementation notes at 5753fef
 
 The [dashboard actions](app/%28app%29/account/home/actions.ts) manage a manual goal and calendar. [Exercise recommendations](lib/training/personalized.ts) use training progress to suggest one next activity. The [selector](lib/training/selection.ts) assembles questions within a chapter. These are separate flows. Discovery results are stored separately from training evidence.
