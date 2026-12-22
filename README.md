@@ -11,6 +11,20 @@ French-language exam preparation for students in Israel. Psychométriques is the
 
 **Launch status is unverified.** Code in Git does not establish which content is published, which migrations ran or which providers are live. See the [release review](docs/release-review.md) for evidence and outstanding checks.
 
+## Study planning and feedback
+
+Product decisions confirmed on 22 December 2026. These are target behaviors. See the implementation notes below before assuming they are available.
+
+- Students can build their own schedule or choose the recommended guided mode. Guided planning uses successes and mistakes to organize future sessions. The choice of a rules-based, AI-assisted or hybrid planner remains open.
+- After an incorrect answer, show the correction first. Let the student request further explanation in a chat about that question. Preserve delayed correction in timed mode.
+- Lead the dashboard with a start action for the next session. Then show the weekly plan, priority difficulties, progress by skill, mistakes to review, exam countdown and study history.
+
+### Implementation notes at 5753fef
+
+The [dashboard actions](app/%28app%29/account/home/actions.ts) manage a manual goal and calendar. [Exercise recommendations](lib/training/personalized.ts) use training progress to suggest one next activity. The [selector](lib/training/selection.ts) assembles questions within a chapter. These are separate flows. Discovery results are stored separately from training evidence.
+
+The [schema](prisma/schema.prisma) includes per-program revision preferences, versioned plans and planned sessions. The dashboard still uses one StudyGoal per user and StudySession entries. WITH_CONSTRAINTS does not by itself implement manual scheduling. The [AI context builder](lib/training/ai-context.ts) requires a completed attempt. It does not provide interactive chat after an individual correction.
+
 ## Run locally
 
 Use Node.js 22.23.2 and pnpm 12.29.0 for the baseline. Keep the lockfile and `pnpm-workspace.yaml` together. Review new build permissions before approving them.
