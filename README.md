@@ -2,7 +2,7 @@
 
 French-language exam preparation for students in Israel. Psychométriques is the primary exam. AMIRNET and YAELNET are also in the launch scope. Oulpan is a separate product.
 
-## Student journey
+## Current student journey at 5753fef
 
 1. Choose an exam at `/examens`. Its public page explains the discovery series. Sign in or register before answering.
 2. Complete one saved discovery attempt per exam at `/account/decouverte/[slug]`. The result and explanations come before the subscription offer.
@@ -23,9 +23,19 @@ Product decisions confirmed on 22 December 2026. These are target behaviors. See
 
 Show the strategy through the exam date, including milestones and practice exams. Schedule the next seven days in detail and update upcoming sessions as new results arrive. The planning horizon is independent of the choice of algorithm or AI provider.
 
-### Proposed onboarding change (pending validation)
+### Approved onboarding target · 22 December 2026
 
-Offer five public practice questions without saving answers or a score. After registration, use a separate, resumable placement test to propose a first plan immediately. Keep diagnostic evidence separate from regular training and label unassessed skills explicitly. The test length and coverage per exam are still open. The current signed-in discovery flow remains in place until implementation.
+1. Offer an optional public demo of five hand-picked, progressively harder questions per exam. Aim for 3–5 minutes. Show an immediate worked solution after each answer. Serve static content without a database call, timer, account, AI chat or persisted answers or scores. Allow direct registration.
+2. After registration, collect the exam goal and availability. Save placement progress and allow resuming. Start with 40 questions for Psychométriques (20 quantitative and 20 verbal, estimated 40–50 minutes) and 24 each for AMIRNET and YAELNET (20–30 minutes). Preserve complete passage groups. Validate timings and coverage with students.
+3. Offer an optional confidence choice for each response (sure, hesitant, guessing). Keep missing confidence distinct from guessing. Use it as supporting evidence.
+4. Show corrections, provisional strengths, priorities, unassessed areas and an immediately actionable plan. Keep placement separate from training history. Do not claim an official score or infer writing performance from multiple-choice items. Refine priorities during training.
+5. Show the overall strategy and detailed first week before trial activation. Let the student choose guided or manual planning. Start the 72-hour trial only on explicit activation.
+
+**Open decision** — Allow deferring placement with a warning about reduced personalization, a generic starting plan and a way to take the test later. Only the demo skip is confirmed.
+
+### Delivery order
+
+Audit the content inventory and existing reports, identify redundant code and data models, agree on the target learning architecture and review cleanup before implementation. Then deliver the demo, placement, report and plan, dashboard, contextual chat and release checks. Preserve existing student histories.
 
 ### Implementation notes at 5753fef
 
