@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { EB_Garamond, Geist_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import { Toaster } from "@/components/ui/sonner";
 import { AnalyticsConsentManager } from "@/components/analytics/analytics-consent";
+import { Analytics } from "@vercel/analytics/next"
+import { SpeedInsights } from "@vercel/speed-insights/next"
 import "./globals.css";
 
 const plusJakarta = Plus_Jakarta_Sans({
@@ -45,6 +47,8 @@ export default function RootLayout({
         <AnalyticsConsentManager />
         {children}
         <Toaster position="top-center" />
+        <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );
