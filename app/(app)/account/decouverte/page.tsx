@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getCurrentSession } from "@/lib/auth/get-current-session";
+import { QuestionStatement } from "@/components/questions/question-statement";
 import { getPublicProgram } from "@/lib/content/catalog";
 import { publicPrograms } from "@/lib/content/catalog";
 import { getOwnedDiscovery } from "@/lib/discovery/attempt";
@@ -47,7 +48,7 @@ export default async function SaveDiscoveryPage({ searchParams }: {
   const corrections = result?.questions.map((question) => ({
     position: question.position, snapshot: parseDiscoverySnapshot(question.snapshot), answer: question.answer,
   })) ?? [];
-  return <main className="mx-auto max-w-2xl px-6 py-12">
+  return <main className="mx-auto max-w-2xl px-4 py-12 sm:px-6">
     <h1 className="font-serif text-4xl text-primary">Votre découverte {program.name}</h1>
     {!result ? <p className="mt-6 leading-7">Aucun résultat terminé pour cet examen. <Link className="text-primary underline" href={`/account/decouverte/${program.slug}`}>Commencer ou reprendre la découverte</Link>.</p> :
       <section className="mt-7 border border-border bg-card p-6">
@@ -59,13 +60,13 @@ export default async function SaveDiscoveryPage({ searchParams }: {
       <ol className="mt-4 space-y-4">{corrections.map(({ position, snapshot, answer }) => {
         if (!snapshot) return null;
         const selectedId = (answer?.value as { optionId?: string } | null)?.optionId;
-        return <li key={position} className="border border-border bg-card p-5">
+        return <li key={position} className="border border-border bg-card px-3 py-5 sm:px-5">
           <p className="text-sm text-muted-foreground">Question {position} · {snapshot.chapter}</p>
-          <p className="mt-3 whitespace-pre-wrap font-medium" lang={snapshot.language} dir={snapshot.language.startsWith("he") ? "rtl" : undefined}>{snapshot.statement}</p>
+          <QuestionStatement statement={snapshot.statement} language={snapshot.language} className="mt-3 whitespace-pre-wrap font-medium" />
           {snapshot.passage && <p className="mt-3 whitespace-pre-wrap border-s-4 border-primary/30 ps-4" lang={snapshot.passage.language} dir={snapshot.passage.language.startsWith("he") ? "rtl" : undefined}>{snapshot.passage.title}\n{snapshot.passage.text}</p>}
           <p className="mt-3">Votre réponse : {snapshot.options.find((option) => option.id === selectedId)?.text ?? "Aucune"} {answer?.isCorrect ? "✓" : "✗"}</p>
           {!answer?.isCorrect && <p className="mt-2">Bonne réponse : {snapshot.options.find((option) => option.isCorrect)?.text}</p>}
-          <p className="mt-4 whitespace-pre-wrap border-t border-border pt-4 leading-7" lang={snapshot.language} dir={snapshot.language.startsWith("he") ? "rtl" : undefined}>{snapshot.explanation}</p>
+          <p className="wrap-anywhere mt-4 whitespace-pre-wrap border-t border-border pt-4 leading-7" lang={snapshot.language} dir={snapshot.language.startsWith("he") ? "rtl" : undefined}>{snapshot.explanation}</p>
         </li>;
       })}</ol>
     </section>}

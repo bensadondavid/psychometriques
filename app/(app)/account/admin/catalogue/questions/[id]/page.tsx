@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
+import { QuestionStatement } from "@/components/questions/question-statement";
 import { notFound } from "next/navigation";
 
 import { canPublishQuestion, canReviewQuestion } from "@/lib/admin/catalogue-publication";
@@ -53,14 +54,14 @@ export default async function QuestionCatalogDetail({
     <p className="mt-3 text-sm text-muted-foreground">{program?.name ?? "Examen"} · {question.chapter.name} · {question.subTheme} · difficulté {question.difficulty} · version {question.version}</p>
     <p className="mt-1 text-xs text-muted-foreground">Fichier : {question.sourceFile ?? "non renseigné"} · statut source : {question.sourceStatus}</p>
     {result && MESSAGES[result] && <p role="status" className="mt-6 border-l-4 border-primary bg-muted px-4 py-3 text-sm">{MESSAGES[result]}</p>}
-    <section className="mt-7 border border-border bg-card p-6">
+    <section className="mt-7 border border-border bg-card px-3 py-6 sm:px-6">
       <h2 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Énoncé</h2>
-      <p dir={direction} className="mt-3 whitespace-pre-wrap text-lg leading-8">{question.statement}</p>
-      {question.imagePath && <div className="mt-5"><p className="text-xs text-muted-foreground">Figure : {question.imagePath}</p>{image ? <Image src={image} alt={question.imageAlt ?? "Figure de la question"} width={640} height={400} unoptimized className="mt-2 max-h-80 max-w-full border border-border bg-white p-3 object-contain" /> : <p className="mt-2 text-sm font-semibold text-destructive">Figure absente de la base : publication bloquée.</p>}</div>}
+      <QuestionStatement statement={question.statement} language={question.language} className="mt-3 whitespace-pre-wrap text-lg leading-8" />
+      {question.imagePath && <div className="mt-5"><p className="text-xs wrap-anywhere text-muted-foreground">Figure : {question.imagePath}</p>{image ? <Image src={image} alt={question.imageAlt ?? "Figure de la question"} width={640} height={400} unoptimized className="mt-2 h-auto max-h-80 max-w-full border border-border bg-white object-contain sm:p-3" /> : <p className="mt-2 text-sm font-semibold text-destructive">Figure absente de la base : publication bloquée.</p>}</div>}
       <h2 className="mt-7 text-xs font-semibold uppercase tracking-wider text-muted-foreground">Choix et correction</h2>
       <ol dir={direction} className="mt-3 space-y-2">{question.options.map((option) => <li key={option.id} className={`border px-4 py-3 text-sm ${option.isCorrect ? "border-emerald-500 bg-emerald-50 text-emerald-950 dark:bg-emerald-950 dark:text-emerald-100" : "border-border"}`}>{option.position}. {option.text}{option.isCorrect && <span className="ml-2 font-semibold">✓ Réponse correcte</span>}</li>)}</ol>
       <h2 className="mt-7 text-xs font-semibold uppercase tracking-wider text-muted-foreground">Explication</h2>
-      <p dir={direction} className="mt-3 whitespace-pre-wrap text-sm leading-7">{question.explanation}</p>
+      <p dir={direction} className="wrap-anywhere mt-3 whitespace-pre-wrap text-sm leading-7">{question.explanation}</p>
     </section>
     {question.passage && <section className="mt-5 border border-border bg-card p-6"><div className="flex flex-wrap items-center gap-2"><h2 className="font-serif text-xl">Texte lié : {question.passage.title}</h2><span className="text-xs text-muted-foreground">{question.passage.status}</span></div><p dir={direction} className="mt-3 whitespace-pre-wrap text-sm leading-7">{question.passage.text}</p><Link href={`/account/admin/catalogue/passages/${question.passage.id}`} className="mt-4 inline-block text-sm font-semibold text-primary underline">Ouvrir la fiche du texte</Link></section>}
     <section className="mt-7 border border-border bg-card p-6"><h2 className="font-serif text-2xl text-primary">Publication</h2><p className="mt-2 text-sm text-muted-foreground">Vérifiez l’énoncé, les quatre choix, la correction, le texte et la figure avant de marquer cette version comme relue.</p>

@@ -9,6 +9,7 @@ import { getOwnedExerciseAttempt } from "@/lib/training/attempt";
 import { publicTrainingQuestion } from "@/lib/training/snapshot";
 import { recommendNextExercise } from "@/lib/training/personalized";
 import { AnswerForm } from "@/components/training/answer-form";
+import { QuestionStatement } from "@/components/questions/question-statement";
 import { ExamTimer } from "@/components/training/exam-timer";
 import {
   finishExerciseAction,
@@ -253,7 +254,7 @@ export default async function ExerciseAttemptPage({
         ))}
       </nav>
 
-      <section className="border border-border bg-card p-6">
+      <section className="border border-border bg-card px-3 py-6 sm:px-6">
         <p className="text-sm text-muted-foreground">
           Question {item.position} / {attempt.questions.length} ·{" "}
           {question.chapter}
@@ -273,17 +274,20 @@ export default async function ExerciseAttemptPage({
           // SVG figé dans la tentative : pas de ressource distante à optimiser.
           // eslint-disable-next-line @next/next/no-img-element
           <img
-            className="mt-5 max-h-80 max-w-full"
+            className="mt-5 h-auto max-h-80 max-w-full rounded-md bg-white object-contain"
             src={`data:image/svg+xml,${encodeURIComponent(question.figure.svg)}`}
             alt={question.figure.alt}
           />
         )}
-        <div
-          className="prose mt-5 max-w-none"
-          dir={question.language === "he" ? "rtl" : undefined}
+        <QuestionStatement
+          statement={question.statement}
+          language={question.language}
+          className="mt-5"
         >
-          <ReactMarkdown>{question.statement}</ReactMarkdown>
-        </div>
+          <div className="prose mt-5 max-w-none" lang={question.language} dir={question.language.startsWith("he") ? "rtl" : undefined}>
+            <ReactMarkdown>{question.statement}</ReactMarkdown>
+          </div>
+        </QuestionStatement>
         {!first && !completed && !expired && (
           <>
             {attempt.mode === "LEARNING" && item.parsed.hints.length > 0 && (
@@ -354,7 +358,7 @@ export default async function ExerciseAttemptPage({
               Bonne réponse :{" "}
               {item.parsed.options.find((option) => option.isCorrect)?.text}
             </p>
-            <div className="prose mt-2 max-w-none">
+            <div className="wrap-anywhere prose mt-2 max-w-none">
               <ReactMarkdown>{item.parsed.explanation}</ReactMarkdown>
             </div>
           </div>
