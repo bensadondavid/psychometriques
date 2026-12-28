@@ -105,3 +105,59 @@ export function selectTrainingQuestions(
   take(null, count);
   return selected;
 }
+
+type CandidateCursor = { id: string; passageId: string | null };
+type CandidatePage = {
+  where: {
+    id: { notIn: string[]; gt?: string };
+    passageId?: null;
+    OR?: [{ passageId: { gt: string } }, { passageId: null }];
+  };
+  orderBy: [{ passageId: "asc" }, { id: "asc" }];
+  take: number;
+};
+
+/** Keep passage siblings adjacent before limiting the result. With random
+ * question IDs, a page ordered by ID alone can contain no complete passage.
+ */
+export async function loadCandidateWindow<T extends { id: string }>(
+  fetchPage: (page: CandidatePage) => Promise<T[]>,
+  previousQuestionIds: ReadonlySet<string>,
+  cursor: CandidateCursor | undefined,
+  limit: number,
+  desired: number,
+) {
+  const candidates: T[] = [];
+  async function append(excluded: string[], after?: CandidateCursor) {
+    const where: CandidatePage["where"] = { id: { notIn: excluded } };
+    // PostgreSQL sorts nulls last in ascending order. Advance past the
+    // whole previous text or past a standalone question within the nulls.
+    // A Prisma cursor on an excluded row can discard the entire first page.
+    if (after?.passageId != null) {
+      where.OR = [{ passageId: { gt: after.passageId } }, { passageId: null }];
+    } else if (after) {
+      where.passageId = null;
+      where.id.gt = after.id;
+    }
+    const page = await fetchPage({
+      where,
+      orderBy: [{ passageId: "asc" }, { id: "asc" }],
+      take: limit - candidates.length,
+    });
+    candidates.push(...page);
+  }
+
+  await append([...previousQuestionIds], cursor);
+  if (cursor && candidates.length < limit) {
+    // Wrap from the start without re-reading the end of the window.
+    await append([...previousQuestionIds, ...candidates.map((q) => q.id)]);
+  }
+  if (
+    candidates.length < desired &&
+    candidates.length < limit &&
+    previousQuestionIds.size
+  ) {
+    await append(candidates.map((q) => q.id));
+  }
+  return candidates;
+}

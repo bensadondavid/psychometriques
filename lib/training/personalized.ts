@@ -3,7 +3,7 @@
 import { prisma } from "@/lib/database/prisma";
 import { getProgramAuthorization } from "@/lib/auth/has-program-access";
 import { loadReadyQuestions } from "./catalog";
-import { selectTrainingQuestions } from "./selection";
+import { loadCandidateWindow, selectTrainingQuestions } from "./selection";
 
 export const trainingRules = {
   desiredQuestions: 20,
@@ -129,7 +129,7 @@ export async function startChapterExercise(
   // L'historique et la fenêtre de candidats restent bornés pour Neon.
   const recent = await prisma.trainingAttemptQuestion.findMany({
     where: { chapterId, attempt: { userId, kind: "EXERCISE" } },
-    orderBy: { attempt: { startedAt: "desc" } },
+    orderBy: [{ attempt: { startedAt: "desc" } }, { position: "asc" }],
     take: trainingRules.recentHistoryLimit,
     select: {
       questionId: true,
@@ -150,7 +150,13 @@ export async function startChapterExercise(
       .filter((item) => item.answers[0]?.isCorrect === false)
       .map((item) => item.questionId),
   );
-  const cursorId = recent[0]?.questionId;
+  // Read the passage ID for the restart point only.
+  const cursor = recent[0]
+    ? await prisma.question.findUnique({
+        where: { id: recent[0].questionId },
+        select: { id: true, passageId: true },
+      })
+    : null;
   const where = {
     chapterId,
     status: "PUBLISHED" as const,
@@ -167,46 +173,18 @@ export async function startChapterExercise(
       select: { competencyId: true },
     },
   } as const;
-  const first = await prisma.question.findMany({
-    where: {
-      ...where,
-      id: {
-        ...(cursorId ? { gt: cursorId } : {}),
-        notIn: [...previousQuestionIds],
-      },
-    },
-    orderBy: { id: "asc" },
-    take: trainingRules.candidateLimit,
-    select,
-  });
-  const remaining = trainingRules.candidateLimit - first.length;
-  const wrap =
-    cursorId && remaining > 0
-      ? await prisma.question.findMany({
-          where: {
-            ...where,
-            id: { lte: cursorId, notIn: [...previousQuestionIds] },
-          },
-          orderBy: { id: "asc" },
-          take: remaining,
-          select,
-        })
-      : [];
-  // Si le stock inédit est trop court, on autorise les anciennes questions.
-  const freshCandidates = [...first, ...wrap];
-  const fallback =
-    freshCandidates.length < trainingRules.desiredQuestions
-      ? await prisma.question.findMany({
-          where: {
-            ...where,
-            id: { notIn: freshCandidates.map((item) => item.id) },
-          },
-          orderBy: { id: "asc" },
-          take: trainingRules.candidateLimit - freshCandidates.length,
-          select,
-        })
-      : [];
-  const candidates = [...freshCandidates, ...fallback];
+  const candidates = await loadCandidateWindow(
+    (page) =>
+      prisma.question.findMany({
+        ...page,
+        where: { ...where, AND: page.where },
+        select,
+      }),
+    previousQuestionIds,
+    cursor ?? undefined,
+    trainingRules.candidateLimit,
+    trainingRules.desiredQuestions,
+  );
   if (!candidates.length) return null;
 
   // Un bord de fenêtre peut couper un groupe de questions liées à un texte.
