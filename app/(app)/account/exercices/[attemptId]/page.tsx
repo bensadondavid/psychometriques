@@ -46,6 +46,13 @@ export default async function ExerciseAttemptPage({
         : 0;
   const item = attempt.questions[currentIndex];
   const question = publicTrainingQuestion(item.parsed);
+  // Isolate Hebrew punctuation from the French label and grading suffix.
+  const renderAnswer = (text: string | undefined) =>
+    question.language.startsWith("he") && text ? (
+      <bdi lang={question.language} dir="rtl">{text}</bdi>
+    ) : (
+      text
+    );
   const first = item.answers.find((answer) => answer.number === 1);
   const second = item.answers.find((answer) => answer.number === 2);
   const reveal = completed || (attempt.mode === "LEARNING" && !!first);
@@ -262,7 +269,8 @@ export default async function ExerciseAttemptPage({
         {question.passage && (
           <div
             className="mt-5 border-l-2 border-primary pl-4"
-            dir={question.passage.language === "he" ? "rtl" : undefined}
+            lang={question.passage.language}
+            dir={question.passage.language.startsWith("he") ? "rtl" : undefined}
           >
             {question.passage.title && (
               <h2 className="font-semibold">{question.passage.title}</h2>
@@ -329,6 +337,7 @@ export default async function ExerciseAttemptPage({
               questionId={item.id}
               position={item.position}
               number={1}
+              language={question.language}
               options={question.options}
             />
           </>
@@ -336,18 +345,18 @@ export default async function ExerciseAttemptPage({
         {first && (
           <p className="mt-5 text-sm">
             Réponse initiale :{" "}
-            {question.options.find((option) => option.id === firstOptionId)
-              ?.text ?? "Réponse enregistrée"}
+            {renderAnswer(
+              question.options.find((option) => option.id === firstOptionId)?.text,
+            ) ?? "Réponse enregistrée"}
             {reveal && ` — ${first.isCorrect ? "correcte" : "incorrecte"}`}
           </p>
         )}
         {second && (
           <p className="mt-2 text-sm">
             Deuxième essai :{" "}
-            {
-              question.options.find((option) => option.id === secondOptionId)
-                ?.text
-            }{" "}
+            {renderAnswer(
+              question.options.find((option) => option.id === secondOptionId)?.text,
+            )}{" "}
             — {second.isCorrect ? "correct" : "incorrect"}
           </p>
         )}
@@ -356,7 +365,9 @@ export default async function ExerciseAttemptPage({
             <h3 className="font-semibold">Correction</h3>
             <p className="mt-2">
               Bonne réponse :{" "}
-              {item.parsed.options.find((option) => option.isCorrect)?.text}
+              {renderAnswer(
+                item.parsed.options.find((option) => option.isCorrect)?.text,
+              )}
             </p>
             <div className="wrap-anywhere prose mt-2 max-w-none">
               <ReactMarkdown>{item.parsed.explanation}</ReactMarkdown>
@@ -373,6 +384,7 @@ export default async function ExerciseAttemptPage({
               questionId={item.id}
               position={item.position}
               number={2}
+              language={question.language}
               options={question.options}
             />
           )}

@@ -10,6 +10,7 @@ type Props = {
   questionId: string;
   position: number;
   number: number;
+  language: string;
   options: { id: string; text: string }[];
 };
 
@@ -18,8 +19,10 @@ export function AnswerForm({
   questionId,
   position,
   number,
+  language,
   options,
 }: Props) {
+  const hebrew = language.startsWith("he");
   const startedAt = useRef<number | null>(null);
   useEffect(() => {
     startedAt.current = Date.now();
@@ -56,7 +59,13 @@ export function AnswerForm({
           className="flex gap-3 border border-border bg-card p-4 text-sm"
         >
           <input type="radio" name="optionId" value={option.id} required />
-          <span>{option.text}</span>
+          <span
+            lang={language}
+            dir={hebrew ? "rtl" : undefined}
+            className={hebrew ? "min-w-0 flex-1 text-right" : undefined}
+          >
+            {option.text}
+          </span>
         </label>
       ))}
       <button className="bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground">
