@@ -1,0 +1,3344 @@
+.exam-home {
+  --paper: #fffaf1;
+  --sheet: #fffaf1;
+  --wine: #64162b;
+  --deep: #521829;
+  --text: #443636;
+  --etch: #a2723c;
+  --copper: #80552d;
+  --accent: #f0ce94;
+  --rule: #d9c6af;
+  --serif: var(--font-serif), Georgia, serif;
+  --sans: var(--font-sans), "Segoe UI", Arial, sans-serif;
+}
+:where(.exam-home) * {
+  box-sizing: border-box;
+}
+:where(.exam-home) [hidden] {
+  display: none !important;
+}
+.exam-home {
+  background: var(--paper);
+  color: var(--deep);
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+.exam-home,
+:where(.exam-home) h1,
+:where(.exam-home) h2,
+:where(.exam-home) h3,
+:where(.exam-home) p,
+:where(.exam-home) fieldset,
+:where(.exam-home) legend,
+:where(.exam-home) button,
+:where(.exam-home) ol,
+:where(.exam-home) figure {
+  margin: 0;
+  padding: 0;
+}
+.exam-home {
+  font: 460 16px/1.7 var(--sans);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+:where(.exam-home) button,
+:where(.exam-home) a {
+  font: 620 14px/1.45 var(--sans);
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    color 0.2s,
+    background 0.2s,
+    box-shadow 0.2s,
+    transform 0.2s;
+}
+:where(.exam-home) button,
+:where(.exam-home) fieldset {
+  border: 0;
+  background: none;
+  min-inline-size: 0;
+}
+:where(.exam-home) button:focus-visible,
+:where(.exam-home) a:focus-visible,
+:where(.exam-home) input:focus-visible + span {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+:where(.exam-home) input:focus-visible + span,
+:where(.exam-home) .solid:focus-visible {
+  outline-color: var(--etch);
+}
+:where(.exam-home) .wine input:focus-visible + span,
+:where(.exam-home) .wine .solid:focus-visible {
+  outline-color: var(--accent);
+}
+:where(.exam-home) h1,
+:where(.exam-home) h2,
+:where(.exam-home) h3 {
+  font: 500 clamp(43px, 4.05vw, 62px)/1.04 var(--serif);
+  letter-spacing: -0.044em;
+  text-wrap: balance;
+}
+:where(.exam-home) h3 {
+  font-size: 32px;
+  letter-spacing: -0.025em;
+}
+:where(.exam-home) em {
+  font-weight: 450;
+}
+:where(.exam-home) ol {
+  list-style: none;
+}
+:where(.exam-home) .sr,
+:where(.exam-home) .sprite,
+:where(.exam-home) label input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+}
+:where(.exam-home) .frame {
+  width: 86%;
+  max-width: 1152px;
+  margin-inline: auto;
+}
+:where(.exam-home) .over {
+  font: 700 11px/1.55 var(--sans);
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+  color: var(--copper);
+}
+:where(.exam-home) .wine {
+  background: var(--wine);
+  color: var(--paper);
+  --rule: #ffffff48;
+  --dim: #f1e2d8;
+}
+:where(.exam-home) .wine .over {
+  color: var(--accent);
+}
+:where(.exam-home) .mast,
+:where(.exam-home) .switcher,
+:where(.exam-home) .dialoghead,
+:where(.exam-home) .colophon,
+:where(.exam-home) .front > div:first-child {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+:where(.exam-home) .mast {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  width: 92%;
+  margin: auto;
+  max-width: 1560px;
+  height: 88px;
+  border-bottom: 1px solid var(--rule);
+}
+:where(.exam-home) .mast :is(button, .account) {
+  justify-self: start;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+}
+:where(.exam-home) .mast .account {
+  justify-self: end;
+  gap: 9px;
+}
+:where(.exam-home) .small {
+  display: none;
+}
+:where(.exam-home) .seal {
+  display: block;
+  width: 60px;
+}
+:where(.exam-home) .bars {
+  width: 23px;
+  height: 9px;
+  border-block: 1.6px solid;
+}
+:where(.exam-home) #intro {
+  text-align: center;
+  padding: clamp(44px, 4vw, 68px) 0 clamp(53px, 4vw, 70px);
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+:where(.exam-home) .draft {
+  position: absolute;
+  z-index: -1;
+  color: #af7939;
+  opacity: 0.5;
+  width: min(24vw, 395px);
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+:where(.exam-home) .draft.left {
+  left: -3%;
+  mask-image: linear-gradient(to right, #000, transparent 95%);
+}
+:where(.exam-home) .draft.right {
+  right: -3%;
+  mask-image: linear-gradient(to left, #000, transparent 95%);
+}
+:where(.exam-home) #intro .over {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  font-size: 12px;
+}
+:where(.exam-home) .over i,
+:where(.exam-home) .fleur i {
+  display: inline-block;
+  width: 4px;
+  height: 4px;
+  background: var(--etch);
+  transform: rotate(45deg);
+}
+:where(.exam-home) h1 {
+  font-size: clamp(60px, 6.4vw, 108px);
+  line-height: 1;
+  margin: 23px 0 0;
+  color: var(--wine);
+  letter-spacing: -0.056em;
+}
+:where(.exam-home) .fleur {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: clamp(24px, 2.4vw, 35px) 0;
+}
+:where(.exam-home) .fleur:before,
+:where(.exam-home) .fleur:after {
+  content: "";
+  background: #be9762;
+  width: 65px;
+  height: 1px;
+}
+:where(.exam-home) .fleur i {
+  background: none;
+  border: 1px solid var(--etch);
+  width: 8px;
+  height: 8px;
+}
+:where(.exam-home) #intro h2 {
+  font-size: clamp(39px, 3.75vw, 62px);
+  letter-spacing: -0.041em;
+}
+:where(.exam-home) #intro em {
+  color: #862339;
+}
+:where(.exam-home) .lead {
+  margin: 16px auto 0;
+  color: var(--text);
+  font-size: clamp(16px, 1.22vw, 19px);
+  line-height: 1.72;
+  text-wrap: pretty;
+}
+:where(.exam-home) .linebtn,
+:where(.exam-home) .solid {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 13px 24px;
+  min-height: 48px;
+  border-radius: 4px;
+  border: 1px solid transparent;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 650;
+}
+:where(.exam-home) .linebtn {
+  border-color: var(--rule);
+}
+:where(.exam-home) .solid {
+  background: var(--wine);
+  color: var(--paper);
+}
+:where(.exam-home) .wine .solid {
+  background: var(--paper);
+  color: var(--wine);
+}
+:where(.exam-home) .linebtn:hover {
+  background: #fff1;
+}
+:where(.exam-home) .solid:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px #23091024;
+}
+:where(.exam-home) #exemple {
+  padding: 32px 0 58px;
+}
+:where(.exam-home) .switcher {
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 24px;
+  gap: 22px;
+}
+:where(.exam-home) .tabs,
+:where(.exam-home) .arrows,
+:where(.exam-home) .actions,
+:where(.exam-home) .exams,
+:where(.exam-home) .startRow,
+:where(.exam-home) .post,
+:where(.exam-home) .colophon div,
+:where(.exam-home) .brand div {
+  display: flex;
+  align-items: center;
+}
+:where(.exam-home) .tabs {
+  gap: 8px;
+}
+:where(.exam-home) .tabs button {
+  color: var(--dim);
+  padding: 11px 18px;
+  min-height: 44px;
+  border-radius: 4px;
+  font-size: 14px;
+}
+:where(.exam-home) .tabs button:hover,
+:where(.exam-home) .arrows button:hover,
+:where(.exam-home) .exams label:hover span {
+  background: #fff1;
+}
+:where(.exam-home) .tabs button[aria-selected="true"] {
+  background: var(--paper);
+  color: var(--wine);
+}
+:where(.exam-home) .arrows {
+  gap: 16px;
+}
+:where(.exam-home) .arrows span {
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  font-weight: 550;
+  font-variant-numeric: tabular-nums;
+  color: var(--dim);
+}
+:where(.exam-home) .arrows button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #ffffff75;
+  border-radius: 50%;
+}
+:where(.exam-home) .arrows svg,
+:where(.exam-home) .close svg {
+  width: 22px;
+  height: 22px;
+}
+:where(.exam-home) #prev svg {
+  transform: rotate(180deg);
+}
+:where(.exam-home) #question {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 6%;
+  padding-top: 42px;
+  align-items: start;
+}
+:where(.exam-home) #stem {
+  font-size: clamp(39px, 3.6vw, 56px);
+  margin: 14px 0 18px;
+  line-height: 1.04;
+  text-wrap: pretty;
+}
+:where(.exam-home) #wording,
+:where(.exam-home) #quiz p,
+:where(.exam-home) #correction p:not(.over) {
+  line-height: 1.7;
+  font-size: 15px;
+  color: var(--dim);
+}
+:where(.exam-home) #wording {
+  max-width: 495px;
+  font-size: 16px;
+}
+:where(.exam-home) .answers {
+  padding-left: 11%;
+  border-left: 1px solid var(--rule);
+}
+:where(.exam-home) #quiz h3,
+:where(.exam-home) .answers h3 {
+  font-size: clamp(26px, 2.22vw, 34px);
+}
+:where(.exam-home) #quiz > p {
+  margin: 10px 0 23px;
+  font-size: 14px;
+}
+:where(.exam-home) #choices {
+  display: grid;
+  gap: 10px;
+}
+:where(.exam-home) .choice {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  padding: 10px 16px;
+  min-height: 57px;
+  border: 1px solid #ffefd665;
+  text-align: left;
+  border-radius: 4px;
+}
+:where(.exam-home) .choice:hover,
+:where(.exam-home) .choice:focus-visible {
+  background: #fff9ee;
+  color: var(--wine);
+}
+:where(.exam-home) .letter {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  height: 27px;
+  width: 27px;
+  color: var(--accent);
+  border: 1px solid #edcf9e8a;
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: 600;
+}
+:where(.exam-home) .choice:hover .letter,
+:where(.exam-home) .choice:focus-visible .letter {
+  background: var(--wine);
+  color: var(--paper);
+}
+:where(.exam-home) .response,
+:where(.exam-home) .result {
+  font: 500 24px/1.25 var(--serif);
+}
+:where(.exam-home) .response.long {
+  font: 500 15px/1.5 var(--sans);
+}
+:where(.exam-home) [lang="he"] {
+  font-family: "Times New Roman", serif;
+}
+:where(.exam-home) .fragment {
+  font: 450 clamp(28px, 2.35vw, 37px)/1.35 var(--serif);
+  letter-spacing: -0.015em;
+  margin-top: 34px;
+  padding: 0 18px 0 22px;
+  border-left: 2px solid var(--accent);
+}
+:where(.exam-home) .fragment[lang="he"] {
+  font:
+    normal 32px/1.5 "Times New Roman",
+    serif;
+  border: 0;
+  border-right: 2px solid var(--accent);
+}
+:where(.exam-home) .geometry {
+  display: block;
+  width: 78%;
+  max-width: 390px;
+  margin: 24px 0 0;
+  font: 500 21px var(--serif);
+}
+:where(.exam-home) .geometry text {
+  fill: var(--paper);
+}
+:where(.exam-home) .geometry .hint {
+  fill: var(--accent);
+  font-size: 22px;
+}
+:where(.exam-home) .geometry .blank {
+  font-size: 30px;
+}
+:where(.exam-home) .annotation,
+:where(.exam-home) .resolved .blank {
+  display: none;
+}
+:where(.exam-home) .resolved .annotation {
+  display: block;
+}
+:where(.exam-home) .actions {
+  margin-top: 22px;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+:where(.exam-home) #reveal {
+  font-size: 13px;
+  min-height: 44px;
+  padding: 11px 19px;
+}
+:where(.exam-home) #correction {
+  outline: 0;
+}
+:where(.exam-home) #correction:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 6px;
+}
+:where(.exam-home) #correction h3 {
+  margin: 14px 0;
+}
+:where(.exam-home) #correction p + p {
+  margin-top: 12px;
+}
+:where(.exam-home) #correction strong {
+  color: var(--paper);
+}
+:where(.exam-home) .result {
+  margin-top: 18px;
+  color: var(--accent);
+  font-size: 28px;
+}
+:where(.exam-home) .result[lang="he"] {
+  text-align: left;
+}
+:where(.exam-home) #suivi {
+  background: #f4ebdc;
+  border-bottom: 1px solid var(--rule);
+  padding: 95px 0 100px;
+  overflow: hidden;
+}
+:where(.exam-home) .join {
+  display: grid;
+  grid-template-columns: 0.89fr 1.11fr;
+  gap: 8%;
+  align-items: center;
+}
+:where(.exam-home) .call h2 {
+  margin: 19px 0 24px;
+  text-wrap: pretty;
+}
+:where(.exam-home) .call em {
+  display: block;
+}
+:where(.exam-home) #methode .sub,
+:where(.exam-home) .step p,
+:where(.exam-home) .brand p {
+  color: var(--text);
+}
+:where(.exam-home) fieldset {
+  margin-top: 27px;
+}
+:where(.exam-home) legend {
+  font-size: 14px;
+  font-weight: 680;
+  margin-bottom: 14px;
+}
+:where(.exam-home) .exams {
+  gap: 10px;
+}
+:where(.exam-home) .exams label {
+  cursor: pointer;
+  position: relative;
+}
+:where(.exam-home) .exams span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  border: 1px solid #ae9482;
+  border-radius: 4px;
+  padding: 10px 21px;
+  font-weight: 650;
+  font-size: 14px;
+  transition: background 0.2s;
+}
+:where(.exam-home) .page {
+  position: relative;
+  padding: 39px 8% 31px 10%;
+  background: linear-gradient(
+    90deg,
+    #e4d6bc 0%,
+    #fbf6e9 1.2%,
+    #fdf9ef 2.3%,
+    #f1e7d5 3.4%,
+    #fffdf6 4.4%
+  );
+  box-shadow:
+    0 12px 35px #70441c1c,
+    0 2px 3px #6439121c;
+  border: 1px solid #e4d5bf;
+  min-height: 395px;
+}
+:where(.exam-home) .page .over {
+  margin-right: 38px;
+  font-size: 10px;
+}
+
+:where(.exam-home) #methode {
+  text-align: center;
+  padding: 96px 0 108px;
+}
+:where(.exam-home) #methode h2 {
+  margin: 17px auto 0;
+  font-size: clamp(42px, 4vw, 60px);
+}
+:where(.exam-home) .sub {
+  max-width: 660px;
+  margin: 18px auto 0;
+  text-wrap: balance;
+}
+:where(.exam-home) .step {
+  text-align: left;
+}
+:where(.exam-home) .step button {
+  width: 100%;
+  text-align: left;
+}
+:where(.exam-home) .step svg {
+  display: block;
+  width: 90%;
+  max-width: 234px;
+  margin: 0 auto 18px;
+  color: var(--wine);
+  overflow: visible;
+}
+:where(.exam-home) .motion {
+  transform-origin: center;
+  transform-box: fill-box;
+  transition: transform 0.45s ease;
+}
+:where(.exam-home) .step:hover .motion,
+:where(.exam-home) .step button[aria-expanded="true"] .motion {
+  transform: translateY(-7px) rotate(6deg);
+}
+:where(.exam-home) .step:nth-child(2):hover .motion,
+:where(.exam-home) .step:nth-child(2) button[aria-expanded="true"] .motion {
+  transform: translate(-12px, 4px);
+}
+:where(.exam-home) .step button:hover i,
+:where(.exam-home) .step button[aria-expanded="true"] i {
+  background: var(--wine);
+  color: var(--paper);
+  border-color: var(--wine);
+}
+:where(.exam-home) .step button[aria-expanded="true"] i:after {
+  display: none;
+}
+:where(.exam-home) .step p {
+  margin-top: 12px;
+  font-size: 14.5px;
+  line-height: 1.75;
+}
+:where(.exam-home) .close {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex: none;
+}
+:where(.exam-home) #preparations {
+  padding: 84px 0 42px;
+  overflow: hidden;
+}
+:where(.exam-home) .join {
+  grid-template-columns: 1.02fr 0.98fr;
+  gap: 4%;
+}
+:where(.exam-home) .call h2 {
+  font-size: clamp(49px, 4.6vw, 74px);
+}
+:where(.exam-home) .call em {
+  color: #f6d8ac;
+}
+:where(.exam-home) .call > p:not(.over) {
+  color: var(--dim);
+  max-width: 500px;
+}
+:where(.exam-home) .exams span {
+  border-color: #fff6e373;
+  font-size: 13px;
+  padding-inline: 17px;
+}
+:where(.exam-home) .exams input:checked + span {
+  background: #fffbf11a;
+  border-color: var(--paper);
+  box-shadow: inset 0 0 0 0.5px var(--paper);
+}
+:where(.exam-home) .exams input:checked + span:before {
+  content: "";
+  display: block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  margin-right: 9px;
+}
+:where(.exam-home) .startRow {
+  gap: 19px;
+  margin-top: 25px;
+}
+:where(.exam-home) .startRow .solid {
+  min-height: 54px;
+  padding: 14px 32px;
+  font-size: 15px;
+}
+:where(.exam-home) .startRow span {
+  font-size: 12px;
+  line-height: 1.65;
+  color: #f2dfd3;
+}
+:where(.exam-home) .deck {
+  position: relative;
+  width: min(100%, 510px);
+  aspect-ratio: 1.2;
+  justify-self: center;
+  isolation: isolate;
+  container-type: inline-size;
+  transform: translateY(5px);
+}
+:where(.exam-home) .card {
+  background: var(--paper);
+  color: var(--wine);
+  position: absolute;
+  top: 4%;
+  left: 13%;
+  width: 59%;
+  height: 89%;
+  border: 1px solid #ddc8a9;
+  box-shadow: 0 6px 20px #23040e42;
+  transform: rotate(-7deg);
+  transform-origin: 50% 92%;
+  padding: 4.3% 5.2%;
+  border-radius: 3px;
+}
+:where(.exam-home) .back {
+  background: #f3e7d3;
+  text-align: right;
+  font: 500 4.3cqw var(--serif);
+  transition: transform 0.55s;
+}
+:where(.exam-home) .back:nth-child(1) {
+  transform: rotate(27deg);
+}
+:where(.exam-home) .back:nth-child(2) {
+  transform: rotate(18.5deg);
+}
+:where(.exam-home) .back:nth-child(3) {
+  transform: rotate(10deg);
+}
+:where(.exam-home) .back:nth-child(4) {
+  transform: rotate(1.5deg);
+}
+:where(.exam-home) .front:before {
+  content: "";
+  position: absolute;
+  inset: 2.2%;
+  border: 1px solid #c7ad8c;
+  pointer-events: none;
+}
+:where(.exam-home) .front > div:first-child {
+  font: 550 3.7cqw var(--serif);
+  letter-spacing: -0.025em;
+  border-bottom: 1px solid #c7ad8c;
+  padding-bottom: 2cqw;
+}
+:where(.exam-home) .front img {
+  width: 8.5cqw;
+  height: auto;
+}
+:where(.exam-home) .front .over {
+  font-size: 1.75cqw;
+  margin-top: 5.5cqw;
+  text-align: center;
+}
+:where(.exam-home) .five {
+  text-align: center;
+  font: 500 8.5cqw/1.05 var(--serif);
+  letter-spacing: -0.05em;
+  margin-top: 1cqw;
+}
+:where(.exam-home) #coverSketch {
+  height: 24cqw;
+  margin-block: 2cqw;
+  display: grid;
+  place-items: center;
+  font: italic 500 14cqw/1 var(--serif);
+}
+:where(.exam-home) #coverSketch svg {
+  width: 35cqw;
+  height: 23cqw;
+}
+:where(.exam-home) .coverSubject {
+  text-align: center;
+  border-top: 1px solid #c7ad8c;
+  padding-top: 2.35cqw;
+  font: 500 2.9cqw/1.25 var(--serif);
+}
+:where(.exam-home) .post {
+  border-top: 1px solid var(--rule);
+  gap: 24px;
+  margin-top: 63px;
+  padding-top: 32px;
+}
+:where(.exam-home) .post span {
+  font: 450 24px/1.12 var(--serif);
+  letter-spacing: -0.02em;
+}
+:where(.exam-home) .post p {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--dim);
+  max-width: 310px;
+  margin-left: auto;
+}
+:where(.exam-home) footer {
+  padding: 66px 0 24px;
+}
+:where(.exam-home) .footerGrid {
+  display: grid;
+  grid-template-columns: 39% 21% 21% 19%;
+}
+:where(.exam-home) .brand div {
+  font: 500 30px var(--serif);
+  letter-spacing: -0.03em;
+  gap: 14px;
+}
+:where(.exam-home) .brand p {
+  font-size: 14px;
+  max-width: 290px;
+  margin-top: 15px;
+}
+:where(.exam-home) .footerGrid nav,
+:where(.exam-home) dialog nav {
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+}
+:where(.exam-home) .footerGrid h3 {
+  margin: 8px 0 10px;
+}
+:where(.exam-home) .footerGrid nav a,
+:where(.exam-home) .footerGrid nav button {
+  font-size: 14px;
+  font-weight: 510;
+  padding: 7px 0;
+}
+:where(.exam-home) footer a:hover,
+:where(.exam-home) footer button:hover,
+:where(.exam-home) .mast :is(button, .account):hover,
+:where(.exam-home) dialog nav a:hover,
+:where(.exam-home) dialog nav button:hover {
+  color: var(--etch);
+}
+:where(.exam-home) .colophon {
+  padding: 21px 0 0;
+  margin-top: 54px;
+  border-top: 1px solid var(--rule);
+}
+:where(.exam-home) .colophon div {
+  gap: 22px;
+}
+:where(.exam-home) .colophon *,
+:where(.exam-home) .colophon {
+  font-size: 12px;
+  font-weight: 500;
+}
+:where(.exam-home) dialog {
+  color: var(--deep);
+  background: var(--paper);
+  border: 0;
+  max-width: min(94vw, 535px);
+  width: 100%;
+  max-height: 93dvh;
+  padding: 25px 34px 40px;
+  overflow: auto;
+}
+:where(.exam-home) dialog::backdrop {
+  background: #2c081467;
+}
+:where(.exam-home) #menu {
+  margin: 0;
+  height: 100%;
+  max-height: 100dvh;
+  left: 0;
+}
+:where(.exam-home) .dialoghead {
+  padding-bottom: 15px;
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 22px;
+}
+:where(.exam-home) #menu nav a,
+:where(.exam-home) #menu nav button {
+  font: 500 28px/1.26 var(--serif);
+  padding: 9px 0;
+}
+:where(.exam-home) #detail h2 {
+  font-size: 39px;
+  margin-bottom: 20px;
+}
+:where(.exam-home) #detail .solid {
+  margin-top: 23px;
+}
+@keyframes home-ink {
+  from {
+    opacity: 0.15;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes home-turn {
+  from {
+    transform: rotate(-2deg) translate(9px, -4px);
+  }
+  to {
+    transform: rotate(-7deg);
+  }
+}
+@keyframes home-draw {
+  from {
+    stroke-dashoffset: 1100;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+:where(.exam-home) .refresh {
+  animation: home-ink 0.34s ease-out;
+}
+:where(.exam-home) .turn {
+  animation: home-turn 0.42s ease-out;
+}
+:where(.exam-home) .geometry > g:first-of-type > path:first-child {
+  stroke-dasharray: 1100;
+  animation: home-draw 1.6s ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .exam-home {
+    scroll-behavior: auto;
+  }
+  :where(.exam-home) *,
+  :where(.exam-home) *:before,
+  :where(.exam-home) *:after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+:where(.exam-home) .engraving {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+:where(.exam-home) .draft {
+  z-index: auto;
+}
+:where(.exam-home) .front .over {
+  color: #80552d;
+}
+:where(.exam-home) .mobileDot {
+  display: none;
+}
+:where(.exam-home) .step svg {
+  max-width: 229px;
+}
+:where(.exam-home) #wording {
+  text-wrap: pretty;
+  max-width: 525px;
+}
+:where(.exam-home) #stem {
+  text-wrap: balance;
+}
+
+@media (max-width: 1100px) {
+  :where(.exam-home) .frame {
+    width: 89%;
+  }
+  :where(.exam-home) #question {
+    gap: 4%;
+  }
+  :where(.exam-home) .answers {
+    padding-left: 8%;
+  }
+  :where(.exam-home) .step p {
+    font-size: 14px;
+  }
+  :where(.exam-home) .front img {
+    width: 8cqw;
+  }
+  :where(.exam-home) .exams span {
+    padding-inline: 12px;
+  }
+  :where(.exam-home) .startRow .solid {
+    padding-inline: 21px;
+  }
+  :where(.exam-home) .post {
+    gap: 18px;
+  }
+  :where(.exam-home) .post .linebtn {
+    padding-inline: 14px;
+    flex-shrink: 0;
+  }
+  :where(.exam-home) .footerGrid {
+    grid-template-columns: 36% 21% 21% 22%;
+  }
+  :where(.exam-home) .brand div {
+    font-size: 24px;
+  }
+  :where(.exam-home) .draft {
+    width: 22vw;
+  }
+}
+@media (max-width: 940px) {
+  :where(.exam-home) #intro .lead {
+    max-width: 78%;
+  }
+  :where(.exam-home) #intro .lead br {
+    display: none;
+  }
+  :where(.exam-home) h1 {
+    font-size: 6.6vw;
+  }
+  :where(.exam-home) #intro h2 {
+    font-size: 4.5vw;
+  }
+  :where(.exam-home) .tabs button {
+    padding-inline: 11px;
+  }
+  :where(.exam-home) .tabs {
+    gap: 0;
+  }
+  :where(.exam-home) #question {
+    gap: 3%;
+  }
+  :where(.exam-home) .answers {
+    padding-left: 6%;
+  }
+  :where(.exam-home) .geometry {
+    width: 96%;
+  }
+  :where(.exam-home) .choice {
+    min-height: 53px;
+  }
+  :where(.exam-home) #stem {
+    font-size: 36px;
+  }
+  :where(.exam-home) #suivi,
+  :where(.exam-home) #methode {
+    padding: 72px 0;
+  }
+  :where(.exam-home) #wording {
+    font-size: 15px;
+  }
+  :where(.exam-home) .page {
+    padding: 30px 7% 18px 9%;
+  }
+  :where(.exam-home) .page .over {
+    font-size: 9px;
+  }
+  :where(.exam-home) .step svg {
+    max-width: 213px;
+  }
+  :where(.exam-home) .step p {
+    font-size: 15px;
+  }
+  :where(.exam-home) .join {
+    grid-template-columns: 1.2fr 1fr;
+  }
+  :where(.exam-home) .call h2 {
+    font-size: 46px;
+  }
+  :where(.exam-home) .startRow {
+    gap: 13px;
+  }
+  :where(.exam-home) .startRow .solid {
+    font-size: 14px;
+    padding-inline: 15px;
+  }
+  :where(.exam-home) .exams {
+    gap: 6px;
+  }
+  :where(.exam-home) .exams span {
+    font-size: 12px;
+    padding-inline: 10px;
+  }
+  :where(.exam-home) .post {
+    margin-top: 44px;
+    flex-wrap: wrap;
+  }
+  :where(.exam-home) .post p {
+    margin: 0;
+    max-width: none;
+  }
+  :where(.exam-home) .brand div {
+    font-size: 22px;
+    gap: 7px;
+  }
+  :where(.exam-home) .brand img {
+    width: 43px;
+    height: auto;
+  }
+  :where(.exam-home) .brand p {
+    max-width: 200px;
+  }
+  :where(.exam-home) .footerGrid nav a,
+  :where(.exam-home) .footerGrid nav button {
+    font-size: 13px;
+  }
+  :where(.exam-home) .colophon div {
+    gap: 10px;
+  }
+}
+@media (max-width: 760px) {
+  :where(.exam-home) .frame {
+    max-width: 565px;
+  }
+  :where(.exam-home) .mast {
+    height: 72px;
+    width: 90%;
+  }
+  :where(.exam-home) .seal {
+    width: 49px;
+  }
+  :where(.exam-home) .mast :is(button, .account) {
+    font-size: 13px;
+  }
+  :where(.exam-home) .wide {
+    display: none;
+  }
+  :where(.exam-home) .small {
+    display: inline;
+  }
+  :where(.exam-home) #intro {
+    padding: 44px 0 42px;
+  }
+  :where(.exam-home) #intro .over {
+    font-size: 10px;
+    gap: 11px;
+  }
+  :where(.exam-home) h1 {
+    font-size: clamp(48px, 10vw, 68px);
+    line-height: 0.98;
+    margin-top: 23px;
+  }
+  :where(.exam-home) h1 span {
+    display: block;
+  }
+  :where(.exam-home) #intro h2 {
+    font-size: clamp(35px, 6vw, 46px);
+  }
+  :where(.exam-home) #intro .lead {
+    font-size: 15px;
+    max-width: 94%;
+    text-wrap: balance;
+    line-height: 1.62;
+    margin-top: 13px;
+  }
+  :where(.exam-home) .draft {
+    width: 38vw;
+    top: 29%;
+  }
+  :where(.exam-home) .draft.left {
+    left: -15%;
+  }
+  :where(.exam-home) .draft.right {
+    right: -15%;
+  }
+  :where(.exam-home) .fleur {
+    margin: 24px 0;
+  }
+  :where(.exam-home) #exemple {
+    padding: 20px 0 37px;
+  }
+  :where(.exam-home) .switcher {
+    padding-bottom: 15px;
+    display: block;
+    position: relative;
+  }
+  :where(.exam-home) .tabs {
+    justify-content: space-between;
+  }
+  :where(.exam-home) .tabs button {
+    font-size: 13px;
+    padding: 10px 13px;
+  }
+  :where(.exam-home) .arrows {
+    position: absolute;
+    right: 0;
+    bottom: -58px;
+    gap: 8px;
+  }
+  :where(.exam-home) .arrows button {
+    width: 39px;
+    height: 39px;
+  }
+  :where(.exam-home) .arrows span {
+    font-size: 11px;
+  }
+  :where(.exam-home) .arrows svg {
+    width: 19px;
+    height: 19px;
+  }
+  :where(.exam-home) #question {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    padding-top: 14px;
+  }
+  :where(.exam-home) #subject {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    width: calc(100% - 144px);
+    font-size: 10px;
+    letter-spacing: 0.11em;
+  }
+  :where(.exam-home) #stem {
+    margin: 13px 0 12px;
+    font-size: clamp(33px, 6.8vw, 42px);
+  }
+  :where(.exam-home) #wording {
+    font-size: 14.5px;
+  }
+  :where(.exam-home) .geometry {
+    margin: 13px auto 0;
+    width: 82%;
+    max-width: 302px;
+  }
+  :where(.exam-home) .answers {
+    border: 0;
+    border-top: 1px solid var(--rule);
+    padding: 21px 0 0;
+  }
+  :where(.exam-home) #quiz > p {
+    margin: 6px 0 17px;
+    font-size: 13px;
+  }
+  :where(.exam-home) #choices {
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+  }
+  :where(.exam-home) #question[aria-labelledby="t1"] #choices {
+    grid-template-columns: 1fr;
+  }
+  :where(.exam-home) .choice {
+    gap: 10px;
+    min-height: 52px;
+    padding: 9px 12px;
+  }
+  :where(.exam-home) .letter {
+    height: 24px;
+    width: 24px;
+    font-size: 11px;
+  }
+  :where(.exam-home) .response {
+    font-size: 22px;
+  }
+  :where(.exam-home) [lang="en"].response,
+  :where(.exam-home) [lang="he"].response {
+    font-size: 20px;
+  }
+  :where(.exam-home) .response.long {
+    font-size: 14px;
+  }
+  :where(.exam-home) .fragment,
+  :where(.exam-home) .fragment[lang="he"] {
+    font-size: 26px;
+    margin-top: 22px;
+  }
+  :where(.exam-home) .actions {
+    margin-top: 17px;
+    gap: 9px;
+  }
+  :where(.exam-home) .actions .solid,
+  :where(.exam-home) .actions #reveal {
+    padding: 11px 15px;
+    font-size: 13px;
+    min-height: 46px;
+  }
+  :where(.exam-home) .actions .linebtn:only-child {
+    width: 100%;
+  }
+  :where(.exam-home) #suivi,
+  :where(.exam-home) #methode,
+  :where(.exam-home) #preparations {
+    padding: 56px 0;
+  }
+  :where(.exam-home) .join {
+    grid-template-columns: 1fr;
+    gap: 39px;
+  }
+  :where(.exam-home) .call h2,
+  :where(.exam-home) #methode h2 {
+    font-size: clamp(40px, 8.6vw, 50px);
+    margin: 13px 0 17px;
+  }
+  :where(.exam-home) .sub,
+  :where(.exam-home) .call > p:not(.over) {
+    font-size: 15px;
+    line-height: 1.67;
+  }
+  :where(.exam-home) fieldset {
+    margin-top: 22px;
+  }
+  :where(.exam-home) .page {
+    padding: 30px 7% 21px 10%;
+    min-height: 0;
+  }
+  :where(.exam-home) .page .over {
+    font-size: 9px;
+  }
+  :where(.exam-home) .step svg {
+    width: 85%;
+    margin-bottom: 6px;
+  }
+  :where(.exam-home) .step p {
+    font-size: 14px;
+    line-height: 1.6;
+    margin-top: 8px;
+  }
+  :where(.exam-home) #preparations {
+    padding-bottom: 34px;
+  }
+  :where(.exam-home) .join {
+    gap: 34px;
+  }
+  :where(.exam-home) .deck {
+    width: 77%;
+    max-width: 372px;
+    grid-row: 1;
+  }
+  :where(.exam-home) .call {
+    text-align: center;
+  }
+  :where(.exam-home) .call > p:not(.over) {
+    margin: auto;
+  }
+  :where(.exam-home) .exams,
+  :where(.exam-home) .startRow {
+    justify-content: center;
+  }
+  :where(.exam-home) .exams {
+    gap: 9px;
+  }
+  :where(.exam-home) .exams span {
+    font-size: 13px;
+    padding-inline: 13px;
+  }
+  :where(.exam-home) .startRow .solid {
+    padding: 12px 21px;
+    font-size: 15px;
+  }
+  :where(.exam-home) .startRow span {
+    text-align: left;
+  }
+  :where(.exam-home) .post {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    text-align: center;
+    gap: 17px;
+    margin-top: 33px;
+    padding-top: 25px;
+  }
+  :where(.exam-home) .post span {
+    font-size: 23px;
+  }
+  :where(.exam-home) .post p {
+    max-width: 365px;
+  }
+  :where(.exam-home) .post .linebtn {
+    font-size: 13px;
+  }
+  :where(.exam-home) footer {
+    padding-top: 44px;
+  }
+  :where(.exam-home) .footerGrid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px 2%;
+  }
+  :where(.exam-home) .brand {
+    grid-column: 1/-1;
+  }
+  :where(.exam-home) .brand div {
+    font-size: 29px;
+    gap: 12px;
+  }
+  :where(.exam-home) .brand img {
+    width: 51px;
+  }
+  :where(.exam-home) .brand p {
+    max-width: 300px;
+    margin-top: 10px;
+  }
+  :where(.exam-home) .footerGrid h3 {
+    font-size: 10px;
+  }
+  :where(.exam-home) .footerGrid nav a,
+  :where(.exam-home) .footerGrid nav button {
+    text-align: left;
+  }
+  :where(.exam-home) .colophon {
+    flex-wrap: wrap;
+    margin-top: 35px;
+    gap: 16px;
+  }
+  :where(.exam-home) .colophon div {
+    order: -1;
+    width: 100%;
+    gap: 20px;
+  }
+}
+@media (max-width: 550px) {
+  :where(.exam-home) .mast .account svg {
+    display: none;
+  }
+  :where(.exam-home) .mast :is(button, .account) {
+    font-size: 12px;
+    gap: 9px;
+  }
+  :where(.exam-home) #intro h2 {
+    font-size: clamp(35px, 8.7vw, 43px);
+  }
+  :where(.exam-home) #intro h2 em {
+    display: block;
+  }
+  :where(.exam-home) #intro .lead {
+    max-width: none;
+    text-wrap: pretty;
+    font-size: 14.5px;
+  }
+  :where(.exam-home) h1 {
+    font-size: 11.6vw;
+  }
+  :where(.exam-home) .draft {
+    width: 41vw;
+    top: 23%;
+    opacity: 0.42;
+  }
+  :where(.exam-home) .draft.left {
+    left: -21%;
+  }
+  :where(.exam-home) .draft.right {
+    right: -21%;
+  }
+  :where(.exam-home) .tabs button {
+    font-size: clamp(11px, 3vw, 13px);
+    padding: 9px 7px;
+    min-height: 42px;
+  }
+  :where(.exam-home) .response[lang="en"] {
+    font-size: clamp(16px, 4.6vw, 21px);
+  }
+  :where(.exam-home) .choice {
+    gap: 8px;
+    padding-inline: 9px;
+  }
+  :where(.exam-home) .step {
+    padding: 25px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  :where(.exam-home) .step:last-child {
+    padding-bottom: 0;
+    border: 0;
+  }
+  :where(.exam-home) .step button {
+    display: grid;
+    grid-template-columns: 31% 1fr;
+    align-items: center;
+    gap: 0 6%;
+    position: relative;
+  }
+  :where(.exam-home) .step svg {
+    grid-row: 1/3;
+    margin: 0;
+    width: 107%;
+  }
+  :where(.exam-home) .step p {
+    margin-top: 11px;
+    font-size: 14px;
+  }
+  :where(.exam-home) .step:last-of-type {
+    border-bottom: 0;
+  }
+  :where(.exam-home) .exams {
+    gap: 6px;
+  }
+  :where(.exam-home) .exams label {
+    flex: 1 1 auto;
+  }
+  :where(.exam-home) .exams span {
+    font-size: clamp(10px, 2.95vw, 13px);
+    padding-inline: 6px;
+  }
+  :where(.exam-home) .startRow {
+    flex-direction: column;
+    margin-top: 14px;
+    gap: 10px;
+  }
+  :where(.exam-home) .startRow span {
+    text-align: center;
+    font-size: 11px;
+  }
+  :where(.exam-home) .startRow br {
+    display: none;
+  }
+  :where(.exam-home) .startRow span:before {
+    content: none;
+  }
+  :where(.exam-home) .startRow .solid {
+    width: 100%;
+  }
+  :where(.exam-home) .footerGrid {
+    grid-template-columns: 1fr 1fr;
+    gap: 18px 6%;
+  }
+  :where(.exam-home) .footerGrid nav:last-child {
+    grid-column: 1/-1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 6%;
+  }
+  :where(.exam-home) .footerGrid nav:last-child h3 {
+    grid-column: 1/-1;
+  }
+  :where(.exam-home) .colophon div {
+    justify-content: space-between;
+    gap: 4px;
+  }
+  :where(.exam-home) .colophon *,
+  :where(.exam-home) .colophon {
+    font-size: 11px;
+  }
+  :where(.exam-home) dialog {
+    padding-inline: 21px;
+  }
+}
+@media (max-width: 390px) {
+  :where(.exam-home) #intro .over {
+    font-size: 9px;
+    letter-spacing: 0.13em;
+  }
+  :where(.exam-home) .arrows {
+    gap: 5px;
+  }
+  :where(.exam-home) .arrows button {
+    width: 36px;
+    height: 36px;
+  }
+  :where(.exam-home) #subject {
+    width: calc(100% - 126px);
+    font-size: 9px;
+  }
+  :where(.exam-home) .actions #reveal,
+  :where(.exam-home) .actions .solid {
+    padding-inline: 10px;
+    font-size: 12px;
+  }
+  :where(.exam-home) #choices {
+    gap: 7px;
+  }
+  :where(.exam-home) .choice {
+    padding-inline: 7px;
+  }
+  :where(.exam-home) .exams input:checked + span:before {
+    display: none;
+  }
+  :where(.exam-home) .startRow span {
+    font-size: 10.8px;
+  }
+  :where(.exam-home) .response[lang="en"] {
+    font-size: 4.5vw;
+  }
+}
+@media (max-width: 350px) {
+  :where(.exam-home) .frame {
+    width: 91%;
+  }
+  :where(.exam-home) .tabs button {
+    font-size: 10px;
+  }
+  :where(.exam-home) .choice {
+    gap: 6px;
+  }
+  :where(.exam-home) .letter {
+    width: 21px;
+    height: 21px;
+  }
+  :where(.exam-home) .page {
+    padding-inline: 8% 6%;
+  }
+}
+@media (max-width: 760px) {
+  :where(.exam-home) .step svg {
+    max-width: 175px;
+  }
+  :where(.exam-home) .over {
+    letter-spacing: 0.14em;
+  }
+}
+@media (max-width: 550px) {
+  :where(.exam-home) .mobileDot {
+    display: inline;
+  }
+  :where(.exam-home) .call h2 em {
+    display: inline;
+  }
+  :where(.exam-home) .page .over {
+    letter-spacing: 0.12em;
+  }
+  :where(.exam-home) .tabs button {
+    min-height: 44px;
+  }
+  :where(.exam-home) .arrows {
+    bottom: -60px;
+  }
+  :where(.exam-home) .arrows button {
+    width: 42px;
+    height: 42px;
+  }
+  :where(.exam-home) .arrows span {
+    display: none;
+  }
+  :where(.exam-home) #subject {
+    width: calc(100% - 105px);
+  }
+}
+
+:where(.exam-home) #intro .lead {
+  max-width: 855px;
+  text-wrap: balance;
+}
+:where(.exam-home) #copies {
+  margin-top: 45px;
+  padding-top: 45px;
+  border-top: 1px solid var(--rule);
+  scroll-margin-top: 18px;
+  outline: none;
+}
+:where(.exam-home) #copies:focus-visible {
+  outline: 1px solid #f5cf93;
+  outline-offset: 9px;
+}
+:where(.exam-home) .proofHeader {
+  text-align: center;
+}
+:where(.exam-home) .proofHeader h3 {
+  font-size: clamp(38px, 3.25vw, 52px);
+  letter-spacing: -0.035em;
+}
+:where(.exam-home) .proofHeader h3 em {
+  color: var(--accent);
+}
+:where(.exam-home) #common {
+  font-size: 16px;
+  color: var(--dim);
+  margin: 11px auto 0;
+  max-width: 755px;
+  text-wrap: balance;
+}
+:where(.exam-home) #common bdi {
+  color: var(--paper);
+  font-weight: 650;
+}
+:where(.exam-home) #common bdi[lang="he"] {
+  font-size: 21px;
+}
+:where(.exam-home) .copies {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6%;
+  margin-top: 32px;
+}
+:where(.exam-home) .sketch {
+  color: var(--paper);
+  position: relative;
+  display: grid;
+  place-items: center;
+  align-self: center;
+  padding: 28px 0 24px;
+  background: linear-gradient(
+    0deg,
+    transparent 2px,
+    #ffedd223 2px,
+    #ffedd223 3px,
+    transparent 3px
+  );
+  background-size: 100% 34px;
+  font: italic 440 clamp(21px, 2vw, 30px)/1 var(--serif);
+  transform: rotate(-3deg);
+  white-space: nowrap;
+  min-width: 0;
+}
+:where(.exam-home) .sketch span {
+  padding: 3px 0 1px;
+}
+:where(.exam-home) .sketch em {
+  position: relative;
+  color: var(--accent);
+}
+:where(.exam-home) .sketch svg {
+  position: absolute;
+  top: -8%;
+  left: -13%;
+  width: 126%;
+  height: 128%;
+  overflow: visible;
+}
+:where(.exam-home) .sketch [lang="he"] {
+  font-style: normal;
+  font-size: 1.13em;
+}
+:where(.exam-home) .sketch [lang="he"] em {
+  font-style: normal;
+}
+:where(.exam-home) .sketch path {
+  stroke: currentColor;
+  stroke-width: 1.7;
+  vector-effect: non-scaling-stroke;
+  fill: none;
+  opacity: 0.95;
+  stroke-linecap: round;
+}
+:where(.exam-home) #suivi {
+  padding: 84px 0 88px;
+}
+:where(.exam-home) .page {
+  min-height: 0;
+  padding: 39px 7% 21px 9%;
+}
+:where(.exam-home) .page .over {
+  font-size: 11px;
+  margin-bottom: 12px;
+}
+:where(.exam-home) #methode {
+  padding: 82px 0 77px;
+}
+:where(.exam-home) .step {
+  position: relative;
+}
+:where(.exam-home) .step button:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+:where(.exam-home) .step p {
+  text-wrap: pretty;
+}
+:where(.exam-home) .post span {
+  max-width: 33%;
+}
+@media (max-width: 1100px) {
+  :where(.exam-home) .page {
+    padding-inline: 8.5% 5.5%;
+  }
+}
+@media (max-width: 940px) {
+  :where(.exam-home) .page {
+    padding-block: 29px 13px;
+  }
+  :where(.exam-home) .sketch {
+    width: 202px;
+    font-size: 26px;
+  }
+  :where(.exam-home) #suivi,
+  :where(.exam-home) #methode {
+    padding-block: 66px;
+  }
+  :where(.exam-home) .post span {
+    max-width: none;
+  }
+  :where(.exam-home) .page .over {
+    font-size: 10px;
+  }
+}
+@media (max-width: 760px) {
+  :where(.exam-home) #intro .lead {
+    max-width: 520px;
+  }
+  :where(.exam-home) #copies {
+    margin-top: 33px;
+    padding-top: 31px;
+  }
+  :where(.exam-home) #common {
+    font-size: 14px;
+    margin-top: 13px;
+  }
+  :where(.exam-home) .copies {
+    margin-top: 19px;
+  }
+  :where(.exam-home) .sketch {
+    font-size: 23px;
+    width: 172px;
+    background-size: 100% 28px;
+    padding-block: 21px;
+  }
+  :where(.exam-home) .proofHeader h3 {
+    font-size: 36px;
+  }
+  :where(.exam-home) #exemple {
+    padding-bottom: 40px;
+  }
+  :where(.exam-home) #suivi,
+  :where(.exam-home) #methode {
+    padding-block: 54px;
+  }
+  :where(.exam-home) .page .over {
+    margin-bottom: 7px;
+  }
+  :where(.exam-home) #compare {
+    font-size: 13px;
+    padding-inline: 13px;
+  }
+}
+@media (max-width: 550px) {
+  :where(.exam-home) .copies {
+    display: block;
+    margin: 10px 0 0;
+  }
+  :where(.exam-home) .sketch {
+    font-size: 4.55vw;
+    width: 100%;
+  }
+  :where(.exam-home) #compare {
+    font-size: 12px;
+  }
+  :where(.exam-home) .actions {
+    flex-wrap: nowrap;
+  }
+  :where(.exam-home) .actions #reveal {
+    padding-inline: 10px;
+  }
+}
+@media (max-width: 375px) {
+  :where(.exam-home) .actions #reveal,
+  :where(.exam-home) #compare {
+    min-height: 50px;
+    padding: 8px 9px;
+  }
+  :where(.exam-home) .page .over {
+    font-size: 9px;
+  }
+  :where(.exam-home) #compare {
+    max-width: 55%;
+  }
+}
+@media (max-width: 390px) {
+  :where(.exam-home) .page .over {
+    font-size: 9.1px;
+    letter-spacing: 0.11em;
+  }
+}
+.exam-home {
+  --wine: #65172c;
+  --ink8: #4d2230;
+  --ivory: #fffaf1;
+  --light8: #f5eddf;
+  --accent: #f1d09a;
+}
+.exam-home {
+  font-weight: 480;
+  -webkit-text-size-adjust: 100%;
+}
+:where(.exam-home) .mast {
+  height: 80px;
+}
+:where(.exam-home) .seal {
+  width: 55px;
+}
+:where(.exam-home) #intro {
+  padding: clamp(35px, 3.25vw, 56px) 0 clamp(43px, 3.6vw, 72px);
+}
+:where(.exam-home) #intro h1 {
+  margin-top: 19px;
+  font-size: clamp(58px, 6.08vw, 106px);
+  letter-spacing: -0.048em;
+}
+:where(.exam-home) #intro h2 {
+  font-size: clamp(42px, 3.45vw, 56px);
+}
+:where(.exam-home) #intro .lead {
+  font-size: clamp(16px, 1.2vw, 19px);
+  max-width: 800px;
+  line-height: 1.68;
+  margin-top: 15px;
+}
+:where(.exam-home) #intro .fleur {
+  margin: clamp(19px, 1.6vw, 28px) 0;
+}
+:where(.exam-home) #exemple {
+  padding: 26px 0 0;
+  background: linear-gradient(
+    to bottom,
+    var(--wine) calc(100% - 104px),
+    var(--ivory) calc(100% - 104px)
+  );
+  overflow: hidden;
+}
+:where(.exam-home) #exemple .switcher {
+  padding-bottom: 20px;
+}
+:where(.exam-home) #question {
+  padding-top: 36px;
+}
+:where(.exam-home) .geometry {
+  max-width: 350px;
+  margin: 20px 0 0 3%;
+}
+:where(.exam-home) #stem {
+  font-size: clamp(38px, 3.33vw, 54px);
+}
+:where(.exam-home) .choice {
+  min-height: 52px;
+  border-color: #fff3e06b;
+}
+:where(.exam-home) #quiz h3 {
+  font-size: 35px;
+}
+:where(.exam-home) #quiz > p {
+  margin-top: 7px;
+  margin-bottom: 17px;
+}
+:where(.exam-home) #illustration .geometry .annotation text {
+  font-size: 21px;
+}
+:where(.exam-home) .actions {
+  margin-top: 15px;
+}
+:where(.exam-home) .actions .solid {
+  min-height: 44px;
+  padding-block: 10px;
+}
+:where(.exam-home) #copies {
+  margin-top: 39px;
+  padding-top: 44px;
+  padding-bottom: 32px;
+}
+:where(.exam-home) .proofHeader h3 {
+  font-size: clamp(41px, 3.55vw, 62px);
+}
+:where(.exam-home) #common {
+  color: #fff2df;
+  font-size: 15px;
+  margin-top: 13px;
+}
+:where(.exam-home) #suivi {
+  padding: 42px 0 85px;
+  border: 0;
+  background: var(--ivory);
+  overflow: visible;
+}
+:where(.exam-home) .soltop {
+  text-align: center;
+  max-width: 790px;
+  margin: auto;
+}
+:where(.exam-home) .soltop h2 {
+  margin: 14px 0 19px;
+  font-size: clamp(53px, 4.7vw, 77px);
+  line-height: 0.99;
+}
+:where(.exam-home) .soltop h2 em,
+:where(.exam-home) .methodtop h3 em,
+:where(.exam-home) .bookText h2 em {
+  color: #8c3145;
+}
+:where(.exam-home) .principle {
+  margin: auto;
+  max-width: 710px;
+  font-size: 17px;
+  line-height: 1.8;
+  text-wrap: pretty;
+  color: var(--text);
+}
+:where(.exam-home) .ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  margin-bottom: 29px;
+}
+:where(.exam-home) .ornament:before,
+:where(.exam-home) .ornament:after {
+  content: "";
+  width: 66px;
+  height: 1px;
+  background: var(--rule);
+}
+:where(.exam-home) .ornament span {
+  transform: rotate(45deg);
+  height: 7px;
+  width: 7px;
+  background: #ae7941;
+}
+:where(.exam-home) #methode {
+  padding: 57px 0 0;
+  margin-top: 53px;
+  display: grid;
+  grid-template-columns: 1fr 1.01fr;
+  gap: 8%;
+  border-top: 1px solid var(--rule);
+  text-align: left;
+}
+:where(.exam-home) .methodtop h3 {
+  font-size: clamp(35px, 3vw, 51px);
+  margin-top: 12px;
+  line-height: 1.04;
+  text-wrap: balance;
+  letter-spacing: -0.036em;
+}
+:where(.exam-home) .methodtop h3 em {
+  display: block;
+}
+:where(.exam-home) .steps {
+  margin-top: 25px;
+  display: grid;
+}
+:where(.exam-home) .phase {
+  padding: 13px 0;
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr) 84px;
+  gap: 12px;
+  text-align: left;
+  position: relative;
+  isolation: isolate;
+  color: var(--deep);
+  border-top: 1px solid var(--rule);
+  min-height: 109px;
+}
+:where(.exam-home) .phase:last-child {
+  border-bottom: 1px solid var(--rule);
+}
+:where(.exam-home) .phase:before {
+  content: "";
+  position: absolute;
+  inset: 0 -13px;
+  z-index: -1;
+  background: #f4ebdb;
+  border-left: 3px solid var(--wine);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+:where(.exam-home) .phase[aria-pressed="true"]:before {
+  opacity: 1;
+}
+:where(.exam-home) .phase:hover:before {
+  opacity: 0.65;
+}
+:where(.exam-home) .number {
+  align-self: start;
+  color: var(--copper);
+  font: italic 500 21px/1 var(--serif);
+  padding-top: 3px;
+}
+:where(.exam-home) .phase strong {
+  display: block;
+  font: 560 26px/1.12 var(--serif);
+  letter-spacing: -0.025em;
+}
+:where(.exam-home) .what {
+  display: block;
+  color: var(--text);
+  margin-top: 5px;
+  font-weight: 470;
+  line-height: 1.56;
+  font-size: 13.5px;
+  text-wrap: pretty;
+}
+:where(.exam-home) .etching svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+:where(.exam-home) .phase .etching {
+  transition: transform 0.28s;
+}
+:where(.exam-home) .phase[aria-pressed="true"] .etching {
+  transform: scale(1.1);
+}
+:where(.exam-home) .phase:hover .etching {
+  transform: translateY(-2px) rotate(-2deg);
+}
+:where(.exam-home) #demo {
+  width: 100%;
+  max-width: 552px;
+  margin: auto;
+  scroll-margin-top: 20px;
+  min-width: 0;
+  align-self: center;
+}
+:where(.exam-home) .journal {
+  position: relative;
+  isolation: isolate;
+  padding: 0;
+  margin: 29px 7px 0 6px;
+  color: var(--deep);
+}
+:where(.exam-home) .journal:before,
+:where(.exam-home) .journal:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #f8edda;
+  border: 1px solid #decdab;
+  box-shadow: 0 9px 18px #46210515;
+  transform: rotate(-2.5deg);
+  z-index: -2;
+}
+:where(.exam-home) .journal:after {
+  inset: -1px 4px 2px 0;
+  background: #fffdf7;
+  transform: rotate(2deg);
+  z-index: -1;
+}
+:where(.exam-home) .ribbon {
+  position: absolute;
+  width: 26px;
+  height: 55px;
+  right: 7%;
+  top: -4px;
+  background: var(--wine);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 76%, 0 100%);
+  z-index: 2;
+}
+:where(.exam-home) #folio {
+  background: linear-gradient(
+    90deg,
+    #f5eddd 0,
+    #fffcf5 3%,
+    #f8f0e2 4%,
+    #fffdf7 5.5%
+  );
+  border: 1px solid #dac8ab;
+  box-shadow: 0 3px 7px #43271815;
+  padding: 35px 8.5% 23px 10%;
+  position: relative;
+  min-height: 481px;
+  display: flex;
+  flex-direction: column;
+}
+:where(.exam-home) #journalLabel {
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  padding-right: 25px;
+}
+:where(.exam-home) #focus {
+  margin-top: 16px;
+  font-size: clamp(30px, 2.5vw, 41px);
+  line-height: 1.03;
+  text-wrap: pretty;
+  letter-spacing: -0.03em;
+}
+:where(.exam-home) #engraved {
+  height: 142px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  --sheet: #fffdf7;
+  font: 520 32px/1.2 var(--serif);
+  text-align: center;
+  color: var(--wine);
+  padding-block: 7px;
+}
+:where(.exam-home) #engraved > svg {
+  max-width: 260px;
+  width: 100%;
+  height: 100%;
+}
+:where(.exam-home) #engraved text {
+  font: italic 500 15px var(--serif);
+  stroke: none;
+  fill: var(--wine);
+}
+:where(.exam-home) #engraved span[lang="he"] {
+  font-size: 29px;
+}
+:where(.exam-home) #engraved span[lang="he"] em {
+  font-style: normal;
+}
+:where(.exam-home) #engraved span em {
+  color: #8a5429;
+}
+:where(.exam-home) .lesson {
+  margin-bottom: 24px;
+  font-size: 14.5px;
+  color: var(--text);
+  line-height: 1.67;
+}
+:where(.exam-home) #why strong {
+  display: block;
+  color: var(--wine);
+  font: 560 22px/1.15 var(--serif);
+  margin: 18px 0 5px;
+  letter-spacing: -0.01em;
+}
+:where(.exam-home) .journalFoot {
+  margin-top: auto;
+  border-top: 1px solid #e1d4bf;
+  padding-top: 15px;
+  font-size: 11.5px;
+  line-height: 1.45;
+  justify-content: space-between;
+  color: #765938;
+  gap: 12px;
+}
+:where(.exam-home) .journalFoot span + span {
+  white-space: nowrap;
+  letter-spacing: 0.12em;
+}
+:where(.exam-home) .flip {
+  text-align: center;
+  margin-top: 28px;
+}
+:where(.exam-home) .flip button {
+  min-height: 45px;
+  font-size: 13px;
+  padding: 11px 23px;
+  border: 1px solid #a28362;
+  border-radius: 4px;
+}
+:where(.exam-home) .flip button:hover,
+:where(.exam-home) .bookText .linebtn:hover {
+  background: var(--deep);
+  color: var(--ivory);
+  border-color: var(--deep);
+}
+:where(.exam-home) #approfondir {
+  overflow: hidden;
+  background: var(--light8);
+  border-top: 1px solid #e3d3bc;
+  padding: 74px 0;
+}
+:where(.exam-home) .reading {
+  display: grid;
+  grid-template-columns: 0.84fr 1.16fr;
+  gap: 8%;
+  align-items: center;
+}
+:where(.exam-home) .bookPrint {
+  position: relative;
+  text-align: center;
+  color: var(--wine);
+  --sheet: #fffcf3;
+  isolation: isolate;
+}
+:where(.exam-home) .bookPrint:before,
+:where(.exam-home) .bookPrint:after {
+  content: "";
+  position: absolute;
+  width: 72%;
+  aspect-ratio: 1;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  z-index: -1;
+  border: 1px solid #c5a67a;
+}
+:where(.exam-home) .bookPrint:after {
+  width: 79%;
+  border-style: dashed;
+  opacity: 0.55;
+}
+:where(.exam-home) .bookPrint svg {
+  width: 100%;
+  display: block;
+  transform: rotate(-8deg);
+  filter: drop-shadow(2px 12px 3px #80430b17);
+}
+:where(.exam-home) .bookText h2 {
+  margin: 15px 0 22px;
+  font-size: clamp(41px, 3.65vw, 59px);
+  letter-spacing: -0.035em;
+  text-wrap: pretty;
+}
+:where(.exam-home) .bookText > p:not(.over) {
+  margin-top: 11px;
+  color: var(--text);
+  max-width: 548px;
+}
+:where(.exam-home) #deep {
+  margin-top: 24px;
+  padding: 14px 27px;
+  border: 1px solid #93645a;
+}
+:where(.exam-home) #preparations {
+  padding-top: 78px;
+}
+:where(.exam-home) .call h2 {
+  letter-spacing: -0.036em;
+}
+:where(.exam-home) .call h2 em {
+  display: inline;
+}
+:where(.exam-home) #preparations .call > p:not(.over) {
+  max-width: 474px;
+}
+:where(.exam-home) .post span {
+  max-width: none;
+}
+:where(.exam-home) .post p {
+  max-width: 330px;
+}
+:where(.exam-home) #start {
+  cursor: pointer;
+}
+:where(.exam-home) .close:hover {
+  background: #f3eadc;
+}
+:where(.exam-home) dialog {
+  border-radius: 5px;
+}
+body:has(.exam-home dialog[open]) {
+  overflow: hidden;
+}
+:where(.exam-home) #menu {
+  border-radius: 0;
+}
+:where(.exam-home) #sample {
+  max-width: min(96vw, 1020px);
+  padding: 0;
+  border: 1px solid #c5a77a;
+  border-radius: 9px;
+  overflow: hidden;
+  height: 92dvh;
+  max-height: 970px;
+}
+:where(.exam-home) #sample .dialoghead {
+  padding: 8px 22px;
+  margin: 0;
+  background: #fffdf8;
+  gap: 9px;
+}
+:where(.exam-home) #trial {
+  max-width: min(95vw, 704px);
+  padding: 16px 35px 26px;
+}
+:where(.exam-home) #trial:has(.passage[open]) {
+  height: 91dvh;
+}
+:where(.exam-home) #trial .dialoghead {
+  margin: 0 0 18px;
+  padding: 4px 0 10px;
+  position: sticky;
+  top: -16px;
+  z-index: 2;
+  background: var(--paper);
+}
+:where(.exam-home) .progressText {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 4px 0 12px;
+  color: var(--copper);
+  font-size: 12.5px;
+  font-weight: 680;
+}
+:where(.exam-home) .pills {
+  display: flex;
+  gap: 5px;
+}
+:where(.exam-home) .pills i {
+  flex: 1;
+  background: #eaddc4;
+  height: 3px;
+}
+:where(.exam-home) .pills i.full {
+  background: var(--wine);
+}
+:where(.exam-home) .instruction {
+  font-size: 14px;
+  margin: 21px 0 10px;
+}
+:where(.exam-home) .trialStem {
+  font-size: 28px;
+  letter-spacing: -0.02em;
+  line-height: 1.22;
+  margin-bottom: 20px;
+  text-wrap: pretty;
+}
+:where(.exam-home) #trialChoices {
+  display: grid;
+  gap: 9px;
+}
+:where(.exam-home) #trialChoices button {
+  width: 100%;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-weight: 500;
+  padding: 11px 14px;
+  min-height: 52px;
+  line-height: 1.55;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+}
+:where(.exam-home) .trialStem[lang="he"] {
+  font-size: 24px;
+  line-height: 1.4;
+}
+:where(.exam-home) #trialChoices span {
+  flex: 1;
+}
+:where(.exam-home) #trialChoices b {
+  font-size: 12px;
+  line-height: 1;
+  color: var(--copper);
+}
+:where(.exam-home) #trialChoices button:hover:enabled {
+  border-color: var(--wine);
+  background: #f7efdf;
+}
+:where(.exam-home) #trialChoices button.right {
+  background: #ebf3e9;
+  border-color: #79a289;
+  color: #214b38;
+}
+:where(.exam-home) #trialChoices button.wrong {
+  background: #f7e6e2;
+  border-color: #c68077;
+}
+:where(.exam-home) #trialChoices button:disabled {
+  cursor: default;
+}
+:where(.exam-home) #trialInside [dir="rtl"] {
+  text-align: right;
+  font-family: Arial, sans-serif;
+}
+:where(.exam-home) #trialChoices span[dir="rtl"],
+:where(.exam-home) .passage p[dir="rtl"] {
+  font-size: 18px;
+}
+:where(.exam-home) #trialNote {
+  color: var(--soft, #765949);
+  font-size: 11.5px;
+  margin-top: 20px;
+}
+:where(.exam-home) #feedback:not(:empty) {
+  margin-top: 23px;
+  border-top: 1px solid var(--rule);
+  padding-top: 15px;
+}
+:where(.exam-home) #feedback h3 {
+  font-size: 26px;
+}
+:where(.exam-home) #feedback p,
+:where(.exam-home) .passage p {
+  font-size: 14px;
+  line-height: 1.75;
+  margin: 9px 0;
+  color: var(--text);
+}
+:where(.exam-home) #trial summary {
+  font-weight: 650;
+  cursor: pointer;
+  font-size: 13px;
+  padding-block: 9px;
+}
+:where(.exam-home) #trial details {
+  border-block: 1px solid var(--rule);
+  margin-top: 14px;
+}
+:where(.exam-home) #trial details + details {
+  border-top: none;
+  margin-top: 0;
+}
+:where(.exam-home) #trial .passage p {
+  white-space: pre-line;
+  max-height: 210px;
+  overflow: auto;
+  padding-inline-end: 9px;
+}
+:where(.exam-home) #trialNext {
+  margin-top: 20px;
+}
+:where(.exam-home) #trialInside > h2 {
+  font-size: 42px;
+  margin: 10px 0 22px;
+}
+:where(.exam-home) .endTrial {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+}
+@media (max-width: 1060px) {
+  :where(.exam-home) .work {
+    margin: auto;
+    width: 86%;
+    font-size: 24px;
+  }
+  :where(.exam-home) #methode {
+    gap: 5%;
+    grid-template-columns: 1fr 1fr;
+  }
+  :where(.exam-home) .phase {
+    grid-template-columns: 24px 1fr 67px;
+    gap: 8px;
+  }
+  :where(.exam-home) .phase strong {
+    font-size: 24px;
+  }
+  :where(.exam-home) .what {
+    font-size: 13px;
+  }
+  :where(.exam-home) .review {
+    display: block;
+  }
+  :where(.exam-home) .review strong {
+    display: block;
+    margin-top: 3px;
+  }
+  :where(.exam-home) .call h2 {
+    font-size: 47px;
+  }
+}
+@media (max-width: 850px) {
+  :where(.exam-home) #methode {
+    display: block;
+    margin-top: 37px;
+    padding-top: 40px;
+  }
+  :where(.exam-home) .steps {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 25px;
+  }
+  :where(.exam-home) .phase {
+    grid-template-columns: 24px 1fr;
+    align-items: start;
+    padding-block: 13px;
+  }
+  :where(.exam-home) .phase .etching {
+    display: none;
+  }
+  :where(.exam-home) .phase:before {
+    inset: 0 -8px;
+  }
+  :where(.exam-home) .methodtop {
+    text-align: center;
+  }
+  :where(.exam-home) .methodtop h3 em {
+    display: inline;
+  }
+  :where(.exam-home) .phase:nth-child(3) {
+    border-bottom: 1px solid var(--rule);
+  }
+  :where(.exam-home) #demo {
+    margin: 39px auto 0;
+  }
+  :where(.exam-home) .sheet {
+    padding: 20px 23px;
+  }
+  :where(.exam-home) .reading {
+    gap: 6%;
+  }
+  :where(.exam-home) .bookText h2 br {
+    display: none;
+  }
+  :where(.exam-home) #advance {
+    min-width: 195px;
+  }
+  :where(.exam-home) .proofHeader h3 {
+    font-size: 39px;
+  }
+  :where(.exam-home) #intro h2 {
+    font-size: 40px;
+  }
+  :where(.exam-home) .call h2 {
+    font-size: 44px;
+  }
+}
+@media (max-width: 760px) {
+  :where(.exam-home) .mast {
+    height: 67px;
+  }
+  :where(.exam-home) .seal {
+    width: 46px;
+  }
+  :where(.exam-home) #intro {
+    padding: 34px 0 37px;
+  }
+  :where(.exam-home) #intro h1 {
+    font-size: clamp(54px, 9.8vw, 68px);
+    letter-spacing: -0.051em;
+    line-height: 0.96;
+    max-width: 550px;
+    margin: 17px auto 0;
+  }
+  :where(.exam-home) #intro h1 span {
+    display: block;
+  }
+  :where(.exam-home) #intro h2 {
+    font-size: clamp(34px, 6.6vw, 42px);
+  }
+  :where(.exam-home) #intro .lead {
+    font-size: 15px;
+    line-height: 1.57;
+    text-wrap: pretty;
+  }
+  :where(.exam-home) #intro .lead br {
+    display: none;
+  }
+  :where(.exam-home) #intro .fleur {
+    margin: 22px auto;
+  }
+  :where(.exam-home) #exemple {
+    padding-top: 20px;
+    background: linear-gradient(
+      to bottom,
+      var(--wine) calc(100% - 69px),
+      var(--ivory) calc(100% - 69px)
+    );
+  }
+  :where(.exam-home) #question {
+    padding-top: 24px;
+  }
+  :where(.exam-home) #stem {
+    font-size: 36px;
+  }
+  :where(.exam-home) .geometry {
+    max-width: 281px;
+    width: 76%;
+    margin: 18px auto 0;
+  }
+  :where(.exam-home) .switcher {
+    gap: 12px;
+  }
+  :where(.exam-home) #exemple .switcher {
+    padding-bottom: 16px;
+  }
+  :where(.exam-home) #quiz h3 {
+    font-size: 26px;
+  }
+  :where(.exam-home) #copies {
+    margin-top: 29px;
+    padding: 32px 0 23px;
+  }
+  :where(.exam-home) .copies {
+    margin-top: 24px;
+    gap: 17px;
+  }
+  :where(.exam-home) .sheet {
+    padding: 19px 20px 20px;
+  }
+  :where(.exam-home) .review strong {
+    font-size: 19px;
+  }
+  :where(.exam-home) #common {
+    font-size: 14px;
+    line-height: 1.65;
+  }
+  :where(.exam-home) .proofHeader h3 {
+    font-size: 36px;
+  }
+  :where(.exam-home) #suivi {
+    padding: 31px 0 52px;
+  }
+  :where(.exam-home) .soltop h2 {
+    font-size: clamp(43px, 8.8vw, 56px);
+    line-height: 1.02;
+    margin: 11px 0 15px;
+  }
+  :where(.exam-home) .principle {
+    font-size: 15px;
+    line-height: 1.7;
+  }
+  :where(.exam-home) .ornament {
+    margin-bottom: 21px;
+  }
+  :where(.exam-home) .reading {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+  :where(.exam-home) .bookPrint {
+    width: 58%;
+    max-width: 236px;
+    margin: 13px auto 0;
+  }
+  :where(.exam-home) .bookText h2 {
+    font-size: 40px;
+  }
+  :where(.exam-home) .bookText p {
+    font-size: 15px;
+  }
+  :where(.exam-home) .bookText p.over {
+    font-size: 10px;
+  }
+  :where(.exam-home) #approfondir {
+    padding: 37px 0 45px;
+  }
+  :where(.exam-home) #preparations {
+    padding-top: 47px;
+  }
+  :where(.exam-home) .endTrial {
+    flex-direction: column;
+  }
+  :where(.exam-home) #question[aria-labelledby="t2"] #choices {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 600px) {
+  :where(.exam-home) .copies {
+    display: flex;
+    flex-direction: column;
+    margin-inline: 4px;
+    gap: 16px;
+  }
+  :where(.exam-home) .work {
+    font-size: 4.4vw;
+    width: 100%;
+  }
+  :where(.exam-home) .review {
+    display: block;
+    padding-top: 9px;
+  }
+  :where(.exam-home) .review strong {
+    font-size: 18px;
+  }
+  :where(.exam-home) #intro h1 {
+    font-size: clamp(41px, 11.25vw, 58px);
+  }
+  :where(.exam-home) #intro .over {
+    font-size: 10px;
+    letter-spacing: 0.125em;
+    gap: 10px;
+  }
+  :where(.exam-home) #intro .lead {
+    font-size: 14.5px;
+  }
+  :where(.exam-home) .soltop h2 {
+    font-size: clamp(37px, 9.6vw, 48px);
+  }
+  :where(.exam-home) .methodtop h3 {
+    font-size: 36px;
+  }
+  :where(.exam-home) .steps {
+    display: block;
+  }
+  :where(.exam-home) .phase {
+    grid-template-columns: 22px 1fr 63px;
+    min-height: 92px;
+    gap: 7px;
+    align-items: center;
+  }
+  :where(.exam-home) .phase .etching {
+    display: block;
+  }
+  :where(.exam-home) .phase .number {
+    font-size: 18px;
+  }
+  :where(.exam-home) .phase strong {
+    font-size: 22px;
+  }
+  :where(.exam-home) .phase:nth-child(3) {
+    border-bottom: none;
+  }
+  :where(.exam-home) #demo {
+    margin-top: 30px;
+  }
+  :where(.exam-home) #focus {
+    font-size: 29px;
+  }
+  :where(.exam-home) #engraved {
+    height: 120px;
+  }
+  :where(.exam-home) .lesson {
+    font-size: 14px;
+    line-height: 1.58;
+  }
+  :where(.exam-home) #folio {
+    min-height: 400px;
+    padding: 26px 8% 19px 9%;
+  }
+  :where(.exam-home) .journalFoot {
+    font-size: 10px;
+  }
+  :where(.exam-home) .journal {
+    margin-top: 21px;
+  }
+  :where(.exam-home) .ribbon {
+    width: 20px;
+    height: 41px;
+  }
+  :where(.exam-home) #journalLabel {
+    font-size: 9px;
+  }
+  :where(.exam-home) #sample {
+    width: 100vw;
+    max-width: 100vw;
+    height: 100dvh;
+    max-height: 100dvh;
+    border-radius: 0;
+    border: 0;
+  }
+  :where(.exam-home) #sample .dialoghead {
+    padding: 7px 12px;
+  }
+  :where(.exam-home) #sample .over {
+    font-size: 10px;
+    letter-spacing: 0.09em;
+  }
+  :where(.exam-home) #trial {
+    padding: 11px 17px 20px;
+  }
+  :where(.exam-home) #trial .dialoghead {
+    top: -11px;
+    padding-block: 6px;
+  }
+  :where(.exam-home) #trial .over {
+    font-size: 10px;
+    letter-spacing: 0.1em;
+  }
+  :where(.exam-home) #trialChoices button {
+    padding: 10px 12px;
+    line-height: 1.48;
+    font-size: 13px;
+  }
+  :where(.exam-home) .trialStem {
+    font-size: 24px;
+  }
+  :where(.exam-home) .trialStem[lang="he"] {
+    font-size: 21px;
+  }
+  :where(.exam-home) #trialInside > h2 {
+    font-size: 33px;
+  }
+}
+@media (max-width: 390px) {
+  :where(.exam-home) .work {
+    max-width: 184px;
+    font-size: 22px;
+    padding: 18px 0;
+    background-size: 100% 23px;
+    margin-bottom: 7px;
+  }
+  :where(.exam-home) .review {
+    text-align: center;
+  }
+  :where(.exam-home) .review strong {
+    font-size: 18px;
+  }
+  :where(.exam-home) .phase {
+    grid-template-columns: 22px 1fr 49px;
+  }
+  :where(.exam-home) .phase strong {
+    font-size: 21px;
+  }
+  :where(.exam-home) .what {
+    font-size: 12.5px;
+  }
+  :where(.exam-home) #question[aria-labelledby="t2"] #choices {
+    grid-template-columns: 1fr;
+  }
+  :where(.exam-home) .actions,
+  :where(.exam-home) .actions #compare {
+    flex-wrap: wrap;
+  }
+  :where(.exam-home) #compare {
+    max-width: none;
+  }
+  :where(.exam-home) #intro .over {
+    font-size: 9px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :where(.exam-home) *,
+  :where(.exam-home) *:before,
+  :where(.exam-home) *:after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+:where(.exam-home) .journalFoot,
+:where(.exam-home) .phase {
+  display: flex;
+  align-items: center;
+}
+:where(.exam-home) .phase {
+  display: grid;
+}
+:where(.exam-home) #exemple {
+  background: linear-gradient(
+    to bottom,
+    var(--wine) calc(100% - 125px),
+    var(--ivory) calc(100% - 125px)
+  );
+}
+:where(.exam-home) #copies {
+  padding-top: 37px;
+  padding-bottom: 34px;
+  scroll-margin-top: 12px;
+}
+:where(.exam-home) #common {
+  max-width: 710px;
+  font-size: 16px;
+  line-height: 1.68;
+  text-wrap: pretty;
+}
+:where(.exam-home) .probe {
+  max-width: 978px;
+  position: relative;
+  margin: 32px auto 0;
+  background: #fffdf7;
+  box-shadow: 0 11px 30px #4416091a;
+  display: grid;
+  grid-template-columns: 34% 1fr;
+  align-items: center;
+  color: var(--deep);
+  border: 1px solid #e2ceb0;
+  padding: 37px 47px 39px;
+  gap: 6%;
+}
+:where(.exam-home) .probe:after {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border: 1px solid #e4d4bb;
+  pointer-events: none;
+}
+:where(.exam-home) .sketch8 {
+  background: repeating-linear-gradient(
+    transparent,
+    transparent 25px,
+    #e4d7c45e 25px,
+    #e4d7c45e 26px
+  );
+  height: 100%;
+  min-height: 151px;
+  display: grid;
+  place-items: center;
+  transform: rotate(-3deg);
+}
+:where(.exam-home) .sketch8 svg {
+  display: block;
+  width: 90%;
+  max-width: 275px;
+}
+:where(.exam-home) .sketch8 text,
+:where(.exam-home) #engraved text {
+  font: italic 500 22px var(--serif);
+  fill: var(--wine);
+  stroke: none;
+}
+:where(.exam-home) #engraved text {
+  font-size: 15px;
+}
+:where(.exam-home) .sketch8 span {
+  font: 500 clamp(25px, 2.5vw, 39px)/1.4 var(--serif);
+  text-align: center;
+}
+:where(.exam-home) .sketch8 i,
+:where(.exam-home) #engraved i {
+  color: var(--copper);
+  display: block;
+}
+:where(.exam-home) .sketch8 [lang="he"] i,
+:where(.exam-home) #engraved [lang="he"] i {
+  font-style: normal;
+}
+:where(.exam-home) .probe .over {
+  color: var(--copper);
+}
+:where(.exam-home) .probe h4 {
+  font: 510 clamp(26px, 2.1vw, 34px)/1.13 var(--serif);
+  letter-spacing: -0.02em;
+  margin: 11px 0 18px;
+  text-wrap: pretty;
+}
+:where(.exam-home) #miniChoices,
+:where(.exam-home) #miniActions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+:where(.exam-home) .probeChoice {
+  font-size: 15px;
+  padding: 12px 19px;
+  min-width: 98px;
+  min-height: 46px;
+  border: 1px solid #cfb996;
+  color: var(--wine);
+  border-radius: 4px;
+  background: var(--paper);
+}
+:where(.exam-home) .probeChoice:enabled:hover,
+:where(.exam-home) .probeChoice[aria-pressed="true"],
+:where(.exam-home) .probe .solid:hover {
+  background: var(--wine);
+  border-color: var(--wine);
+  color: white;
+}
+:where(.exam-home) .probeChoice[aria-pressed="true"] {
+  background: #faebe2;
+  color: var(--wine);
+  border-color: var(--wine);
+}
+:where(.exam-home) .probe .probeChoice.right {
+  color: white;
+  border-color: #315d4e;
+  background: #315d4e;
+}
+:where(.exam-home) .probeChoice:disabled {
+  cursor: default;
+}
+:where(.exam-home) .probe .solid {
+  background: var(--wine);
+  color: var(--paper);
+  min-height: 44px;
+  font-size: 13px;
+  padding: 11px 20px;
+}
+:where(.exam-home) #restartProbe {
+  padding: 8px 13px;
+  border: 1px solid #d9c8b0;
+  border-radius: 4px;
+  font-size: 13px;
+}
+:where(.exam-home) #miniFeedback {
+  outline: none;
+  margin: 17px 0;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--text);
+}
+:where(.exam-home) #miniFeedback p + p {
+  margin-top: 6px;
+}
+:where(.exam-home) #captionDemo {
+  font: italic 500 24px/1.1 var(--serif);
+  text-align: center;
+  color: #6a4733;
+}
+:where(.exam-home) #demo:focus,
+:where(.exam-home) #methode:focus {
+  outline: none;
+}
+:where(.exam-home) #suivi {
+  padding-top: 37px;
+}
+:where(.exam-home) .soltop {
+  max-width: 875px;
+}
+:where(.exam-home) .soltop h2 {
+  letter-spacing: -0.035em;
+}
+:where(.exam-home) #folioName {
+  font-size: 11.5px;
+}
+@media (max-width: 980px) {
+  :where(.exam-home) .probe {
+    padding: 29px 31px;
+    gap: 4%;
+    grid-template-columns: 31% 1fr;
+  }
+  :where(.exam-home) .probeChoice {
+    min-width: 76px;
+    font-size: 14px;
+  }
+  :where(.exam-home) .phase {
+    grid-template-columns: 24px 1fr 63px;
+  }
+}
+@media (max-width: 850px) {
+  :where(.exam-home) .phase {
+    grid-template-columns: 24px 1fr;
+  }
+  :where(.exam-home) .probeChoice {
+    padding: 10px 15px;
+    min-width: 70px;
+  }
+}
+@media (max-width: 760px) {
+  :where(.exam-home) .probe {
+    margin-top: 23px;
+    padding: 24px 22px;
+    grid-template-columns: 1fr;
+  }
+  :where(.exam-home) .sketch8 {
+    height: 125px;
+    min-height: 0;
+    width: 74%;
+    margin: auto;
+  }
+  :where(.exam-home) .sketch8 span {
+    font-size: 28px;
+  }
+  :where(.exam-home) .sketch8 svg {
+    height: 118px;
+    width: 100%;
+  }
+  :where(.exam-home) .probe {
+    gap: 19px;
+  }
+  :where(.exam-home) .probe h4 {
+    font-size: 25px;
+  }
+  :where(.exam-home) #common {
+    font-size: 14px;
+  }
+  :where(.exam-home) #miniChoices {
+    gap: 8px;
+  }
+  :where(.exam-home) .probeChoice {
+    flex: 1;
+    font-size: 14px;
+    padding: 9px 6px;
+    white-space: nowrap;
+  }
+  :where(.exam-home) .probe .over {
+    font-size: 10px;
+  }
+  :where(.exam-home) .probe .solid,
+  :where(.exam-home) #restartProbe {
+    padding-inline: 11px;
+  }
+  :where(.exam-home) #copies {
+    padding-block: 32px 23px;
+  }
+  :where(.exam-home) #captionDemo {
+    font-size: 21px;
+  }
+  :where(.exam-home) #suivi {
+    padding-top: 16px;
+  }
+  :where(.exam-home) .soltop h2 {
+    font-size: clamp(38px, 7.7vw, 48px);
+  }
+  :where(.exam-home) #miniActions button {
+    flex: auto;
+  }
+}
+@media (max-width: 600px) {
+  :where(.exam-home) .phase {
+    grid-template-columns: 24px 1fr 65px;
+  }
+  :where(.exam-home) .soltop h2 {
+    font-size: clamp(34px, 8vw, 42px);
+  }
+}
+@media (max-width: 370px) {
+  :where(.exam-home) .phase {
+    grid-template-columns: 22px 1fr 44px;
+  }
+  :where(.exam-home) .probe {
+    padding-inline: 16px;
+  }
+  :where(.exam-home) #miniChoices {
+    flex-wrap: wrap;
+  }
+  :where(.exam-home) .probeChoice {
+    min-width: 62px;
+    white-space: normal;
+  }
+  :where(.exam-home) .sketch8 {
+    height: 100px;
+  }
+  :where(.exam-home) .sketch8 svg {
+    height: 95px;
+  }
+  :where(.exam-home) .probe h4 {
+    font-size: 23px;
+  }
+}
+:where(.exam-home) #miniFeedback p.suggestion {
+  border-top: 1px solid var(--rule);
+  padding-top: 14px;
+  margin-top: 17px;
+  color: var(--wine);
+}
+:where(.exam-home) .suggestion span {
+  display: block;
+  text-transform: uppercase;
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  color: var(--copper);
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+:where(.exam-home) .suggestion strong {
+  font: 520 25px/1.15 var(--serif);
+}
+:where(.exam-home) #miniFeedback {
+  scroll-margin-top: 22px;
+}
+:where(.exam-home) #miniActions {
+  scroll-margin-bottom: 30px;
+}
+:where(.exam-home) dialog {
+  margin: auto;
+  overscroll-behavior: contain;
+  line-height: 1.65;
+}
+:where(.exam-home) #trial,
+:where(.exam-home) #sample,
+:where(.exam-home) #menu,
+:where(.exam-home) #detail {
+  --rule: #d9c6af;
+  --dim: #443636;
+  --accent: #f0ce94;
+}
+:where(.exam-home) #trial .over {
+  color: var(--copper);
+}
+:where(.exam-home) #trial .solid,
+:where(.exam-home) #sample .solid {
+  color: var(--paper);
+  background: var(--wine);
+}
+:where(.exam-home) #trial .solid:hover,
+:where(.exam-home) #sample .solid:hover {
+  background: #481522;
+}
+:where(.exam-home) #trial .linebtn:hover {
+  background: var(--wine);
+  color: var(--paper);
+}
+:where(.exam-home) #trialInside > ul {
+  list-style: disc;
+  margin: 0.4em 0 1em 1.35em;
+  font-size: 14px;
+}
+:where(.exam-home) #trialInside,
+:where(.exam-home) #feedback,
+:where(.exam-home) #correction,
+:where(.exam-home) #sample [tabindex="-1"] {
+  outline: none;
+}
+:where(.exam-home) .seal,
+:where(.exam-home) .brand img,
+:where(.exam-home) .front img {
+  height: auto;
+}
+:where(.exam-home) .post p a {
+  font-size: inherit;
+  font-weight: 700;
+}
+:where(.exam-home) #sample {
+  display: flex;
+  flex-direction: column;
+}
+:where(.exam-home) #sample:not([open]) {
+  display: none;
+}
+:where(.exam-home) #sample .dialoghead {
+  flex: none;
+  border-bottom: 1px solid var(--rule);
+}
+:where(.exam-home) .worked-example {
+  overflow-y: auto;
+  padding: clamp(22px, 4vw, 50px);
+  color: var(--text);
+  font-size: 15px;
+}
+:where(.exam-home) .worked-example h3 {
+  margin: 18px 0 12px;
+  line-height: 1.1;
+  color: var(--wine);
+}
+:where(.exam-home) .worked-example p + p {
+  margin-top: 0.7em;
+}
+:where(.exam-home) .worked-title,
+:where(.exam-home) .aids,
+:where(.exam-home) #questions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+:where(.exam-home) .worked-title {
+  justify-content: space-between;
+}
+:where(.exam-home) #again {
+  font-size: 13px;
+  color: var(--wine);
+}
+:where(.exam-home) #worked,
+:where(.exam-home) #price-options,
+:where(.exam-home) #access {
+  padding-top: 21px;
+  margin-top: 23px;
+  border-top: 1px solid var(--rule);
+}
+:where(.exam-home) #worked .over {
+  color: var(--wine);
+}
+:where(.exam-home) .equation {
+  font: 500 30px var(--serif);
+  text-align: center;
+  padding: 16px 10px;
+  margin: 17px auto;
+  background: #f6ecdd;
+  color: var(--wine);
+}
+:where(.exam-home) .aids,
+:where(.exam-home) #questions {
+  margin-block: 19px;
+}
+:where(.exam-home) .aids button,
+:where(.exam-home) .aids span,
+:where(.exam-home) #questions button {
+  border: 1px solid #cfb996;
+  border-radius: 4px;
+  display: inline-block;
+  color: var(--wine);
+  padding: 13px 17px;
+  cursor: pointer;
+}
+:where(.exam-home) .aids button:hover,
+:where(.exam-home) .aids button[aria-expanded="true"],
+:where(.exam-home) .aids [aria-pressed="true"],
+:where(.exam-home) .aids input:checked + span,
+:where(.exam-home) #questions button:enabled:hover,
+:where(.exam-home) #questions button[aria-pressed="true"] {
+  background: var(--wine);
+  color: var(--paper);
+}
+:where(.exam-home) .worked-example button:disabled {
+  cursor: default;
+  opacity: 0.58;
+}
+:where(.exam-home) .worked-example article {
+  background: white;
+  border: 1px solid var(--rule);
+  padding: clamp(16px, 3vw, 26px);
+  margin: 18px 0;
+  scroll-margin-block: 20px;
+}
+:where(.exam-home) .worked-example article h3 {
+  margin-top: 0;
+}
+:where(.exam-home) .ten {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 3px;
+  margin: 16px auto;
+  text-align: center;
+}
+:where(.exam-home) .ten span {
+  background: var(--wine);
+  color: var(--paper);
+  padding: 10px 0;
+}
+:where(.exam-home) .ten span:last-child {
+  border: 1px dashed var(--wine);
+  color: var(--wine);
+  background: #faf1e2;
+}
+:where(.exam-home) #response button {
+  margin-top: 16px;
+}
+:where(.exam-home) .fine {
+  font-size: 13px;
+  color: #65482d;
+}
+@media (max-width: 560px) {
+  :where(.exam-home) .worked-example {
+    font-size: 14px;
+  }
+  :where(.exam-home) .worked-example h3 {
+    font-size: 25px;
+  }
+  :where(.exam-home) .aids button,
+  :where(.exam-home) #questions button {
+    width: 100%;
+  }
+  :where(.exam-home) .worked-example .solid,
+  :where(.exam-home) .worked-example .linebtn {
+    width: 100%;
+  }
+}

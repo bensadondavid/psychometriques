@@ -1,0 +1,343 @@
+{
+  "psy": [
+    {
+      "skill": "Factoriser ou exploiter les solutions d’une équation du second degré",
+      "stem": "Quelle est la plus petite solution de (x+12)(x−17)=0 ?",
+      "source": "Q-EQU-150",
+      "choices": ["12", "17", "-12", "-17"],
+      "correct": 2,
+      "level": 2,
+      "block": 0,
+      "explanation": "Un produit vaut zéro si au moins un de ses facteurs est nul. Résolvez séparément x + 12 = 0 et x − 17 = 0. Les solutions sont −12 et 17. Comme la question demande la plus petite, on retient −12.",
+      "feedback": [
+        "Pour annuler x + 12, il faut ajouter à 12 son opposé, soit −12. Avec 12, le premier facteur vaut 24.",
+        "17 annule bien le second facteur. C’est la plus grande des deux solutions. Il reste à comparer avec −12.",
+        "Un nombre négatif est toujours inférieur à un nombre positif. Cette comparaison suffit ici après avoir calculé les deux racines.",
+        "Avec −17, le second facteur vaut −34 et le premier vaut −5. Aucun des deux ne s’annule."
+      ],
+      "simple": "Quel nombre ajouté à 12 donne zéro ? C’est −12. Quel nombre diminué de 17 donne zéro ? C’est 17. Des deux, le plus petit est −12.",
+      "alternateTitle": "Comment vérifier sans développer ?",
+      "alternate": "Remplacez x par −12. La première parenthèse devient 0. Remplacez ensuite x par 17. C’est la seconde qui devient 0. Sur une droite graduée, −12 est à gauche de 17.",
+      "passage": null
+    },
+    {
+      "skill": "Relier une action à son effet ou à sa cible",
+      "stem": "pluie : sol mouillé —",
+      "source": "ANA-0715",
+      "choices": [
+        "coupure électrique : orage",
+        "collision : déformation",
+        "thermomètre : température",
+        "mouvement : symphonie"
+      ],
+      "correct": 1,
+      "level": 2,
+      "block": 1,
+      "explanation": "La pluie peut mouiller le sol. Cherchez un premier événement capable de provoquer le second. Une collision peut déformer un objet. L’ordre est le même dans les deux relations.",
+      "feedback": [
+        "Un orage peut provoquer une coupure électrique. Votre paire présente d’abord la conséquence, puis la cause.",
+        "Les deux couples s’insèrent dans la phrase « Le premier peut provoquer le second ».",
+        "Un thermomètre mesure la température. Le rapport est celui d’un instrument à la grandeur mesurée.",
+        "Un mouvement fait partie d’une symphonie. C’est un lien entre une partie et un ensemble."
+      ],
+      "simple": "Quand il pleut, le sol peut se mouiller. Quand deux objets se heurtent, ils peuvent se déformer. Dans les deux cas, l’événement vient d’abord et son effet possible vient ensuite.",
+      "alternateTitle": "Comment tester le sens d’une analogie ?",
+      "alternate": "Transformez chaque paire en phrase en gardant le même verbe. « La pluie peut provoquer cet état du sol » et « une collision peut provoquer une déformation » fonctionnent ensemble. Inverser l’ordre change le rapport.",
+      "passage": null
+    },
+    {
+      "skill": "Retrouver le total ou la valeur avant variation",
+      "stem": "Après une réduction de 10 %, un prix vaut 54 €. Quel était le prix initial ?",
+      "source": "Q-PCT-040",
+      "choices": ["48,60 €", "59,40 €", "64 €", "60 €"],
+      "correct": 3,
+      "level": 3,
+      "block": 0,
+      "explanation": "Après la remise, il reste 100 % − 10 % = 90 % du prix de départ. Les 54 € correspondent donc à 0,90 fois ce prix. En divisant 54 par 0,90, on retrouve 60 €. Vérifions : 10 % de 60 € valent 6 €, et 60 − 6 = 54 €.",
+      "feedback": [
+        "48,60 € correspond à une nouvelle baisse de 10 % sur 54 €. Le prix avant la remise devait être supérieur à 54 €.",
+        "Ajouter 10 % à 54 € donne 59,40 €. Or les 10 % de remise étaient calculés sur le prix initial. On a retiré 6 €, alors que vous ne rajouteriez que 5,40 €.",
+        "Pour tester 64 €, enlevez 6,40 €. Il resterait 57,60 €, alors que le prix payé est 54 €.",
+        "Pour remonter au montant initial, divisez le montant final par la part qui reste après la réduction."
+      ],
+      "simple": "Imaginez que les 54 € représentent neuf parts égales. La réduction a enlevé une part. Comme 54 ÷ 9 vaut 6 €, il suffit de remettre 6 € pour revenir au prix de départ.",
+      "alternateTitle": "Comment faire sans décimales ?",
+      "alternate": "Le prix entier se compose de dix parts de 10 %. Après la réduction, neuf parts valent 54 €. Une part vaut donc 6 €. Pour retrouver les dix parts, ajoutez cette part manquante aux 54 €.",
+      "passage": null
+    },
+    {
+      "skill": "Repérer ce qui ne découle pas des prémisses",
+      "stem": "Sarah et Emma sont membres de la coopérative. Seuls les membres présents à la réunion peuvent voter. Sarah a voté. Emma n’a pas assisté à la réunion. Quelle affirmation ne découle pas de ces informations ?",
+      "source": "VCD-0615",
+      "choices": [
+        "Une seule de ces deux personnes a voté.",
+        "Emma désapprouve la proposition.",
+        "Sarah a assisté à la réunion.",
+        "Emma n’a pas voté."
+      ],
+      "correct": 1,
+      "level": 3,
+      "block": 1,
+      "explanation": "Le mot clé est « ne ». Il faut trouver la conclusion impossible à déduire. Sarah a voté, donc elle était présente. Emma était absente et ne pouvait pas voter. En revanche, aucune information ne donne son opinion.",
+      "feedback": [
+        "Sarah a voté et Emma ne pouvait pas le faire. Cette proposition découle donc bien du texte.",
+        "On peut être favorable à une proposition et manquer la réunion. L’opinion d’Emma reste inconnue.",
+        "Voter exige d’être présent. Le vote de Sarah permet donc de conclure qu’elle a assisté à la réunion.",
+        "L’absence d’Emma suffit pour exclure son vote. C’est une conclusion certaine."
+      ],
+      "simple": "Emma n’était pas présente. Cela suffit pour savoir qu’elle n’a pas voté. Cela ne nous apprend rien sur ce qu’elle pensait de la proposition.",
+      "alternateTitle": "Comment prouver qu’une conclusion reste incertaine ?",
+      "alternate": "Imaginez Emma favorable au projet mais malade, puis Emma opposée au projet et également absente. Les deux histoires respectent tous les faits. Son opinion peut donc varier sans contredire l’énoncé.",
+      "passage": null
+    },
+    {
+      "skill": "Simplifier, inverser ou relier plusieurs rapports",
+      "stem": "On sait que A:B=3:4 et B:C=6:5. Si A+C=57, que vaut B ?",
+      "source": "Q-RAT-171",
+      "choices": ["37", "35", "36", "72"],
+      "correct": 2,
+      "level": 4,
+      "block": 0,
+      "explanation": "Les deux rapports parlent du même B. Pour exprimer B avec 12 parts des deux côtés, multipliez 3:4 par 3 et 6:5 par 2. Vous obtenez A:B:C = 9:12:10. Les 19 parts de A + C valent 57, donc une part vaut 3. B vaut 12 × 3 = 36.",
+      "feedback": [
+        "Testez 37. A + C vaudrait 37 × (3/4 + 5/6), soit 58,58 environ. C’est trop élevé.",
+        "Avec B = 35, le calcul donne A + C = 35 × 19/12, soit 55,42 environ. Il manque une partie du total.",
+        "Un même terme doit représenter le même nombre de parts dans les deux rapports avant leur combinaison.",
+        "En prenant 72, vous obtenez A = 54 et C = 60. La somme vaut 114, le double de 57."
+      ],
+      "simple": "B sert de pont entre les deux rapports. Imaginez que B vaille 12 cases. A en vaut alors 9 et C en vaut 10. Les 19 cases de A et C valent 57. Chaque case vaut 3 et les 12 cases de B valent donc 36.",
+      "alternateTitle": "Peut-on partir d’une équation ?",
+      "alternate": "Exprimez tout en fonction de B. On a A = 3B/4 et C = 5B/6. Donc 57 = 3B/4 + 5B/6 = 19B/12. En multipliant 57 par 12 puis en divisant par 19, on trouve B = 36.",
+      "passage": null
+    }
+  ],
+  "amir": [
+    {
+      "skill": "Identifier le nom qui désigne l’objet, la notion ou le phénomène décrit",
+      "stem": "In the open ocean, thousands of tiny krill can gather in dense _____ that move together through the water.",
+      "source": "AMIRNET58-SC-005",
+      "choices": ["forests", "swarms", "nests", "reefs"],
+      "correct": 1,
+      "level": 3,
+      "block": 2,
+      "explanation": "Les mots « thousands of tiny krill » annoncent de nombreux petits animaux. « Move together » indique qu’ils se déplacent en groupe. Le nom « swarms », qui signifie ici « essaims », réunit ces deux indices.",
+      "feedback": [
+        "« Forests » désigne des forêts. Même si une forêt peut être dense, elle ne désigne pas le groupe d’animaux en mouvement.",
+        "Un essaim se déplace collectivement. Le mot convient à la fois au nombre d’animaux et à leur mouvement.",
+        "« Nests » signifie « nids ». Un nid est un abri, tandis que la phrase décrit les animaux réunis en mouvement.",
+        "« Reefs » signifie « récifs ». Le milieu marin convient, mais les récifs ne se déplacent pas ensemble dans l’eau."
+      ],
+      "simple": "La phrase décrit ce que forment des milliers d’animaux quand ils se déplacent ensemble. Il faut un mot pour ce groupe. « Swarms » signifie ici « essaims ».",
+      "alternateTitle": "Comment trouver le mot sans connaître « krill » ?",
+      "alternate": "Traduisez uniquement la structure. « Des milliers de petits animaux peuvent se rassembler en groupes denses qui se déplacent ensemble. » Il suffit alors d’identifier le nom collectif parmi les choix.",
+      "passage": null
+    },
+    {
+      "skill": "Respecter l’ordre, la durée et les limites temporelles",
+      "stem": "Technicians identified the broken segment before replacing it.",
+      "source": "AMIRNET56-RS-004",
+      "choices": [
+        "The team located the fault and then changed the damaged part.",
+        "The technicians replaced a healthy segment at random.",
+        "The whole network was replaced before a fault was found.",
+        "No segment was identified during the repair."
+      ],
+      "correct": 0,
+      "level": 3,
+      "block": 2,
+      "explanation": "« Before replacing it » place l’identification du segment avant son remplacement. La réponse reprend ces deux actions dans le même ordre avec les verbes « located » puis « changed ».",
+      "feedback": [
+        "Le connecteur « and then » rend explicite la succession des deux opérations.",
+        "Le segment identifié était endommagé. « Healthy » et « at random » introduisent deux idées contraires au récit.",
+        "Le choix remplace un segment par tout le réseau et inverse l’ordre de la recherche et du remplacement.",
+        "« No segment was identified » contredit le premier verbe de l’énoncé, « identified »."
+      ],
+      "simple": "D’abord, l’équipe trouve la pièce abîmée. Ensuite, elle la remplace. Cherchez une phrase qui raconte ces deux actions dans cet ordre.",
+      "alternateTitle": "Comment traduire « it » et « before » ?",
+      "alternate": "« It » renvoie au segment endommagé. Lisez la phrase en deux temps. Les techniciens ont repéré le segment. Ensuite, ils l’ont remplacé. Ces deux étapes doivent rester présentes et ordonnées.",
+      "passage": null
+    },
+    {
+      "skill": "Choisir une précision de qualité, de quantité ou de manière grâce au contexte",
+      "stem": "The instructions were _____: one page said to turn left, and another said to turn right.",
+      "source": "AMIRNET11-SC-009",
+      "choices": ["contradictory", "complete", "identical", "brief"],
+      "correct": 0,
+      "level": 4,
+      "block": 2,
+      "explanation": "Une page demande de tourner à gauche, l’autre à droite. Les deux instructions s’opposent pour la même décision. L’adjectif « contradictory » signifie « contradictoires ».",
+      "feedback": [
+        "Les indications s’excluent mutuellement dans la situation décrite. C’est exactement le sens de « contradictory ».",
+        "« Complete » signifie « complètes ». On ignore si des informations manquent. La phrase met en évidence une contradiction.",
+        "« Identical » exige deux consignes identiques. « Left » et « right » imposent ici des directions opposées.",
+        "« Brief » porte sur la longueur des instructions. Leur brièveté éventuelle n’explique pas l’opposition des deux pages."
+      ],
+      "simple": "Une page dit de tourner à gauche, l’autre à droite. Il est impossible de faire les deux à la fois. Les consignes se contredisent.",
+      "alternateTitle": "Comment utiliser ce qui suit les deux-points ?",
+      "alternate": "Lisez la seconde partie comme un exemple du mot manquant. Remplacez les directions par « ouvrez la porte » et « gardez la porte fermée » au même moment. Le problème vient de leur incompatibilité.",
+      "passage": null
+    },
+    {
+      "skill": "Préserver la portée des quantités, exceptions et négations",
+      "stem": "The sample preserves information about its own corner of the cave, not the whole cave.",
+      "source": "AMIRNET42-RS-005",
+      "choices": [
+        "The sample reveals the full history of the entire cave.",
+        "The sample tells us about just one part of the cave.",
+        "The sample sheds little light on the place it came from.",
+        "The sample shows conditions are uniform throughout the cave."
+      ],
+      "correct": 1,
+      "level": 4,
+      "block": 2,
+      "explanation": "L’expression « its own corner » limite l’information à un endroit précis. « Not the whole cave » exclut une conclusion sur l’ensemble de la grotte. « Just one part » conserve exactement cette limite.",
+      "feedback": [
+        "« Full history » et « entire cave » étendent l’information à toute la grotte, ce que la phrase exclut.",
+        "« Just » restreint la portée de la conclusion à la zone d’origine de l’échantillon.",
+        "« Little light » indique que l’échantillon renseigne peu sur sa propre zone. L’énoncé limite la zone étudiée, sans déprécier l’information disponible sur cette zone.",
+        "Une observation locale ne permet pas de conclure que les conditions sont uniformes dans toute la grotte."
+      ],
+      "simple": "L’échantillon vient d’un seul coin de la grotte. Il renseigne sur ce coin. On ne peut pas dire que toute la grotte lui ressemble.",
+      "alternateTitle": "Quelle est la différence entre « little » et « just one part » ?",
+      "alternate": "Un échantillon peut nous apprendre énormément de choses sur une seule pièce. « Little » réduirait la quantité d’informations. « Just one part » réduit seulement l’étendue du lieu étudié.",
+      "passage": null
+    },
+    {
+      "skill": "Identifier le verbe qui exprime l’action ou le changement décrit",
+      "stem": "The same flat fee took up a tenth of a small shop's revenue but only a thousandth of a large chain's. Relative to revenue, it placed a _____ burden on small shops.",
+      "source": "AMIRNET23-SC-010",
+      "choices": ["negligible", "uniform", "disproportionate", "comparable"],
+      "correct": 2,
+      "level": 4,
+      "block": 2,
+      "explanation": "Le tarif fixe est identique en euros. Pour la petite boutique, il représente un dixième du chiffre d’affaires, soit 10 %. Pour la chaîne, c’est un millième, soit 0,1 %. La part est cent fois plus forte dans la petite boutique. « Disproportionate » exprime ce déséquilibre.",
+      "feedback": [
+        "« Negligible » signifie « négligeable ». Une charge de 10 % est précisément celle que le texte présente comme relativement lourde.",
+        "« Uniform » pourrait décrire le tarif en euros. « Relative to revenue » impose de comparer les parts du chiffre d’affaires.",
+        "Le coût proportionnel est cent fois plus lourd pour le petit commerce. « Disproportionate » rend compte de cet écart.",
+        "« Comparable » suggérerait ici des charges de même ordre. Les proportions indiquées sont très éloignées."
+      ],
+      "simple": "Les deux commerces paient la même somme. Pour la petite boutique, elle mange une part bien plus grande des revenus. Le mot « disproportionate » décrit ce déséquilibre.",
+      "alternateTitle": "Quel est le piège de « the same flat fee » ?",
+      "alternate": "Imaginez un tarif de 100 € pour deux commerces gagnant respectivement 1 000 € et 100 000 €. Le tarif est fixe. La part du revenu qu’il absorbe change fortement d’un commerce à l’autre.",
+      "passage": null
+    }
+  ],
+  "yael": [
+    {
+      "skill": "Respecter l’ordre temporel des événements",
+      "stem": "ההודעה לציבור פורסמה רק לאחר שהמעבדה חזרה על הבדיקה.",
+      "source": "YAELNET22-RS-004",
+      "choices": [
+        "הפרסום בא בעקבות בדיקה חוזרת ולא קדם לה.",
+        "ההודעה פורסמה כדי לבטל את הבדיקה החוזרת.",
+        "המעבדה בדקה שוב רק לאחר שכל הברזים הוחלפו.",
+        "הפרסום נערך לפני שהדגימה הראשונה הגיעה למעבדה."
+      ],
+      "correct": 0,
+      "level": 2,
+      "block": 3,
+      "explanation": "רק לאחר indique que la publication a eu lieu seulement après la répétition du test. La reformulation conserve cet ordre en précisant que la publication a suivi le nouvel examen et ne l’a pas précédé.",
+      "feedback": [
+        "בעקבות place la publication à la suite du nouvel examen. ולא קדם לה confirme qu’elle ne l’a pas précédé.",
+        "לבטל signifie « annuler ». Le laboratoire a bien recommencé le test, l’annonce ne visait donc pas à le supprimer.",
+        "La mention du remplacement des robinets ajoute un événement absent de la phrase et laisse de côté la publication.",
+        "לפני place la publication avant l’arrivée du premier échantillon. Le passage la situe après un deuxième contrôle."
+      ],
+      "simple": "Le laboratoire a fait le test une deuxième fois. Seulement après, l’information a été publiée. La bonne phrase conserve cet ordre.",
+      "alternateTitle": "Comment remettre les événements dans l’ordre ?",
+      "alternate": "Le sujet grammatical apparaît en premier, mais l’événement associé arrive en dernier. Le laboratoire recommence d’abord le test. L’annonce est publiée ensuite. Cherchez le choix qui conserve cette chronologie.",
+      "passage": null
+    },
+    {
+      "skill": "Choisir la forme qui convient au sujet, au temps ou au nom",
+      "stem": "אילו ידענו שהפגישה הוקדמה, ___ מוקדם יותר.",
+      "source": "YAELNET01-SC-002",
+      "choices": ["נגיע", "הגענו", "היינו מגיעים", "מגיעים"],
+      "correct": 2,
+      "level": 2,
+      "block": 3,
+      "explanation": "La phrase signifie « Si nous avions su que la réunion avait été avancée, nous serions arrivés plus tôt. » אילו ידענו introduit une hypothèse passée qui ne s’est pas réalisée. היינו מגיעים exprime la conséquence imaginée pour « nous ».",
+      "feedback": [
+        "נגיע signifie « nous arriverons ». La phrase envisage ce qui aurait pu se passer dans le passé.",
+        "הגענו affirme « nous sommes arrivés ». La conséquence est ici hypothétique.",
+        "היינו porte la première personne du pluriel et מגיעים apporte l’action envisagée. La combinaison rend « nous serions arrivés ».",
+        "מגיעים employé seul exprime normalement le présent. Avec היינו, l’action devient ici la conséquence d’une hypothèse passée."
+      ],
+      "simple": "Les personnes n’ont pas appris à temps que la réunion avait été avancée. Elles imaginent ce qu’elles auraient fait en le sachant. Elles seraient arrivées plus tôt.",
+      "alternateTitle": "Pourquoi utiliser deux mots en hébreu ?",
+      "alternate": "Comparez « nous sommes venus » et « nous serions venus ». L’hébreu distingue ici הגענו, qui rapporte un fait, et היינו מגיעים, qui imagine une autre issue. L’indice décisif se trouve dès le premier mot, אילו.",
+      "passage": null
+    },
+    {
+      "skill": "Compléter une construction verbale ou prépositionnelle",
+      "stem": "הקהל ראה את הבובה אך לא את המפעילים, משום שהמחיצה האטומה הסתירה אותם. מנקודת מבטו של הקהל עמדו המפעילים ___ המחיצה.",
+      "source": "YAELNET21-SC-004",
+      "choices": ["לפני", "מאחורי", "מעל", "לצד"],
+      "correct": 1,
+      "level": 3,
+      "block": 3,
+      "explanation": "Le public voit la marionnette, tandis qu’une cloison opaque cache les manipulateurs. Pour faire écran, la cloison doit se trouver entre le public et eux. Du point de vue du public, ils se trouvent donc מאחורי המחיצה, derrière la cloison.",
+      "feedback": [
+        "לפני signifie ici « devant ». Placés entre le public et la cloison, les manipulateurs resteraient visibles.",
+        "מאחורי exprime la position du côté caché de la cloison, pour un observateur installé dans le public.",
+        "מעל indique une position au-dessus. Or la cloison cache les manipulateurs au regard du spectateur.",
+        "לצד signifie « à côté de ». Cette position n’explique pas pourquoi la cloison masque les manipulateurs."
+      ],
+      "simple": "Placez-vous dans le public. La cloison vous empêche de voir les personnes qui manipulent la marionnette. Elles se trouvent derrière la cloison.",
+      "alternateTitle": "Comment me placer du bon côté ?",
+      "alternate": "Imaginez que vous êtes assis au premier rang. Votre regard rencontre d’abord la cloison, puis les manipulateurs cachés de l’autre côté. Le groupe מנקודת מבטו של הקהל fixe ce point de vue.",
+      "passage": null
+    },
+    {
+      "skill": "Respecter l’ordre temporel des événements",
+      "stem": "הסדק צולם לפני הניקוי כדי שאפשר יהיה להשוות את מצבו אחריו.",
+      "source": "YAELNET58-RS-006",
+      "choices": [
+        "הניקוי נעשה לפני שהתגלתה הפגיעה.",
+        "התיעוד המוקדם מאפשר לזהות שינוי במהלך הטיפול.",
+        "הסדק נוצר בוודאות בזמן הצילום.",
+        "התצלום נועד להסתיר את הסדק מן המבקרים."
+      ],
+      "correct": 1,
+      "level": 3,
+      "block": 3,
+      "explanation": "La fissure a été photographiée avant le nettoyage afin de comparer son état après l’intervention. La photo fournit un état de référence. La reformulation correcte explique comment cette trace permet de repérer un éventuel changement.",
+      "feedback": [
+        "Il fallait déjà avoir repéré la fissure pour la photographier avant le nettoyage. L’ordre proposé est incompatible avec l’énoncé.",
+        "תיעוד מוקדם désigne la documentation réalisée au préalable. Elle permet la comparaison entre deux états.",
+        "L’énoncé décrit une photo de la fissure. Rien n’indique que la prise de vue ait provoqué cette fissure.",
+        "Le but annoncé est de comparer deux états. Il n’est question ni de visiteurs ni de dissimulation."
+      ],
+      "simple": "Comment savoir si la fissure a changé pendant le nettoyage ? Il faut pouvoir la regarder avant et après. La première photo sert à cette comparaison.",
+      "alternateTitle": "Quels mots indiquent la chronologie et le but ?",
+      "alternate": "לפני הניקוי signifie « avant le nettoyage ». כדי שאפשר יהיה précise le but, « afin qu’il soit possible de ». אחריו renvoie au moment après le nettoyage. La comparaison relie ces deux moments.",
+      "passage": null
+    },
+    {
+      "skill": "Repérer une cause ou un objectif dans un texte en hébreu",
+      "stem": "מדוע אין לקבוע את גיל הנטיף מאורכו בלבד?",
+      "source": "YAELNET52-RC-007",
+      "choices": [
+        "אורכו הושווה לנטיפים שנמדדו בלילה.",
+        "החוקרים לא ספרו את הטיפות כלל.",
+        "הנטיף הועבר למקום אחר לפני המחקר.",
+        "קצב הגדילה ותכולת המינרלים עשויים להשתנות."
+      ],
+      "correct": 3,
+      "level": 4,
+      "block": 3,
+      "explanation": "Pour déduire l’âge à partir de la longueur, il faudrait connaître la vitesse de croissance au cours du temps. Le texte indique que celle-ci varie et que l’eau apporte des quantités différentes de minéraux. Une même longueur peut donc correspondre à des durées différentes.",
+      "feedback": [
+        "Le texte n’établit aucune comparaison avec des mesures nocturnes. La difficulté vient de la croissance variable.",
+        "Le premier paragraphe indique explicitement que les chercheurs ont compté les gouttes pendant des durées égales.",
+        "Les chercheurs ont utilisé des mesures à distance et se sont abstenus de toucher la stalactite. Aucun déplacement n’est décrit.",
+        "Les deux facteurs du passage sont présents dans la réponse, la variation du rythme de croissance et celle des apports en minéraux."
+      ],
+      "simple": "Une stalactite peut grandir lentement ou rapidement selon les conditions. Sa longueur seule ne dit donc pas combien de temps il lui a fallu pour grandir.",
+      "alternateTitle": "Peut-on le comprendre avec des nombres ?",
+      "alternate": "Imaginons deux objets de 10 cm. Si l’un grandit de 1 cm par an, il lui faut 10 ans. Si l’autre grandit de 2 cm par an, il lui faut 5 ans. Cet exemple fictif montre pourquoi il faut connaître le rythme de croissance.",
+      "passage": "במערה פתוחה למבקרים מתפתחים נטיפים מן התקרה. מדריך הבחין שאחרי שבוע גשום טיפות נושרות בקצב מהיר יותר ליד פתח צדדי. חוקרים הציבו כלי איסוף מתחת לשני מקומות במערה וספרו את הטיפות במשך פרקי זמן שווים. הם רשמו גם טמפרטורה ולחות, משום שהמים יכולים לנוע במסלולים שונים בסלע והאוויר משפיע על התאדותם. בשני המקומות נרשמה עלייה אחרי הגשם, אך בשיעור שונה.\n\nבתצלום שצולם מן השביל נראה נטיף ארוך כאילו הוא נוגע ברצפה. מדידה מרחוק מזווית אחרת הראתה שנותר ביניהם מרווח קטן. החוקרים לא נגעו בנטיף כדי לוודא זאת, מפני ששמן מן היד עלול לשנות את פניו. הם הזכירו שגם אורך הנטיף אינו מגלה בהכרח את גילו. קצב גדילה שאינו קבוע ומים שמכילים כמויות שונות של מינרלים מקשים על חישוב פשוט.\n\nבדוח הוצגו נתוני הטפטוף כמעקב קצר בלבד. הגשם בשבוע אחד אינו מספיק לקבוע כיצד מתנהג המקום בכל עונה. מנהלי המערה החליטו להשאיר את השביל במרחק מן הנטיפים ולצלם אותם שוב בעוד שנה מאותה נקודה. כך יוכלו להשוות שינוי נראה לעין בלי להזיז ציוד אל מתחת לכל נטיף ובלי להעמיד מבקרים בקרבת אזור רגיש."
+    }
+  ]
+}

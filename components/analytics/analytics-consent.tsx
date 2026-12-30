@@ -37,8 +37,13 @@ export function AnalyticsConsentManager() {
       if (current !== "accepted") stopAnalytics();
     };
     syncChoice();
+    const openSettings = () => setSettingsOpen(true);
+    window.addEventListener("open-cookie-settings", openSettings);
     window.addEventListener("focus", syncChoice);
-    return () => window.removeEventListener("focus", syncChoice);
+    return () => {
+      window.removeEventListener("open-cookie-settings", openSettings);
+      window.removeEventListener("focus", syncChoice);
+    };
   }, []);
 
   useEffect(() => {
@@ -120,7 +125,7 @@ export function AnalyticsConsentManager() {
           </div>
         </section>
       )}
-      {choice !== null && !settingsOpen && (
+      {choice !== null && !settingsOpen && pathname !== "/" && (
         <button
           type="button"
           onClick={() => setSettingsOpen(true)}
