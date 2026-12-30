@@ -1,0 +1,55 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import {
+  examples,
+  exams,
+  recommendation,
+} from "../components/marketing/accueil/examples.ts";
+
+const sets = JSON.parse(
+  readFileSync(
+    new URL("../components/marketing/accueil/practice.json", import.meta.url),
+    "utf8",
+  ),
+);
+
+test("The homepage covers four subjects with three distinct follow-up lessons each", () => {
+  assert.equal(examples.length, 4);
+  for (const example of examples) {
+    const { choices, ok, probe } = example;
+    assert.ok(choices[ok] && probe.choices[probe.ok]);
+    assert.equal(new Set(probe.next).size, 3);
+    assert.equal(probe.practice.length, 3);
+    for (const first of [null, "revealed", ...choices.keys()]) {
+      for (const check of [null, ...probe.choices.keys()]) {
+        const result = recommendation(example, first, check);
+        if (check !== probe.ok) assert.equal(result, 0);
+        else if (first !== ok) assert.equal(result, 1);
+        else assert.equal(result, 2);
+      }
+    }
+  }
+});
+test("Public samples are fixed, complete and include a difficult exercise for every exam", () => {
+  assert.deepEqual(Object.keys(sets).sort(), Object.keys(exams).sort());
+  for (const questions of Object.values(sets)) {
+    assert.equal(questions.length, 5);
+    assert.equal(new Set(questions.map((q) => q.source)).size, 5);
+    assert.ok(questions.some((q) => q.level >= 4));
+    for (const q of questions) {
+      assert.equal(q.choices.length, 4);
+      assert.ok(
+        q.skill &&
+          q.explanation &&
+          q.choices[q.correct] &&
+          q.simple &&
+          q.alternate,
+      );
+      assert.equal(q.feedback.length, q.choices.length);
+      if (q.source.includes("-RC-")) assert.ok(q.passage);
+    }
+  }
+  const price = sets.psy.find((q) => q.source === "Q-PCT-040");
+  assert.equal(price.choices[price.correct], "60 €");
+});

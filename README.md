@@ -4,6 +4,10 @@ French-language exam preparation for students in Israel. Psychométriques is the
 
 ## Student journey
 
+The public homepage at `/` is separate from authenticated training. Its four worked examples, follow-up checks, illustrated recommendations and three fixed five-question samples run in browser memory only. The guided explanation uses predefined responses, with no AI service call. These are demonstrations, not saved assessments. Never include private attempt data in the sample files.
+
+The homepage has its own header and footer under the existing root layout. Other marketing routes keep their shared layout. The public samples do not create accounts, unlock offers or change the following account rules.
+
 1. Choose an exam at `/examens`. Its public page explains the discovery series. Sign in or register before answering.
 2. Complete one saved discovery attempt per exam at `/account/decouverte/[slug]`. The result and explanations come before the subscription offer.
 3. Activate an eligible 72-hour trial or purchase access. A new account alone does not unlock preparation. Trial activation requires a verified email address and checks previous trials, access and payments.
@@ -47,7 +51,7 @@ Set `QUESTION_BANK_ROOT` to the external CSV bank directory to include the two r
 
 | Concern | Start here |
 | --- | --- |
-| Public pages and authentication | `app/(marketing)`, `app/(auth)`, `lib/auth` |
+| Public pages and authentication | `app/page.tsx`, `components/marketing/accueil`, `app/(marketing)`, `app/(auth)`, `lib/auth` |
 | Account and editorial tools | `app/(app)/account` and its `admin` directory |
 | Discovery and saved answers | [Attempt logic](lib/discovery/attempt.ts), [snapshot format](lib/discovery/snapshot.ts) |
 | Content | `content/lessons`, `lib/question-import`, `scripts`. Import validation, editorial review and publication are separate steps. |
