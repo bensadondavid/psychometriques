@@ -1,12 +1,10 @@
 "use client";
 import { useState } from "react";
-import { Pills, Eyebrow } from "./shared";
+import { Eyebrow } from "./shared";
 import { weekPlan } from "./schedule";
 export function Week() {
-  const [day, set] = useState(2),
-    [out, choose] = useState(1);
-  const plan = weekPlan(out === 0);
-  const [name, title, desc, slots, t] = plan[day];
+  const [day, setDay] = useState(2);
+  const [name, title, desc, slots, t] = weekPlan[day];
   return (
     <section className="pad tint" id="semaine">
       <div className="frame">
@@ -14,56 +12,28 @@ export function Week() {
           <Eyebrow>Le suivi quotidien · Semaine simulée</Eyebrow>
           <h2>Et le lendemain ?</h2>
           <p>
-            Modifiez le résultat du mardi pour voir la semaine de Léa s’adapter,
-            puis explorez chaque journée.
+            Mardi, sur deux nouveaux exercices, Léa prend encore le nombre de
+            parts bleues pour le total. Mercredi, elle reprend les ratios avec
+            un schéma avant de réessayer seule.
           </p>
         </div>
         <div className="calendar paper">
           <div className="calendarHead">
-            <h3>Les deux exercices du mardi</h3>
-            <Pills
-              items={["Deux réussites", "Même erreur"]}
-              label="Résultat du mardi"
-              onChange={(i) => {
-                choose(i);
-                set(2);
-              }}
-              value={out}
-            />
+            <h3>Explorez la semaine de Léa</h3>
+            <span>Une heure par jour</span>
           </div>
           <div className="week" role="group" aria-label="Journées">
-            {plan.map(([d], i) => (
+            {weekPlan.map((entry, i) => (
               <button
-                key={i}
-                aria-label={d}
+                key={entry[0]}
+                type="button"
+                aria-label={entry[0]}
                 aria-pressed={i === day}
-                onClick={() => set(i)}
+                onClick={() => setDay(i)}
               >
-                <span>{d}</span>
-                <b>{d.slice(0, 3)}</b>
-                <i>
-                  {
-                    (out === 0
-                      ? [
-                          "Ratios",
-                          "Contrôle",
-                          "Remises",
-                          "Remises",
-                          "Ratios",
-                          "Vitesse",
-                          "Bilan",
-                        ]
-                      : [
-                          "Ratios",
-                          "Contrôle",
-                          "Ratios",
-                          "Partages",
-                          "Rappel",
-                          "Vitesse",
-                          "Bilan",
-                        ])[i]
-                  }
-                </i>
+                <span>{entry[0]}</span>
+                <b>{entry[0].slice(0, 3)}</b>
+                <i>{entry[5]}</i>
               </button>
             ))}
           </div>

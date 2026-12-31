@@ -23,25 +23,23 @@ test("Each exam has three worked examples with feedback for every choice", () =>
     }
   }
 });
-test("The Tuesday outcome changes the next sessions without changing the daily budget", () => {
-  const first = weekPlan(false),
-    second = weekPlan(true);
-  assert.deepEqual(first.slice(0, 2), second.slice(0, 2));
-  assert.notDeepEqual(first[2], second[2]);
-  assert.deepEqual(first, weekPlan(false));
-  for (const week of [first, second]) {
-    assert.equal(week.length, 7);
-    for (const [day, title, reason, tasks, minutes] of week) {
-      assert.ok(day && title && reason);
-      assert.equal(tasks.length, minutes.length);
-      assert.ok(minutes.every((m) => m > 0));
-      assert.equal(
-        minutes.reduce((s, x) => s + x, 0),
-        60,
-      );
-    }
+test("The illustrated week follows Tuesday’s repeated mistake and keeps each day to one hour", () => {
+  assert.equal(weekPlan.length, 7);
+  assert.equal(new Set(weekPlan.map(([day]) => day)).size, 7);
+  assert.match(weekPlan[1][2], /parts bleues/);
+  assert.match(weekPlan[2][2], /schéma|dessine/);
+  assert.equal(weekPlan[2][5], "Ratios");
+  for (const [day, title, reason, tasks, minutes, topic] of weekPlan) {
+    assert.ok(day && title && reason && topic);
+    assert.equal(tasks.length, minutes.length);
+    assert.ok(minutes.every((m) => m > 0));
+    assert.equal(
+      minutes.reduce((s, x) => s + x, 0),
+      60,
+    );
   }
 });
+
 test("The public catalogue has a single entry per skill and matches the published totals", () => {
   const rows = JSON.parse(
     readFileSync(

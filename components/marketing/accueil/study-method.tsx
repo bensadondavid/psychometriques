@@ -75,17 +75,16 @@ export function StudyMethod() {
         <div className={styles.wrap}>
           <div className={styles.caseTitle}>
             <div className={`${styles.eyebrow} ${styles.ornament}`}>
-              <i></i>Exemple interactif<i></i>
+              <i></i>Exemple de suivi quotidien<i></i>
             </div>
             <h3 id="exampleHeading">
               Trois jours avec <em>Léa.</em>
             </h3>
             <p>
-              Léa prépare les Psychométriques une heure par jour. Mercredi, elle
-              doit commencer les probabilités.{" "}
+              Léa prépare les Psychométriques une heure par jour. Pour mercredi,
+              elle a prévu{" "}
               <strong>
-                Une erreur sur les pourcentages va‑t‑elle changer son
-                programme ?
+                10 minutes de révision générale et 50 minutes de probabilités.
               </strong>
             </p>
           </div>

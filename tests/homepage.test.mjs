@@ -7,7 +7,10 @@ import {
   recommendation,
 } from "../components/marketing/accueil/examples.ts";
 
-import { studyPlans } from "../components/marketing/accueil/study-plans.ts";
+import {
+  tuesdayExamples,
+  wednesdayPlan,
+} from "../components/marketing/accueil/study-plans.ts";
 
 const sets = JSON.parse(
   readFileSync(
@@ -69,25 +72,21 @@ test("Public samples are fixed, complete and include a difficult exercise for ev
   assert.equal(price.choices[price.correct], "60 €");
 });
 
-test("Each Tuesday outcome allocates the entire Wednesday hour to a distinct plan", () => {
-  assert.equal(studyPlans.length, 2);
-  assert.equal(new Set(studyPlans.map((plan) => plan.label)).size, 2);
-  const success = studyPlans.find((plan) => plan.label === "Deux réussites");
-  const review = studyPlans.find((plan) => plan.label === "Même erreur");
-  assert.match(success.title, /probabilités/);
-  assert.match(review.title, /pourcentages/);
-  assert.notDeepEqual(success.slots, review.slots);
-  for (const plan of studyPlans) {
-    assert.ok(plan.title.trim() && plan.why.trim());
-    assert.ok(
-      plan.slots.every(
-        ([minutes, task]) =>
-          Number.isInteger(minutes) && minutes > 0 && task.trim(),
-      ),
-    );
-    assert.equal(
-      plan.slots.reduce((total, [minutes]) => total + minutes, 0),
-      60,
-    );
-  }
+test("Both Tuesday examples isolate the wrong denominator before Wednesday’s brief review", () => {
+  assert.deepEqual(
+    tuesdayExamples.map(({ initial, final }) => [
+      final - initial,
+      final,
+      initial,
+    ]),
+    [
+      [10, 50, 40],
+      [30, 90, 60],
+    ],
+  );
+  assert.deepEqual(
+    wednesdayPlan.map(({ minutes }) => minutes),
+    [10, 50],
+  );
+  assert.equal(wednesdayPlan[1].activity, "Probabilités");
 });
