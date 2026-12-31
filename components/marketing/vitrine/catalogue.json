@@ -1,0 +1,1311 @@
+[
+  {
+    "exam": "amirnet",
+    "domain": "VERBAL",
+    "chapter": "Phrases à compléter",
+    "skill": "Choisir une précision de qualité, de quantité ou de manière grâce au contexte",
+    "n": 203
+  },
+  {
+    "exam": "amirnet",
+    "domain": "VERBAL",
+    "chapter": "Phrases à compléter",
+    "skill": "Compléter une expression ou repérer un lien logique, spatial ou temporel",
+    "n": 23
+  },
+  {
+    "exam": "amirnet",
+    "domain": "VERBAL",
+    "chapter": "Phrases à compléter",
+    "skill": "Identifier le nom qui désigne l’objet, la notion ou le phénomène décrit",
+    "n": 193
+  },
+  {
+    "exam": "amirnet",
+    "domain": "VERBAL",
+    "chapter": "Phrases à compléter",
+    "skill": "Identifier le verbe qui exprime l’action ou le changement décrit",
+    "n": 349
+  },
+  {
+    "exam": "amirnet",
+    "domain": "VERBAL",
+    "chapter": "Reformulations",
+    "skill": "Conserver le sens et les termes d’une comparaison",
+    "n": 44
+  },
+  {
+    "exam": "amirnet",
+    "domain": "VERBAL",
+    "chapter": "Reformulations",
+    "skill": "Conserver une condition ou un prérequis",
+    "n": 39
+  },
+  {
+    "exam": "amirnet",
+    "domain": "VERBAL",
+    "chapter": "Reformulations",
+    "skill": "Préserver la portée des quantités, exceptions et négations",
+    "n": 34
+  },
+  {
+    "exam": "amirnet",
+    "domain": "VERBAL",
+    "chapter": "Reformulations",
+    "skill": "Préserver le degré de certitude d’une affirmation",
+    "n": 49
+  },
+  {
+    "exam": "amirnet",
+    "domain": "VERBAL",
+    "chapter": "Reformulations",
+    "skill": "Préserver le sens et les rôles en changeant la formulation",
+    "n": 37
+  },
+  {
+    "exam": "amirnet",
+    "domain": "VERBAL",
+    "chapter": "Reformulations",
+    "skill": "Respecter l’ordre, la durée et les limites temporelles",
+    "n": 56
+  },
+  {
+    "exam": "amirnet",
+    "domain": "VERBAL",
+    "chapter": "Reformulations",
+    "skill": "Restituer la cause, le but ou la conséquence",
+    "n": 64
+  },
+  {
+    "exam": "amirnet",
+    "domain": "VERBAL",
+    "chapter": "Reformulations",
+    "skill": "Restituer une opposition ou une concession",
+    "n": 61
+  },
+  {
+    "exam": "amirnet",
+    "domain": "VERBAL",
+    "chapter": "Compréhension de textes",
+    "skill": "Déduire une conclusion justifiée par le passage",
+    "n": 34
+  },
+  {
+    "exam": "amirnet",
+    "domain": "VERBAL",
+    "chapter": "Compréhension de textes",
+    "skill": "Dégager l’idée centrale ou le point de vue de l’auteur",
+    "n": 49
+  },
+  {
+    "exam": "amirnet",
+    "domain": "VERBAL",
+    "chapter": "Compréhension de textes",
+    "skill": "Localiser et reformuler une information explicite",
+    "n": 103
+  },
+  {
+    "exam": "amirnet",
+    "domain": "VERBAL",
+    "chapter": "Compréhension de textes",
+    "skill": "Reconstituer une cause, un mécanisme ou un objectif en anglais",
+    "n": 134
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "VERBAL",
+    "chapter": "Analogies",
+    "skill": "Distinguer catégorie, élément, partie et ensemble",
+    "n": 200
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "VERBAL",
+    "chapter": "Analogies",
+    "skill": "Distinguer le moyen de l’objectif",
+    "n": 100
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "VERBAL",
+    "chapter": "Analogies",
+    "skill": "Identifier le créateur, la matière ou le lieu associé",
+    "n": 400
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "VERBAL",
+    "chapter": "Analogies",
+    "skill": "Interpréter une relation abstraite ou un trait de caractère",
+    "n": 200
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "VERBAL",
+    "chapter": "Analogies",
+    "skill": "Reconnaître une différence de degré ou une étape",
+    "n": 200
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "VERBAL",
+    "chapter": "Analogies",
+    "skill": "Reconnaître une opposition ou une absence",
+    "n": 100
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "VERBAL",
+    "chapter": "Analogies",
+    "skill": "Relier un outil à sa fonction ou à sa mesure",
+    "n": 200
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "VERBAL",
+    "chapter": "Analogies",
+    "skill": "Relier une action à son effet ou à sa cible",
+    "n": 400
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "VERBAL",
+    "chapter": "Compréhension et déduction",
+    "skill": "Affaiblir le lien entre un argument et sa conclusion",
+    "n": 200
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "VERBAL",
+    "chapter": "Compréhension et déduction",
+    "skill": "Comparer deux raisonnements ou situations",
+    "n": 200
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "VERBAL",
+    "chapter": "Compréhension et déduction",
+    "skill": "Compléter une phrase en respectant sa logique",
+    "n": 200
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "VERBAL",
+    "chapter": "Compréhension et déduction",
+    "skill": "Expliquer une contradiction apparente",
+    "n": 200
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "VERBAL",
+    "chapter": "Compréhension et déduction",
+    "skill": "Identifier l’hypothèse implicite d’un argument",
+    "n": 200
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "VERBAL",
+    "chapter": "Compréhension et déduction",
+    "skill": "Renforcer le lien entre un argument et sa conclusion",
+    "n": 200
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "VERBAL",
+    "chapter": "Compréhension et déduction",
+    "skill": "Repérer ce qui ne découle pas des prémisses",
+    "n": 200
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "VERBAL",
+    "chapter": "Compréhension et déduction",
+    "skill": "Retrouver le sens exact d’un paragraphe court",
+    "n": 200
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "VERBAL",
+    "chapter": "Compréhension et déduction",
+    "skill": "Transposer une métaphore ou un principe",
+    "n": 200
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "VERBAL",
+    "chapter": "Compréhension et déduction",
+    "skill": "Vérifier la compatibilité d’une situation avec des règles",
+    "n": 200
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "VERBAL",
+    "chapter": "Compréhension et déduction",
+    "skill": "Établir une conclusion nécessaire",
+    "n": 200
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "VERBAL",
+    "chapter": "Compréhension de textes",
+    "skill": "Déduire ou appliquer une conclusion à partir du texte",
+    "n": 23
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "VERBAL",
+    "chapter": "Compréhension de textes",
+    "skill": "Expliquer la fonction d’un exemple ou d’un paragraphe",
+    "n": 115
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "VERBAL",
+    "chapter": "Compréhension de textes",
+    "skill": "Identifier l’idée directrice ou la position de l’auteur",
+    "n": 36
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "VERBAL",
+    "chapter": "Compréhension de textes",
+    "skill": "Interpréter une expression dans son contexte",
+    "n": 117
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "VERBAL",
+    "chapter": "Compréhension de textes",
+    "skill": "Reconstituer une cause, un mécanisme ou une finalité dans le texte",
+    "n": 92
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "VERBAL",
+    "chapter": "Compréhension de textes",
+    "skill": "Retrouver une information et ses conditions exactes",
+    "n": 57
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "QUANTITATIVE",
+    "chapter": "Nombres",
+    "skill": "Calculer et comparer des nombres signés, opposés ou inverses",
+    "n": 129
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "QUANTITATIVE",
+    "chapter": "Nombres",
+    "skill": "Déterminer la parité d’un entier ou d’une expression",
+    "n": 74
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "QUANTITATIVE",
+    "chapter": "Nombres",
+    "skill": "Exploiter une suite d’entiers et les compensations d’une somme",
+    "n": 62
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "QUANTITATIVE",
+    "chapter": "Nombres",
+    "skill": "Interpréter une valeur absolue comme une distance",
+    "n": 87
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "QUANTITATIVE",
+    "chapter": "Nombres",
+    "skill": "Reconnaître et utiliser les nombres premiers",
+    "n": 29
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "QUANTITATIVE",
+    "chapter": "Nombres",
+    "skill": "Reconnaître, encadrer et compter les entiers sous contrainte",
+    "n": 119
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "QUANTITATIVE",
+    "chapter": "Divisibilité",
+    "skill": "Choisir et calculer un PGCD ou un PPCM",
+    "n": 50
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "QUANTITATIVE",
+    "chapter": "Divisibilité",
+    "skill": "Décomposer un entier et dénombrer ses diviseurs",
+    "n": 116
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "QUANTITATIVE",
+    "chapter": "Divisibilité",
+    "skill": "Raisonner sur les quotients et les restes",
+    "n": 89
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "QUANTITATIVE",
+    "chapter": "Divisibilité",
+    "skill": "Repérer ou compter des multiples dans un intervalle",
+    "n": 75
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "QUANTITATIVE",
+    "chapter": "Divisibilité",
+    "skill": "Établir la divisibilité d’un nombre, d’une somme ou d’un produit",
+    "n": 70
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "QUANTITATIVE",
+    "chapter": "Fractions",
+    "skill": "Calculer une part, un rapport ou un nombre de portions",
+    "n": 89
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "QUANTITATIVE",
+    "chapter": "Fractions",
+    "skill": "Changer d’écriture et simplifier une fraction",
+    "n": 24
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "QUANTITATIVE",
+    "chapter": "Fractions",
+    "skill": "Comparer, encadrer et placer des fractions",
+    "n": 24
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "QUANTITATIVE",
+    "chapter": "Fractions",
+    "skill": "Décomposer un quotient de fractions ou une fraction emboîtée",
+    "n": 49
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "QUANTITATIVE",
+    "chapter": "Fractions",
+    "skill": "Déterminer une part après des partages successifs",
+    "n": 45
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "QUANTITATIVE",
+    "chapter": "Fractions",
+    "skill": "Effectuer des opérations sur des fractions",
+    "n": 101
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "QUANTITATIVE",
+    "chapter": "Fractions",
+    "skill": "Résoudre une égalité entre fractions ou retrouver le tout",
+    "n": 68
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "QUANTITATIVE",
+    "chapter": "Pourcentages",
+    "skill": "Appliquer ou comparer des hausses, remises et taxes",
+    "n": 74
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "QUANTITATIVE",
+    "chapter": "Pourcentages",
+    "skill": "Calculer un taux global ou la concentration d’un mélange",
+    "n": 51
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "QUANTITATIVE",
+    "chapter": "Pourcentages",
+    "skill": "Composer ou compenser des évolutions successives",
+    "n": 25
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "QUANTITATIVE",
+    "chapter": "Pourcentages",
+    "skill": "Distinguer taux, variation relative et points de pourcentage",
+    "n": 89
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "QUANTITATIVE",
+    "chapter": "Pourcentages",
+    "skill": "Passer d’une proportion à une partie d’un total",
+    "n": 97
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "QUANTITATIVE",
+    "chapter": "Pourcentages",
+    "skill": "Retrouver le total ou la valeur avant variation",
+    "n": 114
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "QUANTITATIVE",
+    "chapter": "Pourcentages",
+    "skill": "Réévaluer une proportion quand le groupe change",
+    "n": 50
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "QUANTITATIVE",
+    "chapter": "Ratios et proportions",
+    "skill": "Maintenir ou atteindre un ratio dans un mélange",
+    "n": 35
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "QUANTITATIVE",
+    "chapter": "Ratios et proportions",
+    "skill": "Partager un total ou un écart en parts proportionnelles",
+    "n": 90
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "QUANTITATIVE",
+    "chapter": "Ratios et proportions",
+    "skill": "Recalculer un rapport après ajout, retrait ou transfert",
+    "n": 40
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "QUANTITATIVE",
+    "chapter": "Ratios et proportions",
+    "skill": "Relier distances réelles et représentations à l’échelle",
+    "n": 55
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "QUANTITATIVE",
+    "chapter": "Ratios et proportions",
+    "skill": "Revenir à l’unité et calculer une quatrième proportionnelle",
+    "n": 80
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "QUANTITATIVE",
+    "chapter": "Ratios et proportions",
+    "skill": "Simplifier, inverser ou relier plusieurs rapports",
+    "n": 65
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "QUANTITATIVE",
+    "chapter": "Ratios et proportions",
+    "skill": "Traiter une proportion inverse ou plusieurs paramètres",
+    "n": 35
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "QUANTITATIVE",
+    "chapter": "Moyennes",
+    "skill": "Anticiper l’effet d’une transformation sur une moyenne",
+    "n": 50
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "QUANTITATIVE",
+    "chapter": "Moyennes",
+    "skill": "Passer de la moyenne à la somme et à l’effectif",
+    "n": 85
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "QUANTITATIVE",
+    "chapter": "Moyennes",
+    "skill": "Pondérer des moyennes selon les effectifs ou coefficients",
+    "n": 80
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "QUANTITATIVE",
+    "chapter": "Moyennes",
+    "skill": "Recalculer une moyenne après ajout, retrait ou remplacement",
+    "n": 100
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "QUANTITATIVE",
+    "chapter": "Moyennes",
+    "skill": "Reconstituer des valeurs à partir de moyennes qui se recoupent",
+    "n": 20
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "QUANTITATIVE",
+    "chapter": "Moyennes",
+    "skill": "Trouver une valeur manquante ou atteindre une moyenne cible",
+    "n": 65
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "QUANTITATIVE",
+    "chapter": "Puissances et racines",
+    "skill": "Combiner des puissances et leurs exposants",
+    "n": 155
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "QUANTITATIVE",
+    "chapter": "Puissances et racines",
+    "skill": "Combiner des racines dans un produit, une somme ou un carré",
+    "n": 50
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "QUANTITATIVE",
+    "chapter": "Puissances et racines",
+    "skill": "Comparer des puissances ou encadrer une racine",
+    "n": 50
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "QUANTITATIVE",
+    "chapter": "Puissances et racines",
+    "skill": "Extraire ou simplifier une racine en tenant compte du signe",
+    "n": 85
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "QUANTITATIVE",
+    "chapter": "Puissances et racines",
+    "skill": "Résoudre une équation portant sur des puissances ou des racines",
+    "n": 30
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "QUANTITATIVE",
+    "chapter": "Puissances et racines",
+    "skill": "Utiliser un conjugué ou rationaliser un dénominateur",
+    "n": 30
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "QUANTITATIVE",
+    "chapter": "Expressions algébriques",
+    "skill": "Développer et réduire une expression",
+    "n": 65
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "QUANTITATIVE",
+    "chapter": "Expressions algébriques",
+    "skill": "Exploiter les identités remarquables ou une factorisation",
+    "n": 65
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "QUANTITATIVE",
+    "chapter": "Expressions algébriques",
+    "skill": "Exploiter une somme ou un produit sans isoler les variables",
+    "n": 40
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "QUANTITATIVE",
+    "chapter": "Expressions algébriques",
+    "skill": "Identifier un coefficient ou un paramètre par comparaison",
+    "n": 75
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "QUANTITATIVE",
+    "chapter": "Expressions algébriques",
+    "skill": "Simplifier une expression fractionnaire et vérifier son domaine",
+    "n": 20
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "QUANTITATIVE",
+    "chapter": "Expressions algébriques",
+    "skill": "Évaluer une expression par substitution",
+    "n": 135
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "QUANTITATIVE",
+    "chapter": "Équations et inégalités",
+    "skill": "Combiner des équations pour résoudre un système",
+    "n": 50
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "QUANTITATIVE",
+    "chapter": "Équations et inégalités",
+    "skill": "Factoriser ou exploiter les solutions d’une équation du second degré",
+    "n": 45
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "QUANTITATIVE",
+    "chapter": "Équations et inégalités",
+    "skill": "Résoudre une inégalité et délimiter les solutions admises",
+    "n": 90
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "QUANTITATIVE",
+    "chapter": "Équations et inégalités",
+    "skill": "Résoudre une équation avec un quotient ou un inverse",
+    "n": 35
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "QUANTITATIVE",
+    "chapter": "Équations et inégalités",
+    "skill": "Résoudre une équation du premier degré ou constater une impossibilité",
+    "n": 120
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "QUANTITATIVE",
+    "chapter": "Équations et inégalités",
+    "skill": "Résoudre une équation ou une inégalité avec valeur absolue",
+    "n": 35
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "QUANTITATIVE",
+    "chapter": "Équations et inégalités",
+    "skill": "Étudier l’effet d’un paramètre sur les solutions",
+    "n": 25
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "QUANTITATIVE",
+    "chapter": "Problèmes algébriques",
+    "skill": "Exprimer une contrainte ou une évolution par une équation",
+    "n": 45
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "QUANTITATIVE",
+    "chapter": "Problèmes algébriques",
+    "skill": "Modéliser un achat et ses conditions de prix",
+    "n": 100
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "QUANTITATIVE",
+    "chapter": "Problèmes algébriques",
+    "skill": "Modéliser une répartition, un transfert ou un reste",
+    "n": 90
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "QUANTITATIVE",
+    "chapter": "Problèmes algébriques",
+    "skill": "Relier des âges à différentes dates",
+    "n": 55
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "QUANTITATIVE",
+    "chapter": "Problèmes algébriques",
+    "skill": "Retrouver des effectifs à partir de plusieurs totaux",
+    "n": 70
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "QUANTITATIVE",
+    "chapter": "Problèmes algébriques",
+    "skill": "Traduire les propriétés d’un nombre en équation",
+    "n": 40
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "QUANTITATIVE",
+    "chapter": "Vitesse, distance et temps",
+    "skill": "Calculer une vitesse moyenne sur plusieurs phases",
+    "n": 75
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "QUANTITATIVE",
+    "chapter": "Vitesse, distance et temps",
+    "skill": "Convertir les unités de vitesse, de distance ou d’allure",
+    "n": 60
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "QUANTITATIVE",
+    "chapter": "Vitesse, distance et temps",
+    "skill": "Identifier la distance à parcourir pour une traversée complète",
+    "n": 20
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "QUANTITATIVE",
+    "chapter": "Vitesse, distance et temps",
+    "skill": "Relier un changement de vitesse au temps gagné ou perdu",
+    "n": 40
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "QUANTITATIVE",
+    "chapter": "Vitesse, distance et temps",
+    "skill": "Relier vitesse, durée et distance sur un trajet",
+    "n": 90
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "QUANTITATIVE",
+    "chapter": "Vitesse, distance et temps",
+    "skill": "Utiliser la vitesse relative pour calculer un écart, une rencontre ou un rattrapage",
+    "n": 115
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "QUANTITATIVE",
+    "chapter": "Travail et débits",
+    "skill": "Adapter la production à l’effectif ou au rendement",
+    "n": 55
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "QUANTITATIVE",
+    "chapter": "Travail et débits",
+    "skill": "Additionner les contributions simultanées et isoler un débit",
+    "n": 90
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "QUANTITATIVE",
+    "chapter": "Travail et débits",
+    "skill": "Calculer un débit net en présence d’une fuite",
+    "n": 35
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "QUANTITATIVE",
+    "chapter": "Travail et débits",
+    "skill": "Convertir entre quantité, durée, cycles et débit",
+    "n": 130
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "QUANTITATIVE",
+    "chapter": "Travail et débits",
+    "skill": "Décomposer un travail en phases et déterminer le reste",
+    "n": 90
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "QUANTITATIVE",
+    "chapter": "Suites et régularités",
+    "skill": "Additionner les termes d’une suite en utilisant sa structure",
+    "n": 90
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "QUANTITATIVE",
+    "chapter": "Suites et régularités",
+    "skill": "Exploiter le facteur multiplicatif d’une suite géométrique",
+    "n": 50
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "QUANTITATIVE",
+    "chapter": "Suites et régularités",
+    "skill": "Identifier un motif, une alternance ou une période",
+    "n": 70
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "QUANTITATIVE",
+    "chapter": "Suites et régularités",
+    "skill": "Remonter ou appliquer une relation de récurrence",
+    "n": 75
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "QUANTITATIVE",
+    "chapter": "Suites et régularités",
+    "skill": "Retrouver un terme, un rang ou une raison arithmétique",
+    "n": 95
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "QUANTITATIVE",
+    "chapter": "Suites et régularités",
+    "skill": "Évaluer une formule en fonction du rang",
+    "n": 20
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "QUANTITATIVE",
+    "chapter": "Combinatoire",
+    "skill": "Additionner des cas ou multiplier des choix successifs",
+    "n": 90
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "QUANTITATIVE",
+    "chapter": "Combinatoire",
+    "skill": "Compter des codes en tenant compte des répétitions",
+    "n": 65
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "QUANTITATIVE",
+    "chapter": "Combinatoire",
+    "skill": "Compter des sélections sous contrainte ou par complément",
+    "n": 50
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "QUANTITATIVE",
+    "chapter": "Combinatoire",
+    "skill": "Dénombrer des groupes sans tenir compte de l’ordre",
+    "n": 90
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "QUANTITATIVE",
+    "chapter": "Combinatoire",
+    "skill": "Ordonner des objets en respectant les contraintes de position",
+    "n": 55
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "QUANTITATIVE",
+    "chapter": "Combinatoire",
+    "skill": "Répartir des éléments ou attribuer des rôles distincts",
+    "n": 50
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "QUANTITATIVE",
+    "chapter": "Probabilités",
+    "skill": "Actualiser les probabilités lors de tirages sans remise",
+    "n": 65
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "QUANTITATIVE",
+    "chapter": "Probabilités",
+    "skill": "Calculer une probabilité totale ou conditionnelle",
+    "n": 75
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "QUANTITATIVE",
+    "chapter": "Probabilités",
+    "skill": "Calculer une union ou utiliser l’événement contraire",
+    "n": 45
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "QUANTITATIVE",
+    "chapter": "Probabilités",
+    "skill": "Combiner des événements indépendants ou des tirages avec remise",
+    "n": 50
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "QUANTITATIVE",
+    "chapter": "Probabilités",
+    "skill": "Dénombrer les issues favorables et les issues possibles",
+    "n": 130
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "QUANTITATIVE",
+    "chapter": "Probabilités",
+    "skill": "Dénombrer les séquences donnant le nombre de succès demandé",
+    "n": 35
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "QUANTITATIVE",
+    "chapter": "Lecture de tableaux et données",
+    "skill": "Calculer une moyenne ou une médiane à partir de données groupées",
+    "n": 65
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "QUANTITATIVE",
+    "chapter": "Lecture de tableaux et données",
+    "skill": "Calculer une recette à partir de quantités et de prix",
+    "n": 20
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "QUANTITATIVE",
+    "chapter": "Lecture de tableaux et données",
+    "skill": "Classer des valeurs et comparer des écarts ou des indices",
+    "n": 90
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "QUANTITATIVE",
+    "chapter": "Lecture de tableaux et données",
+    "skill": "Comparer des évolutions dans le temps",
+    "n": 55
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "QUANTITATIVE",
+    "chapter": "Lecture de tableaux et données",
+    "skill": "Lire et totaliser les bonnes cases d’un tableau",
+    "n": 80
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "QUANTITATIVE",
+    "chapter": "Lecture de tableaux et données",
+    "skill": "Passer d’un effectif à une part ou un taux global",
+    "n": 45
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "QUANTITATIVE",
+    "chapter": "Lecture de tableaux et données",
+    "skill": "Reconstituer ou corriger les valeurs d’un tableau",
+    "n": 45
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "QUANTITATIVE",
+    "chapter": "Angles et droites",
+    "skill": "Convertir une rotation en mesure d’angle",
+    "n": 75
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "QUANTITATIVE",
+    "chapter": "Angles et droites",
+    "skill": "Déduire des angles formés avec des parallèles",
+    "n": 50
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "QUANTITATIVE",
+    "chapter": "Angles et droites",
+    "skill": "Exploiter une ou plusieurs bissectrices",
+    "n": 40
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "QUANTITATIVE",
+    "chapter": "Angles et droites",
+    "skill": "Mettre en équation les mesures d’angles",
+    "n": 70
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "QUANTITATIVE",
+    "chapter": "Angles et droites",
+    "skill": "Utiliser les relations entre angles adjacents ou opposés et leur somme",
+    "n": 165
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "QUANTITATIVE",
+    "chapter": "Triangles",
+    "skill": "Calculer un angle intérieur ou extérieur",
+    "n": 80
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "QUANTITATIVE",
+    "chapter": "Triangles",
+    "skill": "Déduire des rapports de longueurs et d’aires par similitude",
+    "n": 30
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "QUANTITATIVE",
+    "chapter": "Triangles",
+    "skill": "Déduire ou borner une longueur à partir des côtés et du périmètre",
+    "n": 70
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "QUANTITATIVE",
+    "chapter": "Triangles",
+    "skill": "Exploiter Pythagore et les propriétés du triangle rectangle",
+    "n": 75
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "QUANTITATIVE",
+    "chapter": "Triangles",
+    "skill": "Exploiter une médiane, un milieu ou le centre de gravité",
+    "n": 30
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "QUANTITATIVE",
+    "chapter": "Triangles",
+    "skill": "Relier la base, la hauteur et l’aire d’un triangle",
+    "n": 85
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "QUANTITATIVE",
+    "chapter": "Triangles",
+    "skill": "Utiliser les symétries des triangles isocèles et équilatéraux",
+    "n": 30
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "QUANTITATIVE",
+    "chapter": "Quadrilatères et polygones",
+    "skill": "Découper une figure pour calculer une aire ou un périmètre",
+    "n": 80
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "QUANTITATIVE",
+    "chapter": "Quadrilatères et polygones",
+    "skill": "Exploiter les côtés, angles et diagonales d’un polygone",
+    "n": 95
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "QUANTITATIVE",
+    "chapter": "Quadrilatères et polygones",
+    "skill": "Exploiter les propriétés d’un trapèze ou d’un parallélogramme",
+    "n": 70
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "QUANTITATIVE",
+    "chapter": "Quadrilatères et polygones",
+    "skill": "Relier les diagonales d’un quadrilatère à ses dimensions",
+    "n": 45
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "QUANTITATIVE",
+    "chapter": "Quadrilatères et polygones",
+    "skill": "Relier les dimensions, l’aire et le périmètre d’un carré ou rectangle",
+    "n": 110
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "QUANTITATIVE",
+    "chapter": "Cercles",
+    "skill": "Décomposer une surface circulaire composée",
+    "n": 50
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "QUANTITATIVE",
+    "chapter": "Cercles",
+    "skill": "Déduire une longueur à partir de tangentes, cordes ou sécantes",
+    "n": 60
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "QUANTITATIVE",
+    "chapter": "Cercles",
+    "skill": "Exploiter les angles et figures inscrites dans un cercle",
+    "n": 30
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "QUANTITATIVE",
+    "chapter": "Cercles",
+    "skill": "Passer du rayon au diamètre, au périmètre ou au nombre de tours",
+    "n": 130
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "QUANTITATIVE",
+    "chapter": "Cercles",
+    "skill": "Relier l’aire d’un disque à son rayon",
+    "n": 70
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "QUANTITATIVE",
+    "chapter": "Cercles",
+    "skill": "Relier un arc ou un secteur à la fraction de tour",
+    "n": 60
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "QUANTITATIVE",
+    "chapter": "Géométrie dans l’espace et repérage",
+    "skill": "Calculer la surface extérieure d’un solide",
+    "n": 35
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "QUANTITATIVE",
+    "chapter": "Géométrie dans l’espace et repérage",
+    "skill": "Calculer une distance, un milieu ou une aire à partir de coordonnées",
+    "n": 110
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "QUANTITATIVE",
+    "chapter": "Géométrie dans l’espace et repérage",
+    "skill": "Déduire une longueur dans un solide",
+    "n": 30
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "QUANTITATIVE",
+    "chapter": "Géométrie dans l’espace et repérage",
+    "skill": "Déterminer l’image d’un point par translation ou symétrie",
+    "n": 60
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "QUANTITATIVE",
+    "chapter": "Géométrie dans l’espace et repérage",
+    "skill": "Prévoir l’effet d’un changement de taille ou d’un découpage sur un volume",
+    "n": 50
+  },
+  {
+    "exam": "psychometriques",
+    "domain": "QUANTITATIVE",
+    "chapter": "Géométrie dans l’espace et repérage",
+    "skill": "Relier volume, dimensions et unités de capacité",
+    "n": 115
+  },
+  {
+    "exam": "yaelnet",
+    "domain": "VERBAL",
+    "chapter": "Phrases à compléter",
+    "skill": "Choisir la forme qui convient au sujet, au temps ou au nom",
+    "n": 111
+  },
+  {
+    "exam": "yaelnet",
+    "domain": "VERBAL",
+    "chapter": "Phrases à compléter",
+    "skill": "Choisir le connecteur qui exprime la bonne relation",
+    "n": 46
+  },
+  {
+    "exam": "yaelnet",
+    "domain": "VERBAL",
+    "chapter": "Phrases à compléter",
+    "skill": "Choisir une précision de sens, de degré ou de manière en hébreu",
+    "n": 95
+  },
+  {
+    "exam": "yaelnet",
+    "domain": "VERBAL",
+    "chapter": "Phrases à compléter",
+    "skill": "Compléter une construction verbale ou prépositionnelle",
+    "n": 118
+  },
+  {
+    "exam": "yaelnet",
+    "domain": "VERBAL",
+    "chapter": "Phrases à compléter",
+    "skill": "Identifier le nom ou groupe nominal adapté au contexte en hébreu",
+    "n": 61
+  },
+  {
+    "exam": "yaelnet",
+    "domain": "VERBAL",
+    "chapter": "Phrases à compléter",
+    "skill": "Retrouver l’action ou le changement exprimé en hébreu",
+    "n": 94
+  },
+  {
+    "exam": "yaelnet",
+    "domain": "VERBAL",
+    "chapter": "Reformulations",
+    "skill": "Conserver le sens de la cause, du but ou du résultat",
+    "n": 45
+  },
+  {
+    "exam": "yaelnet",
+    "domain": "VERBAL",
+    "chapter": "Reformulations",
+    "skill": "Conserver le sens d’une comparaison ou d’une évolution",
+    "n": 44
+  },
+  {
+    "exam": "yaelnet",
+    "domain": "VERBAL",
+    "chapter": "Reformulations",
+    "skill": "Préserver les faits, les rôles et le résultat en reformulant",
+    "n": 60
+  },
+  {
+    "exam": "yaelnet",
+    "domain": "VERBAL",
+    "chapter": "Reformulations",
+    "skill": "Préserver une concession ou un contraste",
+    "n": 135
+  },
+  {
+    "exam": "yaelnet",
+    "domain": "VERBAL",
+    "chapter": "Reformulations",
+    "skill": "Préserver une condition ou une restriction",
+    "n": 35
+  },
+  {
+    "exam": "yaelnet",
+    "domain": "VERBAL",
+    "chapter": "Reformulations",
+    "skill": "Respecter la différence entre indice, possibilité et certitude",
+    "n": 47
+  },
+  {
+    "exam": "yaelnet",
+    "domain": "VERBAL",
+    "chapter": "Reformulations",
+    "skill": "Respecter la portée d’un quantificateur ou d’une négation",
+    "n": 61
+  },
+  {
+    "exam": "yaelnet",
+    "domain": "VERBAL",
+    "chapter": "Reformulations",
+    "skill": "Respecter l’ordre temporel des événements",
+    "n": 97
+  },
+  {
+    "exam": "yaelnet",
+    "domain": "VERBAL",
+    "chapter": "Reformulations",
+    "skill": "Restituer une hypothèse contraire aux faits",
+    "n": 61
+  },
+  {
+    "exam": "yaelnet",
+    "domain": "VERBAL",
+    "chapter": "Compréhension de textes",
+    "skill": "Déduire une interprétation justifiée par le texte",
+    "n": 39
+  },
+  {
+    "exam": "yaelnet",
+    "domain": "VERBAL",
+    "chapter": "Compréhension de textes",
+    "skill": "Repérer une cause ou un objectif dans un texte en hébreu",
+    "n": 257
+  },
+  {
+    "exam": "yaelnet",
+    "domain": "VERBAL",
+    "chapter": "Compréhension de textes",
+    "skill": "Retrouver et rapprocher des informations dans le texte",
+    "n": 224
+  }
+]

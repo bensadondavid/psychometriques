@@ -10,7 +10,19 @@ The hero links to the method section. Desktop presents three study decisions tog
 
 The interactive example keeps each subject’s state when switching via the tabs, mobile selector, arrows, or swipe. Answering displays the solution and any choice-specific feedback. The visitor explicitly opens a follow-up question to see a study recommendation. The five-question series remains available at the end of the example.
 
+## Public preparation pages
+
+The menu opens `/methode`, `/psychometriques`, `/amirnet`, `/yaelnet`, `/tarifs` and `/faq`. The original homepage hero still targets its own `#methode` section. Legacy `/langues` opens the language choices at `/examens#langues`. The public pages share navigation, the footer and five-question samples. The separate saved discovery flow is still available from the exam directory.
+
+The week, scores, guided responses and exercise timers are browser-only demonstrations. They never update learner progress. Exam facts link to NITE and were reviewed on December 31, 2026. The ratios example is a standalone public excerpt. Full lesson access checks are unchanged.
+
+Pricing reads only published offers. Without a published offer, show free samples, never demonstration prices. Offer selection preserves the existing sign-up parameters. The proposed 24-hour trial requires a separate account and billing change. No trial is started by a sample.
+
+`components/marketing/vitrine/catalogue.json` is a public snapshot of published competency titles by program, domain and chapter with counts of published primary questions. Refresh alongside the homepage and method totals when the catalogue changes. It contains no questions or private records.
+
 The static totals of 16,142 published questions and 187 published skills reflect the December 31, 2026 catalogue across the three exams. Review both figures after catalogue updates.
+
+## Account journey
 
 The public samples do not create accounts, unlock offers or change the following account rules.
 

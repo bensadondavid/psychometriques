@@ -1,10 +1,9 @@
-import Image from "next/image";
-import Link from "next/link";
 import { MarketingHeader } from "@/components/marketing/marketing-header";
 import { Illustrations, Introduction } from "./illustrations";
 import { StudyProblem } from "./study-problem";
 import { StudyJournal } from "./study-journal";
-import { FooterControls, OpenCorrection } from "./controls";
+import { MarketingFooter } from "../marketing-footer";
+import { OpenCorrection } from "./controls";
 import { Walkthrough } from "./walkthrough";
 import "./home.css";
 
@@ -72,49 +71,6 @@ function StudyMethod() {
   );
 }
 
-function Footer() {
-  return (
-    <footer>
-      <div className="frame">
-        <div className="footerGrid">
-          <div className="brand">
-            <div>
-              <Image src="/logo-psychos.png" width={57} height={57} alt="" />
-              Psychométriques.fr
-            </div>
-            <p>La réussite ne s’improvise pas.</p>
-          </div>
-          <nav aria-label="Examens">
-            <h3 className="over">Examens</h3>
-            <Link href="/examens/psychometriques">Psychométriques</Link>
-            <Link href="/examens/amirnet">AMIRNET</Link>
-            <Link href="/examens/yaelnet">YAELNET</Link>
-          </nav>
-          <nav aria-label="Découvrir">
-            <h3 className="over">Découvrir</h3>
-            <a href="#organiser">Organiser ses révisions</a>
-            <a href="#methode">Notre méthode</a>
-            <a href="#exemple">Questions types</a>
-            <OpenCorrection />
-          </nav>
-          <nav aria-label="Informations pratiques">
-            <h3 className="over">Accès</h3>
-            <Link href="/sign-in">Espace personnel</Link>
-            <Link href="/sign-up">Créer un compte</Link>
-            <Link href="/tarifs">Tarifs et essai</Link>
-            <Link href="/faq">Questions fréquentes</Link>
-          </nav>
-        </div>
-        <div className="colophon">
-          <span>© 2026 Psychométriques.fr</span>
-          <FooterControls />
-          <a href="#debut">Haut de page</a>
-        </div>
-      </div>
-    </footer>
-  );
-}
-
 export function Accueil() {
   return (
     <>
@@ -127,7 +83,7 @@ export function Accueil() {
           <StudyMethod />
           <Walkthrough />
         </main>
-        <Footer />
+        <MarketingFooter />
       </div>
     </>
   );

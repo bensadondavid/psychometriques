@@ -18,9 +18,10 @@ import { cn } from "@/lib/utils";
 
 const navigation = [
   { href: "/", label: "Accueil" },
-  { href: "/examens", label: "Les examens" },
+  { href: "/methode", label: "Notre méthode" },
   { href: "/psychometriques", label: "Psychométriques" },
-  { href: "/langues", label: "AMIRNET & YAELNET" },
+  { href: "/amirnet", label: "AMIRNET" },
+  { href: "/yaelnet", label: "YAELNET" },
   { href: "/tarifs", label: "Tarifs" },
   { href: "/faq", label: "Questions fréquentes" },
 ] as const;
@@ -35,10 +36,18 @@ function isCurrentPath(pathname: string, href: string) {
 
 export function MarketingHeader() {
   const pathname = usePathname();
+  const pageName = navigation.find(
+    (item) => item.href === pathname && item.href !== "/",
+  )?.label;
 
   return (
     <header className="sticky top-0 z-50 bg-[#fef9f0]/90 text-[#45121d] shadow-[0_1px_8px_rgba(42,33,29,0.04)] backdrop-blur-md">
       <div className="mx-auto flex h-20 w-full items-center justify-between px-6 lg:px-12">
+        {pageName && (
+          <span className="absolute left-1/2 -translate-x-1/2 whitespace-nowrap font-serif text-lg tracking-tight sm:text-xl">
+            {pageName}
+          </span>
+        )}
         <Link
           href="/"
           className="relative z-10 order-2 flex items-center gap-3 transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#45121d]"
@@ -102,7 +111,7 @@ export function MarketingHeader() {
                 </SheetClose>
               </SheetHeader>
 
-              <div className="flex min-h-0 flex-1 flex-col overflow-y-auto px-5 pt-10 pb-6 sm:px-8 sm:pb-8">
+              <div className="flex min-h-0 flex-1 flex-col overflow-y-auto px-5 pt-5 pb-6 sm:px-8 sm:pb-8">
                 <nav aria-label="Navigation principale" className="grid gap-2">
                   {navigation.map((item) => {
                     const isCurrent = isCurrentPath(pathname, item.href);
@@ -113,7 +122,7 @@ export function MarketingHeader() {
                           href={item.href}
                           aria-current={isCurrent ? "page" : undefined}
                           className={cn(
-                            "group flex items-center justify-between border-b border-[#d7c1c3] px-1 py-4 font-serif text-3xl leading-[1.08] tracking-tight text-[#45121d]/65 transition-colors hover:text-[#45121d] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#45121d]",
+                            "group flex items-center justify-between border-b border-[#d7c1c3] px-1 py-3 font-serif text-3xl leading-[1.08] tracking-tight text-[#45121d]/65 transition-colors hover:text-[#45121d] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#45121d]",
                             isCurrent && "text-[#45121d]",
                           )}
                         >

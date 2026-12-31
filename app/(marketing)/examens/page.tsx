@@ -16,16 +16,17 @@ export default function ExamsPage() {
         Les parcours
       </p>
       <h1 className="mt-4 font-serif text-4xl text-primary md:text-6xl">
-        Quel examen prépares-tu ?
+        Quel examen préparez-vous ?
       </h1>
       <p className="mt-5 max-w-2xl text-lg text-muted-foreground">
-        Chaque examen a son propre parcours. Choisis le tien pour découvrir sa
-        méthode et suivre sa progression.
+        Chaque examen a son propre parcours. Choisissez le vôtre pour découvrir
+        sa méthode et suivre sa progression.
       </p>
       <div className="mt-12 grid gap-5 md:grid-cols-3">
         {publicPrograms.map((program) => (
           <article
             key={program.slug}
+            id={program.slug === "amirnet" ? "langues" : undefined}
             className="border border-border bg-card p-7"
           >
             <p className="text-sm text-muted-foreground">{program.subject}</p>
@@ -36,10 +37,16 @@ export default function ExamsPage() {
               {program.description}
             </p>
             <Link
-              href={`/examens/${program.slug}`}
+              href={`/${program.slug}`}
               className="mt-6 inline-flex rounded-sm bg-primary px-5 py-3 font-semibold text-primary-foreground focus-visible:outline-2 focus-visible:outline-offset-2"
             >
-              Découvrir le parcours
+              Découvrir le programme
+            </Link>
+            <Link
+              href={`/examens/${program.slug}`}
+              className="mt-4 block text-sm font-semibold text-primary"
+            >
+              Parcours avec un compte
             </Link>
           </article>
         ))}

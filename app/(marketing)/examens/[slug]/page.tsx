@@ -54,15 +54,14 @@ export default async function ExamPage({ params }: PageProps) {
       </section>
       <section className="mx-auto max-w-6xl px-6 py-16 md:py-20">
         <h2 className="font-serif text-3xl text-primary md:text-4xl">
-          Comment se déroulera le parcours ?
+          Le parcours avec un compte
         </h2>
         <ol className="mt-9 grid gap-5 md:grid-cols-3">
           <li className="border-t border-border pt-5">
             <p className="text-sm font-semibold text-muted-foreground">01</p>
             <h3 className="mt-3 font-serif text-2xl">Essayer</h3>
             <p className="mt-3 leading-7 text-muted-foreground">
-              Créez un compte, puis répondez aux 20 questions de la série
-              découverte. Votre résultat et les explications seront conservés.
+              Lorsqu’une série est disponible, connectez-vous pour répondre aux 20 questions de la découverte enregistrée. Votre résultat et les explications seront conservés.
             </p>
           </li>
           <li className="border-t border-border pt-5">
@@ -83,7 +82,7 @@ export default async function ExamPage({ params }: PageProps) {
           </li>
         </ol>
         {ready ? <Link href={`/examens/${slug}/decouverte`} className="mt-10 inline-block rounded-sm bg-primary px-6 py-3 font-medium text-primary-foreground">Faire la série découverte</Link> :
-          <p className="mt-10 rounded-sm border border-border bg-card p-5 text-muted-foreground">La série découverte de {program.name} sera accessible ici après sa composition avec les questions publiées.</p>}
+          <p className="mt-10 rounded-sm border border-border bg-card p-5 text-muted-foreground">La série enregistrée est en préparation. <Link href={`/${program.slug}`} className="font-semibold text-primary">Découvrir les exercices gratuits</Link></p>}
       </section>
     </main>
   );

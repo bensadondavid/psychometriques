@@ -1,5 +1,6 @@
 "use client";
 
+import { createPortal } from "react-dom";
 import dynamic from "next/dynamic";
 import { useState } from "react";
 import { exams, type Exam } from "./examples";
@@ -10,31 +11,50 @@ const Questions = dynamic(() => import("./trial-questions"), {
 });
 
 export function Discovery({ exam }: { exam: Exam }) {
-  const [open, setOpen] = useState(false);
-  const dismiss = () => setOpen(false);
   return (
     <div id="preparations">
       <div>
         <h3>Continuer avec cinq questions</h3>
         <p>Sans inscription. Vos réponses ne sont pas enregistrées.</p>
       </div>
+      <DiscoveryButton exam={exam} id="start">
+        Essayer la série {exams[exam]}
+      </DiscoveryButton>
+    </div>
+  );
+}
+export function DiscoveryButton({
+  exam,
+  id,
+  children = "Essayer cinq questions",
+}: {
+  exam: Exam;
+  id?: string;
+  children?: React.ReactNode;
+}) {
+  const [open, setOpen] = useState(false);
+  const dismiss = () => setOpen(false);
+  return (
+    <>
       <button
         className="solid"
-        id="start"
+        id={id}
         aria-haspopup="dialog"
         onClick={() => setOpen(true)}
       >
-        Essayer la série {exams[exam]}
+        {children}
       </button>
-      {open && (
-        <Dialog
-          id="trial"
-          title={exams[exam] + " · Découverte"}
-          onDismiss={dismiss}
-        >
-          <Questions exam={exam} dismiss={dismiss} />
-        </Dialog>
-      )}
-    </div>
+      {open &&
+        createPortal(
+          <Dialog
+            id="trial"
+            title={exams[exam] + " · Découverte"}
+            onDismiss={dismiss}
+          >
+            <Questions exam={exam} dismiss={dismiss} />
+          </Dialog>,
+          document.getElementById("debut") ?? document.body,
+        )}
+    </>
   );
 }
