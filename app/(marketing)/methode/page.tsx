@@ -1,4 +1,9 @@
 import Link from "next/link";
+import {
+  notionCount,
+  questionCount,
+  questionPrefix,
+} from "@/components/marketing/vitrine/catalogue-summary";
 import { Hero } from "@/components/marketing/vitrine/hero";
 import {
   Diagnosis,
@@ -36,8 +41,8 @@ export default function Method() {
           <div>
             <div className="metricRow">
               {[
-                ["16 142", "Questions"],
-                ["187", "Compétences"],
+                [questionPrefix + questionCount, "Questions"],
+                [String(notionCount), "Notions à maîtriser"],
                 ["3", "Examens"],
               ].map(([n, l]) => (
                 <div key={n}>
@@ -47,9 +52,9 @@ export default function Method() {
               ))}
             </div>
             <p>
-              À chaque question correspond une compétence principale. La
-              relecture porte sur la précision de l’énoncé, la validité du
-              calcul et la logique de chaque proposition.
+              Chaque question cible une notion précise. La relecture porte sur
+              la précision de l’énoncé, la validité du calcul et la logique de
+              chaque proposition.
             </p>
             <Link className="linebtn" href="/psychometriques#programme">
               Explorer le programme

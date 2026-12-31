@@ -1,23 +1,23 @@
-// These one-hour examples are local to the homepage and never update student records.
+// Both outcomes are illustrations. Changing the selection never updates a student record.
 export const studyPlans = [
   {
     label: "Deux réussites",
     title: "Passer aux probabilités",
-    why: "Vous avez retrouvé les deux prix de départ sans aide. Les remises reviendront vendredi, pour vérifier que la méthode tient.",
+    why: "Léa choisit la bonne base les deux fois. La séance prévue est maintenue. Vendredi, elle reverra les pourcentages.",
     slots: [
-      [10, "Vérification des acquis"],
-      [35, "Probabilités sur des cas simples"],
-      [15, "Exercices chronométrés"],
+      [10, "Vérifier les acquis de la semaine"],
+      [35, "Étudier des cas simples de probabilité"],
+      [15, "S’entraîner en temps limité"],
     ],
   },
   {
     label: "Même erreur",
-    title: "Revoir les remises",
-    why: "Vous ajoutez encore 10 % au prix réduit. Essayons autrement, en appliquant la remise à chaque prix de départ proposé.",
+    title: "Revoir les pourcentages",
+    why: "Léa utilise encore la valeur finale. Nous reportons les probabilités pour reprendre ce calcul avec un schéma.",
     slots: [
-      [15, "La remise en un schéma"],
-      [25, "Tester les prix proposés"],
-      [20, "Deux nouveaux cas sans aide"],
+      [15, "Repérer la valeur de départ"],
+      [25, "Comparer une hausse et une baisse"],
+      [20, "Résoudre deux exercices sans aide"],
     ],
   },
 ] as const;

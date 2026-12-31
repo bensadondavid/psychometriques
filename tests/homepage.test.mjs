@@ -72,7 +72,11 @@ test("Public samples are fixed, complete and include a difficult exercise for ev
 test("Each Tuesday outcome allocates the entire Wednesday hour to a distinct plan", () => {
   assert.equal(studyPlans.length, 2);
   assert.equal(new Set(studyPlans.map((plan) => plan.label)).size, 2);
-  assert.notDeepEqual(studyPlans[0].slots, studyPlans[1].slots);
+  const success = studyPlans.find((plan) => plan.label === "Deux réussites");
+  const review = studyPlans.find((plan) => plan.label === "Même erreur");
+  assert.match(success.title, /probabilités/);
+  assert.match(review.title, /pourcentages/);
+  assert.notDeepEqual(success.slots, review.slots);
   for (const plan of studyPlans) {
     assert.ok(plan.title.trim() && plan.why.trim());
     assert.ok(

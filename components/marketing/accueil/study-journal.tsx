@@ -1,27 +1,34 @@
 "use client";
 import { useState } from "react";
 import { studyPlans } from "./study-plans";
+import styles from "./study-method.module.css";
 
 export function StudyJournal() {
   const [choice, choose] = useState(1);
+  const plan = studyPlans[choice];
   return (
-    <div id="suivi" className="studySpread">
-      <div className="tuesday">
-        <p className="over">Exemple de suivi · Pourcentages</p>
-        <h3>Votre séance du mardi</h3>
+    <div className={styles.continuation}>
+      <section className={styles.tuesday} aria-labelledby="tuesday-heading">
+        <div className={styles.day}>
+          <b>Mardi</b>
+          <span />
+          La vérification
+        </div>
+        <h4 id="tuesday-heading">Léa a‑t‑elle compris ?</h4>
         <p>
-          Hier, vous avez su appliquer une remise, mais pas retrouver le prix
-          initial. Après un corrigé guidé, vous tentez deux nouveaux calculs
-          sans aide.
+          Après le corrigé de la veille, Léa répond sans aide à deux nouvelles
+          questions sur les pourcentages.
         </p>
         <fieldset>
-          <legend>Quel résultat obtenez-vous ?</legend>
-          <div className="scenario">
+          <legend>
+            Choisissez son résultat pour voir ce qui change mercredi.
+          </legend>
+          <div className={styles.choices}>
             {studyPlans.map(({ label }, i) => (
               <label key={label}>
                 <input
-                  name="tuesday"
                   type="radio"
+                  name="tuesday"
                   value={i}
                   checked={choice === i}
                   aria-controls="tomorrow"
@@ -32,49 +39,35 @@ export function StudyJournal() {
             ))}
           </div>
         </fieldset>
-        <p className="switchHint">
-          Changez le résultat et comparez les deux programmes.
-        </p>
-      </div>
-      <div
-        className="tomorrow"
-        id="tomorrow"
-        aria-live="polite"
-        aria-atomic="true"
+      </section>
+      <section
+        className={styles.wednesday}
+        aria-label="Le programme du mercredi"
       >
-        <div className="ribbon" aria-hidden="true"></div>
-        <div className="wedTitle">
-          <span className="over">Mercredi</span>
-          <span className="duration">1 heure</span>
+        <div className={styles.ribbon} aria-hidden="true" />
+        <div className={styles.day}>
+          <b>Mercredi</b>
+          <span />
+          Séance de 60 min
         </div>
-        <div className="planStack">
-          {studyPlans.map((plan, index) => (
-            <div
-              key={plan.title}
-              className="schedule"
-              aria-hidden={choice !== index}
-            >
-              <h3>{plan.title}</h3>
-              <div className="hour" aria-hidden="true">
-                {plan.slots.map(([minutes], i) => (
-                  <span key={i} style={{ flexGrow: minutes }}></span>
-                ))}
-              </div>
-              <ol>
-                {plan.slots.map(([min, name], i) => (
-                  <li key={i}>
-                    <span>{min} min</span>
-                    {name}
-                  </li>
-                ))}
-              </ol>
-              <p className="why">
-                <b>Pourquoi ce choix ?</b> {plan.why}
-              </p>
-            </div>
-          ))}
+        <div id="tomorrow" aria-live="polite" aria-atomic="true">
+          <h4>{plan.title}</h4>
+          <p className={styles.reason}>{plan.why}</p>
+          <div className={styles.meter} aria-hidden="true">
+            {plan.slots.map(([minutes], index) => (
+              <i key={index} style={{ flexGrow: minutes }} />
+            ))}
+          </div>
+          <ol className={styles.slots}>
+            {plan.slots.map(([minutes, task]) => (
+              <li key={task}>
+                <b>{minutes} min</b>
+                <span>{task}</span>
+              </li>
+            ))}
+          </ol>
         </div>
-      </div>
+      </section>
     </div>
   );
 }

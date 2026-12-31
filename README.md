@@ -6,7 +6,7 @@ French-language exam preparation for students in Israel. Psychométriques is the
 
 The public homepage at `/` is separate from authenticated training. Its four worked examples, follow-up checks, answer-specific explanations, recommendations, and three fixed five-question samples run in browser memory only. The guided explanation uses predefined responses, with no AI service call. These are demonstrations, not saved assessments. Never include private attempt data in the sample files.
 
-The hero links to the method section. Desktop presents three study decisions together. Mobile lets the visitor switch between them. Changing Tuesday’s sample result redistributes Wednesday’s hour and explains the priority. The seven-day plan and daily reassessment are illustrative and never change a student record. The method and footer both open the guided correction.
+The hero links to the method section. Desktop presents three study decisions together. Mobile lets the visitor switch between them. The homepage follows Léa over three days. Monday illustrates a percentage increase from 24 to 30 chess club members. Changing Tuesday’s sample result redistributes Wednesday’s hour between a review plan and the originally scheduled probability lesson. This example and the separate seven-day plan on `/methode` are illustrative and never change a student record. The footer opens the guided correction.
 
 The interactive example keeps each subject’s state when switching via the tabs, mobile selector, arrows, or swipe. Answering displays the solution and any choice-specific feedback. The visitor explicitly opens a follow-up question to see a study recommendation. The five-question series remains available at the end of the example.
 
@@ -18,9 +18,9 @@ The week, scores, guided responses and exercise timers are browser-only demonstr
 
 Pricing reads only published offers. Without a published offer, show free samples, never demonstration prices. Offer selection preserves the existing sign-up parameters. The proposed 24-hour trial requires a separate account and billing change. No trial is started by a sample.
 
-`components/marketing/vitrine/catalogue.json` is a public snapshot of published competency titles by program, domain and chapter with counts of published primary questions. Refresh alongside the homepage and method totals when the catalogue changes. It contains no questions or private records.
+`components/marketing/vitrine/catalogue.json` is a public snapshot of published competency titles by program, domain and chapter with counts of published primary questions. Refresh it when the published catalogue changes. It contains no questions or private records.
 
-The static totals of 16,142 published questions and 187 published skills reflect the December 31, 2026 catalogue across the three exams. Review both figures after catalogue updates.
+The homepage and method page derive their public figures from that snapshot at build time. The question headline uses a lower bound in thousands. The exact skill count appears as “notions à maîtriser” on both pages. No live database query is required.
 
 ## Account journey
 

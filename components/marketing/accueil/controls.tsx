@@ -7,22 +7,16 @@ const GuidedExample = dynamic(() => import("./guided-example"), {
   loading: () => <p role="status">Chargement du corrigé…</p>,
 });
 
-export function OpenCorrection({
-  placement = "footer",
-}: {
-  placement?: "method" | "footer";
-}) {
-  const inMethod = placement === "method";
+export function OpenCorrection() {
   const [open, setOpen] = useState(false);
   return (
     <>
       <button
-        id={inMethod ? "guided-method" : "approfondir"}
-        className={inMethod ? "linebtn" : undefined}
+        id="approfondir"
         aria-haspopup="dialog"
         onClick={() => setOpen(true)}
       >
-        {inMethod ? "Voir un corrigé guidé" : "Corrigé guidé"}
+        Corrigé guidé
       </button>
       {open && (
         <Dialog
