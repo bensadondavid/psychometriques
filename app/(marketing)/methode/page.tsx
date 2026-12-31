@@ -9,7 +9,7 @@ import { Eyebrow } from "@/components/marketing/vitrine/shared";
 import { Sample } from "@/components/marketing/vitrine/sample";
 import type { Metadata } from "next";
 export const metadata: Metadata = {
-  title: "Notre méthode | Psychométriques.fr",
+  title: "Notre méthode",
   description:
     "Suivez la semaine de Léa, du bilan par compétence aux exercices corrigés, et explorez les effets de ses réponses sur sa prochaine séance.",
 };

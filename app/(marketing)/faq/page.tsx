@@ -2,7 +2,7 @@ import { FAQ } from "@/components/marketing/vitrine/faq";
 import { Sample } from "@/components/marketing/vitrine/sample";
 import type { Metadata } from "next";
 export const metadata: Metadata = {
-  title: "Questions fréquentes | Psychométriques.fr",
+  title: "Questions fréquentes",
   description:
     "Trouvez les réponses à vos questions sur les examens, les exercices, les corrigés, les tarifs et le compte.",
 };

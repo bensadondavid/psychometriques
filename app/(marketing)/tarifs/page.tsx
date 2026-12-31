@@ -5,7 +5,7 @@ import { Sample } from "@/components/marketing/vitrine/sample";
 import { Eyebrow } from "@/components/marketing/vitrine/shared";
 import type { Metadata } from "next";
 export const metadata: Metadata = {
-  title: "Tarifs et essai | Psychométriques.fr",
+  title: "Tarifs et essai",
   description:
     "Découvrez les séries gratuites et consultez les formules disponibles pour chaque examen.",
 };
