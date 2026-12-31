@@ -241,7 +241,7 @@
   color: var(--text);
   text-wrap: balance;
 }
-:where(.exam-home) :is(#intro, .method-copy) .solid {
+:where(.exam-home) #intro .solid {
   margin-top: 30px;
   padding-inline: 29px;
   min-height: 52px;
@@ -250,7 +250,7 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   align-items: center;
-  column-gap: 9%;
+  column-gap: 7%;
   padding-block: clamp(72px, 6.7vw, 112px);
 }
 :where(.exam-home) .split h2 {
@@ -262,67 +262,24 @@
   border-block: 1px solid #eadcca;
 }
 :where(.exam-home) #organiser .split {
-  padding-block: clamp(56px, 5vw, 80px);
+  padding-block: clamp(55px, 5.2vw, 86px) clamp(40px, 3.4vw, 60px);
 }
 :where(.exam-home) .dilemmas > div + div {
   border-top: 1px solid var(--rule);
-  margin-top: 18px;
-  padding-top: 18px;
+  margin-top: 19px;
+  padding-top: 19px;
 }
 :where(.exam-home) .dilemmas dt {
-  font: 550 clamp(25px, 2vw, 32px)/1.15 var(--serif);
+  position: relative;
+  font: 550 clamp(24px, 2.1vw, 31px)/1.15 var(--serif);
   letter-spacing: -0.02em;
 }
 :where(.exam-home) .dilemmas dd {
-  margin-top: 6px;
+  margin: 6px 0 0;
   font-size: 15px;
   line-height: 1.62;
   color: var(--text);
   text-wrap: pretty;
-}
-:where(.exam-home) .method-copy p:not(.over) {
-  color: var(--text);
-  line-height: 1.8;
-  margin-top: 20px;
-  text-wrap: pretty;
-}
-:where(.exam-home) .study-sheet {
-  position: relative;
-  background: #fffdf8;
-  width: 100%;
-  max-width: 505px;
-  margin-inline: auto;
-  border: 1px solid var(--rule);
-  box-shadow:
-    4px 5px #fcf7ed,
-    5px 6px var(--rule),
-    0 18px 50px #56271112;
-  padding: clamp(32px, 2.8vw, 40px) clamp(24px, 2.8vw, 44px)
-    clamp(18px, 1.7vw, 28px);
-  text-align: center;
-}
-:where(.exam-home) .study-sheet::before {
-  content: "";
-  position: absolute;
-  top: -1px;
-  right: 7%;
-  width: 21px;
-  height: 43px;
-  background: var(--wine);
-  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 79%, 0 100%);
-}
-:where(.exam-home) .study-sheet .over {
-  font-size: 10px;
-  padding-inline: 14px;
-}
-:where(.exam-home) .study-sheet h3 {
-  font-size: clamp(30px, 2.65vw, 42px);
-  margin-top: 12px;
-}
-:where(.exam-home) .study-print svg {
-  display: block;
-  width: 135px;
-  margin: 8px auto 14px;
 }
 /* The interactive example keeps questions, checks and samples together. */
 :where(.exam-home) #exemple {
@@ -330,7 +287,7 @@
 }
 :where(.exam-home) .example-intro {
   text-align: center;
-  margin-bottom: 42px;
+  margin-bottom: 32px;
 }
 :where(.exam-home) .example-intro p,
 :where(.exam-home) #common {
@@ -344,6 +301,7 @@
   border-bottom: 1px solid var(--rule);
   padding-bottom: 24px;
   gap: 22px;
+  scroll-margin-top: 96px;
 }
 :where(.exam-home) .tabs,
 :where(.exam-home) .arrows,
@@ -1215,40 +1173,14 @@ body:has(.exam-home dialog[open]) {
     grid-template-columns: minmax(0, 1fr);
     gap: 32px;
   }
-  :where(.exam-home) .split,
-  :where(.exam-home) #organiser .split {
-    padding-block: 54px;
-  }
-  :where(.exam-home) .study-sheet {
-    max-width: 100%;
-  }
-  :where(.exam-home) .switcher {
-    flex-direction: column;
-    gap: 18px;
-    padding-bottom: 16px;
-  }
-  :where(.exam-home) .tabs {
-    width: 100%;
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 4px;
-  }
-  :where(.exam-home) .tabs button {
-    padding-inline: 4px;
-  }
-  :where(.exam-home) .arrows {
-    gap: 24px;
-  }
-  :where(.exam-home) #question {
-    padding-top: 28px;
-  }
+
   :where(.exam-home) .geometry {
     margin-inline: auto;
     width: 75%;
     max-width: 310px;
   }
   :where(.exam-home) .answers {
-    padding: 26px 0 0;
+    padding: 15px 0 0;
     border-left: none;
     border-top: 1px solid var(--rule);
   }
@@ -1310,44 +1242,11 @@ body:has(.exam-home dialog[open]) {
   :where(.exam-home) .split h2 {
     margin-top: 14px;
   }
-  :where(.exam-home) .split,
-  :where(.exam-home) #organiser .split {
-    padding-block: 44px;
-  }
-  :where(.exam-home) .dilemmas dd,
-  :where(.exam-home) .method-copy p:not(.over),
   :where(.exam-home) .example-intro p,
   :where(.exam-home) #common,
   :where(.exam-home) #wording {
     font-size: 15px;
     line-height: 1.65;
-  }
-  :where(.exam-home) .study-sheet .over {
-    letter-spacing: 0.09em;
-    font-size: 9px;
-    text-wrap: balance;
-  }
-  :where(.exam-home) .study-sheet::before {
-    width: 16px;
-    height: 31px;
-    right: 5%;
-  }
-  :where(.exam-home) .example-intro {
-    margin-bottom: 24px;
-  }
-  :where(.exam-home) .tabs {
-    grid-template-columns: 1fr 1fr;
-  }
-  :where(.exam-home) .tabs button {
-    border: 1px solid var(--rule);
-  }
-  :where(.exam-home) #stem {
-    font-size: 35px;
-  }
-  :where(.exam-home) .choice {
-    min-height: 50px;
-    padding: 10px 12px;
-    gap: 12px;
   }
   :where(.exam-home) .fragment {
     font-size: 24px;
@@ -1421,142 +1320,10 @@ body:has(.exam-home dialog[open]) {
   }
 }
 
-/* Daily study journal and guided explanations */
-:where(.exam-home) #methode .guidance {
-  column-gap: 7%;
-  grid-template-columns: 1fr 1fr;
-  padding-block: clamp(62px, 5.7vw, 96px) clamp(48px, 4.6vw, 78px);
-}
-:where(.exam-home) #methode .method-copy strong {
-  color: var(--deep);
-  font-weight: 690;
-}
-:where(.exam-home) .journal-days > div {
-  display: grid;
-  align-items: baseline;
-  grid-template-columns: 74px minmax(0, 1fr);
-  column-gap: 14px;
-  padding-block: 13px;
-  border-top: 1px solid #e8d9c7;
-  text-align: left;
-}
-:where(.exam-home) .journal-days dt {
-  font: italic 520 21px/1.1 var(--serif);
-  color: var(--wine);
-  letter-spacing: -0.025em;
-}
-:where(.exam-home) .journal-days dd {
-  font: 470 14px/1.6 var(--sans);
-  color: var(--text);
-  text-wrap: pretty;
-}
-:where(.exam-home) .journal .outcomes {
-  width: 100%;
-  text-align: left;
-  padding: 0 0 18px 88px;
-  color: var(--deep);
-}
-:where(.exam-home) .journal .outcomes legend {
-  font-size: 12px;
-  line-height: 1.5;
-  font-weight: 680;
-  margin-bottom: 8px;
-}
-:where(.exam-home) .outcomes > div {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-}
-:where(.exam-home) .outcomes label {
-  position: relative;
-  display: grid;
-  cursor: pointer;
-  min-width: 0;
-  -webkit-tap-highlight-color: transparent;
-}
-:where(.exam-home) .outcomes span {
-  display: grid;
-  place-items: center;
-  min-height: 44px;
-  padding: 8px 5px;
-  font-size: 12.5px;
-  font-weight: 650;
-  line-height: 1.4;
-  color: var(--wine);
-  text-align: center;
-  border: 1px solid var(--rule);
-  border-radius: 4px 0 0 4px;
-  transition:
-    color 0.15s,
-    background 0.15s;
-}
-:where(.exam-home) .outcomes label + label span {
-  border-radius: 0 4px 4px 0;
-  margin-left: -1px;
-}
-:where(.exam-home) .outcomes label:hover span,
-:where(.exam-home) #methode .linebtn:hover {
-  background: #f6ecdd;
-}
-:where(.exam-home) .outcomes input:checked + span {
-  background: var(--wine);
-  color: var(--paper);
-  border-color: var(--wine);
-}
-:where(.exam-home) .outcomes label:focus-within {
-  z-index: 1;
-}
-/* Both outcomes occupy the same grid cell so the page stays still when toggled. */
-:where(.exam-home) #next-session dd {
-  display: grid;
-}
-:where(.exam-home) #next-session dd span {
-  grid-area: 1/1;
-}
-:where(.exam-home) #next-session dd span[aria-hidden="true"] {
-  visibility: hidden;
-}
 :where(.exam-home) #miniFeedback .review-plan b {
   display: block;
   color: var(--wine);
   margin-bottom: 3px;
-}
-:where(.exam-home) .method-details {
-  border-top: 1px solid var(--rule);
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 7%;
-  position: relative;
-  padding-block: clamp(46px, 4vw, 72px) clamp(64px, 5.2vw, 88px);
-}
-:where(.exam-home) .method-details::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 50%;
-  width: 11px;
-  height: 11px;
-  transform: translate(-50%, -55%) rotate(45deg);
-  background: var(--etch);
-  box-shadow: 0 0 0 6px var(--paper);
-}
-:where(.exam-home) .method-detail {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-}
-:where(.exam-home) .method-detail h3 {
-  font-size: clamp(30px, 2.65vw, 40px);
-  margin: 14px 0 16px;
-  letter-spacing: -0.034em;
-}
-:where(.exam-home) .method-detail p:not(.over) {
-  font: 460 15.5px/1.75 var(--sans);
-  text-wrap: pretty;
-  color: var(--text);
-  margin-bottom: 25px;
-}
-:where(.exam-home) #methode .method-detail :is(.linebtn, .solid) {
-  margin-top: auto;
 }
 :where(.exam-home) #methode .linebtn {
   color: var(--wine);
@@ -1580,100 +1347,785 @@ body:has(.exam-home dialog[open]) {
   border-top: 1px solid var(--rule);
   color: var(--deep);
 }
-@media (max-width: 1100px) and (min-width: 801px) {
-  :where(.exam-home) #methode .guidance,
-  :where(.exam-home) .method-details {
-    column-gap: 5%;
-  }
-  :where(.exam-home) .journal-days > div {
-    column-gap: 8px;
-    grid-template-columns: 66px minmax(0, 1fr);
-  }
-  :where(.exam-home) .journal-days dt {
-    font-size: 19px;
-  }
-  :where(.exam-home) .journal .outcomes {
-    padding-left: 0;
-  }
-  :where(.exam-home) .journal-days dd {
-    font-size: 13.5px;
-  }
 
-  :where(.exam-home) #methode .method-copy p:not(.over) {
-    font-size: 15px;
-    line-height: 1.7;
+/* Study choices and the one-hour schedule */
+:where(.exam-home) #organiser .problemTitle h2 {
+  margin-top: 16px;
+}
+:where(.exam-home) #organiser .dilemmas {
+  margin: 0;
+}
+:where(.exam-home) #organiser .dilemmas > div {
+  padding-left: 73px;
+  position: relative;
+}
+:where(.exam-home) .engrave {
+  width: 51px;
+  position: absolute;
+  left: -72px;
+  top: 3px;
+  color: var(--wine);
+}
+:where(.exam-home) .keyline {
+  grid-column: 1/-1;
+  text-align: center;
+  padding-top: clamp(44px, 4vw, 61px);
+}
+:where(.exam-home) .keyline div {
+  background: var(--rule);
+  height: 1px;
+  position: relative;
+  margin-bottom: 30px;
+}
+:where(.exam-home) .keyline div:after {
+  content: "";
+  display: block;
+  width: 10px;
+  height: 10px;
+  position: absolute;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(45deg);
+  box-shadow: 0 0 0 8px #f5ecdf;
+  background: #a7733e;
+}
+:where(.exam-home) .keyline p {
+  font: 470 clamp(25px, 2.45vw, 37px)/1.19 var(--serif);
+  letter-spacing: -0.022em;
+  text-wrap: balance;
+  color: var(--wine);
+}
+:where(.exam-home) .keyline p em {
+  font-weight: 440;
+}
+:where(.exam-home) #methode .frame {
+  padding-block: clamp(66px, 6vw, 102px);
+}
+:where(.exam-home) .methodIntro {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 7%;
+}
+:where(.exam-home) #method-title {
+  margin-top: 18px;
+}
+:where(.exam-home) #method-title em {
+  display: block;
+  font-weight: 410;
+}
+:where(.exam-home) .methodSummary p {
+  font-size: 16px;
+  line-height: 1.72;
+  color: var(--text);
+  text-wrap: pretty;
+}
+:where(.exam-home) .methodSummary p + p {
+  margin-top: 14px;
+}
+:where(.exam-home) .methodSummary strong {
+  font-weight: 680;
+  color: var(--wine);
+}
+:where(.exam-home) .studySpread {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1.08fr;
+  margin: 46px auto 56px;
+  background: #fffdf8;
+  box-shadow:
+    4px 5px #fbf5e9,
+    5px 6px #dfc9ae,
+    0 13px 35px #744e2412;
+  border: 1px solid var(--rule);
+}
+:where(.exam-home) #suivi .tuesday,
+:where(.exam-home) #suivi .tomorrow {
+  padding: clamp(28px, 3.2vw, 51px);
+  min-width: 0;
+}
+:where(.exam-home) #suivi .tuesday {
+  align-self: center;
+}
+:where(.exam-home) #suivi .tomorrow {
+  position: relative;
+  background: #f8f0e3;
+  border-left: 1px solid var(--rule);
+}
+:where(.exam-home) #suivi .ribbon {
+  position: absolute;
+  right: 8%;
+  top: -1px;
+  width: 19px;
+  height: 32px;
+  background: var(--wine);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%);
+}
+:where(.exam-home) #suivi h3,
+:where(.exam-home) .reviewProof h3 {
+  font-size: clamp(29px, 2.8vw, 43px);
+  line-height: 1.07;
+  letter-spacing: -0.032em;
+  margin-block: 13px;
+}
+:where(.exam-home) #suivi p:not(.over),
+:where(.exam-home) .reviewProof p:not(.over) {
+  color: var(--text);
+  font-size: 15.5px;
+  line-height: 1.66;
+  text-wrap: pretty;
+}
+:where(.exam-home) #suivi fieldset {
+  margin: 25px 0 0;
+}
+:where(.exam-home) #suivi legend {
+  font-weight: 700;
+  font-size: 15px;
+  margin-bottom: 12px;
+}
+:where(.exam-home) .scenario {
+  display: flex;
+  gap: 6px;
+}
+:where(.exam-home) .scenario label {
+  flex: 1;
+  min-width: 0;
+  cursor: pointer;
+}
+:where(.exam-home) .scenario span {
+  display: flex;
+  justify-content: center;
+  text-align: center;
+  align-items: center;
+  height: 100%;
+  padding: 11px 3px;
+  border-radius: 4px;
+  font: 620 14px/1.35 var(--sans);
+  min-height: 47px;
+  color: var(--wine);
+  border: 1px solid #b59084;
+}
+:where(.exam-home) .scenario span:hover {
+  background: #f8eee4;
+}
+:where(.exam-home) .scenario input:checked + span {
+  background: var(--wine);
+  color: #fffaf1;
+  border-color: var(--wine);
+}
+:where(.exam-home) .scenario input:focus-visible + span {
+  outline: 2px solid var(--etch);
+  outline-offset: 3px;
+}
+:where(.exam-home) #suivi .tuesday p.switchHint {
+  margin: 10px 0 0;
+  color: #7a5a43;
+  font-size: 13px;
+}
+:where(.exam-home) .wedTitle {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+:where(.exam-home) .duration {
+  font: italic 500 21px/1.1 var(--serif);
+  color: var(--wine);
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+:where(.exam-home) .duration:before {
+  content: "";
+  width: 24px;
+  height: 1px;
+  background: #bb9365;
+}
+:where(.exam-home) #suivi .schedule h3 {
+  margin-top: 12px;
+}
+:where(.exam-home) #suivi .hour {
+  display: flex;
+  gap: 4px;
+  height: 10px;
+  margin: 22px 0 16px;
+  border-radius: 2px;
+  overflow: hidden;
+}
+:where(.exam-home) #suivi .schedule {
+  --first: #681c33;
+  --second: #b27636;
+  --third: #53685a;
+}
+:where(.exam-home) #suivi .hour span,
+:where(.exam-home) .schedule li span:before {
+  background: var(--first);
+}
+:where(.exam-home) #suivi .hour span:nth-child(2),
+:where(.exam-home) .schedule li:nth-child(2) span:before {
+  background: var(--second);
+}
+:where(.exam-home) #suivi .hour span:nth-child(3),
+:where(.exam-home) .schedule li:nth-child(3) span:before {
+  background: var(--third);
+}
+:where(.exam-home) #suivi li {
+  display: grid;
+  grid-template-columns: 87px 1fr;
+  align-items: baseline;
+  line-height: 1.45;
+  font-size: 15px;
+  padding: 6px 0;
+  color: var(--text);
+}
+:where(.exam-home) #suivi li span {
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 670;
+  color: var(--deep);
+  font-variant-numeric: tabular-nums;
+}
+:where(.exam-home) #suivi li span:before {
+  content: "";
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+}
+:where(.exam-home) #suivi .schedule p.why {
+  margin-top: 15px;
+  padding-top: 14px;
+  border-top: 1px solid var(--rule);
+  font-size: 14px;
+  line-height: 1.58;
+}
+:where(.exam-home) #suivi .why b {
+  color: var(--wine);
+  font-weight: 700;
+}
+:where(.exam-home) .reviewProof {
+  display: grid;
+  grid-template-columns: 0.87fr 1.13fr;
+  column-gap: 5%;
+  align-items: center;
+}
+:where(.exam-home) .reviewProof .numbers {
+  padding-right: 5%;
+}
+:where(.exam-home) .reviewProof .slip {
+  display: grid;
+  grid-template-columns: 105px 1fr;
+  align-items: center;
+  column-gap: 8%;
+  border-left: 1px solid var(--rule);
+  padding-left: 9%;
+}
+:where(.exam-home) .reviewProof .linebtn {
+  margin-top: 17px;
+  border-color: #b19076;
+}
+:where(.exam-home) .reviewProof .linebtn:hover {
+  background: #f2e4d4;
+}
+:where(.exam-home) .price {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  background: #fffdf8;
+  width: 105px;
+  height: 140px;
+  border: 1px solid #c0945f;
+  border-radius: 18px 18px 3px 3px;
+  transform: rotate(-9deg);
+  box-shadow: 3px 5px #f2e6d4;
+}
+:where(.exam-home) .price:before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 1px solid #bc8d55;
+  background: #f6ecdc;
+  margin-bottom: 8px;
+}
+:where(.exam-home) .price strong {
+  font: 500 39px/1.12 var(--serif);
+  color: var(--wine);
+}
+:where(.exam-home) .price span {
+  font: 640 14px/1.65 var(--sans);
+  color: var(--copper);
+}
+:where(.exam-home) .price small {
+  font: 470 13px/1.6 var(--sans);
+}
+:where(.exam-home) .mobileDilemmas {
+  display: none;
+}
+:where(.exam-home) .numbers h3 > span,
+:where(.exam-home) .numbers h3 > em {
+  display: block;
+}
+:where(.exam-home) .numbers h3 small {
+  font: inherit;
+}
+/* Keep both outcomes in one grid cell so the schedule doesn't shift on change. */
+:where(.exam-home) #suivi .planStack {
+  display: grid;
+}
+:where(.exam-home) #suivi .schedule {
+  grid-area: 1/1;
+  min-width: 0;
+}
+:where(.exam-home) #suivi .schedule[aria-hidden="true"] {
+  visibility: hidden;
+}
+:where(.exam-home) #suivi .hour span {
+  flex-basis: 0;
+}
+@media (forced-colors: active) {
+  :where(.exam-home) .scenario input:checked + span {
+    outline: 2px solid Highlight;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :where(.exam-home) #suivi .schedule[aria-hidden="false"] {
+    animation: plan-in 0.3s ease-out;
+  }
+  @keyframes plan-in {
+    from {
+      opacity: 0.5;
+      transform: translateY(4px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+:where(.exam-home) #exemple .compactSubject {
+  display: none;
+}
+:where(.exam-home) #exemple .example-intro p {
+  max-width: 610px;
+}
+:where(.exam-home) #exemple #correction .choice-note {
+  margin: 15px 0;
+}
+:where(.exam-home) #exemple #reveal {
+  font-size: 14px;
+}
+:where(.exam-home) #exemple .actions {
+  flex-wrap: wrap;
+}
+:where(.exam-home) #exemple #miniFeedback .suggestion {
+  margin-bottom: 16px;
+}
+:where(.exam-home) #exemple #miniFeedback p {
+  line-height: 1.55;
+}
+@media (max-width: 1050px) {
+  :where(.exam-home) #organiser .dilemmas > div {
+    padding-left: 56px;
+  }
+  :where(.exam-home) .engrave {
+    width: 43px;
+    left: -58px;
+  }
+  :where(.exam-home) .methodIntro {
+    gap: 5%;
+  }
+  :where(.exam-home) .reviewProof .slip {
+    grid-template-columns: 80px 1fr;
+    gap: 6%;
+    padding-left: 6%;
+  }
+  :where(.exam-home) .price {
+    width: 80px;
+    height: 114px;
+  }
+  :where(.exam-home) .price strong {
+    font-size: 29px;
+  }
+  :where(.exam-home) #suivi .schedule h3 {
+    font-size: 29px;
+  }
+  :where(.exam-home) #suivi li {
+    grid-template-columns: 74px 1fr;
+    font-size: 14px;
   }
 }
 @media (max-width: 800px) {
-  :where(.exam-home) #methode .guidance,
-  :where(.exam-home) .method-details {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 34px;
-    padding-block: 48px;
+  :where(.exam-home) #organiser .split {
+    gap: 21px;
+    padding-block: 46px 35px;
   }
-  :where(.exam-home) .method-detail h3 {
-    margin-block: 10px 12px;
+  :where(.exam-home) .keyline {
+    padding-top: 0;
   }
-  :where(.exam-home) .method-detail p:not(.over) {
+  :where(.exam-home) .keyline div {
+    margin-bottom: 23px;
+  }
+  :where(.exam-home) .keyline p {
+    font-size: clamp(24px, 6vw, 29px);
+  }
+  :where(.exam-home) #methode .frame {
+    padding-block: 46px;
+  }
+  :where(.exam-home) .methodIntro {
+    display: block;
+  }
+  :where(.exam-home) #method-title {
+    font-size: clamp(36px, 9vw, 48px);
+    margin-top: 12px;
+  }
+  :where(.exam-home) .methodSummary p {
     font-size: 15px;
-    line-height: 1.68;
-    margin-bottom: 18px;
-  }
-  :where(.exam-home) .method-detail + .method-detail {
-    border-top: 1px solid var(--rule);
-    padding-top: 32px;
-  }
-}
-@media (max-width: 530px) {
-  :where(.exam-home) #methode .guidance {
-    padding: 42px 0;
-    gap: 30px;
-  }
-  :where(.exam-home) #methode .method-copy p:not(.over) {
+    line-height: 1.55;
     margin-top: 16px;
   }
-  :where(.exam-home) #methode .journal {
-    padding: 26px 18px 10px;
-  }
-  :where(.exam-home) #methode .journal h3 {
-    font-size: 29px;
+  :where(.exam-home) .methodSummary p + p {
     margin-top: 8px;
   }
-  :where(.exam-home) #methode .study-print svg {
-    width: 112px;
-    margin: 4px auto 10px;
+  :where(.exam-home) .studySpread {
+    display: block;
+    margin: 26px 0 38px;
   }
-  :where(.exam-home) .journal-days > div {
-    grid-template-columns: 1fr;
-    row-gap: 5px;
+  :where(.exam-home) #suivi .tuesday,
+  :where(.exam-home) #suivi .tomorrow {
+    padding: 25px 21px;
   }
-  :where(.exam-home) .journal-days dt {
-    font-size: 21px;
+  :where(.exam-home) #suivi .tomorrow {
+    border-left: none;
+    border-top: 1px solid var(--rule);
   }
-  :where(.exam-home) .journal-days dd {
+  :where(.exam-home) #suivi .ribbon {
+    height: 29px;
+    width: 17px;
+  }
+  :where(.exam-home) #suivi .tuesday > p.over {
+    font-size: 10px;
+    letter-spacing: 0.11em;
+  }
+  :where(.exam-home) #suivi h3,
+  :where(.exam-home) #suivi .schedule h3,
+  :where(.exam-home) .reviewProof h3 {
+    font-size: clamp(27px, 7vw, 34px);
+    margin-block: 10px;
+  }
+  :where(.exam-home) #suivi p:not(.over),
+  :where(.exam-home) .reviewProof p:not(.over) {
+    font-size: 14.5px;
+    line-height: 1.52;
+  }
+  :where(.exam-home) #suivi fieldset {
+    margin-top: 17px;
+  }
+  :where(.exam-home) #suivi legend {
     font-size: 14px;
+    margin-bottom: 10px;
   }
-  :where(.exam-home) .journal .outcomes {
-    padding-left: 0;
+  :where(.exam-home) .scenario span {
+    font-size: 13px;
+    min-height: 44px;
   }
-  :where(.exam-home) .outcomes span {
+  :where(.exam-home) #suivi .tuesday p.switchHint {
     font-size: 12px;
   }
-
-  :where(.exam-home) .method-details {
-    padding-block: 38px 48px;
+  :where(.exam-home) #suivi .hour {
+    margin: 16px 0 12px;
+    height: 8px;
+  }
+  :where(.exam-home) #suivi li {
+    padding: 5px 0;
+  }
+  :where(.exam-home) #suivi .schedule p.why {
+    margin-top: 12px;
+    padding-top: 12px;
+    font-size: 14px;
+  }
+  :where(.exam-home) .reviewProof {
+    display: block;
+  }
+  :where(.exam-home) .reviewProof .numbers {
+    padding: 0;
+  }
+  :where(.exam-home) .reviewProof .slip {
+    grid-template-columns: 1fr 73px;
+    align-items: start;
+    gap: 0 14px;
+    padding: 23px 0 0;
+    margin-top: 22px;
+    border: 0;
+    border-top: 1px solid var(--rule);
+  }
+  :where(.exam-home) .slip > div:last-child {
+    display: contents;
+  }
+  :where(.exam-home) .slip .price {
+    grid-row: 1/4;
+    grid-column: 2;
+    margin: 8px 0 0 auto;
+    width: 66px;
+    height: 91px;
+  }
+  :where(.exam-home) .price strong {
+    font-size: 25px;
+  }
+  :where(.exam-home) .price:before {
+    height: 6px;
+    width: 6px;
+    margin-bottom: 5px;
+  }
+  :where(.exam-home) .price small {
+    font-size: 10px;
+  }
+  :where(.exam-home) .price span {
+    font-size: 11px;
+  }
+  :where(.exam-home) .slip .linebtn {
+    grid-column: 1/-1;
+  }
+  :where(.exam-home) #exemple .switcher {
+    flex-direction: row;
+    gap: 12px;
+    align-items: center;
+    padding-bottom: 16px;
+  }
+  :where(.exam-home) #exemple .tabs {
+    display: none;
+  }
+  :where(.exam-home) #exemple .compactSubject {
+    display: block;
+    min-width: 0;
+  }
+  :where(.exam-home) #exemple .compactSubject select {
+    border: 1px solid #f3d5b9ab;
+    border-radius: 4px;
+    background: #65172c;
+    color: #fffaf1;
+    padding: 9px 11px;
+    font: 600 16px var(--sans);
+    min-height: 45px;
+    max-width: 100%;
+  }
+  :where(.exam-home) #exemple .arrows {
+    gap: 10px;
+  }
+  :where(.exam-home) #exemple .arrows button {
+    width: 44px;
+    height: 44px;
+  }
+  :where(.exam-home) #exemple .arrows span {
+    font-size: 12px;
+  }
+  :where(.exam-home) #exemple .example-intro {
+    margin-bottom: 23px;
+  }
+  :where(.exam-home) #exemple #question {
+    gap: 19px;
+    padding-top: 23px;
+  }
+  :where(.exam-home) #exemple .geometry {
+    width: 65%;
+    max-width: 250px;
+    margin-top: 13px;
+  }
+  :where(.exam-home) #exemple #stem {
+    font-size: clamp(29px, 7.7vw, 37px);
+    margin-block: 10px;
+  }
+  :where(.exam-home) #exemple #wording {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  :where(.exam-home) #exemple .answers {
+    padding-top: 15px;
+  }
+  :where(.exam-home) #exemple #quiz > p {
+    margin: 4px 0 12px;
+    font-size: 13px;
+  }
+  :where(.exam-home) #exemple #quiz h3 {
+    display: none;
+  }
+  :where(.exam-home) #question[data-subject="Quantitatif"] #choices {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+  :where(.exam-home) #exemple #choices .choice {
+    min-height: 51px;
+    font-size: 18px;
+    padding: 9px 10px;
+    gap: 9px;
+  }
+  :where(.exam-home) #exemple .response:not(.long) {
+    font-size: 21px;
+  }
+  :where(.exam-home) #exemple .actions {
+    margin-top: 15px;
+  }
+  :where(.exam-home) #exemple #compare {
+    order: -1;
+  }
+  :where(.exam-home) #exemple #reveal {
+    width: 100%;
+    font-size: 13px;
+  }
+  :where(.exam-home) #exemple #preparations {
+    gap: 14px;
+    margin-top: 28px;
+    padding-top: 28px;
+  }
+  :where(.exam-home) #exemple #preparations h3 {
+    font-size: 27px;
+  }
+  :where(.exam-home) #exemple .probe {
+    gap: 15px;
+  }
+  :where(.exam-home) #exemple #common {
+    font-size: 14px;
+  }
+  :where(.exam-home) #exemple .actions button {
+    width: 100%;
+  }
+  :where(.exam-home) #organiser .dilemmas {
+    display: none;
+  }
+  :where(.exam-home) #organiser .mobileDilemmas {
+    display: block;
+  }
+  :where(.exam-home) #organiser .worries {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    align-items: stretch;
+  }
+  :where(.exam-home) #organiser .worries button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-size: clamp(12px, 3.3vw, 14px);
+    line-height: 1.3;
+    padding: 5px 0 12px;
+    border-bottom: 1px solid var(--rule);
+    color: #694f40;
+  }
+  :where(.exam-home) #organiser .worries button[aria-pressed="true"] {
+    border-bottom: 3px solid var(--wine);
+    padding-bottom: 10px;
+    color: var(--wine);
+    font-weight: 730;
+  }
+  :where(.exam-home) #organiser .worries svg {
+    position: static;
+    width: 45px;
+    height: 45px;
+  }
+  :where(.exam-home) #organiser .worries [aria-pressed="false"] svg {
+    opacity: 0.68;
+  }
+  :where(.exam-home) #worryDetail {
+    display: grid;
+    text-align: center;
+    color: var(--text);
+    padding: 16px 5px 0;
+    font-size: 15px;
+    text-wrap: balance;
+    line-height: 1.5;
+  }
+  :where(.exam-home) #worryDetail p {
+    grid-row: 1;
+    grid-column: 1;
+    align-self: center;
+  }
+  :where(.exam-home) #worryDetail [aria-hidden="true"] {
+    visibility: hidden;
+  }
+  :where(.exam-home) .keyline p {
+    font-size: clamp(23px, 6.3vw, 29px);
+  }
+  :where(.exam-home) .numbers h3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    text-align: center;
+    padding: 9px 0;
+  }
+  :where(.exam-home) .numbers h3 > span,
+  :where(.exam-home) .numbers h3 > em {
+    font: 500 41px/1 var(--serif);
+  }
+  :where(.exam-home) .numbers h3 > em {
+    border-left: 1px solid var(--rule);
+  }
+  :where(.exam-home) .numbers h3 small {
+    display: block;
+    font: 600 14px/1.7 var(--sans);
+    letter-spacing: 0.012em;
+  }
+  :where(.exam-home) .reviewProof .numbers .over {
+    display: none;
+  }
+  :where(.exam-home) #suivi .tuesday {
+    padding-bottom: 18px;
+  }
+  :where(.exam-home) #exemple .statement .over {
+    font-size: 10px;
   }
 }
-@media (max-width: 360px) {
-  :where(.exam-home) #methode .journal {
-    padding-inline: 14px;
-  }
-  :where(.exam-home) .outcomes span {
-    font-size: 11.5px;
+@media (max-width: 600px) {
+  :where(.exam-home) #exemple .example-intro p {
+    font-size: 14.5px;
+    line-height: 1.5;
   }
 }
-@media (forced-colors: active) {
-  :where(.exam-home) .outcomes input:checked + span {
-    outline: 2px solid Highlight;
+@media (max-width: 580px) {
+  :where(.exam-home) #exemple .example-intro p {
+    max-width: 350px;
+  }
+  :where(.exam-home) #exemple #quiz > p {
+    display: none;
+  }
+  :where(.exam-home) #exemple .choice .letter {
+    width: 24px;
+    height: 24px;
+  }
+  :where(.exam-home) #exemple #choices .choice {
+    border-radius: 5px;
+  }
+  :where(.exam-home) #exemple #wording {
+    font-size: 15px;
+  }
+  :where(.exam-home) #exemple .geometry {
+    width: 70%;
+  }
+}
+@media (max-width: 370px) {
+  :where(.exam-home) #suivi .tuesday,
+  :where(.exam-home) #suivi .tomorrow {
+    padding: 21px 14px;
+  }
+  :where(.exam-home) #suivi .scenario span {
+    font-size: 12px;
+  }
+  :where(.exam-home) #suivi li {
+    font-size: 13.5px;
+    grid-template-columns: 66px 1fr;
+  }
+  :where(.exam-home) #suivi li span {
+    gap: 6px;
+    font-size: 12px;
+  }
+  :where(.exam-home) #exemple #position {
+    display: none;
+  }
+  :where(.exam-home) #exemple .arrows {
+    gap: 7px;
+  }
+  :where(.exam-home) #exemple .response:not(.long) {
+    font-size: 19px;
   }
 }

@@ -6,11 +6,13 @@ French-language exam preparation for students in Israel. Psychométriques is the
 
 The public homepage at `/` is separate from authenticated training. Its four worked examples, follow-up checks, answer-specific explanations, recommendations, and three fixed five-question samples run in browser memory only. The guided explanation uses predefined responses, with no AI service call. These are demonstrations, not saved assessments. Never include private attempt data in the sample files.
 
-The homepage reuses the shared marketing header and keeps its own footer. The four sections introduce the preparation, the study choices, the daily study plan, and an interactive example. Switching Tuesday’s result changes Wednesday’s example plan. This is a local simulation of the proposed daily reassessment and seven-day schedule. It does not read a student record or update the training algorithm. The method and footer both open the guided correction. The question and follow-up check determine which skill to revisit.
+The hero links to the method section. Desktop presents three study decisions together. Mobile lets the visitor switch between them. Changing Tuesday’s sample result redistributes Wednesday’s hour and explains the priority. The seven-day plan and daily reassessment are illustrative and never change a student record. The method and footer both open the guided correction.
 
-The homepage totals of 15,642 questions and 187 skills come from the December 2026 editorial inventory across all three exams. The skill mapping was in draft at that review. These figures are static and should be reviewed after catalogue updates.
+The interactive example keeps each subject’s state when switching via the tabs, mobile selector, arrows, or swipe. Answering displays the solution and any choice-specific feedback. The visitor explicitly opens a follow-up question to see a study recommendation. The five-question series remains available at the end of the example.
 
- The public samples do not create accounts, unlock offers or change the following account rules.
+The static totals of 16,142 published questions and 187 published skills reflect the December 31, 2026 catalogue across the three exams. Review both figures after catalogue updates.
+
+The public samples do not create accounts, unlock offers or change the following account rules.
 
 1. Choose an exam at `/examens`. Its public page explains the discovery series. Sign in or register before answering.
 2. Complete one saved discovery attempt per exam at `/account/decouverte/[slug]`. The result and explanations come before the subscription offer.

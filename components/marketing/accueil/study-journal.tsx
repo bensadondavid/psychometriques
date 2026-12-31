@@ -1,84 +1,80 @@
 "use client";
-
 import { useState } from "react";
-import { PhaseDrawing } from "./sketches";
-
-// These two scenarios illustrate the schedule without evaluating or storing a visitor’s answers.
-const outcomes = [
-  {
-    label: "Deux réussites",
-    next: "Vous passez à la priorité suivante, les probabilités. Un exercice de rappel sur les remises est prévu vendredi.",
-  },
-  {
-    label: "Même erreur",
-    next: "Vous essayez une autre méthode en appliquant la remise à chaque prix proposé jusqu’à retrouver le montant payé.",
-  },
-] as const;
+import { studyPlans } from "./study-plans";
 
 export function StudyJournal() {
-  const [outcome, setOutcome] = useState(0);
+  const [choice, choose] = useState(1);
   return (
-    <article
-      className="study-sheet journal"
-      id="suivi"
-      aria-labelledby="lesson-title"
-    >
-      <p className="over">Exemple de suivi</p>
-      <h3 id="lesson-title">Les pourcentages</h3>
-      <div className="study-print" aria-hidden="true">
-        <PhaseDrawing index={2} />
+    <div id="suivi" className="studySpread">
+      <div className="tuesday">
+        <p className="over">Exemple de suivi · Pourcentages</p>
+        <h3>Votre séance du mardi</h3>
+        <p>
+          Hier, vous avez su appliquer une remise, mais pas retrouver le prix
+          initial. Après un corrigé guidé, vous tentez deux nouveaux calculs
+          sans aide.
+        </p>
+        <fieldset>
+          <legend>Quel résultat obtenez-vous ?</legend>
+          <div className="scenario">
+            {studyPlans.map(({ label }, i) => (
+              <label key={label}>
+                <input
+                  name="tuesday"
+                  type="radio"
+                  value={i}
+                  checked={choice === i}
+                  aria-controls="tomorrow"
+                  onChange={() => choose(i)}
+                />
+                <span>{label}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+        <p className="switchHint">
+          Changez le résultat et comparez les deux programmes.
+        </p>
       </div>
-      <dl className="journal-days">
-        <div>
-          <dt>Lundi</dt>
-          <dd>
-            Vous savez appliquer une remise. Retrouver le prix de départ vous
-            pose problème à deux reprises.
-          </dd>
-        </div>
-        <div>
-          <dt>Mardi</dt>
-          <dd>
-            Un schéma vous aide à refaire le calcul. Vous essayez ensuite sans
-            aide sur deux autres articles.
-          </dd>
-        </div>
-      </dl>
-      <fieldset className="outcomes">
-        <legend>Choisissez le résultat de mardi</legend>
-        <div>
-          {outcomes.map(({ label }, i) => (
-            <label key={label}>
-              <input
-                type="radio"
-                name="tuesday"
-                value={i}
-                checked={outcome === i}
-                onChange={() => setOutcome(i)}
-                aria-controls="next-session"
-              />
-              <span>{label}</span>
-            </label>
-          ))}
-        </div>
-      </fieldset>
-      <dl
-        className="journal-days"
-        id="next-session"
+      <div
+        className="tomorrow"
+        id="tomorrow"
         aria-live="polite"
         aria-atomic="true"
       >
-        <div>
-          <dt>Mercredi</dt>
-          <dd>
-            {outcomes.map(({ label, next }, index) => (
-              <span key={label} aria-hidden={index !== outcome}>
-                {next}
-              </span>
-            ))}
-          </dd>
+        <div className="ribbon" aria-hidden="true"></div>
+        <div className="wedTitle">
+          <span className="over">Mercredi</span>
+          <span className="duration">1 heure</span>
         </div>
-      </dl>
-    </article>
+        <div className="planStack">
+          {studyPlans.map((plan, index) => (
+            <div
+              key={plan.title}
+              className="schedule"
+              aria-hidden={choice !== index}
+            >
+              <h3>{plan.title}</h3>
+              <div className="hour" aria-hidden="true">
+                {plan.slots.map(([minutes], i) => (
+                  <span key={i} style={{ flexGrow: minutes }}></span>
+                ))}
+              </div>
+              <ol>
+                {plan.slots.map(([min, name], i) => (
+                  <li key={i}>
+                    <span>{min} min</span>
+                    {name}
+                  </li>
+                ))}
+              </ol>
+              <p className="why">
+                <b>Pourquoi ce choix ?</b> {plan.why}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
   );
 }

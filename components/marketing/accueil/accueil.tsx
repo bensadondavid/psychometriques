@@ -2,108 +2,69 @@ import Image from "next/image";
 import Link from "next/link";
 import { MarketingHeader } from "@/components/marketing/marketing-header";
 import { Illustrations, Introduction } from "./illustrations";
+import { StudyProblem } from "./study-problem";
 import { StudyJournal } from "./study-journal";
 import { FooterControls, OpenCorrection } from "./controls";
 import { Walkthrough } from "./walkthrough";
 import "./home.css";
 
-function StudyProblem() {
-  return (
-    <section id="organiser" aria-labelledby="problem-title">
-      <div className="frame split">
-        <div>
-          <p className="over">Organiser ses révisions</p>
-          <h2 id="problem-title">
-            Vous avez une heure devant vous. <em>Par où commencer&nbsp;?</em>
-          </h2>
-        </div>
-        <dl className="dilemmas">
-          <div>
-            <dt>Que réviser en priorité&nbsp;?</dt>
-            <dd>
-              Reprendre le chapitre d’hier ou revenir sur une erreur qui se
-              répète&nbsp;?
-            </dd>
-          </div>
-          <div>
-            <dt>Comment s’y prendre&nbsp;?</dt>
-            <dd>
-              Relire le cours, refaire l’exercice ou se chronométrer sur une
-              série&nbsp;?
-            </dd>
-          </div>
-          <div>
-            <dt>Quel support choisir&nbsp;?</dt>
-            <dd>
-              Entre vos fiches, vos livres et les vidéos, où trouver
-              l’explication qui vous manque&nbsp;?
-            </dd>
-          </div>
-        </dl>
-      </div>
-    </section>
-  );
-}
-
 function StudyMethod() {
   return (
     <section id="methode" aria-labelledby="method-title">
       <div className="frame">
-        <div className="split guidance">
-          <div className="method-copy">
+        <div className="methodIntro">
+          <div>
             <p className="over">Notre méthode</p>
             <h2 id="method-title">
               Un suivi quotidien, <em>jusqu’à l’examen.</em>
             </h2>
+          </div>
+          <div className="methodSummary">
             <p>
-              Vous indiquez le score que vous visez, la date de votre examen et
-              vos disponibilités. Un premier bilan permet de fixer vos priorités
-              pour les sept prochains jours.
+              Votre premier bilan, votre score cible et le temps disponible
+              jusqu’à l’examen déterminent vos priorités pour les sept prochains
+              jours.
             </p>
             <p>
-              <strong>
-                Chaque jour, nous réévaluons vos acquis, compétence par
-                compétence.
-              </strong>{" "}
-              Vous répondez à quelques questions ciblées. Nous comparons vos
-              réponses aux précédentes pour distinguer une erreur isolée d’une
-              difficulté qui se répète.
-            </p>
-            <p>
-              Votre programme s’ajuste après chaque séance. Les notions qui vous
-              résistent reviennent avec une autre explication et des exercices
-              adaptés. Quand vous réussissez sans aide sur de nouveaux exemples,
-              les rappels s’espacent.
+              <strong>Chaque jour, nous réévaluons vos acquis</strong> avec
+              quelques questions ciblées. Vos résultats orientent la séance
+              suivante.
             </p>
           </div>
-          <StudyJournal />
         </div>
-        <div className="method-details">
-          <div className="method-detail">
-            <p className="over">Les questions</p>
-            <h3>Repérer la difficulté</h3>
+        <StudyJournal />
+        <div className="reviewProof">
+          <div className="numbers">
+            <p className="over">Nos questions</p>
+            <h3>
+              <span>
+                16 142 <small>questions</small>
+              </span>
+              <em>
+                187 <small>compétences</small>
+              </em>
+            </h3>
             <p>
-              Nos 15 642 questions couvrent 187 compétences sur les trois
-              examens. Nous vérifions les énoncés, les solutions et la
-              pertinence des choix proposés. En géométrie, une réponse peut
-              correspondre à un angle mal calculé, une autre à une confusion
-              entre deux côtés.
+              Chaque question cible une compétence précise. Nous vérifions
+              l’énoncé, la solution et le raisonnement qui peut conduire à
+              chaque mauvaise réponse.
             </p>
-            <a className="solid" href="#exemple">
-              Essayer une question
-            </a>
           </div>
-          <div className="method-detail">
-            <p className="over">Les corrigés</p>
-            <h3>Comprendre chaque choix</h3>
-            <p>
-              Un article coûte 54 € après une remise de 10 %. Valait-il 59,40 €
-              au départ ? Le corrigé explique d’où vient ce montant et détaille
-              le calcul pas à pas. Vous pouvez ensuite consulter un schéma,
-              essayer une autre méthode et, si besoin, interroger le professeur
-              IA.
-            </p>
-            <OpenCorrection placement="method" />
+          <div className="slip">
+            <div className="price" aria-hidden="true">
+              <span>−10 %</span>
+              <strong>54 €</strong>
+              <small>prix payé</small>
+            </div>
+            <div>
+              <p className="over">Nos corrigés</p>
+              <h3>Pourquoi 59,40 € ?</h3>
+              <p>
+                Un article coûte 54 € après 10 % de remise. Pourquoi ajouter
+                10 % ne permet-il pas de retrouver son prix initial ?
+              </p>
+              <OpenCorrection placement="method" />
+            </div>
           </div>
         </div>
       </div>

@@ -10,8 +10,8 @@ import { CheckDrawing, Geometry } from "./sketches";
 import { Discovery } from "./discovery";
 
 const letters = "ABCD";
-type Attempt = { first: Answer; check: number | null };
-const empty: Attempt = { first: null, check: null };
+type Attempt = { first: Answer; check: number | null; checking: boolean };
+const empty: Attempt = { first: null, check: null, checking: false };
 
 function show(id: string, block: ScrollLogicalPosition = "nearest") {
   requestAnimationFrame(() => {
@@ -25,10 +25,12 @@ function AnswerPanel({
   item,
   first,
   answer,
+  proceed,
 }: {
   item: Example;
   first: Answer;
   answer: (value: Answer) => void;
+  proceed: () => void;
 }) {
   const answered = first !== null;
   const feedback = typeof first === "number" ? item.feedback[first] : null;
@@ -52,7 +54,7 @@ function AnswerPanel({
       {!answered ? (
         <div id="quiz">
           <h3>À vous de répondre</h3>
-          <p>Choisissez une réponse pour afficher le corrigé.</p>
+          <p>Choisissez une réponse pour découvrir son explication.</p>
           <div id="choices">
             {item.choices.map((choice, index) => (
               <button
@@ -83,22 +85,19 @@ function AnswerPanel({
               <strong>{item.choices[item.ok]}</strong>
             </p>
           )}
-          {item.sol.map((p) => (
-            <p key={p}>{p}</p>
-          ))}
+
           {typeof first === "number" && feedback && (
             <aside className="choice-note">
-              <b>Pourquoi le choix {letters[first]} ne convient pas</b>
-              {item.exam === "yael" && (
-                <>
-                  <bdi lang="he" dir="rtl">
-                    {item.choices[first]}
-                  </bdi>{" "}
-                </>
-              )}
+              <b>
+                Votre réponse · <bdi {...lang}>{item.choices[first]}</bdi>
+              </b>
+
               {feedback}
             </aside>
           )}
+          {item.sol.map((p) => (
+            <p key={p}>{p}</p>
+          ))}
           {item.tab !== "Verbal" && (
             <div className="result" {...lang}>
               {"formula" in item ? item.formula : item.choices[item.ok]}
@@ -115,12 +114,8 @@ function AnswerPanel({
           {answered ? "Revoir les choix" : "Voir le corrigé"}
         </button>
         {answered && (
-          <button
-            className="solid"
-            id="compare"
-            onClick={() => show("copies", "start")}
-          >
-            Vérifier ma compréhension
+          <button className="solid" id="compare" onClick={proceed}>
+            Passer à la question de contrôle
           </button>
         )}
       </div>
@@ -231,6 +226,7 @@ function FollowUp({
 export function Walkthrough() {
   const [subject, setSubject] = useState(0);
   const [all, setAll] = useState<Attempt[]>(() => examples.map(() => empty));
+  const switcher = useRef<HTMLDivElement>(null);
   const touch = useRef<{ x: number; y: number } | null>(null);
   const item = examples[subject],
     attempt = all[subject];
@@ -238,6 +234,10 @@ export function Walkthrough() {
   const select = (i: number, keyboard = false) => {
     const n = (i + examples.length) % examples.length;
     setSubject(n);
+    if (window.matchMedia("(max-width: 800px)").matches)
+      requestAnimationFrame(() =>
+        switcher.current?.scrollIntoView({ block: "start" }),
+      );
     if (keyboard) document.getElementById("t" + n)?.focus();
   };
   const change = (value: Attempt) => {
@@ -254,11 +254,25 @@ export function Walkthrough() {
         <div className="example-intro">
           <h2>La méthode en pratique</h2>
           <p>
-            Répondez à deux questions pour voir comment vos réponses orientent
-            la séance suivante.
+            Deux questions pour comprendre comment se prépare votre prochaine
+            séance.
           </p>
         </div>
-        <div className="switcher">
+        <div className="switcher" ref={switcher}>
+          <label className="compactSubject">
+            <span className="sr">Matière</span>
+            <select
+              aria-controls="question"
+              value={subject}
+              onChange={(e) => select(Number(e.target.value))}
+            >
+              {examples.map((x, i) => (
+                <option key={x.tab} value={i}>
+                  {x.tab}
+                </option>
+              ))}
+            </select>
+          </label>
           <div className="tabs" role="tablist" aria-label="Matière">
             {examples.map(({ tab }, i) => (
               <button
@@ -312,7 +326,8 @@ export function Walkthrough() {
           role="tabpanel"
           key={item.tab}
           id="question"
-          aria-labelledby={"t" + subject}
+          aria-label={item.tab}
+          data-subject={item.tab}
           className={attempt.first === null ? "refresh" : "resolved refresh"}
           onTouchStart={(e) => {
             const t = e.touches[0];
@@ -357,14 +372,18 @@ export function Walkthrough() {
           </div>
           <AnswerPanel
             item={item}
+            proceed={() => {
+              change({ ...attempt, checking: true });
+              show("copies", "start");
+            }}
             first={attempt.first}
             answer={(first) => {
-              change({ first, check: null });
+              change({ first, check: null, checking: false });
               show(first === null ? "option-0" : "correction");
             }}
           />
         </div>
-        {attempt.first !== null && (
+        {attempt.first !== null && attempt.checking && (
           <FollowUp
             subject={subject}
             branch={branch}

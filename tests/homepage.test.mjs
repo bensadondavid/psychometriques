@@ -7,6 +7,8 @@ import {
   recommendation,
 } from "../components/marketing/accueil/examples.ts";
 
+import { studyPlans } from "../components/marketing/accueil/study-plans.ts";
+
 const sets = JSON.parse(
   readFileSync(
     new URL("../components/marketing/accueil/practice.json", import.meta.url),
@@ -65,4 +67,23 @@ test("Public samples are fixed, complete and include a difficult exercise for ev
   }
   const price = sets.psy.find((q) => q.source === "Q-PCT-040");
   assert.equal(price.choices[price.correct], "60 €");
+});
+
+test("Each Tuesday outcome allocates the entire Wednesday hour to a distinct plan", () => {
+  assert.equal(studyPlans.length, 2);
+  assert.equal(new Set(studyPlans.map((plan) => plan.label)).size, 2);
+  assert.notDeepEqual(studyPlans[0].slots, studyPlans[1].slots);
+  for (const plan of studyPlans) {
+    assert.ok(plan.title.trim() && plan.why.trim());
+    assert.ok(
+      plan.slots.every(
+        ([minutes, task]) =>
+          Number.isInteger(minutes) && minutes > 0 && task.trim(),
+      ),
+    );
+    assert.equal(
+      plan.slots.reduce((total, [minutes]) => total + minutes, 0),
+      60,
+    );
+  }
 });
