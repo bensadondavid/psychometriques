@@ -1,64 +1,28 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import Link from "next/link";
 import { useState } from "react";
 import { Dialog } from "./dialog";
 const GuidedExample = dynamic(() => import("./guided-example"), {
   loading: () => <p role="status">Chargement du corrigé…</p>,
 });
 
-export function Menu() {
-  const [open, setOpen] = useState(false);
-  const close = () => setOpen(false);
-  return (
-    <>
-      <button
-        id="openMenu"
-        aria-haspopup="dialog"
-        aria-expanded={open}
-        onClick={() => setOpen(true)}
-      >
-        <span className="bars" />
-        Menu
-      </button>
-      {open && (
-        <Dialog id="menu" title="Menu" onDismiss={close}>
-          <nav
-            onClick={(e) => {
-              if ((e.target as Element).closest("a")) close();
-            }}
-          >
-            <a href="#debut">Accueil</a>
-            <a href="#exemple">Essayer une question</a>
-            <a href="#suivi">Le suivi quotidien</a>
-            <a href="#methode">La méthode</a>
-            <a href="#approfondir">Les corrigés expliqués</a>
-            <a href="#preparations">Les cinq questions</a>
-            <Link href="/examens">Les examens</Link>
-            <Link href="/psychometriques">Psychométriques</Link>
-            <Link href="/langues">AMIRNET &amp; YAELNET</Link>
-            <Link href="/tarifs">Tarifs et essai</Link>
-            <Link href="/faq">Questions fréquentes</Link>
-            <Link href="/sign-in">Espace personnel</Link>
-          </nav>
-        </Dialog>
-      )}
-    </>
-  );
-}
-
-export function OpenCorrection() {
+export function OpenCorrection({
+  placement = "footer",
+}: {
+  placement?: "method" | "footer";
+}) {
+  const inMethod = placement === "method";
   const [open, setOpen] = useState(false);
   return (
     <>
       <button
-        id="deep"
-        className="linebtn"
+        id={inMethod ? "guided-method" : "approfondir"}
+        className={inMethod ? "linebtn" : undefined}
         aria-haspopup="dialog"
         onClick={() => setOpen(true)}
       >
-        Explorer un corrigé
+        {inMethod ? "Voir un corrigé guidé" : "Corrigé guidé"}
       </button>
       {open && (
         <Dialog

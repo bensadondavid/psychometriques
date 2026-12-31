@@ -880,7 +880,7 @@ export function Illustrations() {
 }
 export function Introduction() {
   return (
-    <section id="intro">
+    <section id="intro" aria-labelledby="headline">
       <div className="engraving" aria-hidden="true">
         <svg
           aria-hidden="true"
@@ -1299,19 +1299,16 @@ export function Introduction() {
         <p className="over">
           Psychométriques <i></i> AMIRNET <i></i> YAELNET
         </p>
-        <h1>
-          La réussite <span>ne s’improvise pas.</span>
+        <h1 id="headline">
+          Sachez quoi réviser <em>et dans quel ordre.</em>
         </h1>
-        <div className="fleur" aria-hidden="true">
-          <i></i>
-        </div>
-        <h2>
-          Comment organiser <em>vos révisions&nbsp;?</em>
-        </h2>
         <p className="lead">
-          Votre score indique combien de réponses sont justes.
-          <br /> Il ne vous dit pas quelle leçon reprendre en premier.
+          Une préparation en français qui s’ajuste chaque jour à vos progrès et
+          au score que vous visez.
         </p>
+        <a className="solid" href="#methode">
+          Découvrir la méthode
+        </a>
       </div>
     </section>
   );

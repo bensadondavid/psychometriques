@@ -70,7 +70,7 @@ export function MarketingHeader() {
               showCloseButton={false}
               className="h-dvh max-w-none gap-0 border-0 bg-[#fef9f0] p-0 text-[#45121d] shadow-[0_4px_20px_rgba(42,33,29,0.08)] data-[side=left]:w-screen data-[side=left]:border-r-0 sm:max-w-[34rem] sm:data-[side=left]:w-[34rem]"
             >
-              <SheetHeader className="flex h-20 flex-row items-center justify-between px-4 py-0 sm:px-6">
+              <SheetHeader className="flex h-20 flex-row items-center shrink-0 justify-between px-6 py-0 lg:px-12">
                 <SheetClose asChild>
                   <button
                     type="button"
@@ -94,8 +94,8 @@ export function MarketingHeader() {
                   >
                     <Image
                       src="/logo-psychos.png"
-                      height={56}
-                      width={56}
+                      height={48}
+                      width={48}
                       alt="Psychometriques.fr"
                     />
                   </Link>

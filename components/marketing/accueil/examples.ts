@@ -11,6 +11,12 @@ export const examples = [
     q: "Le demi-cercle de centre O a un diamètre de 8 cm. L’arc AC mesure le tiers de l’arc AB. D est le projeté orthogonal de C sur AB.",
     choices: ["2 cm", "2√2 cm", "2√3 cm", "4√3 cm"],
     ok: 2,
+    feedback: [
+      "2 cm est la longueur de OD, le côté adjacent à l’angle de 60°. On cherche CD, le côté opposé. Les deux côtés ne jouent pas le même rôle dans le calcul.",
+      "Avec un rayon de 4 cm, la hauteur serait de 2√2 cm pour un angle de 45°. Cet angle correspond au quart du demi-cercle. Ici, l’arc en représente le tiers.",
+      null,
+      "4√3 cm dépasse 4 cm, la longueur de l’hypoténuse OC. Ce résultat serait possible en prenant 8 cm pour le rayon, alors que 8 cm est le diamètre.",
+    ],
     tip: "Commencez par l’angle au centre.",
     sol: [
       "Un demi-cercle correspond à 180°. L’arc AC en représente un tiers. L’angle COD mesure donc 60°.",
@@ -69,6 +75,12 @@ export const examples = [
       "Tous les livres de la réserve datent du XIXᵉ siècle.",
     ],
     ok: 1,
+    feedback: [
+      "Cette réponse inverse la première affirmation. Un livre peut être numérisé sans appartenir à la réserve. L’énoncé ne dit rien des livres conservés ailleurs.",
+      null,
+      "L’énoncé garantit la présence de certains livres du XIXᵉ siècle dans la réserve. Il reste possible que d’autres se trouvent ailleurs.",
+      "« Certains » ne permet pas de conclure « tous ». La réserve pourrait aussi contenir un ouvrage du XXᵉ siècle sans contredire l’énoncé.",
+    ],
     tip: "Quels livres sont numérisés ?",
     sol: [
       "Certains livres de la réserve datent du XIXᵉ siècle. Comme toute la réserve est numérisée, ces livres le sont aussi.",
@@ -121,6 +133,12 @@ export const examples = [
       "Despite the initial ________, the scientific community eventually accepted the findings.",
     choices: ["skepticism", "approval", "consensus", "enthusiasm"],
     ok: 0,
+    feedback: [
+      null,
+      "« Approval » signifie « approbation ». Une approbation initiale irait dans le même sens que l’acceptation finale. Il manquerait le contraste annoncé par « despite ».",
+      "« Consensus » exprime un accord général. Rien ne précise ici qu’il s’agirait d’un accord contre les résultats. « Skepticism » marque directement la réserve initiale.",
+      "« Enthusiasm » évoque un accueil enthousiaste. L’acceptation finale ne serait alors guère surprenante. « Despite » indique au contraire qu’un obstacle a été surmonté.",
+    ],
     tip: "Le premier mot donne un indice.",
     sol: [
       "« Despite » annonce un contraste. La fin de la phrase indique que la communauté scientifique a fini par accepter les résultats.",
@@ -172,6 +190,12 @@ export const examples = [
     he: ["התלמידות של המורה החדש", "________ עכשיו לבחינה."],
     choices: ["מתכונן", "מתכוננים", "מתכוננת", "מתכוננות"],
     ok: 3,
+    feedback: [
+      "est au masculin singulier. Cette forme conviendrait à un professeur seul. Ce sont les étudiantes qui se préparent.",
+      "marque bien le pluriel. La terminaison est toutefois masculine. Pour les étudiantes, il faut le féminin pluriel.",
+      "conviendrait pour une seule étudiante. Le sujet est au pluriel, il faut donc aussi mettre le verbe au pluriel.",
+      null,
+    ],
     tip: "Qui se prépare à l’examen ?",
     sol: [
       "Le sujet est « les étudiantes ». Le groupe « du nouveau professeur » donne une précision sur ces étudiantes. Le professeur n’est pas le sujet du verbe.",

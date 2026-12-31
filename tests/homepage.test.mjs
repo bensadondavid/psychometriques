@@ -31,6 +31,19 @@ test("The homepage covers four subjects with three distinct follow-up lessons ea
     }
   }
 });
+test("Each incorrect homepage choice has a distinct explanation and every branch has a review skill", () => {
+  for (const { choices, feedback, ok, probe } of examples) {
+    assert.equal(feedback.length, choices.length);
+    assert.equal(feedback[ok], null);
+    assert.equal(new Set(feedback).size, choices.length);
+    for (const i of choices.keys()) {
+      if (i !== ok) assert.ok(feedback[i]?.trim());
+    }
+    assert.equal(probe.revisit.length, probe.next.length);
+    assert.ok(probe.revisit.every((skill) => skill.trim()));
+  }
+});
+
 test("Public samples are fixed, complete and include a difficult exercise for every exam", () => {
   assert.deepEqual(Object.keys(sets).sort(), Object.keys(exams).sort());
   for (const questions of Object.values(sets)) {
