@@ -113,7 +113,7 @@
   ],
   "amir": [
     {
-      "skill": "Identifier le nom qui désigne l’objet, la notion ou le phénomène décrit",
+      "skill": "Utiliser les indices de la phrase pour trouver le mot manquant.",
       "stem": "In the open ocean, thousands of tiny krill can gather in dense _____ that move together through the water.",
       "source": "AMIRNET58-SC-005",
       "choices": ["forests", "swarms", "nests", "reefs"],
@@ -133,7 +133,7 @@
       "passage": null
     },
     {
-      "skill": "Respecter l’ordre, la durée et les limites temporelles",
+      "skill": "Vérifier l’ordre des actions dans une reformulation.",
       "stem": "Technicians identified the broken segment before replacing it.",
       "source": "AMIRNET56-RS-004",
       "choices": [
@@ -158,27 +158,32 @@
       "passage": null
     },
     {
-      "skill": "Choisir une précision de qualité, de quantité ou de manière grâce au contexte",
-      "stem": "The instructions were _____: one page said to turn left, and another said to turn right.",
-      "source": "AMIRNET11-SC-009",
-      "choices": ["contradictory", "complete", "identical", "brief"],
-      "correct": 0,
-      "level": 4,
-      "block": 2,
-      "explanation": "Une page demande de tourner à gauche, l’autre à droite. Les deux instructions s’opposent pour la même décision. L’adjectif « contradictory » signifie « contradictoires ».",
-      "feedback": [
-        "Les indications s’excluent mutuellement dans la situation décrite. C’est exactement le sens de « contradictory ».",
-        "« Complete » signifie « complètes ». On ignore si des informations manquent. La phrase met en évidence une contradiction.",
-        "« Identical » exige deux consignes identiques. « Left » et « right » imposent ici des directions opposées.",
-        "« Brief » porte sur la longueur des instructions. Leur brièveté éventuelle n’explique pas l’opposition des deux pages."
+      "skill": "Distinguer ce que dit le texte de ce qu’on pourrait supposer.",
+      "stem": "What can be concluded about the second week?",
+      "source": "DEMO-AMIRNET-RC-001",
+      "choices": [
+        "More people visited the museum.",
+        "The museum sold fewer tickets.",
+        "Every visitor stayed longer.",
+        "The average visit lasted longer."
       ],
-      "simple": "Une page dit de tourner à gauche, l’autre à droite. Il est impossible de faire les deux à la fois. Les consignes se contredisent.",
-      "alternateTitle": "Comment utiliser ce qui suit les deux-points ?",
-      "alternate": "Lisez la seconde partie comme un exemple du mot manquant. Remplacez les directions par « ouvrez la porte » et « gardez la porte fermée » au même moment. Le problème vient de leur incompatibilité.",
-      "passage": null
+      "correct": 3,
+      "level": 3,
+      "block": 2,
+      "explanation": "Le nombre de visiteurs reste le même. En revanche, la durée moyenne passe de 40 à 55 minutes. La visite moyenne a donc duré un quart d’heure de plus.",
+      "feedback": [
+        "« The same number » indique que le nombre de visiteurs n’a pas changé.",
+        "Le texte ne donne aucune information sur les ventes de billets.",
+        "« Every » signifie « chaque ». Une moyenne plus élevée ne prouve pas que chaque personne est restée plus longtemps.",
+        "« On average » indique que les deux durées sont des moyennes."
+      ],
+      "simple": "Comparez les deux durées. La deuxième semaine, les visiteurs restent en moyenne 55 minutes au lieu de 40.",
+      "alternateTitle": "Pourquoi le mot « every » change-t-il la réponse ?",
+      "alternate": "Imaginez deux visites de 40 minutes la première semaine. La semaine suivante, l’une dure 30 minutes et l’autre 80. La moyenne monte à 55 minutes, même si l’une des visites a été plus courte.",
+      "passage": "A museum recorded the same number of visitors in two consecutive weeks. During the first week, visitors spent an average of 40 minutes in the galleries. During the second week, they spent 55 minutes there on average."
     },
     {
-      "skill": "Préserver la portée des quantités, exceptions et négations",
+      "skill": "Repérer si une affirmation concerne une partie ou la totalité.",
       "stem": "The sample preserves information about its own corner of the cave, not the whole cave.",
       "source": "AMIRNET42-RS-005",
       "choices": [
@@ -203,14 +208,14 @@
       "passage": null
     },
     {
-      "skill": "Identifier le verbe qui exprime l’action ou le changement décrit",
+      "skill": "Choisir l’adjectif qui traduit la différence entre deux proportions.",
       "stem": "The same flat fee took up a tenth of a small shop's revenue but only a thousandth of a large chain's. Relative to revenue, it placed a _____ burden on small shops.",
       "source": "AMIRNET23-SC-010",
       "choices": ["negligible", "uniform", "disproportionate", "comparable"],
       "correct": 2,
       "level": 4,
       "block": 2,
-      "explanation": "Le tarif fixe est identique en euros. Pour la petite boutique, il représente un dixième du chiffre d’affaires, soit 10 %. Pour la chaîne, c’est un millième, soit 0,1 %. La part est cent fois plus forte dans la petite boutique. « Disproportionate » exprime ce déséquilibre.",
+      "explanation": "Les deux commerces paient le même montant. Pour la petite boutique, il représente un dixième du chiffre d’affaires, soit 10 %. Pour la chaîne, c’est un millième, soit 0,1 %. La part est cent fois plus forte dans la petite boutique. « Disproportionate » exprime ce déséquilibre.",
       "feedback": [
         "« Negligible » signifie « négligeable ». Une charge de 10 % est précisément celle que le texte présente comme relativement lourde.",
         "« Uniform » pourrait décrire le tarif en euros. « Relative to revenue » impose de comparer les parts du chiffre d’affaires.",

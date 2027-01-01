@@ -20,6 +20,8 @@ The week, scores, guided responses and exercise timers are browser-only demonstr
 
 The /psychometriques page groups writing with verbal reasoning. The programme shows a single question total from the Psychométriques catalogue. The annotated triangle exercise and five-question sample run locally. The copy describes the intended launch experience in the present tense. Verify the availability of training series, mock exams, diagnosis and daily follow-up before public release.
 
+The /amirnet notebook contrasts possibility and certainty. The programme counts AMIRNET questions by category from the public snapshot. Each of the 64 reading passages has five questions. Recheck that grouping when updating the catalogue. The exemption threshold applies to English language classes at Tel Aviv and Bar-Ilan Universities, not every degree requirement. The shared AMIRNET sample has two sentence completions, two restatements and a short original reading passage. Its recap gives practice suggestions, never an estimated test score. NITE format and score guidance reviewed on January 1, 2027. As with /psychometriques, the page describes the launch experience.
+
 Pricing reads only published offers. Without a published offer, show free samples, never demonstration prices. Offer selection preserves the existing sign-up parameters. The proposed 24-hour trial requires a separate account and billing change. No trial is started by a sample.
 
 `components/marketing/vitrine/catalogue.json` is a public snapshot of published competency titles by program, domain and chapter with counts of published primary questions. Refresh it when the published catalogue changes. It contains no questions or private records.

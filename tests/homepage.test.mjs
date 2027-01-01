@@ -90,3 +90,10 @@ test("Both Tuesday examples isolate the wrong denominator before Wednesday’s b
   );
   assert.equal(wednesdayPlan[1].activity, "Probabilités");
 });
+
+test("AMIRNET discovery covers all three formats and gives a focused recap", () => {
+  const count = (type) => sets.amir.filter((q) => q.source.includes("-" + type + "-")).length;
+  assert.deepEqual(["SC", "RS", "RC"].map(count), [2, 2, 1]);
+  assert.ok(sets.amir.every((q) => q.block === 2 && q.skill.endsWith(".")));
+  assert.equal(new Set(sets.amir.map((q) => q.skill)).size, 5);
+});
