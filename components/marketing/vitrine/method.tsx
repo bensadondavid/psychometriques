@@ -1,258 +1,261 @@
 "use client";
-import { useState } from "react";
-import Link from "next/link";
-import { Eyebrow, Pills } from "./shared";
-const marks: [string, number, string, string][] = [
-  [
-    "Fractions",
-    90,
-    "Entretenir",
-    "Léa compare les fractions avec aisance. Quelques rappels espacés suffiront pour vérifier que le réflexe reste acquis.",
-  ],
-  [
-    "Proportionnalité",
-    75,
-    "Gagner en rapidité",
-    "Léa trouve la bonne opération. Elle peut maintenant s’entraîner à la choisir plus vite en variant les énoncés.",
-  ],
-  [
-    "Ratios",
-    45,
-    "Choisir le bon total",
-    "Léa lit correctement « deux pour trois ». Elle hésite encore quand il faut passer du rapport à une fraction du total.",
-  ],
-  [
-    "Prix avant remise",
-    30,
-    "Retrouver la base",
-    "Léa applique une remise, mais ajoute le même pourcentage au prix réduit pour revenir en arrière. Le prochain exercice portera sur le prix de départ.",
-  ],
-];
-export function Diagnosis() {
-  const [active, pick] = useState(2);
+import { useState, type ReactNode } from "react";
+import type { ExamIndex } from "./shared";
+import { Week } from "./week";
+import { exams } from "./schedule";
+import { Sample } from "./sample";
+
+export function MethodPreview({ children }: { children: ReactNode }) {
+  const [exam, setExam] = useState<ExamIndex>(0);
+  const [fast, setFast] = useState(false);
+  const e = exams[exam];
   return (
-    <section className="tint pad" id="diagnostic">
-      <div className="frame">
-        <div className="spread">
+    <>
+      <section id="diagnostic" className="pad tint">
+        <div className="frame pair">
           <div>
-            <Eyebrow>Le premier bilan · Profil fictif</Eyebrow>
+            <p className="over">Le premier bilan</p>
             <h2>
-              Que sait déjà Léa ?
-              <br />
-              <em>Où hésite-t-elle ?</em>
+              Par où <em>commencer ?</em>
             </h2>
             <p>
-              Elle vise 650 aux Psychométriques. Il lui reste huit semaines, à
-              raison d’une heure par jour. Son premier bilan distingue les
-              calculs qu’elle maîtrise des raisonnements à reprendre.
+              Vous indiquez votre objectif et vos disponibilités. Un premier
+              test couvre les notions de votre examen pour repérer celles que
+              vous maîtrisez et celles qui demandent du travail.
             </p>
-            <div className="metricRow">
-              {[
-                ["650", "Score visé"],
-                ["8", "Semaines"],
-                ["1 h", "Par jour"],
-              ].map(([x, y]) => (
-                <div key={x}>
-                  <strong>{x}</strong>
-                  {y}
-                </div>
-              ))}
-            </div>
+            <p>
+              Chaque question est reliée à une notion. En comparant plusieurs
+              réponses, on peut distinguer une méthode mal comprise d’un
+              raisonnement juste qui prend encore trop de temps.
+            </p>
+            <p>
+              Les notions à reprendre occupent les premiers créneaux de votre
+              semaine. Celles que vous maîtrisez reviennent plus tard, sous
+              forme de rappels courts.
+            </p>
+            <aside aria-live="polite">
+              <h3>Exemple de bilan</h3>
+              <p>
+                {fast ? e.fast : e.intro} Votre première séance porterait sur{" "}
+                {e.topic}.
+              </p>
+            </aside>
           </div>
-          <div className="marks paper">
-            <div className="bookmark" />
-            <Eyebrow>Maîtrise estimée · Extrait</Eyebrow>
-            <p className="note">Sélectionnez une compétence.</p>
-            <div role="group" aria-label="Extrait du bilan">
-              {marks.map(([label, level], i) => (
-                <button
-                  key={label}
-                  className="markRow"
-                  aria-pressed={active === i}
-                  onClick={() => pick(i)}
-                >
-                  <span>{label}</span>
-                  <i>
-                    <b style={{ width: level + "%" }} />
-                  </i>
-                  <strong>{level} %</strong>
-                </button>
-              ))}
-            </div>
-            <div className="advice" aria-live="polite">
-              <h3>{marks[active][2]}</h3>
-              <p>{marks[active][3]}</p>
-            </div>
+          <div>
+            <Week exam={exam} setExam={setExam} fast={fast} setFast={setFast} />
+            <p className="note disclaimer">
+              Simulation sans inscription. Seul le diagnostic permet d’évaluer
+              votre niveau.
+            </p>
           </div>
         </div>
+      </section>
+      <Lesson exam={exam} />
+      {children}
+      <Sample
+        key={exam}
+        exam={exam}
+        choose
+        tone="tint"
+        title="À vous d’essayer."
+        intro="Cinq questions corrigées, sans inscription."
+      />
+    </>
+  );
+}
+
+function Lesson({ exam }: { exam: ExamIndex }) {
+  return (
+    <section id="raisonnement" className="pad lesson">
+      <div className="frame lessonFlow">
+        <div className="lessonCopy">
+          <p className="over">Dans vos leçons</p>
+          <h2>
+            Dans les examens, les énoncés changent,{" "}
+            <em>mais le raisonnement revient.</em>
+          </h2>
+          <p>
+            Chaque leçon part d’une situation concrète. Vous essayez de la
+            résoudre, puis le corrigé explique pourquoi la méthode fonctionne.
+          </p>
+          <p>
+            Vous apprenez ensuite à reconnaître les schémas qui reviennent à
+            l’examen. Quels mots doivent vous alerter ? Quelle démarche choisir
+            ? Quel piège éviter ?
+          </p>
+          <p>
+            Pour finir, vous appliquez la méthode à des questions de difficulté
+            croissante, sans indice.
+          </p>
+        </div>
+        <WorkedPair exam={exam} />
       </div>
     </section>
   );
 }
-const choiceText = [
-  [
-    "Vous avez partagé les billes en cinq parts égales et retenu les deux parts rouges.",
-    "Vérifiez maintenant le résultat en retrouvant le rapport de départ.",
-  ],
-  [
-    "Vous avez calculé le nombre de billes bleues. Le premier nombre du rapport correspond aux rouges.",
-    "Relisez les couleurs dans l’ordre où elles apparaissent.",
-  ],
-  [
-    "Vous avez probablement pris les deux tiers de 30. Le 3 désigne les parts bleues. Le total, lui, compte cinq parts.",
-    "Cherchez d’abord ce que représente le nombre 30.",
-  ],
-  [
-    "Six, c’est le nombre de billes dans une seule part. Les rouges occupent deux de ces parts.",
-    "Multipliez la valeur d’une part par le nombre de parts rouges.",
-  ],
+
+const examples = [
+  {
+    lead: "Comment reconnaître le raisonnement attendu à l’examen ?",
+    context:
+      "Prenons l’exemple d’une leçon sur les ratios. Deux questions presque identiques peuvent nécessiter des calculs différents. Notre objectif est de vous apprendre à repérer les indices qui permettent de choisir la bonne méthode.",
+    prompt: (
+      <>
+        Un club compte <strong>2 adultes pour 3 enfants</strong>. Combien y
+        a-t-il d’adultes dans chacun des deux cas ?
+      </>
+    ),
+    cases: [
+      {
+        excerpt: (
+          <>
+            « 30 <strong>membres au total</strong> »
+          </>
+        ),
+        meaning: <>Les 30 membres représentent les 5 parts du club.</>,
+        answer: (
+          <>
+            30 ÷ 5 × 2 = <strong>12 adultes</strong>
+          </>
+        ),
+      },
+      {
+        excerpt: (
+          <>
+            « 30 <strong>enfants</strong> »
+          </>
+        ),
+        meaning: <>Le nombre 30 désigne seulement les 3 parts des enfants.</>,
+        answer: (
+          <>
+            30 ÷ 3 × 2 = <strong>20 adultes</strong>
+          </>
+        ),
+      },
+    ],
+    takeaway: (
+      <>
+        Repérez d’abord ce que représente le nombre donné. Dans les deux cas,
+        vous cherchez la valeur d’une part, puis vous la multipliez par deux
+        pour obtenir le nombre d’adultes.
+      </>
+    ),
+  },
+  {
+    lead: "Comment choisir entre « donc » et « pourtant » en anglais ?",
+    prompt: (
+      <>
+        La première phrase est la même dans les deux cas.{" "}
+        <span lang="en">“The train was delayed.”</span> Le train a eu du retard.
+      </>
+    ),
+    cases: [
+      {
+        excerpt: (
+          <span lang="en">
+            “We arrived <strong>late</strong>.”
+          </span>
+        ),
+        meaning: (
+          <>Nous sommes arrivés en retard. C’est la conséquence attendue.</>
+        ),
+        answer: (
+          <>
+            <strong lang="en">Therefore</strong> signifie « donc ».
+          </>
+        ),
+      },
+      {
+        excerpt: (
+          <span lang="en">
+            “We arrived <strong>on time</strong>.”
+          </span>
+        ),
+        meaning: <>Nous sommes arrivés à l’heure. Le résultat est inattendu.</>,
+        answer: (
+          <>
+            <strong lang="en">However</strong> signifie « pourtant ».
+          </>
+        ),
+      },
+    ],
+    takeaway: (
+      <>
+        Anticipez la suite de la première phrase. Si la seconde déjoue votre
+        attente, cherchez un mot qui exprime l’opposition.
+      </>
+    ),
+  },
+  {
+    lead: "Comment choisir entre « parce que » et « donc » en hébreu ?",
+    prompt: (
+      <>
+        La pluie nous a obligés à rester chez nous. Que devient le mot de
+        liaison quand on inverse les deux propositions ?
+      </>
+    ),
+    cases: [
+      {
+        excerpt: (
+          <bdi lang="he" dir="rtl">
+            נשארנו בבית <strong>כי</strong> ירד גשם.
+          </bdi>
+        ),
+        meaning: <>Nous sommes restés chez nous parce qu’il pleuvait.</>,
+        answer: (
+          <>
+            <bdi lang="he">
+              <strong>כי</strong>
+            </bdi>{" "}
+            introduit la cause.
+          </>
+        ),
+      },
+      {
+        excerpt: (
+          <bdi lang="he" dir="rtl">
+            ירד גשם, <strong>לכן</strong> נשארנו בבית.
+          </bdi>
+        ),
+        meaning: <>Il pleuvait, nous sommes donc restés chez nous.</>,
+        answer: (
+          <>
+            <bdi lang="he">
+              <strong>לכן</strong>
+            </bdi>{" "}
+            introduit la conséquence.
+          </>
+        ),
+      },
+    ],
+    takeaway: (
+      <>
+        Regardez ce qui suit le mot de liaison. Est-ce la raison de la décision
+        ou la décision elle-même ?
+      </>
+    ),
+  },
 ];
-function Marbles() {
+
+function WorkedPair({ exam }: { exam: ExamIndex }) {
+  const example = examples[exam];
   return (
-    <div
-      className="marbles"
-      role="img"
-      aria-label="Deux colonnes de six billes rouges, puis trois de six billes bleues. Total de trente."
-    >
-      <div>
-        {[0, 1, 2, 3, 4].map((i) => (
-          <div key={i}>
-            {[0, 1, 2, 3, 4, 5].map((j) => (
-              <i key={j} />
-            ))}
+    <article className="workedExample" aria-labelledby="lessonExampleTitle">
+      <h3 id="lessonExampleTitle">{example.lead}</h3>
+      {example.context && <p className="exampleContext">{example.context}</p>}
+      <p className="questionText">{example.prompt}</p>
+      <div className="comparison">
+        {example.cases.map(({ excerpt, meaning, answer }, index) => (
+          <div className="reading" key={index}>
+            <p className="wording">{excerpt}</p>
+            <p className="meaning">{meaning}</p>
+            <p className="solution">{answer}</p>
           </div>
         ))}
       </div>
-      <p>
-        <span>2 × 6 rouges</span>
-        <span>3 × 6 bleues</span>
+      <p className="transfer">
+        <strong>Le réflexe à retenir</strong> {example.takeaway}
       </p>
-    </div>
-  );
-}
-export function RatioQuestion() {
-  const [ans, pick] = useState<number | null>(null),
-    [mode, view] = useState(0),
-    [help, ask] = useState(0);
-  return (
-    <section className="wine pad" id="raisonnement">
-      <div className="frame">
-        <div className="stageTitle">
-          <Eyebrow>Dans les coulisses d’une question</Eyebrow>
-          <h2>Une erreur peut en dire long.</h2>
-          <p>
-            Lundi, Léa travaille les ratios. Essayez plusieurs réponses pour
-            comparer les explications.
-          </p>
-        </div>
-        <div className="demoSplit">
-          <div>
-            <Eyebrow>Quantitatif · Partager un total</Eyebrow>
-            <h3>Combien de billes sont rouges ?</h3>
-            <p>
-              Une boîte contient 30 billes, toutes rouges ou bleues. Il y a deux
-              billes rouges pour trois billes bleues.
-            </p>
-            <div
-              className="vAnswers smallAnswers"
-              role="group"
-              aria-label="Nombre de billes rouges"
-            >
-              {[12, 18, 20, 6].map((n, i) => (
-                <button
-                  key={n}
-                  aria-pressed={ans === i}
-                  onClick={() => {
-                    pick(i);
-                    view(0);
-                    ask(0);
-                  }}
-                >
-                  <b>{"ABCD"[i]}</b>
-                  {n}
-                </button>
-              ))}
-            </div>
-          </div>
-          <div className="reasoning" aria-live="polite">
-            {ans === null ? (
-              <>
-                <Eyebrow>Le premier indice</Eyebrow>
-                <div className="beads">
-                  {[1, 2, 3, 4, 5].map((n) => (
-                    <i key={n} />
-                  ))}
-                </div>
-                <h3>Deux pour trois.</h3>
-                <p>
-                  Combien de billes faut-il réunir pour former un groupe
-                  complet ?
-                </p>
-              </>
-            ) : (
-              <>
-                <Eyebrow>
-                  {ans === 0
-                    ? "Bonne réponse"
-                    : "Votre choix · " + [12, 18, 20, 6][ans] + " billes"}
-                </Eyebrow>
-                <h3>
-                  {
-                    [
-                      "Vous avez trouvé les 12 billes.",
-                      "La bonne couleur ?",
-                      "Pourquoi pas 20 ?",
-                      "Une part ou deux ?",
-                    ][ans]
-                  }
-                </h3>
-                <p>{choiceText[ans][0]}</p>
-                <Pills
-                  items={["Calcul", "Schéma", "Aide guidée"]}
-                  label="Type de correction"
-                  value={mode}
-                  onChange={view}
-                />
-                {mode === 0 ? (
-                  <div className="math">
-                    <p>
-                      <b>2 + 3 = 5</b> parts dans la boîte.
-                    </p>
-                    <p>
-                      <b>30 ÷ 5 = 6</b> billes par part.
-                    </p>
-                    <p>
-                      <b>2 × 6 = 12</b> billes rouges.
-                    </p>
-                  </div>
-                ) : mode === 1 ? (
-                  <Marbles />
-                ) : (
-                  <div className="tutor">
-                    <p className="note">
-                      Réponses préparées pour cette démonstration
-                    </p>
-                    <Pills
-                      items={["Pourquoi 5 ?", "Comment vérifier ?"]}
-                      value={help}
-                      onChange={ask}
-                      label="Aide"
-                    />
-                    <p>
-                      {help
-                        ? "Il reste 30 − 12 = 18 billes bleues. En divisant 12 et 18 par 6, vous retrouvez bien 2 rouges pour 3 bleues."
-                        : "Associez deux rouges à trois bleues. Votre groupe contient déjà cinq billes. Le rapport décrit ce groupe, qu’on peut répéter six fois."}
-                    </p>
-                  </div>
-                )}
-                <Link className="linebtn" href="/psychometriques#lecon">
-                  Revoir le passage sur les parts
-                </Link>
-              </>
-            )}
-          </div>
-        </div>
-      </div>
-    </section>
+    </article>
   );
 }

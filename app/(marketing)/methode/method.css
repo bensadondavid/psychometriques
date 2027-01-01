@@ -1,0 +1,676 @@
+.methodPage #diagnostic,
+.methodPage #raisonnement,
+.methodPage #reevaluation,
+.methodPage .preferences {
+  scroll-margin-top: 80px;
+}
+.methodPage .pair {
+  display: grid;
+  grid-template-columns: 1fr 1.09fr;
+  gap: 8%;
+  align-items: center;
+}
+.methodPage .pair > * {
+  min-width: 0;
+}
+.methodPage .pair h2 em {
+  display: block;
+}
+.methodPage .pair h2 + p {
+  margin-top: 24px;
+}
+.methodPage .leadHero h1 + p {
+  max-width: 50ch;
+}
+.methodPage aside {
+  border-left: 2px solid #bb8e57;
+  padding: 2px 0 3px 21px;
+  margin-top: 30px;
+}
+.methodPage aside h3 {
+  font-size: 27px;
+  font-style: italic;
+}
+.methodPage aside p {
+  font-size: 15px;
+  line-height: 1.7;
+}
+.methodPage aside h3 + p {
+  margin-top: 6px;
+}
+.methodPage .preferences {
+  padding: clamp(24px, 3vw, 45px);
+}
+.methodPage .pick {
+  display: block;
+  margin: 0 0 21px;
+  padding: 0;
+  min-width: 0;
+}
+.methodPage legend {
+  font-size: 15px;
+  padding: 0;
+  font-weight: 650;
+  margin-bottom: 9px;
+  color: var(--deep);
+}
+.methodPage .pick > div {
+  display: flex;
+  gap: 6px;
+}
+.methodPage .pick button {
+  flex: 1 1 auto;
+  min-height: 44px;
+  padding: 7px 5px;
+  border: 1px solid #dbc5a8;
+  color: #592431;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 560;
+}
+.methodPage .pick button:hover {
+  border-color: var(--wine);
+}
+.methodPage .pick button[aria-pressed="true"] {
+  color: #fffaf1;
+  background: #65172c;
+  border-color: #65172c;
+}
+.methodPage .pick button:disabled {
+  cursor: default;
+}
+.methodPage .pick .days button {
+  flex: 1;
+  padding: 0;
+  font-size: 13px;
+}
+.methodPage .total {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding-top: 17px;
+  border-top: 1px solid var(--rule);
+  font-size: 14px;
+  color: var(--body);
+}
+.methodPage .total strong {
+  color: var(--wine);
+  font: 500 24px/1.1 var(--serif);
+}
+.methodPage .preferences .solid {
+  width: 100%;
+  margin-top: 20px;
+}
+.methodPage .disclaimer {
+  text-align: center;
+  font-size: 13px;
+  margin-top: 18px;
+}
+
+.methodPage .tryBlock .tryAction .solid {
+  margin-top: 0;
+}
+@media (max-width: 1000px) {
+  .methodPage .pair {
+    gap: 5%;
+    grid-template-columns: 1fr 1.13fr;
+  }
+  .methodPage .pick button {
+    font-size: 13px;
+  }
+}
+@media (max-width: 850px) {
+  .methodPage .pair {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .methodPage .pair h2 em {
+    display: inline;
+  }
+}
+@media (max-width: 540px) {
+  .methodPage .preferences {
+    padding-inline: 16px;
+  }
+  .methodPage .preferences {
+    padding-top: 30px;
+  }
+  .methodPage .pick > div {
+    gap: 4px;
+  }
+  .methodPage .pick button {
+    font-size: 12.5px;
+    padding: 6px 4px;
+  }
+  .methodPage .pick .days button {
+    font-size: 12px;
+  }
+  .methodPage .total {
+    font-size: 13px;
+  }
+  .methodPage .total strong {
+    font-size: 21px;
+  }
+
+  .methodPage .pick:first-of-type > div {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .methodPage .pick:first-of-type button:first-child {
+    grid-column: 1/3;
+  }
+  .methodPage .tryBlock .tryAction {
+    align-items: start;
+  }
+}
+
+@media (max-width: 420px) {
+  .methodPage .leadHero h1 {
+    font-size: clamp(38px, 11.5vw, 48px);
+  }
+  .methodPage h2 {
+    font-size: clamp(34px, 10vw, 42px);
+  }
+  .methodPage .leadHero .technicalPlate {
+    width: 90%;
+  }
+  .methodPage .frame {
+    width: 90%;
+  }
+}
+.methodPage #diagnostic .pair {
+  align-items: start;
+}
+.methodPage .preferences {
+  overflow-anchor: none;
+}
+.methodPage .preferences .bookmark {
+  right: 22px;
+}
+.methodPage .preferences.showingWeek {
+  padding: clamp(24px, 2.55vw, 37px);
+}
+.methodPage .showingWeek .over {
+  margin-right: 25px;
+}
+.methodPage .showingWeek h3 {
+  font-size: 35px;
+  margin-top: 8px;
+}
+.methodPage .showingWeek h3:focus {
+  outline: none;
+}
+.methodPage .weekTotals {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 3px 12px;
+  color: var(--body);
+  font-size: 14px;
+  margin: 9px 0 15px;
+}
+.methodPage .weekTotals b {
+  color: var(--wine);
+  font-weight: 650;
+}
+.methodPage .weekList {
+  border-bottom: 1px solid var(--rule);
+}
+.methodPage .weekList li {
+  border-top: 1px solid var(--rule);
+  display: grid;
+  grid-template-columns: 88px 1fr;
+  gap: 10px;
+  align-items: baseline;
+  color: var(--body);
+  padding: 12px 0;
+  font-size: 14px;
+  line-height: 1.48;
+}
+.methodPage .weekList li > strong {
+  font: 500 21px/1.15 var(--serif);
+  color: var(--wine);
+  letter-spacing: -0.02em;
+}
+.methodPage .weekList .adjusted {
+  margin-inline: -14px;
+  padding-inline: 14px;
+  background: #f7ecdb;
+  border-top: 1px solid var(--rule);
+  position: relative;
+}
+.methodPage .weekList .adjusted:before {
+  content: "";
+  background: var(--wine);
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+}
+.methodPage .weekLabel {
+  display: block;
+  letter-spacing: 0.1em;
+  font-size: 10.5px;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--copper);
+  margin-bottom: 4px;
+}
+.methodPage .adjusted .weekTask {
+  color: var(--wine);
+  font-weight: 700;
+}
+.methodPage .weekList .whyAdjusted {
+  font-size: 13px;
+  line-height: 1.55;
+  margin-top: 6px;
+}
+.methodPage .showingWeek .linebtn {
+  width: 100%;
+  margin-top: 19px;
+}
+.methodPage .tryAction .tabsP {
+  border-bottom: 1px solid var(--rule);
+}
+.methodPage .tryAction .tabsP button[aria-pressed="true"] {
+  color: var(--wine);
+  box-shadow: 0 2px 0 var(--wine);
+}
+.methodPage .tryAction .tabsP button:not([aria-pressed="true"]) {
+  color: var(--body);
+}
+@media (max-width: 1000px) {
+  .methodPage .weekList li {
+    grid-template-columns: 77px 1fr;
+    gap: 6px;
+  }
+  .methodPage .weekList li > strong {
+    font-size: 20px;
+  }
+}
+@media (max-width: 540px) {
+  .methodPage .preferences .bookmark {
+    height: 24px;
+    width: 16px;
+    right: 18px;
+  }
+  .methodPage .preferences.showingWeek {
+    padding: 28px 16px 18px;
+  }
+  .methodPage .weekList .adjusted {
+    margin-inline: -9px;
+    padding-inline: 9px;
+  }
+  .methodPage .weekTotals {
+    font-size: 13px;
+  }
+
+  .methodPage .showingWeek h3 {
+    font-size: 31px;
+  }
+}
+@media (max-width: 375px) {
+  .methodPage .weekList li {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+  .methodPage .weekList .whyAdjusted {
+    font-size: 14px;
+  }
+}
+
+.methodPage .lesson .lessonFlow {
+  max-width: 930px;
+}
+.methodPage .lessonCopy {
+  max-width: 800px;
+}
+.methodPage .lessonCopy h2 {
+  max-width: 930px;
+  margin-bottom: 24px;
+}
+.methodPage .lessonCopy h2 em {
+  display: block;
+}
+.methodPage .lessonCopy p:not(.over) {
+  max-width: 74ch;
+  line-height: 1.75;
+}
+.methodPage .workedExample {
+  margin-top: 34px;
+  background: #f7eee1;
+  border-block: 1px solid #dfc9ae;
+  padding: 25px clamp(18px, 3vw, 38px);
+}
+.methodPage .workedExample h3 {
+  font-size: clamp(24px, 2vw, 30px);
+  line-height: 1.14;
+  text-wrap: pretty;
+}
+.methodPage .workedExample strong {
+  color: var(--wine);
+  font-weight: 680;
+}
+.methodPage .workedExample p:not(.over) {
+  font-size: 15px;
+  line-height: 1.56;
+  margin: 0;
+}
+.methodPage .workedExample p.questionText {
+  margin-top: 10px;
+}
+.methodPage .comparison {
+  margin: 16px 0;
+  border-block: 1px solid var(--rule);
+}
+.methodPage .reading {
+  display: grid;
+  grid-template-columns: 1.04fr 1.43fr 1.12fr;
+  gap: 20px;
+  align-items: center;
+  padding: 12px 0;
+}
+.methodPage .reading + .reading {
+  border-top: 1px solid var(--rule);
+}
+.methodPage .reading p.wording {
+  color: var(--deep);
+  font-weight: 550;
+}
+.methodPage .reading p.meaning {
+  font-size: 14px;
+}
+.methodPage .reading p.solution {
+  font-variant-numeric: tabular-nums;
+}
+.methodPage .reading bdi[lang="he"] {
+  font:
+    400 18px/1.45 Arial,
+    sans-serif;
+}
+.methodPage .workedExample p.transfer {
+  font-size: 14px;
+}
+.methodPage .transfer strong {
+  display: block;
+  margin-bottom: 2px;
+}
+@media (max-width: 970px) {
+  .methodPage .reading {
+    gap: 12px;
+    grid-template-columns: 1fr 1.2fr 1.07fr;
+  }
+}
+@media (max-width: 850px) {
+  .methodPage .reading {
+    grid-template-columns: 1fr;
+    gap: 3px;
+    padding: 14px 0;
+  }
+  .methodPage .reading p.solution {
+    margin-top: 3px;
+  }
+  .methodPage .workedExample {
+    padding-block: 21px;
+    margin-top: 26px;
+  }
+  .methodPage .lessonCopy h2 em {
+    display: inline;
+  }
+}
+@media (max-width: 540px) {
+  .methodPage .workedExample p:not(.over) {
+    font-size: 14px;
+  }
+  .methodPage .workedExample p.wording {
+    font-size: 16px;
+  }
+  .methodPage .workedExample h3 {
+    font-size: 24px;
+  }
+}
+
+.methodPage .workedExample p.exampleContext {
+  margin-top: 10px;
+}
+.methodPage .logic {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding-block: clamp(48px, 4.8vw, 76px);
+  background: radial-gradient(
+    ellipse at 52% 12%,
+    #761e35 0%,
+    #65172c 66%,
+    #5a1426 100%
+  );
+}
+.methodPage .logic .draftingMark {
+  position: absolute;
+  display: block;
+  width: clamp(310px, 34vw, 620px);
+  height: auto;
+  pointer-events: none;
+  user-select: none;
+  color: #efcb93;
+  opacity: 0.22;
+  z-index: -1;
+}
+.methodPage .logic .northWest {
+  left: 0;
+  top: 0;
+  transform: translate(-42%, -30%) rotate(16deg);
+  mask-image: linear-gradient(116deg, black 40%, transparent 87%);
+}
+.methodPage .logic .southEast {
+  right: 0;
+  bottom: 0;
+  transform: translate(49%, 38%) rotate(197deg);
+  mask-image: linear-gradient(124deg, black 38%, transparent 82%);
+}
+.methodPage .logic .followFlow {
+  max-width: 1000px;
+}
+.methodPage .dailyIntro {
+  max-width: 825px;
+  margin-inline: auto;
+  text-align: center;
+}
+.methodPage .dailyIntro h2 {
+  font-size: clamp(42px, 4.05vw, 61px);
+  margin: 14px auto 20px;
+  line-height: 1.04;
+  letter-spacing: -0.043em;
+}
+.methodPage .dailyIntro h2 em {
+  color: var(--gold);
+}
+.methodPage .dailyIntro p:not(.over) {
+  font-size: 16px;
+  line-height: 1.66;
+  text-wrap: balance;
+  margin: 0;
+}
+.methodPage .dailyIntro p + p:not(.over) {
+  margin-top: 11px;
+}
+.methodPage .dailyIntro strong {
+  color: var(--paper);
+  font-weight: 660;
+}
+.methodPage .outcomes {
+  margin-top: clamp(28px, 3vw, 43px);
+}
+.methodPage .outcomeLabels,
+.methodPage .nextSteps > div {
+  display: grid;
+  grid-template-columns: minmax(0, 38fr) minmax(0, 62fr);
+  column-gap: 6%;
+  align-items: center;
+}
+.methodPage .outcomeLabels {
+  font: 680 11.5px/1.5 var(--sans);
+  letter-spacing: 0.135em;
+  text-transform: uppercase;
+  color: var(--gold);
+  padding-bottom: 12px;
+}
+.methodPage .nextSteps {
+  margin: 0;
+  border-top: 1px solid #f2ce9794;
+  border-bottom: 1px solid #f2ce9794;
+}
+.methodPage .nextSteps > div {
+  padding: 16px 0;
+}
+.methodPage .nextSteps > div + div {
+  border-top: 1px solid #f3d9b83b;
+}
+.methodPage .nextSteps dt {
+  font: 500 clamp(22px, 1.85vw, 27px)/1.15 var(--serif);
+  letter-spacing: -0.014em;
+  color: var(--paper);
+  text-wrap: pretty;
+}
+.methodPage .nextSteps dd {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--body);
+  text-wrap: pretty;
+}
+@media (max-width: 790px) {
+  .methodPage .dailyIntro {
+    text-align: left;
+  }
+  .methodPage .dailyIntro p:not(.over) {
+    text-wrap: pretty;
+  }
+  .methodPage .dailyIntro h2 {
+    margin-left: 0;
+    text-wrap: pretty;
+  }
+  .methodPage .nextSteps > div {
+    display: block;
+    padding: 16px 0;
+  }
+  .methodPage .nextSteps dt {
+    font-size: 24px;
+    color: var(--gold);
+  }
+  .methodPage .nextSteps dd {
+    margin-top: 6px;
+  }
+  .methodPage .outcomeLabels {
+    display: block;
+  }
+  .methodPage .outcomeLabels span:first-child {
+    display: none;
+  }
+  .methodPage .logic .northWest {
+    left: auto;
+    right: 0;
+    transform: translate(56%, -54%) rotate(12deg);
+    opacity: 0.17;
+    mask-image: none;
+  }
+  .methodPage .logic .southEast {
+    opacity: 0.13;
+    transform: translate(57%, 52%);
+  }
+}
+@media (max-width: 420px) {
+  .methodPage .dailyIntro h2 {
+    font-size: clamp(34px, 10.5vw, 42px);
+  }
+  .methodPage .dailyIntro p:not(.over) {
+    font-size: 15px;
+  }
+  .methodPage .nextSteps dt {
+    font-size: 22px;
+  }
+}
+
+.methodPage .lessonCopy h2 {
+  font-size: clamp(40px, 4.1vw, 56px);
+  text-wrap: balance;
+}
+.methodPage .weekList .weekTask,
+.methodPage .workedExample .reading > * {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+.methodPage .pick button {
+  min-width: 0;
+}
+.methodPage .tryAction .tabsP {
+  max-width: 100%;
+  flex-wrap: wrap;
+}
+.methodPage .tryAction .tabsP button {
+  min-width: 0;
+}
+@media (max-width: 1090px) and (min-width: 851px) {
+  .methodPage .preferences {
+    padding-inline: 20px;
+  }
+  .methodPage .pick:first-of-type button {
+    padding-inline: 4px;
+  }
+}
+@media (max-width: 850px) {
+  .methodPage .lessonCopy h2 em {
+    display: block;
+  }
+  .methodPage .lessonCopy h2 {
+    font-size: clamp(33px, 6vw, 46px);
+  }
+  .methodPage .preferences {
+    max-width: 650px;
+    margin-inline: auto;
+  }
+}
+@media (max-width: 540px) {
+  .methodPage .lessonCopy h2 {
+    font-size: clamp(31px, 8.8vw, 42px);
+    line-height: 1.07;
+  }
+  .methodPage .lessonCopy h2 em {
+    display: inline;
+  }
+  .methodPage .pick button {
+    font-size: 14px;
+  }
+  .methodPage .pick .days button {
+    font-size: 12px;
+    padding-inline: 1px;
+  }
+  .methodPage .preferences .linebtn,
+  .methodPage .preferences .solid {
+    padding-inline: 10px;
+  }
+  .methodPage .reading .solution {
+    font-size: 15px;
+  }
+}
+@media (max-width: 370px) {
+  .methodPage .pick:nth-of-type(2) > div {
+    flex-direction: column;
+  }
+  .methodPage .pick .days {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 5px;
+  }
+  .methodPage .pick .days button {
+    font-size: 13px;
+  }
+  .methodPage .tryAction .tabsP button {
+    padding-inline: 5px;
+    font-size: 12px;
+  }
+}

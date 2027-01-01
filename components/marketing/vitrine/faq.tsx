@@ -37,8 +37,8 @@ const helpGroups: [string, FAQEntry[]][] = [
     [
       [
         "Comment savoir quoi réviser aujourd’hui ?",
-        "Dans la semaine d’exemple, Léa commence par une difficulté repérée au bilan. Le lendemain, ses réponses déterminent si elle poursuit ce travail ou passe à la notion suivante.",
-        "Explorer la semaine de Léa",
+        "Votre bilan indique les notions à reprendre. Dans la simulation, choisissez votre examen, votre priorité et vos disponibilités pour voir comment les séances s’organisent.",
+        "Simuler ma semaine",
         "/methode#semaine",
       ],
       [
@@ -60,15 +60,15 @@ const helpGroups: [string, FAQEntry[]][] = [
       ],
       [
         "À quoi servent mon objectif et la date d’examen ?",
-        "Dans la semaine présentée, votre objectif, votre temps disponible et la date de l’épreuve servent à ordonner les priorités. Vous pouvez en voir un exemple sur la page Notre méthode.",
+        "Votre objectif aide à choisir les notions prioritaires. La date de l’épreuve indique combien de séances vous pouvez encore y consacrer. La simulation illustre une semaine selon vos disponibilités.",
         "Comprendre les priorités",
         "/methode",
       ],
       [
         "Que se passe-t-il si je répète une erreur ?",
-        "Dans notre exemple, deux erreurs similaires conduisent à revoir le point précis de la leçon, à changer de représentation et à essayer une nouvelle question sans aide.",
-        "Comparer deux résultats",
-        "/methode#semaine",
+        "Quand une difficulté se répète, vous revenez sur le passage de la leçon qui l’explique, puis vous essayez une autre question sans aide.",
+        "Comprendre la réévaluation",
+        "/methode#reevaluation",
       ],
     ],
   ],
@@ -77,8 +77,8 @@ const helpGroups: [string, FAQEntry[]][] = [
     [
       [
         "Que faire si je ne comprends pas le corrigé ?",
-        "Une deuxième explication ou un schéma peut éclairer le raisonnement. Sur l’exemple des ratios, vous pouvez aussi poser deux questions guidées avec des réponses préparées.",
-        "Tester un corrigé",
+        "Une deuxième explication ou un schéma peut éclairer le raisonnement. L’exemple des ratios montre comment repérer les mots qui changent le calcul.",
+        "Voir les deux calculs",
         "/methode#raisonnement",
       ],
       [

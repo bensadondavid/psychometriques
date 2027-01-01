@@ -11,17 +11,19 @@ import {
 export function Sample({
   exam = 0,
   choose = false,
+  tone = "wine",
   title = "À vous de jouer.",
   intro = "Cinq questions corrigées, sans inscription. Fermer la série efface vos réponses.",
 }: {
   exam?: ExamIndex;
   choose?: boolean;
+  tone?: "wine" | "tint";
   title?: string;
   intro?: string;
 }) {
   const [i, select] = useState<number>(exam);
   return (
-    <section className="tryBlock wine">
+    <section className={"tryBlock " + tone}>
       <div className="frame">
         <div>
           <Eyebrow>La série découverte</Eyebrow>

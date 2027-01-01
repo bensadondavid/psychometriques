@@ -6,7 +6,7 @@ French-language exam preparation for students in Israel. Psychométriques is the
 
 The public homepage at `/` is separate from authenticated training. Its four worked examples, follow-up checks, answer-specific explanations, recommendations, and three fixed five-question samples run in browser memory only. The guided explanation uses predefined responses, with no AI service call. These are demonstrations, not saved assessments. Never include private attempt data in the sample files.
 
-The hero links to the method section. Desktop presents three study decisions together. Mobile lets the visitor switch between them. The homepage follows Léa over three days. Monday illustrates a percentage increase from 24 to 30 chess club members. Tuesday’s two calculations show the same denominator mistake. Wednesday replaces ten minutes of general review with a targeted exercise while preserving fifty minutes for probability. Visitors can reveal a worked example of a decrease. The separate seven-day ratio example on `/methode` lets visitors explore each day. Both examples use fixed results and never change a student record. The footer opens the guided correction.
+The hero links to the method section. Desktop presents three study decisions together. Mobile lets the visitor switch between them. The homepage follows Léa over three days. Monday illustrates a percentage increase from 24 to 30 chess club members. Tuesday’s two calculations show the same denominator mistake. Wednesday replaces ten minutes of general review with a targeted exercise while preserving fifty minutes for probability. Visitors can reveal a worked example of a decrease. The example uses fixed results and never changes a student record. The footer opens the guided correction.
 
 The interactive example keeps each subject’s state when switching via the tabs, mobile selector, arrows, or swipe. Answering displays the solution and any choice-specific feedback. The visitor explicitly opens a follow-up question to see a study recommendation. The five-question series remains available at the end of the example.
 
@@ -14,13 +14,15 @@ The interactive example keeps each subject’s state when switching via the tabs
 
 The menu opens `/methode`, `/psychometriques`, `/amirnet`, `/yaelnet`, `/tarifs` and `/faq`. The original homepage hero still targets its own `#methode` section. Legacy `/langues` opens the language choices at `/examens#langues`. The public pages share navigation, the footer and five-question samples. The separate saved discovery flow is still available from the exam directory.
 
+On `/methode`, visitors choose an exam, a priority, a duration and one or more weekdays. The simulator replaces its form in place and preserves choices when editing. The example assessment, lesson comparison and initial five-question sample reflect the selected exam. The adjusted session illustrates a fixed scenario within the selected time budget. The section on optional confidence feedback describes the intended learning flow. The public page does not collect confidence, store answers or recalculate a real study plan.
+
 The week, scores, guided responses and exercise timers are browser-only demonstrations. They never update learner progress. Exam facts link to NITE and were reviewed on December 31, 2026. The ratios example is a standalone public excerpt. Full lesson access checks are unchanged.
 
 Pricing reads only published offers. Without a published offer, show free samples, never demonstration prices. Offer selection preserves the existing sign-up parameters. The proposed 24-hour trial requires a separate account and billing change. No trial is started by a sample.
 
 `components/marketing/vitrine/catalogue.json` is a public snapshot of published competency titles by program, domain and chapter with counts of published primary questions. Refresh it when the published catalogue changes. It contains no questions or private records.
 
-The homepage and method page derive their public figures from that snapshot at build time. The question headline uses a lower bound in thousands. The exact skill count appears as “notions à maîtriser” on both pages. No live database query is required.
+The homepage derives its public figures from that snapshot at build time. The question headline uses a lower bound in thousands. The exact skill count appears as “notions à maîtriser” on the homepage. No live database query is required.
 
 ## Account journey
 
