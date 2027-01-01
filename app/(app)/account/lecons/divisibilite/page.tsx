@@ -5,6 +5,8 @@ import { ArrowLeft, BookOpen, Download, List } from "lucide-react";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 
+import { LessonV45Page } from "@/components/account/lesson-v45-page";
+import { isLessonV45, parseLessonV45 } from "@/lib/content/lesson-v45";
 import { LessonMarkdown } from "@/components/account/lesson-markdown";
 import { getCurrentSession } from "@/lib/auth/get-current-session";
 import { getProgramAuthorization } from "@/lib/auth/has-program-access";
@@ -27,6 +29,11 @@ export default async function DivisibiliteLessonPage() {
 
   const lesson = await getDivisibiliteLesson(authorization.isAdmin);
   if (!lesson?.content) notFound();
+  if (isLessonV45(lesson.content)) {
+    const revised = parseLessonV45(lesson.content);
+    if (!revised || revised.sourceId !== "quant-divisibilite") notFound();
+    return <LessonV45Page lessonId={lesson.id} lesson={revised} slug="divisibilite" preview={lesson.status !== "PUBLISHED"} />;
+  }
   const { introduction, sections } = parseLessonMarkdown(lesson.content);
 
   return (

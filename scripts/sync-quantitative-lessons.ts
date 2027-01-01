@@ -145,12 +145,16 @@ const sources = [
 ] as const;
 
 async function main() {
-  const lessons = await Promise.all(
+  const lessons = (await Promise.all(
     sources.map(async (source) => {
       const content = await readFile(
         path.join(process.cwd(), "content/lessons", source.file),
         "utf8",
       );
+      if (content.includes("<!-- lesson-format:v45 -->")) {
+        console.log(`Source V4.5 ignorée par cet ancien import : ${source.sourceId}. Utilisez lesson:sync:v45.`);
+        return null;
+      }
       if (
         !content.startsWith(`# ${source.title}\n`) ||
         !content.includes("## Votre fiche de révision\n") ||
@@ -167,7 +171,7 @@ async function main() {
       );
       return { ...source, content };
     }),
-  );
+  )).filter((lesson) => lesson !== null);
 
   if (!process.argv.includes("--apply")) {
     console.log(

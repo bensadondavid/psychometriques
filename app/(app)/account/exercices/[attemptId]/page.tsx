@@ -83,6 +83,7 @@ export default async function ExerciseAttemptPage({
                       where: { lesson: { status: "PUBLISHED" } },
                       take: 1,
                       select: {
+                        anchor: true,
                         lesson: { select: { title: true, slug: true } },
                       },
                     },
@@ -165,10 +166,11 @@ export default async function ExerciseAttemptPage({
                   stat.firstAttempts >= 5 && stat.recentQuestionIds.length >= 4;
                 const difficult =
                   enough && stat.firstCorrect / stat.firstAttempts < 0.6;
-                const lesson =
+                const lessonLink =
                   attempt.program.slug === "psychometriques"
-                    ? stat.competency.lessons[0]?.lesson
+                    ? stat.competency.lessons[0]
                     : null;
+                const lesson = lessonLink?.lesson;
                 return (
                   <div
                     key={stat.competency.id}
@@ -190,7 +192,7 @@ export default async function ExerciseAttemptPage({
                     </p>
                     {difficult && lesson && (
                       <Link
-                        href={`/account/lecons/${lesson.slug}`}
+                        href={`/account/lecons/${lesson.slug}${lessonLink?.anchor ? `#${encodeURIComponent(lessonLink.anchor)}` : ""}`}
                         className="underline"
                       >
                         Revoir {lesson.title}

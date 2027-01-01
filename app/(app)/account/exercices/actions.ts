@@ -9,6 +9,7 @@ import { startPreparedExercise } from "@/lib/training/catalog";
 import {
   recommendNextExercise,
   startChapterExercise,
+  startCompetencyExercise,
 } from "@/lib/training/personalized";
 import {
   finishExercise,
@@ -51,7 +52,9 @@ export async function startExerciseAction(form: FormData) {
         ? await startPreparedExercise(userId, id, key, mode, reason)
         : kind === "chapter"
           ? await startChapterExercise(userId, id, key, mode)
-          : null;
+          : kind === "competency"
+            ? await startCompetencyExercise(userId, id, key, mode)
+            : null;
     if (attemptId) destination = `/account/exercices/${attemptId}`;
   } catch (error) {
     destination = report(error);

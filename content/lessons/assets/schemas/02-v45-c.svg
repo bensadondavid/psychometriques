@@ -1,0 +1,6 @@
+<svg role="img" aria-labelledby="facttitle" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 490 180">
+<title id="facttitle">
+Arbre de factorisation de 72 en trois facteurs 2 et deux facteurs 3.
+</title>
+<g stroke="#7a4250" stroke-width="2"><path d="M245 24L130 57M245 24L360 57M130 77L68 115M130 77L185 115M185 135L155 163M185 135L215 163M360 77L322 115M360 77L398 115" fill="none"/></g><g fill="#f5ebdd" stroke="#6f3443" stroke-width="2"><rect x="221" y="7" width="48" height="30" rx="5"/><rect x="106" y="50" width="48" height="30" rx="5"/><rect x="336" y="50" width="48" height="30" rx="5"/><circle cx="68" cy="128" r="17"/><circle cx="185" cy="128" r="17"/><circle cx="155" cy="162" r="15"/><circle cx="215" cy="162" r="15"/><circle cx="322" cy="128" r="17"/><circle cx="398" cy="128" r="17"/></g><g text-anchor="middle" font-size="15" fill="#49383b"><text x="245" y="27">72</text><text x="130" y="70">8</text><text x="360" y="70">9</text><text x="68" y="133">2</text><text x="185" y="133">4</text><text x="155" y="167">2</text><text x="215" y="167">2</text><text x="322" y="133">3</text><text x="398" y="133">3</text></g>
+</svg>

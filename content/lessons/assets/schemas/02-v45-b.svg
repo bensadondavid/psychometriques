@@ -1,0 +1,16 @@
+<svg role="img" aria-labelledby="boxtitle" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 180">
+<title id="boxtitle">
+Trois boîtes remplies de six objets et une quatrième avec deux objets.
+</title>
+<g fill="#f5ebdd" stroke="#6f3443" stroke-width="2">
+<rect x="12" y="25" width="118" height="92" rx="6"/><rect x="144" y="25" width="118" height="92" rx="6"/><rect x="276" y="25" width="118" height="92" rx="6"/><rect x="408" y="25" width="118" height="92" rx="6"/>
+</g><g fill="#85513c">
+<circle cx="37" cy="52" r="10"/><circle cx="37" cy="89" r="10"/><circle cx="71" cy="52" r="10"/><circle cx="71" cy="89" r="10"/><circle cx="105" cy="52" r="10"/><circle cx="105" cy="89" r="10"/><circle cx="169" cy="52" r="10"/><circle cx="169" cy="89" r="10"/><circle cx="203" cy="52" r="10"/><circle cx="203" cy="89" r="10"/><circle cx="237" cy="52" r="10"/><circle cx="237" cy="89" r="10"/><circle cx="301" cy="52" r="10"/><circle cx="301" cy="89" r="10"/><circle cx="335" cy="52" r="10"/><circle cx="335" cy="89" r="10"/><circle cx="369" cy="52" r="10"/><circle cx="369" cy="89" r="10"/>
+<circle cx="433" cy="52" r="10"/><circle cx="467" cy="52" r="10"/>
+</g><g fill="#6f3443" text-anchor="middle" font-size="14"><text x="71" y="145">6
+objets</text><text x="203" y="145">6
+objets</text><text x="335" y="145">6
+objets</text><text x="467" y="145">2
+objets</text></g><text x="270" y="169" font-size="15" text-anchor="middle" fill="#443333">3
+boîtes pleines + 1 boîte incomplète = 4 boîtes</text>
+</svg>

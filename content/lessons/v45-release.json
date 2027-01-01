@@ -1,0 +1,91 @@
+[
+  {
+    "sourceId": "quant-divisibilite",
+    "slug": "divisibilite",
+    "filename": "02-divisibilite.md",
+    "number": "02",
+    "previousVersion": 1,
+    "previousMd5": "5f402d92a4ef0346f246fb5cec97526c",
+    "assets": 5,
+    "previousTitle": "La divisibilité : décomposer, répartir, prévoir",
+    "previousStatus": "DRAFT",
+    "previousGitRef": "4b9ddde728b8a86d701761de60dd5bd192122053",
+    "previousLinks": [
+      {
+        "slug": "common",
+        "anchor": "partie-8"
+      }
+    ],
+    "previousChapterLinked": false
+  },
+  {
+    "sourceId": "quant-fractions",
+    "slug": "fractions",
+    "filename": "03-fractions.md",
+    "number": "03",
+    "previousVersion": 1,
+    "previousMd5": "4ad39765aa923763a2dc4e4e60b43421",
+    "assets": 12,
+    "previousTitle": "Les fractions : choisir l’unité, simplifier le raisonnement",
+    "previousStatus": "DRAFT",
+    "previousGitRef": "4b9ddde728b8a86d701761de60dd5bd192122053",
+    "previousLinks": [
+      {
+        "slug": "part",
+        "anchor": "partie-11"
+      }
+    ],
+    "previousChapterLinked": true
+  },
+  {
+    "sourceId": "quant-pourcentages",
+    "slug": "pourcentages",
+    "filename": "04-pourcentages.md",
+    "number": "04",
+    "previousVersion": 1,
+    "previousMd5": "aea9f9835dd24a17987e6b13f2991cb8",
+    "assets": 10,
+    "previousTitle": "Les pourcentages : garder la bonne base du début à la fin",
+    "previousStatus": "DRAFT",
+    "previousGitRef": "4b9ddde728b8a86d701761de60dd5bd192122053",
+    "previousLinks": [
+      {
+        "slug": "base",
+        "anchor": "partie-3"
+      },
+      {
+        "slug": "weight",
+        "anchor": "partie-13"
+      }
+    ],
+    "previousChapterLinked": true
+  },
+  {
+    "sourceId": "quant-moyennes",
+    "slug": "moyennes",
+    "filename": "06-moyennes.md",
+    "number": "06",
+    "previousVersion": 1,
+    "previousMd5": "3363395befb3a500db445083e5843720",
+    "assets": 6,
+    "previousTitle": "Les moyennes : retrouver la somme derrière le résultat",
+    "previousStatus": "DRAFT",
+    "previousGitRef": "4b9ddde728b8a86d701761de60dd5bd192122053",
+    "previousLinks": [],
+    "previousChapterLinked": true
+  },
+  {
+    "sourceId": "quant-puissances-racines",
+    "slug": "puissances-racines",
+    "filename": "07-puissances-racines.md",
+    "number": "07",
+    "previousVersion": 1,
+    "previousMd5": "8aa2bfe2cef399780f28eb75fd824d76",
+    "assets": 8,
+    "previousTitle": "Puissances et racines : reconnaître la structure sans développer",
+    "previousStatus": "DRAFT",
+    "previousGitRef": "4b9ddde728b8a86d701761de60dd5bd192122053",
+    "previousLinks": [],
+    "previousChapterLinked": true
+  }
+]

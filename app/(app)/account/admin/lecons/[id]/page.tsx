@@ -11,6 +11,9 @@ import { isActiveAdmin } from "@/lib/auth/is-active-admin";
 import { quantitativeLessons } from "@/lib/content/quantitative-lessons";
 import { prisma } from "@/lib/database/prisma";
 import { LessonEditor } from "./lesson-editor";
+import { isLessonV45, parseLessonV45 } from "@/lib/content/lesson-v45";
+import { lessonV45Releases } from "@/lib/content/lesson-v45-import";
+import { importVersionedLessonAction } from "../actions";
 
 const messages: Record<string, string> = {
   publiee: "La nouvelle version est publiée.",
@@ -22,6 +25,9 @@ const messages: Record<string, string> = {
   saisie: "Vérifiez le texte et réessayez.",
   indisponible: "Cette leçon n’est pas modifiable ici.",
   serveur: "L’enregistrement a échoué. Réessayez plus tard.",
+  versionnee: "Cette leçon est gérée par une source Markdown versionnée dans Git.",
+  "import-echec": "Import refusé : vérifiez la version, les fichiers et les compétences.",
+  "import-brouillon": "Nouvelle version importée en brouillon. Consultez son aperçu avant de publier.",
 };
 
 export const metadata = { title: "Modifier une leçon | Administration" };
@@ -43,7 +49,7 @@ export default async function AdminLessonPage({
     prisma.lesson.findUnique({
       where: { id },
       select: {
-        id: true, slug: true, title: true, content: true,
+        id: true, sourceId: true, slug: true, title: true, content: true,
         status: true, contentVersion: true, updatedAt: true,
         course: { select: { name: true, program: { select: { name: true } } } },
       },
@@ -57,6 +63,8 @@ export default async function AdminLessonPage({
     ? `/account/lecons/${lesson.slug}/schema`
     : undefined;
   const message = typeof query.etat === "string" ? messages[query.etat] : undefined;
+  const release = lessonV45Releases.find(item => item.sourceId === lesson.sourceId);
+  const revised = lesson.content && isLessonV45(lesson.content) ? parseLessonV45(lesson.content) : null;
 
   return (
     <main className="mx-auto max-w-6xl space-y-6 px-4 py-10 sm:px-6">
@@ -69,6 +77,37 @@ export default async function AdminLessonPage({
         </p>
       </header>
       {message && <p role={query.etat === "publiee" || query.etat === "brouillon" ? "status" : "alert"} className="rounded border border-border bg-card p-4 text-sm">{message}</p>}
+      {release ? (
+        <section className="space-y-4 rounded border border-border bg-card p-5">
+          <h2 className="font-serif text-2xl text-primary">Version pédagogique V4.5</h2>
+          <p className="text-sm leading-6 text-muted-foreground">
+            Source Git : {release.filename}. La mise à jour conserve la leçon, ses compétences et son ancienne version dans l’historique Git.
+          </p>
+          {revised ? (
+            <div className="space-y-3">
+              <p>{revised.skills.length} compétences, {revised.patterns.length} schémas récurrents, {revised.quiz.length} questions de vérification.</p>
+              <Link className="inline-block underline text-primary" href={`/account/lecons/${lesson.slug}`} target="_blank">Ouvrir la leçon dans l’espace élève</Link>
+              {lesson.status === "DRAFT" && (
+                <form action={importVersionedLessonAction}>
+                  <input type="hidden" name="id" value={lesson.id} />
+                  <input type="hidden" name="sourceId" value={release.sourceId} />
+                  <input type="hidden" name="revision" value={lesson.updatedAt.toISOString()} />
+                  <input type="hidden" name="version" value={lesson.contentVersion} />
+                  <button name="mode" value="publish" className="bg-primary px-4 py-2 text-primary-foreground">Publier la version importée</button>
+                </form>
+              )}
+            </div>
+          ) : (
+            <form action={importVersionedLessonAction}>
+              <input type="hidden" name="id" value={lesson.id} />
+              <input type="hidden" name="sourceId" value={release.sourceId} />
+              <input type="hidden" name="revision" value={lesson.updatedAt.toISOString()} />
+              <input type="hidden" name="version" value={lesson.contentVersion} />
+              <button name="mode" value="draft" className="bg-primary px-4 py-2 text-primary-foreground">Importer la nouvelle version en brouillon</button>
+            </form>
+          )}
+        </section>
+      ) : (
       <LessonEditor
         key={`${lesson.id}:${lesson.updatedAt.toISOString()}`}
         id={lesson.id}
@@ -79,6 +118,7 @@ export default async function AdminLessonPage({
         status={lesson.status}
         assetBasePath={assetBasePath}
       />
+      )}
     </main>
   );
 }

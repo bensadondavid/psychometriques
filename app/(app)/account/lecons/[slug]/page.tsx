@@ -5,6 +5,8 @@ import { ArrowLeft, BookOpen, Download, List } from "lucide-react";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 
+import { LessonV45Page } from "@/components/account/lesson-v45-page";
+import { isLessonV45, parseLessonV45 } from "@/lib/content/lesson-v45";
 import { LessonMarkdown } from "@/components/account/lesson-markdown";
 import { getCurrentSession } from "@/lib/auth/get-current-session";
 import {
@@ -51,6 +53,11 @@ export default async function LessonPage({
         ? await getAmirnetLesson(source.sourceId, authorization.isAdmin)
         : await getYaelnetLesson(source.sourceId, authorization.isAdmin);
   if (!lesson?.content) notFound();
+  if (quantitativeSource && isLessonV45(lesson.content)) {
+    const revised = parseLessonV45(lesson.content);
+    if (!revised || revised.sourceId !== quantitativeSource.sourceId) notFound();
+    return <LessonV45Page lessonId={lesson.id} lesson={revised} slug={slug} preview={"status" in lesson && lesson.status !== "PUBLISHED"} />;
+  }
   const { introduction, sections } = parseLessonMarkdown(lesson.content);
   const assetBasePath =
     quantitativeSource && Number(source.number) >= 16

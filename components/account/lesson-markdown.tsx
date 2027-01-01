@@ -19,7 +19,7 @@ function prepareHebrewBlock(markdown: string) {
 function prepareMarkdown(markdown: string, assetBasePath?: string) {
   return markdown
     .replace(/<!--[^]*?-->/g, "")
-    .replace(/\]\(assets\/([0-9]{2}-[a-z-]+\.svg)\)/g, (_, fileName: string) =>
+    .replace(/\]\(assets\/([0-9]{2}-(?:v45-[a-z]+|[a-z-]+)\.svg)\)/g, (_, fileName: string) =>
       assetBasePath
         ? `](${assetBasePath}/${fileName})`
         : `](assets/${fileName})`,

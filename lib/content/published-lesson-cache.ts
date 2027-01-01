@@ -39,7 +39,7 @@ export async function getPublishedLesson(sourceId: string, scope: LessonScope) {
     () =>
       prisma.lesson.findFirst({
         where: { id: current.id, updatedAt: current.updatedAt, ...publishedWhere(scope) },
-        select: { id: true, title: true, content: true },
+        select: { id: true, title: true, content: true, status: true },
       }),
     ["published-lesson", current.id, current.updatedAt.toISOString()],
     { revalidate: 3600 },

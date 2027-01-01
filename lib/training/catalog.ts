@@ -163,9 +163,10 @@ export async function loadReadyQuestions(programId: string, ids: string[]) {
       })),
       skipDuplicates: true,
     });
+  // In a nested attempt.questions.create, Prisma copies programId from the
+  // parent composite relation; passing it again is an unknown nested argument.
   return prepared.map((item) => ({
     questionId: item.questionId,
-    programId: item.programId,
     chapterId: item.chapterId,
     domain: item.domain,
     difficulty: item.difficulty,

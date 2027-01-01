@@ -29,7 +29,7 @@ export default async function AdminLessonsPage() {
         <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">Administration</p>
         <h1 className="mt-2 font-serif text-4xl text-primary">Leçons</h1>
         <p className="mt-3 max-w-2xl text-muted-foreground">
-          Modifiez le texte d’une leçon en base, vérifiez son aperçu, puis publiez sa nouvelle version.
+          Importez les nouvelles leçons versionnées depuis Git, vérifiez leur aperçu, puis publiez-les. Les anciennes leçons restent modifiables selon leur format.
         </p>
       </header>
       {lessons.length === 0 ? (

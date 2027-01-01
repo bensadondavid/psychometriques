@@ -1,6 +1,7 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 
+import { lessonRecapFilename } from "@/lib/content/lesson-v45";
 import { auth } from "@/lib/auth/auth";
 import { getProgramAuthorization } from "@/lib/auth/has-program-access";
 import { getDivisibiliteLesson } from "@/lib/content/nombres-lesson";
@@ -24,7 +25,7 @@ export async function GET(request: Request) {
   const file = await readFile(
     path.join(
       process.cwd(),
-      "content/lessons/assets/fiche-revision-divisibilite.pdf",
+      "content/lessons/assets", lessonRecapFilename("divisibilite", lesson.content),
     ),
   );
   return new Response(new Uint8Array(file), {

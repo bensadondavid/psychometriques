@@ -18,7 +18,7 @@ export async function getNombresLesson(includeUnpublished = false) {
         },
       },
     },
-    select: { id: true, title: true, content: true },
+    select: { id: true, title: true, content: true, status: true },
   });
 }
 
@@ -37,6 +37,6 @@ export async function getDivisibiliteLesson(includeUnpublished = false) {
         },
       },
     },
-    select: { id: true, title: true, content: true },
+    select: { id: true, title: true, content: true, status: true },
   });
 }

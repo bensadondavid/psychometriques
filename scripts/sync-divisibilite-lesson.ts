@@ -15,6 +15,10 @@ const filePath = path.join(process.cwd(), "content/lessons/02-divisibilite.md");
 
 async function main() {
   const content = await readFile(filePath, "utf8");
+  if (content.includes("<!-- lesson-format:v45 -->")) {
+    console.log("Source V4.5 : utilisez lesson:sync:v45 divisibilite.");
+    return;
+  }
   if (
     !content.startsWith(`# ${title}\n`) ||
     content.includes("# Annexe éditoriale") ||

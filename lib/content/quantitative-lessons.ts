@@ -153,7 +153,7 @@ export async function getQuantitativeLesson(
         },
       },
     },
-    select: { id: true, title: true, content: true },
+    select: { id: true, title: true, content: true, status: true },
   });
 }
 

@@ -87,3 +87,17 @@ Set `QUESTION_BANK_ROOT` to the external CSV bank directory to include the two r
 Keep current product rules and setup here. Record dated findings in `docs/`. Files in `docs/proposals/` describe design options and may predate the implementation. Check the code before using them. The [December capacity review](docs/audit-consommation-2026-12-01.md) is a static assessment.
 
 The [previous README at 9f2216a](https://github.com/bensadondavid/psychometriques/blob/9f2216a0d43aabb4de7d4156984ceb748a40bb5f/README.md) preserves the detailed French decision history, import procedures, lesson notes and earlier roadmaps. Consult it for context. Old prices, counts and deployment notes require fresh verification.
+
+## Versioned quantitative lesson releases (V4.5)
+
+The Markdown files in content/lessons are the source of truth. V4.5 files include stable section IDs, diagram image references, and a validated structured metadata block for the situation map, recurring structures, skill references and verification questions. The shared student renderer reads the published revision in Neon, preserving the existing authorization/cache behavior. Static SVGs, recap PDFs, and the common study guide use protected lesson routes; videos can be added later, and no empty player is displayed to pupils.
+
+The versioned import is available from Administration > Lessons for the five manifest entries, or via the following CLI. The default command validates only; the write modes require an exact target database host:
+
+    pnpm lesson:sync:v45
+    pnpm lesson:sync:v45 --apply-draft --expect-host=<database-host>
+    pnpm lesson:sync:v45 --publish --expect-host=<database-host>
+
+An individual slug may be appended. Import drafts first; review the actual student view before publishing (regular students cannot read drafts). The importer validates the exact previous content hash, status/version and lesson identity, preserves the lesson IDs, checks the existing chapter and all published competencies, creates or updates the matching competency anchors and uses a compare-and-swap transaction. The older import skips V4.5 sources. Do not manually edit a second copy in Neon.
+
+The release manifest records the original base Git commit, exact content hashes, previous titles, state and links. To roll back, first unpublish only the affected lesson, recover its exact old Markdown from that commit, review the old links and PDF, restore through a guarded revision update (without deleting the lesson), then publish only after checking the previous rendering. Do not use a whole database restore for a single lesson edit, or downgrade a content version. The previous PDFs remain available for the previous renderer. The five revised documents include 31 primary competencies and 104 verification questions (with 104 independent variants).

@@ -1,6 +1,7 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 
+import { isLessonV45 } from "@/lib/content/lesson-v45";
 import { auth } from "@/lib/auth/auth";
 import { getProgramAuthorization } from "@/lib/auth/has-program-access";
 import {
@@ -14,12 +15,11 @@ export async function GET(
 ) {
   const { slug, filename } = await params;
   const source = quantitativeLessons.find(
-    (item) => item.slug === slug && Number(item.number) >= 16,
+    (item) => item.slug === slug,
   );
-  if (
-    !source ||
-    !new RegExp(`^${source.number}-[a-z-]+\\.svg$`).test(filename)
-  ) {
+  const revisedAsset = source ? new RegExp(`^${source.number}-v45-[a-z]+\\.svg$`).test(filename) : false;
+  const legacyAsset = source && Number(source.number) >= 16 && new RegExp(`^${source.number}-[a-z-]+\\.svg$`).test(filename);
+  if (!source || (!revisedAsset && !legacyAsset)) {
     return new Response("Schéma introuvable.", { status: 404 });
   }
 
@@ -37,7 +37,8 @@ export async function GET(
     source.sourceId,
     authorization.isAdmin,
   );
-  if (!lesson?.content?.includes(`(assets/${filename})`)) {
+  if (!lesson?.content?.includes(`(assets/${filename})`) ||
+      (revisedAsset && !isLessonV45(lesson.content))) {
     return new Response("Schéma introuvable.", { status: 404 });
   }
 

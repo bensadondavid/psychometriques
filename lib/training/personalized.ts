@@ -103,6 +103,7 @@ export async function startChapterExercise(
   chapterId: string,
   requestKey: string,
   mode: "LEARNING" | "EXAM",
+  targetCompetencyId?: string,
 ) {
   if (!/^[a-f0-9-]{36}$/.test(requestKey)) return null;
   const chapter = await prisma.questionChapter.findUnique({
@@ -159,6 +160,7 @@ export async function startChapterExercise(
     : null;
   const where = {
     chapterId,
+    ...(targetCompetencyId ? { competencies: { some: { competencyId: targetCompetencyId, isPrimary: true, competency: { status: "PUBLISHED" as const } } } } : {}),
     status: "PUBLISHED" as const,
     editorialReviewedAt: { not: null },
     OR: [{ passageId: null }, { passage: { status: "PUBLISHED" as const } }],
@@ -293,7 +295,9 @@ export async function startChapterExercise(
     selected.map((item) => item.id),
   );
   if (!snapshots) return null;
-  const reason = priority.size
+  const reason = targetCompetencyId
+    ? `Entraînement sur la compétence choisie dans ${chapter.name}.`
+    : priority.size
     ? `Travail ciblé sur ${chapter.name} après plusieurs difficultés observées.`
     : review.size
       ? `Révision de ${chapter.name} après une période sans pratique.`
@@ -322,4 +326,17 @@ export async function startChapterExercise(
     if (existing?.userId === userId) return existing.id;
     throw error;
   }
+}
+
+
+// Keep the existing snapshot, access checks, question history and idempotency
+// logic; narrow only the candidate set to the selected primary competency.
+export async function startCompetencyExercise(userId: string, competencyId: string, requestKey: string, mode: "LEARNING" | "EXAM") {
+  if (!competencyId || competencyId.length > 100) return null;
+  const competency = await prisma.competency.findFirst({
+    where: { id: competencyId, status: "PUBLISHED", chapter: { domain: "QUANTITATIVE" } },
+    select: { id: true, chapterId: true },
+  });
+  if (!competency) return null;
+  return startChapterExercise(userId, competency.chapterId, requestKey, mode, competency.id);
 }

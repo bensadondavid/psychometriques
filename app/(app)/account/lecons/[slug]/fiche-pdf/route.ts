@@ -1,6 +1,7 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 
+import { lessonRecapFilename } from "@/lib/content/lesson-v45";
 import { auth } from "@/lib/auth/auth";
 import { getProgramAuthorization } from "@/lib/auth/has-program-access";
 import {
@@ -53,7 +54,7 @@ export async function GET(
     path.join(
       process.cwd(),
       "content/lessons/assets",
-      `fiche-revision-${verbalSource ? `verbal-${slug}` : slug}.pdf`,
+      lessonRecapFilename(slug, lesson.content, !!verbalSource),
     ),
   );
   return new Response(new Uint8Array(file), {
