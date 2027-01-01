@@ -1,0 +1,194 @@
+.yael .languageTop .splitV {
+  grid-template-columns: 1fr 1.12fr;
+  gap: 8%;
+  padding-block: 80px 95px;
+}
+.yael .languageTop h1 {
+  font-size: clamp(37px, 4.25vw, 66px);
+}
+.yael .amLines {
+  margin: 16px 0;
+  padding-bottom: 11px;
+}
+.yael .amLines button[lang="he"] {
+  font-family: Arial, sans-serif;
+  font-size: clamp(25px, 2.2vw, 35px);
+  text-align: right;
+  letter-spacing: 0;
+  line-height: 1.45;
+  padding: 2px 0;
+}
+.yael .amLines mark {
+  padding: 0;
+}
+.yael .amMeaning {
+  min-height: 8.4em;
+}
+.yael .leaf {
+  padding: 34px 8% 50px;
+}
+.yael .amPurpose h3:not(:first-child) {
+  margin-top: 22px;
+}
+.yael .amCategories h3 + span[lang="he"] {
+  font:
+    normal 21px/1.35 Arial,
+    sans-serif;
+  margin-top: 6px;
+  text-align: left;
+}
+.yael .amCategories aside {
+  border-left: 0;
+  padding: 0;
+}
+.yael .amCategories aside p[lang="he"] {
+  font:
+    normal clamp(21px, 1.7vw, 27px)/1.5 Arial,
+    sans-serif;
+  letter-spacing: 0;
+  text-align: right;
+  border-right: 2px solid #cba46e;
+  padding-right: 14px;
+  margin-bottom: 8px;
+}
+.yael .amCategories mark {
+  padding: 0;
+}
+.yael .yEssay {
+  background: #f4eddf;
+  padding-block: clamp(52px, 5vw, 86px);
+}
+.yael .yEssay .frame {
+  display: grid;
+  grid-template-columns: 0.86fr 1.14fr;
+  gap: 7%;
+  align-items: center;
+}
+.yael .yEssay em {
+  display: block;
+}
+.yael .yEssay h2 ~ p {
+  margin-top: 18px;
+}
+.yael .yEssay figure {
+  position: relative;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  padding: clamp(22px, 2.6vw, 40px);
+  box-shadow:
+    5px 6px 0 -1px #faf1e4,
+    5px 6px 0 0 var(--rule),
+    0 10px 25px #582d1510;
+}
+.yael .yEssay figcaption {
+  font: 500 clamp(26px, 2.17vw, 35px)/1.1 var(--serif);
+  letter-spacing: -0.02em;
+}
+.yael .yEssay figure .yLabel {
+  font-size: 14px;
+  color: var(--copper);
+  font-weight: 650;
+  margin: 20px 0 6px;
+}
+.yael .yEssay p[lang="he"] {
+  font:
+    normal clamp(20px, 1.53vw, 25px)/1.68 Arial,
+    sans-serif;
+  text-align: right;
+  background: repeating-linear-gradient(
+    transparent 0 calc(1.68em - 1px),
+    #d4c7b277 calc(1.68em - 1px) 1.68em
+  );
+}
+.yael .yEssay figure .yNote {
+  font-size: 15px;
+  margin-top: 20px;
+  line-height: 1.65;
+}
+.yael .yEssay mark {
+  font-weight: 600;
+  color: var(--wine);
+}
+.yael .yEssay p[lang="he"]:first-of-type mark {
+  color: var(--text);
+}
+.yael .amProgramme dl {
+  margin-top: 34px;
+}
+.yael .amProgramme dt strong {
+  display: block;
+  font: 500 clamp(52px, 4.9vw, 72px)/1.06 var(--serif);
+  letter-spacing: -0.045em;
+  color: var(--pine);
+  margin-bottom: 5px;
+}
+@media (max-width: 1080px) {
+  .yael .amMeaning {
+    min-height: 9em;
+  }
+  .yael .languageTop .splitV {
+    gap: 6%;
+  }
+  .yael .leaf {
+    padding-inline: 7%;
+  }
+  .yael .yEssay .frame {
+    gap: 5%;
+  }
+}
+@media (max-width: 850px) {
+  .yael .languageTop .splitV,
+  .yael .yEssay .frame {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+  .yael .languageTop .splitV {
+    padding: 50px 0 78px;
+    gap: 48px;
+  }
+  .yael .languageTop h1 {
+    font-size: clamp(32px, 9.1vw, 53px);
+  }
+  .yael .languageTop .lexCopy {
+    order: 0;
+  }
+  .yael .leaf {
+    padding: 24px 7% 44px;
+  }
+  .yael .amLines button[lang="he"] {
+    font-size: 25px;
+    min-height: 44px;
+  }
+  .yael .amLines {
+    margin: 12px 0;
+  }
+  .yael .yEssay em {
+    display: inline;
+  }
+  .yael .amProgramme dl {
+    margin-top: 25px;
+  }
+  .yael .amProgramme dt strong {
+    font-size: 45px;
+  }
+  .yael .yEssay figure {
+    margin-right: 5px;
+  }
+}
+@media (max-width: 380px) {
+  .yael .languageTop h1 {
+    font-size: 9.05vw;
+  }
+  .yael .leaf {
+    padding-inline: 14px;
+  }
+  .yael .amMeaning {
+    min-height: 10em;
+  }
+  .yael .amLines button[lang="he"] {
+    font-size: 23px;
+  }
+  .yael .yEssay figure {
+    padding: 19px 16px;
+  }
+}

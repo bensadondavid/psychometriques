@@ -158,7 +158,7 @@ export default function TrialQuestions({
           {missed.length > 0 && (
             <>
               <p>
-                {exam === "amir" ? "Pistes de révision" : "Notions à revoir"}
+                {exam !== "psy" ? "Pistes de révision" : "Notions à revoir"}
               </p>
               <ul>
                 {Array.from(new Set(missed.map((q) => q.skill))).map(
@@ -169,11 +169,12 @@ export default function TrialQuestions({
               </ul>
             </>
           )}
-          {exam === "amir" ? (
+          {exam !== "psy" ? (
             <p>
-              Ces cinq questions vous donnent un aperçu de l’AMIRNET. Créez
-              votre compte pour faire le bilan complet et obtenir votre
-              programme personnalisé.
+              Ces cinq questions vous donnent un aperçu{" "}
+              {exam === "yael" ? "du YAELNET" : "de l’AMIRNET"}. Créez votre
+              compte pour faire le bilan complet et obtenir votre programme
+              personnalisé.
             </p>
           ) : (
             <p>
@@ -186,7 +187,7 @@ export default function TrialQuestions({
               Créer mon compte
             </Link>
             <button className="linebtn" id="backHome" onClick={dismiss}>
-              {exam === "amir" ? "Fermer le bilan" : "Revenir à l’accueil"}
+              {exam !== "psy" ? "Fermer le bilan" : "Revenir à l’accueil"}
             </button>
           </div>
         </>

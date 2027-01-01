@@ -907,7 +907,7 @@ body:has(.exam-home dialog[open]) {
   border-top: none;
   margin-top: 0;
 }
-:where(.exam-home) #trial .passage p {
+:where(.exam-home) #trial .passage p:not([lang="he"]) {
   white-space: pre-line;
   max-height: 210px;
   overflow: auto;
@@ -1641,4 +1641,17 @@ body:has(.exam-home dialog[open]) {
   :where(.exam-home) #exemple .response:not(.long) {
     font-size: 19px;
   }
+}
+
+:where(.exam-home) #trial [lang="he"] {
+  font-family: Arial, sans-serif;
+  letter-spacing: normal;
+}
+:where(.exam-home) #trial .passage p[lang="he"] {
+  white-space: pre-line;
+  line-height: 1.6;
+  text-align: right;
+}
+:where(.exam-home) #trial #feedback bdi[lang="he"] {
+  font-weight: 600;
 }

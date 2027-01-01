@@ -97,3 +97,14 @@ test("AMIRNET discovery covers all three formats and gives a focused recap", () 
   assert.ok(sets.amir.every((q) => q.block === 2 && q.skill.endsWith(".")));
   assert.equal(new Set(sets.amir.map((q) => q.skill)).size, 5);
 });
+
+test("YAELNET sample contrasts two different reasoning skills and fits one short passage", () => {
+  const restatements = sets.yael.filter(q => q.source.includes("-RS-"));
+  assert.equal(restatements.length, 2);
+  assert.equal(new Set(restatements.map(q => q.skill)).size, 2);
+  const reading = sets.yael.filter(q => q.passage);
+  assert.equal(reading.length, 1);
+  assert.ok(reading[0].passage.trim().split(/\s+/).length <= 65);
+  assert.equal(reading[0].level, 4);
+  assert.ok(sets.yael.every(q => q.block === 3 && q.choices.every(value => /[א-ת]/.test(value))));
+});

@@ -230,7 +230,7 @@
   ],
   "yael": [
     {
-      "skill": "Respecter l’ordre temporel des événements",
+      "skill": "Repérer ce qui a eu lieu avant ou après un événement.",
       "stem": "ההודעה לציבור פורסמה רק לאחר שהמעבדה חזרה על הבדיקה.",
       "source": "YAELNET22-RS-004",
       "choices": [
@@ -255,7 +255,7 @@
       "passage": null
     },
     {
-      "skill": "Choisir la forme qui convient au sujet, au temps ou au nom",
+      "skill": "Exprimer ce qui se serait passé si une condition avait été remplie.",
       "stem": "אילו ידענו שהפגישה הוקדמה, ___ מוקדם יותר.",
       "source": "YAELNET01-SC-002",
       "choices": ["נגיע", "הגענו", "היינו מגיעים", "מגיעים"],
@@ -275,7 +275,7 @@
       "passage": null
     },
     {
-      "skill": "Compléter une construction verbale ou prépositionnelle",
+      "skill": "Choisir la préposition qui situe un objet dans l’espace.",
       "stem": "הקהל ראה את הבובה אך לא את המפעילים, משום שהמחיצה האטומה הסתירה אותם. מנקודת מבטו של הקהל עמדו המפעילים ___ המחיצה.",
       "source": "YAELNET21-SC-004",
       "choices": ["לפני", "מאחורי", "מעל", "לצד"],
@@ -295,54 +295,54 @@
       "passage": null
     },
     {
-      "skill": "Respecter l’ordre temporel des événements",
-      "stem": "הסדק צולם לפני הניקוי כדי שאפשר יהיה להשוות את מצבו אחריו.",
-      "source": "YAELNET58-RS-006",
+      "skill": "Reconnaître une opposition, même si la phrase change de forme.",
+      "stem": "אף על פי שהספרייה האריכה את שעות הפתיחה שלה, מספר המבקרים לא גדל.",
+      "source": "DEMO-YAELNET-RS-001",
       "choices": [
-        "הניקוי נעשה לפני שהתגלתה הפגיעה.",
-        "התיעוד המוקדם מאפשר לזהות שינוי במהלך הטיפול.",
-        "הסדק נוצר בוודאות בזמן הצילום.",
-        "התצלום נועד להסתיר את הסדק מן המבקרים."
+        "מספר המבקרים גדל ולכן הספרייה נשארה פתוחה זמן רב יותר.",
+        "הספרייה הייתה פתוחה שעות רבות יותר, אך מספר המבקרים לא עלה.",
+        "מספר המבקרים ירד בעקבות קיצור שעות הפתיחה של הספרייה.",
+        "הספרייה החליטה להאריך את שעות הפתיחה מפני שמספר המבקרים ירד."
       ],
       "correct": 1,
       "level": 3,
       "block": 3,
-      "explanation": "La fissure a été photographiée avant le nettoyage afin de comparer son état après l’intervention. La photo fournit un état de référence. La reformulation correcte explique comment cette trace permet de repérer un éventuel changement.",
+      "passage": null,
+      "explanation": "La bibliothèque a prolongé ses horaires, mais le nombre de visiteurs n’a pas augmenté. La tournure אף על פי ש (« bien que ») et le mot אך (« mais ») permettent ici d’exprimer la même opposition.",
       "feedback": [
-        "Il fallait déjà avoir repéré la fissure pour la photographier avant le nettoyage. L’ordre proposé est incompatible avec l’énoncé.",
-        "תיעוד מוקדם désigne la documentation réalisée au préalable. Elle permet la comparaison entre deux états.",
-        "L’énoncé décrit une photo de la fissure. Rien n’indique que la prise de vue ait provoqué cette fissure.",
-        "Le but annoncé est de comparer deux états. Il n’est question ni de visiteurs ni de dissimulation."
+        "Cette phrase dit que la fréquentation a augmenté et en fait la raison du changement d’horaires.",
+        "La bibliothèque ouvre plus longtemps et la fréquentation n’augmente pas. Les deux informations sont conservées.",
+        "קיצור signifie « raccourcissement ». La bibliothèque a au contraire prolongé ses horaires.",
+        "Cette réponse invente une baisse de fréquentation pour expliquer la décision. Le texte ne donne aucune raison."
       ],
-      "simple": "Comment savoir si la fissure a changé pendant le nettoyage ? Il faut pouvoir la regarder avant et après. La première photo sert à cette comparaison.",
-      "alternateTitle": "Quels mots indiquent la chronologie et le but ?",
-      "alternate": "לפני הניקוי signifie « avant le nettoyage ». כדי שאפשר יהיה précise le but, « afin qu’il soit possible de ». אחריו renvoie au moment après le nettoyage. La comparaison relie ces deux moments.",
-      "passage": null
+      "simple": "La bibliothèque reste ouverte plus longtemps. Pourtant, elle ne reçoit pas plus de visiteurs. Recherchez ces deux idées ensemble.",
+      "alternateTitle": "Pourquoi une baisse n’est-elle pas certaine ?",
+      "alternate": "לא גדל veut dire « n’a pas augmenté ». Si le nombre de visiteurs reste identique, cette phrase est vraie. En revanche, ירד (« a diminué ») serait faux dans ce cas."
     },
     {
-      "skill": "Repérer une cause ou un objectif dans un texte en hébreu",
-      "stem": "מדוע אין לקבוע את גיל הנטיף מאורכו בלבד?",
-      "source": "YAELNET52-RC-007",
-      "choices": [
-        "אורכו הושווה לנטיפים שנמדדו בלילה.",
-        "החוקרים לא ספרו את הטיפות כלל.",
-        "הנטיף הועבר למקום אחר לפני המחקר.",
-        "קצב הגדילה ותכולת המינרלים עשויים להשתנות."
-      ],
-      "correct": 3,
+      "skill": "Vérifier quelle conclusion les données du texte permettent de tirer.",
+      "source": "DEMO-YAELNET-RC-001",
       "level": 4,
       "block": 3,
-      "explanation": "Pour déduire l’âge à partir de la longueur, il faudrait connaître la vitesse de croissance au cours du temps. Le texte indique que celle-ci varie et que l’eau apporte des quantités différentes de minéraux. Une même longueur peut donc correspondre à des durées différentes.",
-      "feedback": [
-        "Le texte n’établit aucune comparaison avec des mesures nocturnes. La difficulté vient de la croissance variable.",
-        "Le premier paragraphe indique explicitement que les chercheurs ont compté les gouttes pendant des durées égales.",
-        "Les chercheurs ont utilisé des mesures à distance et se sont abstenus de toucher la stalactite. Aucun déplacement n’est décrit.",
-        "Les deux facteurs du passage sont présents dans la réponse, la variation du rythme de croissance et celle des apports en minéraux."
+      "passage": "עירייה הוסיפה שבילי אופניים ליד שלושה בתי ספר. כעבור שנה נמצא שמספר התלמידים שהגיעו לבתי הספר באופניים עלה. באותה שנה הפסיקה חברת האוטובוסים להפעיל שני קווים ששירתו את אותם בתי ספר. החוקרים ציינו כי לא בדקו כיצד השתנה מספר הרוכבים בבתי ספר שבהם לא נוספו שבילים.",
+      "stem": "מדוע אי אפשר לקבוע שהוספת השבילים היא הסיבה היחידה לעלייה במספר הרוכבים?",
+      "choices": [
+        "כי החוקרים לא בדקו אם מספר הרוכבים עלה.",
+        "כי השבילים נוספו רק אחרי שהחוקרים סיימו את הבדיקה.",
+        "כי מספר התלמידים בבתי הספר האחרים ירד.",
+        "כי ייתכן שגם ביטול קווי האוטובוס השפיע על בחירת התלמידים."
       ],
-      "simple": "Une stalactite peut grandir lentement ou rapidement selon les conditions. Sa longueur seule ne dit donc pas combien de temps il lui a fallu pour grandir.",
-      "alternateTitle": "Peut-on le comprendre avec des nombres ?",
-      "alternate": "Imaginons deux objets de 10 cm. Si l’un grandit de 1 cm par an, il lui faut 10 ans. Si l’autre grandit de 2 cm par an, il lui faut 5 ans. Cet exemple fictif montre pourquoi il faut connaître le rythme de croissance.",
-      "passage": "במערה פתוחה למבקרים מתפתחים נטיפים מן התקרה. מדריך הבחין שאחרי שבוע גשום טיפות נושרות בקצב מהיר יותר ליד פתח צדדי. חוקרים הציבו כלי איסוף מתחת לשני מקומות במערה וספרו את הטיפות במשך פרקי זמן שווים. הם רשמו גם טמפרטורה ולחות, משום שהמים יכולים לנוע במסלולים שונים בסלע והאוויר משפיע על התאדותם. בשני המקומות נרשמה עלייה אחרי הגשם, אך בשיעור שונה.\n\nבתצלום שצולם מן השביל נראה נטיף ארוך כאילו הוא נוגע ברצפה. מדידה מרחוק מזווית אחרת הראתה שנותר ביניהם מרווח קטן. החוקרים לא נגעו בנטיף כדי לוודא זאת, מפני ששמן מן היד עלול לשנות את פניו. הם הזכירו שגם אורך הנטיף אינו מגלה בהכרח את גילו. קצב גדילה שאינו קבוע ומים שמכילים כמויות שונות של מינרלים מקשים על חישוב פשוט.\n\nבדוח הוצגו נתוני הטפטוף כמעקב קצר בלבד. הגשם בשבוע אחד אינו מספיק לקבוע כיצד מתנהג המקום בכל עונה. מנהלי המערה החליטו להשאיר את השביל במרחק מן הנטיפים ולצלם אותם שוב בעוד שנה מאותה נקודה. כך יוכלו להשוות שינוי נראה לעין בלי להזיז ציוד אל מתחת לכל נטיף ובלי להעמיד מבקרים בקרבת אזור רגיש."
+      "correct": 3,
+      "explanation": "Le nombre de cyclistes a augmenté après la création des pistes. Deux lignes de bus ont aussi été supprimées la même année. Ce changement a pu inciter des élèves à prendre leur vélo. Rien ne permet donc d’attribuer toute la hausse aux pistes.",
+      "feedback": [
+        "La deuxième phrase confirme la hausse. C’est sa cause qui reste incertaine.",
+        "Les pistes existaient déjà lors du constat effectué un an plus tard.",
+        "Les chercheurs n’ont pas étudié l’évolution du nombre de cyclistes dans les autres écoles. Le texte ne dit rien d’une baisse des effectifs.",
+        "ייתכן signifie « il est possible ». Cette réponse propose une autre explication sans la présenter comme une certitude."
+      ],
+      "simple": "Deux choses ont changé en même temps. Il y a plus de pistes cyclables et moins de bus. Les deux changements ont pu jouer un rôle.",
+      "alternateTitle": "Quel mot de la question faut-il repérer ?",
+      "alternate": "היחידה signifie « la seule ». Pour répondre, il suffit de repérer une autre explication possible. Il n’est pas nécessaire de prouver que la suppression des bus a réellement provoqué la hausse."
     }
   ]
 }

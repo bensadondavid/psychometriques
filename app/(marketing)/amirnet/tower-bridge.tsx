@@ -25,7 +25,7 @@ function Tower({ x }: { x: number }) {
 export function TowerBridge() {
   return (
     <svg
-      className="amLondon"
+      className="amLandscape"
       viewBox="0 0 500 175"
       fill="none"
       stroke="currentColor"

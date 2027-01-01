@@ -300,7 +300,7 @@ function Programme() {
 
 export default function Page() {
   return (
-    <main className="vitrine amir">
+    <main className="vitrine amir languageExam">
       <section className="languageTop english">
         <div className="frame splitV">
           <div className="lexCopy">
