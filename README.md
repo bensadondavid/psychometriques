@@ -16,7 +16,9 @@ The menu opens `/methode`, `/psychometriques`, `/amirnet`, `/yaelnet`, `/tarifs`
 
 On `/methode`, visitors choose an exam, a priority, a duration and one or more weekdays. The simulator replaces its form in place and preserves choices when editing. The example assessment, lesson comparison and initial five-question sample reflect the selected exam. The adjusted session illustrates a fixed scenario within the selected time budget. The section on optional confidence feedback describes the intended learning flow. The public page does not collect confidence, store answers or recalculate a real study plan.
 
-The week, scores, guided responses and exercise timers are browser-only demonstrations. They never update learner progress. Exam facts link to NITE and were reviewed on December 31, 2026. The ratios example is a standalone public excerpt. Full lesson access checks are unchanged.
+The week, scores, guided responses and exercise timers are browser-only demonstrations. They never update learner progress. Exam facts link to NITE and were reviewed on December 31, 2026. The ratios example on /methode is a standalone public excerpt. Full lesson access checks are unchanged.
+
+The /psychometriques page groups writing with verbal reasoning. The programme shows a single question total from the Psychométriques catalogue. The annotated triangle exercise and five-question sample run locally. The copy describes the intended launch experience in the present tense. Verify the availability of training series, mock exams, diagnosis and daily follow-up before public release.
 
 Pricing reads only published offers. Without a published offer, show free samples, never demonstration prices. Offer selection preserves the existing sign-up parameters. The proposed 24-hour trial requires a separate account and billing change. No trial is started by a sample.
 

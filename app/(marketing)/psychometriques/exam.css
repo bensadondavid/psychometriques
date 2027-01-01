@@ -1,0 +1,494 @@
+.psy :is(section, article, [id]) {
+  scroll-margin-top: 100px;
+}
+.psy .psBlock {
+  padding-block: clamp(62px, 6.1vw, 96px);
+}
+.psy .geometryHero h1 {
+  font-size: clamp(46px, 5.65vw, 84px);
+  line-height: 1;
+}
+.psy :is(h1, h2, h3) {
+  text-wrap: balance;
+}
+.psy .psIntro {
+  max-width: 790px;
+  margin: 0 auto;
+  text-align: center;
+}
+.psy .psIntro > p:not(.over) {
+  max-width: 73ch;
+  margin-inline: auto;
+}
+.psy .psTime {
+  display: grid;
+  grid-template-columns: 1fr 1.23fr 1fr;
+  margin: 44px 0 32px;
+}
+.psy .psTime > div {
+  position: relative;
+  border-top: 1px solid #bc925e;
+  padding: 32px 36px 0 0;
+}
+.psy .psTime > div:last-child {
+  padding-right: 0;
+}
+.psy .psTime > div:before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: -6px;
+  width: 11px;
+  height: 11px;
+  transform: rotate(45deg);
+  background: var(--wine);
+  box-shadow: 0 0 0 6px var(--cream);
+}
+.psy .psTime h3 {
+  margin-top: 10px;
+}
+.psy .psTime h3 + p {
+  margin-top: 12px;
+  font-size: 15px;
+}
+.psy .psSources {
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid var(--rule);
+  gap: 12px 24px;
+  align-items: baseline;
+  flex-wrap: wrap;
+  font-size: 15px;
+  padding-top: 20px;
+}
+.psy .psSources a {
+  font-weight: 700;
+  color: var(--wine);
+  font-size: inherit;
+}
+.psy .psSources > a {
+  color: var(--copper);
+  font-size: 13px;
+}
+.psy .psSources a:hover {
+  color: #9a442d;
+}
+.psy .psAreasHeading {
+  padding-block: clamp(54px, 5.1vw, 82px) 0;
+}
+.psy .psAreasHeading h2 {
+  max-width: 1000px;
+}
+.psy .psArea {
+  position: relative;
+  overflow: hidden;
+}
+.psy .psArea .frame {
+  position: relative;
+  padding-block: clamp(38px, 4.1vw, 68px);
+}
+.psy .psCopy {
+  position: relative;
+  max-width: min(77%, 810px);
+}
+.psy .psCopy h3 {
+  font-size: clamp(32px, 3.2vw, 47px);
+  line-height: 1.04;
+}
+.psy .psCopy > p:not(.psAside) {
+  max-width: 79ch;
+}
+.psy .psCopy p strong,
+.psy .psCopy p b {
+  color: var(--wine);
+}
+.psy .psDrawing {
+  position: absolute;
+  pointer-events: none;
+  width: 32%;
+  right: -7%;
+  top: 49%;
+  transform: translateY(-50%);
+  color: #a77236;
+  opacity: 0.58;
+}
+.psy .psVerbal {
+  background: #f0e9df;
+  border-block: 1px solid #b995663b;
+}
+.psy .psVerbal .psDrawing {
+  right: auto;
+  left: -7%;
+  color: var(--wine);
+  opacity: 0.45;
+}
+.psy .psVerbal .psCopy {
+  margin-left: auto;
+}
+.psy .psCopy .psAside {
+  font: 470 15px/1.65 var(--sans);
+  margin-top: 19px;
+  padding: 0 0 0 18px;
+  border-left: 2px solid #b18149;
+  max-width: 76ch;
+}
+.psy .psCopy .psAside + p {
+  margin-top: 24px;
+}
+.psy .psAside #areaPrompt {
+  font-weight: 620;
+  color: var(--deep);
+}
+.psy .psChoices {
+  display: flex;
+  gap: 7px;
+  margin-top: 11px;
+}
+.psy .psChoices button {
+  border: 1px solid #c5a88e;
+  min-height: 44px;
+  min-width: 0;
+  width: 80px;
+  border-radius: 2px;
+  color: var(--deep);
+  font-size: 15px;
+}
+.psy .psChoices button:hover {
+  border-color: var(--wine);
+}
+.psy .psChoices button[aria-pressed="true"] {
+  background: var(--wine);
+  border-color: var(--wine);
+  color: var(--paper);
+}
+.psy .psAnswer {
+  margin-top: 12px;
+}
+.psy .psTraining {
+  padding-block: clamp(54px, 5.1vw, 80px);
+}
+.psy .psTrainingTop {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+}
+.psy .psTraining h2 {
+  font-size: clamp(40px, 3.8vw, 55px);
+  max-width: 25ch;
+}
+.psy .psTraining h2 em,
+.psy .psDaily strong {
+  color: var(--gold);
+}
+.psy .psTrainingTop .linebtn {
+  border-color: var(--accent);
+  flex-shrink: 0;
+  color: var(--paper);
+  margin-bottom: 4px;
+}
+.psy .psPlan {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-block: 34px 24px;
+  padding-block: 30px;
+  border-block: 1px solid #edcc9766;
+}
+.psy .psPlan > div {
+  padding-inline: clamp(20px, 2.7vw, 42px);
+}
+.psy .psPlan > div + div {
+  border-left: 1px solid #edcc9766;
+}
+.psy .psPlan > div:first-child {
+  padding-left: 0;
+}
+.psy .psPlan > div:last-child {
+  padding-right: 0;
+}
+.psy .psPlan h3 {
+  font-size: clamp(27px, 2.35vw, 34px);
+}
+.psy .psPlan p {
+  font-size: 15px;
+  line-height: 1.74;
+  margin-top: 11px;
+}
+.psy .psDaily {
+  font-size: 16px;
+  max-width: 103ch;
+}
+.psy .psCatalogue {
+  background: var(--paper);
+}
+.psy .psCatalogue h2 {
+  font-size: clamp(38px, 3.9vw, 58px);
+  line-height: 1.06;
+}
+.psy .psCatalogue .psVolume {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  column-gap: 16px;
+  row-gap: 5px;
+  margin: 32px 0 26px;
+  font: 450 italic clamp(26px, 2.8vw, 39px)/1.1 var(--serif);
+  color: var(--copper);
+  letter-spacing: -0.025em;
+}
+.psy .psVolume strong {
+  font: 490 clamp(67px, 6.4vw, 96px)/0.94 var(--serif);
+  letter-spacing: -0.045em;
+  color: var(--wine);
+  font-variant-numeric: lining-nums;
+}
+.psy .psSubjects {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7%;
+  border-top: 1px solid var(--rule);
+  padding-top: 28px;
+}
+.psy .psSubjects h3 {
+  font-size: clamp(27px, 2.35vw, 35px);
+}
+.psy .psSubjects p {
+  margin-top: 10px;
+}
+.psy .psEnd {
+  text-align: center;
+}
+.psy .psEnd em {
+  color: var(--gold);
+}
+.psy .psEnd p:not(.over) {
+  max-width: 61ch;
+  margin-inline: auto;
+}
+.psy .psEnd span {
+  display: block;
+  font-size: 14px;
+  margin-top: 12px;
+}
+@media (max-width: 1000px) {
+  .psy .psTime > div {
+    padding-right: 20px;
+  }
+  .psy .psPlan > div {
+    padding-inline: 18px;
+  }
+  .psy .psPlan p {
+    font-size: 14px;
+  }
+  .psy .psDrawing {
+    width: 28%;
+    right: -5%;
+  }
+  .psy .psVerbal .psDrawing {
+    left: -5%;
+  }
+}
+@media (max-width: 800px) {
+  .psy .geometryHero h1 {
+    font-size: clamp(34px, 10.35vw, 58px);
+    max-width: 16ch;
+    margin: 16px auto 0;
+  }
+  .psy .psBlock,
+  .psy .psTraining {
+    padding-block: 50px;
+  }
+  .psy .frame:not(.splitV) {
+    max-width: 620px;
+  }
+  .psy .psIntro {
+    text-align: left;
+  }
+  .psy .psTime {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    margin: 32px 0 24px 5px;
+  }
+  .psy .psTime > div {
+    padding: 0 0 26px 24px;
+    border-top: none;
+    border-left: 1px solid #bc925e;
+  }
+  .psy .psTime > div:last-child {
+    padding-bottom: 0;
+  }
+  .psy .psTime > div:before {
+    left: -6px;
+    top: 8px;
+  }
+  .psy .psTime h3 {
+    margin-top: 4px;
+  }
+  .psy .psTime h3 + p {
+    margin-top: 6px;
+  }
+  .psy .psAreasHeading {
+    padding-top: 48px;
+  }
+  .psy .psCopy {
+    max-width: none;
+  }
+  .psy .psArea .frame {
+    padding-block: 34px;
+  }
+  .psy .psArea .psDrawing {
+    top: 0;
+    right: -6%;
+    left: auto;
+    width: clamp(108px, 24vw, 138px);
+    transform: none;
+    opacity: 0.48;
+  }
+  .psy .psVerbal .psDrawing {
+    top: 13px;
+  }
+  .psy .psCopy h3 {
+    max-width: calc(100% - 108px);
+    min-height: 70px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-wrap: pretty;
+  }
+  .psy .psTraining .frame {
+    display: flex;
+    flex-direction: column;
+  }
+  .psy .psTrainingTop {
+    display: contents;
+  }
+  .psy .psTrainingTop a {
+    order: 2;
+    margin: 22px 0 0;
+    align-self: start;
+  }
+  .psy .psPlan {
+    grid-template-columns: 1fr;
+    gap: 0;
+    margin-block: 23px 19px;
+    padding: 0;
+  }
+  .psy .psPlan > div {
+    padding: 20px 0;
+  }
+  .psy .psPlan > div + div {
+    border-left: none;
+    border-top: 1px solid #edcc9766;
+  }
+  .psy .psPlan p,
+  .psy .psDaily {
+    font-size: 15px;
+  }
+  .psy .psPlan p {
+    margin-top: 7px;
+  }
+  .psy .psSubjects {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    padding-top: 22px;
+  }
+  .psy .psSubjects p {
+    margin-top: 6px;
+  }
+  .psy .psCatalogue .psVolume {
+    margin-block: 24px;
+  }
+}
+@media (max-width: 540px) {
+  .psy .psBlock h2,
+  .psy .psTraining h2,
+  .psy .psAreasHeading h2 {
+    font-size: clamp(32px, 9.3vw, 43px);
+  }
+  .psy .psCopy h3 {
+    font-size: clamp(25px, 7.5vw, 32px);
+    max-width: calc(100% - 78px);
+  }
+  .psy .psArea .psDrawing {
+    width: clamp(91px, 25vw, 112px);
+    top: 16px;
+  }
+  .psy .psVerbal .psDrawing {
+    top: 28px;
+  }
+  .psy .psCopy .psAside {
+    font-size: 14px;
+    padding-left: 12px;
+  }
+  .psy .psChoices button {
+    font-size: 14px;
+  }
+  .psy .psChoices {
+    gap: 5px;
+  }
+  .psy .psCatalogue .psVolume {
+    font-size: 26px;
+  }
+  .psy .psCatalogue .psVolume strong {
+    font-size: 62px;
+  }
+}
+
+.psy .psMath .psDrawing {
+  color: var(--wine);
+  opacity: 1;
+}
+.psy .psMath .psLetters {
+  font: italic 560 26px var(--serif);
+}
+.psy .psMath .psMeasure {
+  font: 650 20px var(--sans);
+}
+.psy .psMath .psAside {
+  font-size: 15px;
+  line-height: 1.65;
+  margin-top: 19px;
+  padding-left: 18px;
+  border-left: 2px solid #b18149;
+  max-width: min(75%, 76ch);
+}
+
+.psy .psMath .psChoices button {
+  width: 90px;
+}
+.psy .psMath #exercice {
+  /* Keep the top vertex above the question and below the fixed menu. */
+  scroll-margin-top: 380px;
+}
+@media (max-width: 800px) {
+  .psy .psMath .psCopy h3 {
+    max-width: 100%;
+    display: block;
+    min-height: auto;
+  }
+  .psy .psMath .psTriangle {
+    position: static;
+    display: block;
+    margin: 16px auto 6px;
+    width: min(92%, 274px);
+    transform: none;
+  }
+  .psy .psMath #exercice {
+    scroll-margin-top: 92px;
+  }
+  .psy .psMath .psAside {
+    max-width: none;
+    margin-top: 10px;
+    padding-left: 12px;
+  }
+}
+@media (max-width: 540px) {
+  .psy .psMath .psAside {
+    font-size: 14px;
+  }
+  .psy .psMath .psChoices button {
+    padding-inline: 1px;
+    white-space: nowrap;
+    font-size: clamp(12px, 3.55vw, 15px);
+  }
+}
